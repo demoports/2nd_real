@@ -4,6 +4,8 @@ const MAX_INTERVAL_MS = 100;
 const SAMPLE_LIMIT = 11;
 const CHANGE_THRESHOLD = 0.25;
 const CHANGE_MATCH_THRESHOLD = 0.125;
+const DEFAULT_RENDER_RATE = 60;
+const SLOT_EPSILON = 1e-7;
 
 function median(values) {
   const sorted = [...values].sort((left, right) => left - right);
@@ -64,5 +66,29 @@ export class AnimationFramePresentationClock {
     const elapsedAtCallback = Number.isFinite(observed) ? observed - timestamp : 0;
     const intervalsAhead = Math.max(1, Math.floor(elapsedAtCallback / interval) + 1);
     return timestamp + intervalsAhead * interval;
+  }
+}
+
+export class AnimationFrameRenderGate {
+  constructor(frameRate = DEFAULT_RENDER_RATE) {
+    const rate = Number(frameRate);
+    if (!Number.isFinite(rate) || rate <= 0 || rate > 1000) {
+      throw new RangeError('presentation frame rate is out of range');
+    }
+    this.frameRate = rate;
+    this.lastSlot = null;
+  }
+
+  reset() {
+    this.lastSlot = null;
+  }
+
+  shouldRender(presentationTime) {
+    const timestamp = Number(presentationTime);
+    if (!Number.isFinite(timestamp)) return false;
+    const slot = Math.floor(timestamp * this.frameRate / 1000 + SLOT_EPSILON);
+    if (this.lastSlot !== null && slot <= this.lastSlot) return false;
+    this.lastSlot = slot;
+    return true;
   }
 }
