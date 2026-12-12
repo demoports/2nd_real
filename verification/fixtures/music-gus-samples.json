@@ -1,0 +1,1220 @@
+{
+  "schema": 1,
+  "packSha256": "cffb5839d0660f646c2474ff46452543997c3fc9469fa64401556c2d271aa63b",
+  "traceSha256": "d5a0bfabc1817a5efec6cc16cec5e62120f0673439a2056793659624dfcc99f6",
+  "sourceReportSha256": "a8f450d43b717fa995e85c0158649010d59b6357d1632cdd7e73b1c44dbfb4a2",
+  "generatorSha256": "83f4360943d3dd5b6a49747586c3ba9eb3870dbcb07961fcc2ccbe315c8ae8e6",
+  "uploads": [
+    {
+      "module": 0,
+      "instrument": 1,
+      "address": 32,
+      "byteLength": 30272,
+      "observedHeaderHex": "014849535452494e4700000000000c1000760000581600003e75000040000001346c00000000000001003e75000000004869537472696e67732e48695175616c284d61726361746f2900000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 30272,
+      "knownSignedBytesSha256": "c6719ac0cf9674a0a0c9bfaf9398cc0e88b348e464f0865312c9ea1e995549cc",
+      "unknownOffsets": [],
+      "length": 30208,
+      "loopStart": 5720,
+      "loopEnd": 30014,
+      "loop": true,
+      "playbackEnd": 30014
+    },
+    {
+      "module": 0,
+      "instrument": 2,
+      "address": 30304,
+      "byteLength": 18212,
+      "observedHeaderHex": "014c5332000000000000000000000c10e446000000000000e4460000400000019443000000000000b303e446000000004e6f69737920537472696e674261737320284d69786564290000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 18212,
+      "knownSignedBytesSha256": "29dda9672dc54c457759453fb15aafd0e845767a007e16e5df5ddd96ea4b1687",
+      "unknownOffsets": [],
+      "length": 18148,
+      "loopStart": 0,
+      "loopEnd": 18148,
+      "loop": true,
+      "playbackEnd": 18148
+    },
+    {
+      "module": 0,
+      "instrument": 3,
+      "address": 48544,
+      "byteLength": 19617,
+      "observedHeaderHex": "0142494743594d000000000000000c10614c00000e0200000e02000040000000803e000000000000ed050000000000004269672043796d62616c2048697420284d697865642900000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 19617,
+      "knownSignedBytesSha256": "b0595d9b2c709d176fa5cdb7b75554c130178c8c12c53664755671732b07ed39",
+      "unknownOffsets": [],
+      "length": 19553,
+      "loopStart": 526,
+      "loopEnd": 526,
+      "loop": false,
+      "playbackEnd": 19585
+    },
+    {
+      "module": 0,
+      "instrument": 4,
+      "address": 68192,
+      "byteLength": 8449,
+      "observedHeaderHex": "01424c49505000000000000000000c10c120000084160000be20000040000001ab200000000000005308be2000000000426c69707020286c6f6f70656429000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 8449,
+      "knownSignedBytesSha256": "f117f484cf916fa1dc1fb3cb70a3fe794330e7ff5cf8fc8532624032325bef56",
+      "unknownOffsets": [],
+      "length": 8385,
+      "loopStart": 5764,
+      "loopEnd": 8382,
+      "loop": true,
+      "playbackEnd": 8382
+    },
+    {
+      "module": 0,
+      "instrument": 5,
+      "address": 76672,
+      "byteLength": 18730,
+      "observedHeaderHex": "0153594e4c4541442e31310000000c10ea480000c2010000ea480000400000013a390000000000005c09ea4800000000536f6e69784c6561640000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 18730,
+      "knownSignedBytesSha256": "59046e6820c4cec3eba58cad7ab8341e304320ac1805db5bf35f2963089df820",
+      "unknownOffsets": [],
+      "length": 18666,
+      "loopStart": 450,
+      "loopEnd": 18666,
+      "loop": true,
+      "playbackEnd": 18666
+    },
+    {
+      "module": 0,
+      "instrument": 6,
+      "address": 95424,
+      "byteLength": 7815,
+      "observedHeaderHex": "014b4554544c452e3500000000000c10471e00000000000000000000400000000839000000000000a60b0000000000004b6574746c654472756d2e352e547261646974696f6e616c0000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 7815,
+      "knownSignedBytesSha256": "2f53cc94ae449812125fcd913e8f9a92174bb4775012a6b507c60f83908a4982",
+      "unknownOffsets": [],
+      "length": 7751,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 7783
+    },
+    {
+      "module": 0,
+      "instrument": 7,
+      "address": 103264,
+      "byteLength": 6191,
+      "observedHeaderHex": "0152554d424c452e3100000000000c10ef17000000000000ef17000040000001f82a0000000000009b0cef170000000053746172536869702e312e52756d626c65000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 6191,
+      "knownSignedBytesSha256": "338d492a870609b3069be2825b91267389879780e0652e06212ef5da03a41de5",
+      "unknownOffsets": [],
+      "length": 6127,
+      "loopStart": 0,
+      "loopEnd": 6127,
+      "loop": true,
+      "playbackEnd": 6127
+    },
+    {
+      "module": 0,
+      "instrument": 8,
+      "address": 109472,
+      "byteLength": 7445,
+      "observedHeaderHex": "0152554d424c452e3200000000000c10d51c000000000000d51c000040000001f82a0000000000005d0dd51c0000000053746172536869702e322e547562756c61720000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 7445,
+      "knownSignedBytesSha256": "9cf2eaeba42e4861c4c0dd6318191873d8c1c87bf9f20dfbc05a4c17d8d189b3",
+      "unknownOffsets": [],
+      "length": 7381,
+      "loopStart": 0,
+      "loopEnd": 7381,
+      "loop": true,
+      "playbackEnd": 7381
+    },
+    {
+      "module": 0,
+      "instrument": 9,
+      "address": 116928,
+      "byteLength": 6009,
+      "observedHeaderHex": "0152554d424c452e3300000000000c10391700006400000039170000400000019443000000000000460e39170000000053746172536869702e332e486f726e79202826537472696e6773290053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 6009,
+      "knownSignedBytesSha256": "87841882d99141cda0f8cae3762031bceb0adf4da049bf0d221352ee4a6f6139",
+      "unknownOffsets": [],
+      "length": 5945,
+      "loopStart": 100,
+      "loopEnd": 5945,
+      "loop": true,
+      "playbackEnd": 5945
+    },
+    {
+      "module": 0,
+      "instrument": 10,
+      "address": 122944,
+      "byteLength": 11590,
+      "observedHeaderHex": "0148414c4c42442e3100000000000c10062d0000000000000000000040000000983a000000000000020f00000000000048616c6c4472756d2e54726f6d70202852657665726265642900000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 11590,
+      "knownSignedBytesSha256": "d7ab0389699072f237ab34f303c5e184dca7df316a44cf15beabe98ab32b41b1",
+      "unknownOffsets": [],
+      "length": 11526,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 11558
+    },
+    {
+      "module": 0,
+      "instrument": 11,
+      "address": 134560,
+      "byteLength": 5715,
+      "observedHeaderHex": "015a4e2e544d50000000000000000c101316000000000000000000004000000068420000000000006d100000000000004d61726368536e6172652e53686f727400000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 5715,
+      "knownSignedBytesSha256": "2fe9938e0a333b82ebe6f55231cdef9d797fe125f39f60185fd79bacbaf5af7b",
+      "unknownOffsets": [],
+      "length": 5651,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 5683
+    },
+    {
+      "module": 0,
+      "instrument": 12,
+      "address": 140288,
+      "byteLength": 19094,
+      "observedHeaderHex": "014f52434849542e3131000000000c10564a000036270000564a000040000001d0390000000000002011564a000000004d617373204f72636865737472612e4272617373000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 19094,
+      "knownSignedBytesSha256": "d1c52ef86a818654a349146a7bca28018235ec5e574cb3f26454db55acef40e3",
+      "unknownOffsets": [],
+      "length": 19030,
+      "loopStart": 10038,
+      "loopEnd": 19030,
+      "loop": true,
+      "playbackEnd": 19030
+    },
+    {
+      "module": 0,
+      "instrument": 13,
+      "address": 159392,
+      "byteLength": 9836,
+      "observedHeaderHex": "0142524153532e350045000000000c102c260000121000002b26000040000001023a00000000000075132b2600000000536f6c6f627261737320352e6c6f6f7000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 9836,
+      "knownSignedBytesSha256": "7aeda2e818b289f1136f770246a67a54cf37fd9c9e3dc38f8dd27a6de7de9a51",
+      "unknownOffsets": [],
+      "length": 9772,
+      "loopStart": 4114,
+      "loopEnd": 9771,
+      "loop": true,
+      "playbackEnd": 9771
+    },
+    {
+      "module": 0,
+      "instrument": 14,
+      "address": 169248,
+      "byteLength": 4975,
+      "observedHeaderHex": "0142494750495a5a412e324800000c102f1300000000000000000000400000008e26000000000000a91400000000000042696750697a7a696361746f2e322e5761726d00000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 4975,
+      "knownSignedBytesSha256": "404a78aed03818f81ca8a7adae4271ec43e19a931eb37781ded8a96578b920cb",
+      "unknownOffsets": [],
+      "length": 4911,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 4943
+    },
+    {
+      "module": 0,
+      "instrument": 15,
+      "address": 174240,
+      "byteLength": 6191,
+      "observedHeaderHex": "0152554d424c452e3124000000000c10ef17000000000000ef17000040000001f82a0000000000004515ef170000000053746172536869702e312e52756d626c65282429000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 6191,
+      "knownSignedBytesSha256": "c63afc75dc28430254bcb1e61ae7563f823b6699862767dc98aa11dddaf7a931",
+      "unknownOffsets": [],
+      "length": 6127,
+      "loopStart": 0,
+      "loopEnd": 6127,
+      "loop": true,
+      "playbackEnd": 6127
+    },
+    {
+      "module": 0,
+      "instrument": 16,
+      "address": 180448,
+      "byteLength": 7445,
+      "observedHeaderHex": "0152554d424c452e3224000000000c10d51c000000000000d51c000040000001f82a0000000000000716d51c0000000053746172536869702e322e547562756c61722824290000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 7445,
+      "knownSignedBytesSha256": "dca5ce8302a4a7b91df0388e2bc1377c34c4d828dce6468887903396ae0567dc",
+      "unknownOffsets": [],
+      "length": 7381,
+      "loopStart": 0,
+      "loopEnd": 7381,
+      "loop": true,
+      "playbackEnd": 7381
+    },
+    {
+      "module": 0,
+      "instrument": 17,
+      "address": 187904,
+      "byteLength": 6009,
+      "observedHeaderHex": "0152554d424c452e3324000000000c10391700006400000039170000400000019443000000000000f01639170000000053746172536869702e332e486f726e7928242900000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 6009,
+      "knownSignedBytesSha256": "4b43e00ef91492fe341ff3b03f5d9146ccc5cf812441a81260ef10fc6b2f9b47",
+      "unknownOffsets": [],
+      "length": 5945,
+      "loopStart": 100,
+      "loopEnd": 5945,
+      "loop": true,
+      "playbackEnd": 5945
+    },
+    {
+      "module": 0,
+      "instrument": 18,
+      "address": 193920,
+      "byteLength": 11590,
+      "observedHeaderHex": "0148414c4c42442e3100000000000c10062d0000000000000000000040000000983a000000000000ac1700000000000048616c6c4472756d2e54726f6d70202852657665726265642429000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 11590,
+      "knownSignedBytesSha256": "de17d83b5e2e4e94b8b26b8f677d083eceb16c18671f84ae53a6e12f169f0da3",
+      "unknownOffsets": [],
+      "length": 11526,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 11558
+    },
+    {
+      "module": 0,
+      "instrument": 19,
+      "address": 205536,
+      "byteLength": 19617,
+      "observedHeaderHex": "0142494743594d240000000000000c10614c00000e0200000e02000040000000803e00000000000017190000000000004269672043796d62616c20486974240000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 19617,
+      "knownSignedBytesSha256": "be1a395d82a79c579eaac639c9e0dd2ca8ab690b541d070d0df9f8ce71927d6d",
+      "unknownOffsets": [],
+      "length": 19553,
+      "loopStart": 526,
+      "loopEnd": 526,
+      "loop": false,
+      "playbackEnd": 19585
+    },
+    {
+      "module": 0,
+      "instrument": 22,
+      "address": 225184,
+      "byteLength": 45504,
+      "observedHeaderHex": "01424f4f4d3100000000000000000c1080b10000000000000000000040000000803e0000000000007d1b000000000000507261786973204879706572537061636520426c617374000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 45504,
+      "knownSignedBytesSha256": "06e4ba4aef59f9ff933c5084c62702249db7dd36b0b4638b393160b2d61e029b",
+      "unknownOffsets": [],
+      "length": 45440,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 45472
+    },
+    {
+      "module": 0,
+      "instrument": 23,
+      "address": 270688,
+      "byteLength": 30144,
+      "observedHeaderHex": "0153574f4f5348000000000000000c1080750000000000000000000040000000803e0000000000000b2100000000000050726178697320487970657253706163652053776f6f73680000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 30144,
+      "knownSignedBytesSha256": "96bd0f86d0804d4d08462783c85bf502c017dfa02f944e63be9ca27a35f359b7",
+      "unknownOffsets": [],
+      "length": 30080,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 30112
+    },
+    {
+      "module": 0,
+      "instrument": 29,
+      "address": 300832,
+      "byteLength": 30144,
+      "observedHeaderHex": "0153574f4f5348240000000000000c1080750000000000000000000040000000803e000000000000b92400000000000050726178697320487970657253706163652053776f6f73682824290053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 30144,
+      "knownSignedBytesSha256": "2c41f4b27187cb1eac78efab6d75a6663ff66105f59ab32f24602b81d29b527e",
+      "unknownOffsets": [],
+      "length": 30080,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 30112
+    },
+    {
+      "module": 1,
+      "instrument": 1,
+      "address": 32,
+      "byteLength": 40130,
+      "observedHeaderHex": "01000000000000000000000000007f14829c0000000000000000000040000000b6210000000000000100000000000000427920507572706c65204d6f74696f6e206f6600000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 40130,
+      "knownSignedBytesSha256": "4eceed080f017b07c18f9f18e9f889ffed5cfca7e08576f4a4543ac608041eb9",
+      "unknownOffsets": [],
+      "length": 40066,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 40098
+    },
+    {
+      "module": 1,
+      "instrument": 2,
+      "address": 40192,
+      "byteLength": 2658,
+      "observedHeaderHex": "01000000000000000000000000007f14220a000000000000220a000040000001ab20000000000000e804220a000000004675747572652043726577203139393300000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 2658,
+      "knownSignedBytesSha256": "cd7c716d54af85e8dcdfb6cecc76e59d9ba24f4e6bf51790fd48f9585f33d864",
+      "unknownOffsets": [],
+      "length": 2594,
+      "loopStart": 0,
+      "loopEnd": 2594,
+      "loop": true,
+      "playbackEnd": 2594
+    },
+    {
+      "module": 1,
+      "instrument": 3,
+      "address": 42880,
+      "byteLength": 1968,
+      "observedHeaderHex": "01000000000000000000000000007f147007000000000000000000003e000000ab200000000000003c05000000000000426967207468616e7820746f20536b6176656e202f2046430000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 1968,
+      "knownSignedBytesSha256": "9a8bb37fdbb8ab4331932e35344106eef658928a9d7c2086830e80d3f986b984",
+      "unknownOffsets": [],
+      "length": 1904,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 1936
+    },
+    {
+      "module": 1,
+      "instrument": 4,
+      "address": 44864,
+      "byteLength": 11184,
+      "observedHeaderHex": "01000000000000000000000000007f14702b0000000000000000000040000000c3420000000000007a050000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 11184,
+      "knownSignedBytesSha256": "384fcd0d8dc25c74e11f9c563391e4f8ced500d0cc08973a07a8e532323449bd",
+      "unknownOffsets": [],
+      "length": 11120,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 11152
+    },
+    {
+      "module": 1,
+      "instrument": 5,
+      "address": 56064,
+      "byteLength": 59530,
+      "observedHeaderHex": "01000000000000000000000000007f144ae80000d0d000004ae8000040000001e31f000000000000d8064ae8000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 59530,
+      "knownSignedBytesSha256": "faf50ee486cd680b1ba00134c9d5c062fa73a5db82e5c22f7c120f7af5afcaf3",
+      "unknownOffsets": [],
+      "length": 59466,
+      "loopStart": 53456,
+      "loopEnd": 59466,
+      "loop": true,
+      "playbackEnd": 59466
+    },
+    {
+      "module": 1,
+      "instrument": 7,
+      "address": 115616,
+      "byteLength": 5832,
+      "observedHeaderHex": "01000000000000000000000000007f1488160000000000000000000040000000ab200000000000001d0e0000000000004772656574696e67203a202d2d2d2d2d3e000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 5832,
+      "knownSignedBytesSha256": "5a1fb56ab5866e186f30e819d68dbfd050d8fad54fc6b375eceb1dcf4c8142b0",
+      "unknownOffsets": [],
+      "length": 5768,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 5800
+    },
+    {
+      "module": 1,
+      "instrument": 8,
+      "address": 121472,
+      "byteLength": 2004,
+      "observedHeaderHex": "01000000000000000000000000007f14940700000000000000000000400000008521000000000000d40e0000000000004b77697361747a4861646572616368507572706c6542616e6469740053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 2004,
+      "knownSignedBytesSha256": "7e8e2ec4237a315f4e947821e9aa0489bc2ab6ad4ee995a59f6a9252d6dad8e5",
+      "unknownOffsets": [],
+      "length": 1940,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 1972
+    },
+    {
+      "module": 1,
+      "instrument": 9,
+      "address": 123488,
+      "byteLength": 2036,
+      "observedHeaderHex": "01000000000000000000000000007f14b40700000000000000000000400000008521000000000000130f0000000000004c6f75697343726573706f477265656e4a65737465722f532150000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 2036,
+      "knownSignedBytesSha256": "8aa0b517ca65063c2e71dc6cb9e64a1693f0091c19fdf1433be3f9b7ac458d18",
+      "unknownOffsets": [],
+      "length": 1972,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 2004
+    },
+    {
+      "module": 1,
+      "instrument": 10,
+      "address": 125536,
+      "byteLength": 7570,
+      "observedHeaderHex": "01000000000000000000000000007f14521d000000000000521d000035000000ab20000000000000530f0000000000004e69636f6c617341796d65546f6e65646561662f45787472656d650053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 7570,
+      "knownSignedBytesSha256": "408021a223b929b819774f7be099d3b55662a30d2499a14a0c36788e122d9a6b",
+      "unknownOffsets": [],
+      "length": 7506,
+      "loopStart": 0,
+      "loopEnd": 7506,
+      "loop": false,
+      "playbackEnd": 7538
+    },
+    {
+      "module": 1,
+      "instrument": 11,
+      "address": 133120,
+      "byteLength": 2800,
+      "observedHeaderHex": "01000000000000000000000000007f14b00a0000000000000000000040000000ab2000000000000040100000000000004c697a6172646b696e6726566f6775652f547269746f6e000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 2800,
+      "knownSignedBytesSha256": "0e71b8c48216e02e01318681af445508f3607f4af971ede4c49e87eedd522d32",
+      "unknownOffsets": [],
+      "length": 2736,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 2768
+    },
+    {
+      "module": 1,
+      "instrument": 12,
+      "address": 135936,
+      "byteLength": 5174,
+      "observedHeaderHex": "01000000000000000000000000007f14f6130000000000000000000040000000ab200000000000009810000000000000546f6e6956756f726973746f284344732f53616d706c65732900000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 5174,
+      "knownSignedBytesSha256": "45aa6336436751c2d1730576d6248f7b77e86c15fa08e6e002ecea1136761d67",
+      "unknownOffsets": [],
+      "length": 5110,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 5142
+    },
+    {
+      "module": 1,
+      "instrument": 19,
+      "address": 141120,
+      "byteLength": 20097,
+      "observedHeaderHex": "01000000000000000000000000007f14414e0000922d0000414e0000400000011f200000000000003a11414e000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 20097,
+      "knownSignedBytesSha256": "e797ab3dd98aa4cc5f863b33fb93efef053d2653012c56bcc5b87c4735028163",
+      "unknownOffsets": [],
+      "length": 20033,
+      "loopStart": 11666,
+      "loopEnd": 20033,
+      "loop": true,
+      "playbackEnd": 20033
+    },
+    {
+      "module": 1,
+      "instrument": 24,
+      "address": 161248,
+      "byteLength": 21760,
+      "observedHeaderHex": "01000000000000000000000000007f14c054000062230000c054000040000001c832000000000000af13c054000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 21760,
+      "knownSignedBytesSha256": "3b1534496418236b0c1a2355f910146f0c4bc6c2cc80cc45bf433ee6f1c06e19",
+      "unknownOffsets": [],
+      "length": 21696,
+      "loopStart": 9058,
+      "loopEnd": 21696,
+      "loop": true,
+      "playbackEnd": 21696
+    },
+    {
+      "module": 1,
+      "instrument": 25,
+      "address": 183008,
+      "byteLength": 18730,
+      "observedHeaderHex": "01000000000000000000000000007f14ea480000c2010000ea480000400000013a390000000000005716ea48000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 18730,
+      "knownSignedBytesSha256": "a2c085d8b4e22c11bec0dccec9ab6079279bebcdc480515e46ad670a71a88455",
+      "unknownOffsets": [],
+      "length": 18666,
+      "loopStart": 450,
+      "loopEnd": 18666,
+      "loop": true,
+      "playbackEnd": 18666
+    },
+    {
+      "module": 1,
+      "instrument": 26,
+      "address": 201760,
+      "byteLength": 15936,
+      "observedHeaderHex": "01000000000000000000000000007f14003e0000000000000000000014000000d721000000000000a1180000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 15936,
+      "knownSignedBytesSha256": "f40503b9e3b7ddafab905e86770dbf3fc3d6fd586f2e0e1d60bd58f1c51e3dee",
+      "unknownOffsets": [],
+      "length": 15872,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 15904
+    },
+    {
+      "module": 1,
+      "instrument": 27,
+      "address": 217696,
+      "byteLength": 24601,
+      "observedHeaderHex": "01000000000000000000000000007f14d95f0000d95f0000d95f0000400000005638000000000000931a0000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 24601,
+      "knownSignedBytesSha256": "f1129cde2b1b7d383982d9c5ab06c86af88ee9331dc926d49e08725a2e41e5a7",
+      "unknownOffsets": [],
+      "length": 24537,
+      "loopStart": 24537,
+      "loopEnd": 24537,
+      "loop": false,
+      "playbackEnd": 24569
+    },
+    {
+      "module": 1,
+      "instrument": 28,
+      "address": 242304,
+      "byteLength": 8538,
+      "observedHeaderHex": "01000000000000000000000000007f141a210000000000000000000040000000c342000000000000941d0000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 8538,
+      "knownSignedBytesSha256": "685ff93ad725a6465eb73c811acc88154d4601a309a98f3d7005387b822b8f53",
+      "unknownOffsets": [],
+      "length": 8474,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 8506
+    },
+    {
+      "module": 1,
+      "instrument": 29,
+      "address": 250848,
+      "byteLength": 20808,
+      "observedHeaderHex": "01000000000000000000000000007f1408510000884100009350000040000001f82a0000000000009f1e9350000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 20808,
+      "knownSignedBytesSha256": "0de2e4e07e5fc3d9e1a28137974eb139da52916e0c5f1594b2a539f65686961b",
+      "unknownOffsets": [],
+      "length": 20744,
+      "loopStart": 16776,
+      "loopEnd": 20627,
+      "loop": true,
+      "playbackEnd": 20627
+    },
+    {
+      "module": 1,
+      "instrument": 30,
+      "address": 271680,
+      "byteLength": 20808,
+      "observedHeaderHex": "01737572726f756e6400000000007f1408510000884100009350000040000001f82a0000000000002a219350000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 20808,
+      "knownSignedBytesSha256": "2e61578810f533c221111061d9ccb34f3fc2ccec0e86232c2786eee33f1ac5ae",
+      "unknownOffsets": [],
+      "length": 20744,
+      "loopStart": 16776,
+      "loopEnd": 20627,
+      "loop": true,
+      "playbackEnd": 20627
+    },
+    {
+      "module": 1,
+      "instrument": 32,
+      "address": 292512,
+      "byteLength": 1984,
+      "observedHeaderHex": "01000000000000000000000000007f14800700000000000000000000400000000b20000000000000b5230000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 1984,
+      "knownSignedBytesSha256": "d6b7c5cfb0f2ca296759cce14f01f1e544ca686883e35aa74c40a2a3421987f9",
+      "unknownOffsets": [],
+      "length": 1920,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 1952
+    },
+    {
+      "module": 1,
+      "instrument": 33,
+      "address": 294496,
+      "byteLength": 4844,
+      "observedHeaderHex": "01000000000000000000000000007f14ac120000ca010000e01000003c0000010b20000000000000f323e010000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 4832,
+      "knownSignedBytesSha256": "2717e10cf15486e840fc6be7af542bb6c2b149b12f2aa668861da7222a8dc2c5",
+      "unknownOffsets": [
+        4832,
+        4833,
+        4834,
+        4835,
+        4836,
+        4837,
+        4838,
+        4839,
+        4840,
+        4841,
+        4842,
+        4843
+      ],
+      "length": 4780,
+      "loopStart": 458,
+      "loopEnd": 4320,
+      "loop": true,
+      "playbackEnd": 4320
+    },
+    {
+      "module": 1,
+      "instrument": 34,
+      "address": 299360,
+      "byteLength": 11124,
+      "observedHeaderHex": "01000000000000000000000000007f14342b0000000000000000000040000000ab200000000000008b240000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 11124,
+      "knownSignedBytesSha256": "af1dbe8643760d33089956d2dab6d6bdd8d289da2a18c256733367706d71f1ac",
+      "unknownOffsets": [],
+      "length": 11060,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 11092
+    },
+    {
+      "module": 1,
+      "instrument": 35,
+      "address": 310496,
+      "byteLength": 2594,
+      "observedHeaderHex": "01000000000000000000000000007f14e2090000e2090000e209000040000000fc53000000000000e7250000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 2594,
+      "knownSignedBytesSha256": "a3ed1551483163f695937b206f8ecb02ba7c8e313cc1bf2968c2781c4bcb00c3",
+      "unknownOffsets": [],
+      "length": 2530,
+      "loopStart": 2530,
+      "loopEnd": 2530,
+      "loop": false,
+      "playbackEnd": 2562
+    },
+    {
+      "module": 1,
+      "instrument": 36,
+      "address": 313120,
+      "byteLength": 2732,
+      "observedHeaderHex": "01000000000000000000000000007f146c0a00006c0a00006c0a000040000000fc5300000000000039260000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 2732,
+      "knownSignedBytesSha256": "3ba385adcccea7c116e4ad0e906f9f827e765a8976f0fba55f2689d9fab9e3ad",
+      "unknownOffsets": [],
+      "length": 2668,
+      "loopStart": 2668,
+      "loopEnd": 2668,
+      "loop": false,
+      "playbackEnd": 2700
+    },
+    {
+      "module": 1,
+      "instrument": 37,
+      "address": 315872,
+      "byteLength": 2686,
+      "observedHeaderHex": "01000000000000000000000000007f143e0a00003e0a00003e0a000040000000fc530000000000008f260000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 2686,
+      "knownSignedBytesSha256": "d7635a2a1e036aebe0658472f478b098fb5a5163fbb1e47ede9a2dffbc561c17",
+      "unknownOffsets": [],
+      "length": 2622,
+      "loopStart": 2622,
+      "loopEnd": 2622,
+      "loop": false,
+      "playbackEnd": 2654
+    },
+    {
+      "module": 1,
+      "instrument": 38,
+      "address": 318560,
+      "byteLength": 2548,
+      "observedHeaderHex": "01000000000000000000000000007f14b4090000b4090000b409000040000000fc53000000000000e3260000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 2548,
+      "knownSignedBytesSha256": "152cba5b9de81c601f3561c7a12b286040783910e2f21a07717fa5625f576d9a",
+      "unknownOffsets": [],
+      "length": 2484,
+      "loopStart": 2484,
+      "loopEnd": 2484,
+      "loop": false,
+      "playbackEnd": 2516
+    },
+    {
+      "module": 1,
+      "instrument": 39,
+      "address": 321120,
+      "byteLength": 2594,
+      "observedHeaderHex": "01000000000000000000000000007f14e2090000e2090000e209000040000000fc5300000000000033270000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 2594,
+      "knownSignedBytesSha256": "044da49502d0b20285c933bbd16be88478e4a2a279c07f1d9c5d08f3612347bf",
+      "unknownOffsets": [],
+      "length": 2530,
+      "loopStart": 2530,
+      "loopEnd": 2530,
+      "loop": false,
+      "playbackEnd": 2562
+    },
+    {
+      "module": 1,
+      "instrument": 40,
+      "address": 323744,
+      "byteLength": 2640,
+      "observedHeaderHex": "01000000000000000000000000007f14100a0000100a0000100a000040000000fe5300000000000085270000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 2640,
+      "knownSignedBytesSha256": "f4802c1415b44f02d240bd74f27d4e64ad544f67bb0edeeeec37a0fda7a23c21",
+      "unknownOffsets": [],
+      "length": 2576,
+      "loopStart": 2576,
+      "loopEnd": 2576,
+      "loop": false,
+      "playbackEnd": 2608
+    },
+    {
+      "module": 1,
+      "instrument": 41,
+      "address": 326400,
+      "byteLength": 2594,
+      "observedHeaderHex": "01000000000000000000000000007f14e2090000e2090000e209000040000000fc53000000000000d8270000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 2594,
+      "knownSignedBytesSha256": "b40a87e979634ea187f540d72c020a556f9f18987646f3f627454e608ea5c61c",
+      "unknownOffsets": [],
+      "length": 2530,
+      "loopStart": 2530,
+      "loopEnd": 2530,
+      "loop": false,
+      "playbackEnd": 2562
+    },
+    {
+      "module": 1,
+      "instrument": 42,
+      "address": 329024,
+      "byteLength": 2686,
+      "observedHeaderHex": "01000000000000000000000000007f143e0a00003e0a00003e0a000040000000fc530000000000002a280000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 2686,
+      "knownSignedBytesSha256": "9f1b7628527e04f97bf5bce028125c5ced06e15a1c0713b49aab1d39821900fc",
+      "unknownOffsets": [],
+      "length": 2622,
+      "loopStart": 2622,
+      "loopEnd": 2622,
+      "loop": false,
+      "playbackEnd": 2654
+    },
+    {
+      "module": 1,
+      "instrument": 43,
+      "address": 331712,
+      "byteLength": 2620,
+      "observedHeaderHex": "01000000000000000000000000007f14fc090000fc090000fc09000040000000fc530000000000007e280000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 2620,
+      "knownSignedBytesSha256": "1ca1e1c907983bc33edcceebc9585e4e8a7e4faf87b33bde9924e3e3399ad7bd",
+      "unknownOffsets": [],
+      "length": 2556,
+      "loopStart": 2556,
+      "loopEnd": 2556,
+      "loop": false,
+      "playbackEnd": 2588
+    },
+    {
+      "module": 1,
+      "instrument": 44,
+      "address": 334336,
+      "byteLength": 2638,
+      "observedHeaderHex": "01000000000000000000000000007f140e0a00000e0a00000e0a000040000000fc53000000000000d0280000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 2638,
+      "knownSignedBytesSha256": "d2007f1bc5b766d420b28e15014bde0b6589ff6e6de538130b40b53bd5bf37db",
+      "unknownOffsets": [],
+      "length": 2574,
+      "loopStart": 2574,
+      "loopEnd": 2574,
+      "loop": false,
+      "playbackEnd": 2606
+    },
+    {
+      "module": 1,
+      "instrument": 45,
+      "address": 336992,
+      "byteLength": 41055,
+      "observedHeaderHex": "01000000000000000000000000007f141fa000004f9e00004f9e000040000000f05500000000000023290000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 41055,
+      "knownSignedBytesSha256": "0f5398a7c9c3485948e4384fbd510b1ea1858535d81f572d36318296af4ec0cd",
+      "unknownOffsets": [],
+      "length": 40991,
+      "loopStart": 40527,
+      "loopEnd": 40527,
+      "loop": false,
+      "playbackEnd": 41023
+    },
+    {
+      "module": 1,
+      "instrument": 46,
+      "address": 378048,
+      "byteLength": 4909,
+      "observedHeaderHex": "01000000000000000000000000007f14ed120000ed120000ed12000040000000584d000000000000262e0000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 4909,
+      "knownSignedBytesSha256": "32a771c41a4d24d0440e829c674a0ef96da72458421c3ec75e79e0729ec07a1d",
+      "unknownOffsets": [],
+      "length": 4845,
+      "loopStart": 4845,
+      "loopEnd": 4845,
+      "loop": false,
+      "playbackEnd": 4877
+    },
+    {
+      "module": 1,
+      "instrument": 47,
+      "address": 382976,
+      "byteLength": 4909,
+      "observedHeaderHex": "01000000000000000000000000007f14ed120000ed120000ed12000040000000584d000000000000c02e0000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 4909,
+      "knownSignedBytesSha256": "3a9197756155ebf46642e577a784683b32b2af40471f0ef5f0953007935c8106",
+      "unknownOffsets": [],
+      "length": 4845,
+      "loopStart": 4845,
+      "loopEnd": 4845,
+      "loop": false,
+      "playbackEnd": 4877
+    },
+    {
+      "module": 1,
+      "instrument": 48,
+      "address": 387904,
+      "byteLength": 4705,
+      "observedHeaderHex": "01000000000000000000000000007f1421120000211200002112000040000000584d0000000000005a2f0000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 4705,
+      "knownSignedBytesSha256": "56347e97fcb880374bdd98a969566e2118a0119c5b5ba95610033b03a799e636",
+      "unknownOffsets": [],
+      "length": 4641,
+      "loopStart": 4641,
+      "loopEnd": 4641,
+      "loop": false,
+      "playbackEnd": 4673
+    },
+    {
+      "module": 1,
+      "instrument": 49,
+      "address": 392640,
+      "byteLength": 14788,
+      "observedHeaderHex": "01000000000000000000000000007f1484390000000000000000000040000000f055000000000000ee2f0000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 14788,
+      "knownSignedBytesSha256": "bb4cbd8963b11702f5048fe8a83dc423aad4c1937c7dafa534d1fa4f5a1c56a3",
+      "unknownOffsets": [],
+      "length": 14724,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 14756
+    },
+    {
+      "module": 1,
+      "instrument": 50,
+      "address": 407456,
+      "byteLength": 18152,
+      "observedHeaderHex": "01000000000000000000000000007f14a8460000a8460000a846000040000000f055000000000000bd310000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 18152,
+      "knownSignedBytesSha256": "01c6cfd7fe29a1ac4f1f20898cdabc44b551e4b5f2aba4981d0f10c0f967a0f4",
+      "unknownOffsets": [],
+      "length": 18088,
+      "loopStart": 18088,
+      "loopEnd": 18088,
+      "loop": false,
+      "playbackEnd": 18120
+    },
+    {
+      "module": 1,
+      "instrument": 51,
+      "address": 425632,
+      "byteLength": 7136,
+      "observedHeaderHex": "01000000000000000000000000007f14a01b0000a01b0000a01b0000400000007c56000000000000f5330000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 7136,
+      "knownSignedBytesSha256": "7fe32094028ef4e0e57bb4745e18f513f8fa179541a08488c059a81f773cf7ea",
+      "unknownOffsets": [],
+      "length": 7072,
+      "loopStart": 7072,
+      "loopEnd": 7072,
+      "loop": false,
+      "playbackEnd": 7104
+    },
+    {
+      "module": 1,
+      "instrument": 53,
+      "address": 432768,
+      "byteLength": 57914,
+      "observedHeaderHex": "01000000000000000000000000007f14fae10000cabf0000fae1000040000001f055000000000000d434fae1000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 57914,
+      "knownSignedBytesSha256": "8b9ac9e8de412fdfeb6df0e64d4eb0bae0d74fc71e3f4f228e11dac0d10848fb",
+      "unknownOffsets": [],
+      "length": 57850,
+      "loopStart": 49098,
+      "loopEnd": 57850,
+      "loop": true,
+      "playbackEnd": 57850
+    },
+    {
+      "module": 1,
+      "instrument": 54,
+      "address": 490688,
+      "byteLength": 33004,
+      "observedHeaderHex": "01000000000000000000000000007f14ac800000000000000000000040000000f055000000000000e63b0000000000000000000000000000000000000000000000000000000000000000000053435253",
+      "runtimeHeaderOffsets": [
+        14,
+        15
+      ],
+      "knownByteCount": 33004,
+      "knownSignedBytesSha256": "d0713c0019a3ada5c5daab8a6dd83875bdbfcba669e63726d2e26f17136aac72",
+      "unknownOffsets": [],
+      "length": 32940,
+      "loopStart": 0,
+      "loopEnd": 0,
+      "loop": false,
+      "playbackEnd": 32972
+    }
+  ],
+  "scope": "Independent original known-byte hashes/header targets. Captured unknown byte values are intentionally omitted."
+}
