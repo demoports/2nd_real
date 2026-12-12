@@ -6,6 +6,7 @@ import { getPacingProfile } from '../runtime/PACING.js';
 import {
   tunnelNormal486TimingAt, TUNNEL_NORMAL_486_LINE_CYCLES,
 } from '../runtime/TUNNEL_TIMING.js';
+import { tunnelNormal486ProcessStateAt } from '../runtime/TUNNEL_PROCESS.js';
 import {
   TUNNEL_EXIT_LOGICAL_FRAME,
   TUNNEL_FIXED_WAIT_RETRACES as TIMELINE_TUNNEL_FIXED_WAIT_RETRACES,
@@ -361,6 +362,7 @@ export class TunnelEffect {
     // Completed VRAM remains independent of this optional scanout surface.
     this.normal486Scanout = normal486Scanout && this.pacing.id === '486dx33';
     this.scanoutPixels = this.normal486Scanout ? new Uint8Array(VISIBLE_BYTES) : null;
+    this.blackScanout = this.normal486Scanout ? new Uint8Array(VISIBLE_BYTES) : null;
     this.lastScanoutEvent = -1;
   }
 
@@ -415,17 +417,27 @@ export class TunnelEffect {
     screen.setPalette(this.palette);
   }
 
-  render(screen, localTime) {
+  eventAt(localTime, state) {
+    const retrace = this.normal486Scanout && state?.processLocalMs !== undefined
+      ? tunnelNormal486ProcessStateAt(state.processLocalMs).localRetrace
+      : processRetraceAt(localTime);
+    return eventIndexAt(retrace, this.events);
+  }
+
+  render(screen, localTime, state) {
     if (screen.width !== WIDTH || screen.height !== HEIGHT) {
       throw new RangeError('TunnelEffect requires the original 320x200 indexed framebuffer');
     }
-    const eventIndex = eventIndexAt(processRetraceAt(localTime), this.events);
+    const eventIndex = this.eventAt(localTime, state);
     this.writeScreen(screen, eventIndex);
   }
 
-  presentationFrame(localTime) {
+  presentationFrame(localTime, state) {
     if (!this.normal486Scanout) return null;
-    const eventIndex = eventIndexAt(processRetraceAt(localTime), this.events);
+    const eventIndex = this.eventAt(localTime, state);
+    if (eventIndex < 0 && state?.processLocalMs !== undefined) {
+      return { pixels: this.blackScanout, width: WIDTH, height: HEIGHT };
+    }
     if (eventIndex < 0 || eventIndex !== this.lastScanoutEvent) return null;
     return { pixels: this.scanoutPixels, width: WIDTH, height: HEIGHT };
   }
