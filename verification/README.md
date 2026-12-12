@@ -219,6 +219,15 @@ The port PCM is unchanged across all 43,381,003 audited sample frames, since
 its existing mixer already muted these cuts. Native period sentinels,
 silent-channel retirement and GUS ramp tails remain separate work.
 
+The [independent hardware cross-check](gus-hardware-crosscheck.json) records
+disagreements between the vendor rules and three emulator implementations.
+The [standalone GF1 core](../tools/verify-gus/README.md) implements those
+documented digital rules; it is not yet connected to playback and does not
+claim physical DAC equality. The [output-stage audit](../tools/verify-gus/RESAMPLING.md)
+also identifies IBXM's tick crossfade and decimation, DOSBox-X's integer
+resampling and DC correction, and the browser-only output gain. These stages
+must be accounted for separately when comparing waveforms.
+
 The new observer's [full on/off control](music-channel-trace-equivalence.json)
 matches all 69,091 graphics frames and 43,703,011 stereo PCM frames exactly.
 Against the [earlier emulator build](music-channel-previous-build-comparison.json),
