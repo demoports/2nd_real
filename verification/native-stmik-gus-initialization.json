@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "complete": true,
+  "exact": true,
+  "counts": {
+    "routines": 21,
+    "predictedWrites": 859,
+    "observedWrites": 859,
+    "mismatchingRoutines": 0
+  },
+  "failure": null,
+  "examples": [],
+  "provenance": {
+    "traceSha256": "91b65f2ba29a676e0d026a459d28f8904752491464ba3480520dab9941e1f529",
+    "sourceSegmentSha256": "294f0bcdd96b9ddc9605178e1d954504f4227a7d27e3efee82e30eb56865d92e",
+    "fixtureSha256": "a4405e5ef1ca226ded5a3a43f10cfa18b5c0d4465915bdc62a2885b413d2bdea",
+    "codeSha256": {
+      "js/audio/StmikGusInitialization.js": "9684da0a4c74410a2232f65c3c262241af1fd5f2b764b8cfd7f7e7d5aeb00a70",
+      "tools/verify-gus/stmik-initialization-route.mjs": "6a1cc4d0fe25a495ee4409af8f5d1d3f7feb3a09e3b3297baba21b8cbfc4e1f7",
+      "tools/verify-gus/capture-stmik-initialization-fixtures.py": "b7db28cd0010605932565ab45010db0e3f4d4399615ffd0150fef0806f72b83c",
+      "tools/verify-gus/compare-stmik-initialization.mjs": "744bf097129ef8cd25c21d6a2546ccd5a6103d13d1a07c9c31b5d225407f1980"
+    },
+    "sourceRanges": [
+      {
+        "start": "0x6470",
+        "endExclusive": "0x655c",
+        "sha256": "90cd1bf39b9c0e08a505aca32b239cd09f28a39ed9d77fbb81a8cbd44d1b2373"
+      },
+      {
+        "start": "0x65d0",
+        "endExclusive": "0x65de",
+        "sha256": "3540e71c234144526bd1f0b310f9292ca6daff81e6d8423e4646b80ba7d82f61"
+      },
+      {
+        "start": "0x726e",
+        "endExclusive": "0x72a4",
+        "sha256": "47b6e2b6e56cd7cba636cf88657b41676b6ca69c93c99abfd77ee774577ff7bc"
+      },
+      {
+        "start": "0x72c8",
+        "endExclusive": "0x7340",
+        "sha256": "ddf7018b3eac3c95c35d9f3202c06047a0dfde20be9e72c37bddd82f1af38353"
+      },
+      {
+        "start": "0x5614",
+        "endExclusive": "0x56bc",
+        "sha256": "5a6d56d8189cfd0bdda008c7d6fc22704e11de976f69830e9f6f68dced395d0a"
+      },
+      {
+        "start": "0x6fa7",
+        "endExclusive": "0x6fde",
+        "sha256": "4bc4837a8a7601e03efaa1d4eacbb31505ad720a1016b0a27eca822b86daf720"
+      },
+      {
+        "start": "0x71ae",
+        "endExclusive": "0x71ce",
+        "sha256": "b7066c73dea49e1485dcbab6353c2e8b159e6a212bd35d07c3044d4f752ae81a"
+      },
+      {
+        "start": "0x6354",
+        "endExclusive": "0x6403",
+        "sha256": "5919e2a5fe56e07ee987b5713ee5279d6c931498ce7afd4e3a042448a6d23104"
+      },
+      {
+        "start": "0x2264",
+        "endExclusive": "0x2324",
+        "sha256": "b1eadcc29b2dad7a6e4be2d72dc3061278041fb8fd6c6dd2440ed9c5e3a4539f"
+      },
+      {
+        "start": "0x2400",
+        "endExclusive": "0x2452",
+        "sha256": "5b1c355f1e7ecb78b91a02ba0a70476e833610784d500278672b69765f5ff44b"
+      },
+      {
+        "start": "0x2555",
+        "endExclusive": "0x25a6",
+        "sha256": "435ce9d0d3a7da7f62e80955db5a7d23c7fcf5877c7fd3b09bb74aeddf88dc66"
+      },
+      {
+        "start": "0x2a2c",
+        "endExclusive": "0x2c1d",
+        "sha256": "d0d910eea083d353413723de851d548203e9aec471a81b9ffbd37823ee900495"
+      },
+      {
+        "start": "0x5345",
+        "endExclusive": "0x545b",
+        "sha256": "74217d0f55b54b0ce6140586296dd1080e76eb7074bf5cf03e48f6b0e079d0f1"
+      },
+      {
+        "start": "0x56bc",
+        "endExclusive": "0x5720",
+        "sha256": "b09a71302d68996eee1b31f14478026d03d7b44f62349ffb9a06a3676d6367e7"
+      },
+      {
+        "start": "0x7386",
+        "endExclusive": "0x73a7",
+        "sha256": "44771e38d0405582da4f7a655055f06941891509f11991c27bc275da7e1a3be0"
+      }
+    ]
+  },
+  "routineCounts": {
+    "probe": 2,
+    "initialize": 2,
+    "clearVoices": 9,
+    "coldLogicalClear": 1,
+    "pan": 6,
+    "reset": 1
+  },
+  "groups": [
+    {
+      "routine": "probe",
+      "caller": "6354 -> 72C8",
+      "writes": 2,
+      "observedStartPicMs": 3034.055495465513,
+      "observedEndPicMs": 3034.075630252101
+    },
+    {
+      "routine": "probe",
+      "caller": "63AF -> 72C8",
+      "writes": 2,
+      "observedStartPicMs": 3034.12663283135,
+      "observedEndPicMs": 3034.146767617938
+    },
+    {
+      "routine": "initialize",
+      "caller": "63F0 -> 6486",
+      "writes": 67,
+      "observedStartPicMs": 3034.193443714119,
+      "observedEndPicMs": 3034.386388218654
+    },
+    {
+      "routine": "clearVoices",
+      "caller": "63F3 -> 64FC",
+      "writes": 64,
+      "observedStartPicMs": 3034.390215492137,
+      "observedEndPicMs": 3034.536067892504
+    },
+    {
+      "routine": "coldLogicalClear",
+      "caller": "25F6 -> 5614 -> 5781 -> 6FA7",
+      "writes": 48,
+      "observedStartPicMs": 3039.997420750478,
+      "observedEndPicMs": 3040.287627922456
+    },
+    {
+      "routine": "clearVoices",
+      "caller": "module0: 243F -> 56BC -> 569A -> 7386 -> 64FC",
+      "writes": 64,
+      "observedStartPicMs": 3074.607621266328,
+      "observedEndPicMs": 3074.753390465097
+    },
+    {
+      "routine": "pan",
+      "caller": "soundon: 22C1 -> 5424 -> 5345 -> 2A2C -> 65D0",
+      "writes": 16,
+      "observedStartPicMs": 3865.406939013229,
+      "observedEndPicMs": 3865.464597720276
+    },
+    {
+      "routine": "pan",
+      "caller": "soundon: 22CD -> 2B9F -> 2A2C -> 65D0",
+      "writes": 16,
+      "observedStartPicMs": 3875.36151094101,
+      "observedEndPicMs": 3875.41908644646
+    },
+    {
+      "routine": "initialize",
+      "caller": "soundon: 2B9F -> 6569 -> 6486",
+      "writes": 67,
+      "observedStartPicMs": 3875.426408187037,
+      "observedEndPicMs": 3875.619352691572
+    },
+    {
+      "routine": "clearVoices",
+      "caller": "soundon: 6584 -> 64FC",
+      "writes": 64,
+      "observedStartPicMs": 3875.623179965055,
+      "observedEndPicMs": 3875.768949163824
+    },
+    {
+      "routine": "pan",
+      "caller": "soundon: 658D -> 65D0",
+      "writes": 16,
+      "observedStartPicMs": 3875.775355686829,
+      "observedEndPicMs": 3875.832931192279
+    },
+    {
+      "routine": "pan",
+      "caller": "play0: 258B -> 5424 -> 5345 -> 2A2C -> 65D0",
+      "writes": 16,
+      "observedStartPicMs": 3966.72335468841,
+      "observedEndPicMs": 3966.78093019386
+    },
+    {
+      "routine": "clearVoices",
+      "caller": "play0: 258E -> 56BC -> 569A -> 7386 -> 64FC",
+      "writes": 64,
+      "observedStartPicMs": 3972.446459772028,
+      "observedEndPicMs": 3972.592228970796
+    },
+    {
+      "routine": "clearVoices",
+      "caller": "module1: 243F -> 56BC -> 569A -> 7386 -> 64FC",
+      "writes": 64,
+      "observedStartPicMs": 112997.37748564772,
+      "observedEndPicMs": 112997.5233380481
+    },
+    {
+      "routine": "pan",
+      "caller": "play1: 258B -> 5424 -> 5345 -> 2A2C -> 65D0",
+      "writes": 16,
+      "observedStartPicMs": 114387.44454613529,
+      "observedEndPicMs": 114387.50220484233
+    },
+    {
+      "routine": "clearVoices",
+      "caller": "play1: 258E -> 56BC -> 569A -> 7386 -> 64FC",
+      "writes": 64,
+      "observedStartPicMs": 114393.24477909975,
+      "observedEndPicMs": 114393.39054829853
+    },
+    {
+      "routine": "clearVoices",
+      "caller": "module2: 243F -> 56BC -> 569A -> 7386 -> 64FC",
+      "writes": 64,
+      "observedStartPicMs": 485008.4180880273,
+      "observedEndPicMs": 485008.5639404277
+    },
+    {
+      "routine": "pan",
+      "caller": "play2: 258B -> 5424 -> 5345 -> 2A2C -> 65D0",
+      "writes": 16,
+      "observedStartPicMs": 485885.0522506032,
+      "observedEndPicMs": 485885.1098261087
+    },
+    {
+      "routine": "clearVoices",
+      "caller": "play2: 258E -> 56BC -> 569A -> 7386 -> 64FC",
+      "writes": 64,
+      "observedStartPicMs": 485890.85248356767,
+      "observedEndPicMs": 485890.99833596806
+    },
+    {
+      "routine": "clearVoices",
+      "caller": "soundoff: 231A -> 2BD2 -> 6591 -> 64FC",
+      "writes": 64,
+      "observedStartPicMs": 990085.5365671021,
+      "observedEndPicMs": 990085.6824195024
+    },
+    {
+      "routine": "reset",
+      "caller": "soundoff: 6599 -> 6470",
+      "writes": 1,
+      "observedStartPicMs": 990085.6865795823,
+      "observedEndPicMs": 990085.6865795823
+    }
+  ],
+  "scope": "All 859 initialization/reset writes previously excluded from the 924193 active-tick and 97 logical-shutdown writes. Production source routines and the normal loader call route generate values/order; captured registers/times are targets only.",
+  "limitations": [
+    "This module is standalone; the audible replay has not yet integrated its lifecycle calls.",
+    "The successful cold GUS path is modeled; failed-card discovery, IO readbacks, index ports, sample RAM probes/uploads and analog mixer ports are not synthesized.",
+    "Invocation/register timestamps are preserved as observations, never used by the generator. ISA delays, interrupt scheduling and GF1 service phase remain separate.",
+    "Matching this register stream does not establish PCM equality or physical-card output equality."
+  ]
+}
