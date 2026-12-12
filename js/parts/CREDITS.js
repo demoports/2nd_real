@@ -18,9 +18,11 @@ import {
 // CREDITS/MAIN.C:32. ALKU uses a different order for the same FONA atlas.
 export const CREDITS_FONT_ORDER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/?!:,."()+-';
 
+// The released CRED.EXE differs from the CREDITS/MAIN.C snapshot. These
+// strings come from its unpacked data segment (file offsets 0x67c12..0x67ff2).
 export const CREDIT_TEXT = Object.freeze([
   ['GRAPHICS - MARVEL', 'MUSIC - SKAVEN', 'CODE - WILDFIRE'],
-  ['GRAPHICS - MARVEL', 'MUSIC - SKAVEN', 'CODE - PSI'],
+  ['GRAPHICS - MARVEL', 'MUSIC - SKAVEN', 'CODE - PSI', 'OBJECTS - WILDFIRE'],
   ['GRAPHICS - MARVEL', 'MUSIC - SKAVEN', 'CODE - WILDFIRE', 'ANIMATION - TRUG'],
   ['', 'GRAPHICS - PIXEL'],
   ['GRAPHICS - PIXEL', 'MUSIC - PURPLE MOTION', 'CODE - PSI'],
@@ -29,17 +31,17 @@ export const CREDIT_TEXT = Object.freeze([
   ['', 'MUSIC - PURPLE MOTION', 'CODE - PSI'],
   ['', 'GRAPHICS - PIXEL', 'MUSIC - PURPLE MOTION'],
   ['GRAPHICS - PIXEL', 'MUSIC - PURPLE MOTION', 'CODE - TRUG', 'RENDERING - TRUG'],
-  ['GRAPHICS - PIXEL, SKAVEN', 'MUSIC - PURPLE MOTION', 'CODE - PSI'],
-  ['GRAPHICS - PIXEL, SKAVEN', 'MUSIC - PURPLE MOTION', 'CODE - PSI'],
+  ['SKETCH - SKAVEN', 'GRAPHICS - PIXEL', 'MUSIC - PURPLE MOTION', 'CODE - PSI'],
+  ['SKETCH - SKAVEN', 'GRAPHICS - PIXEL', 'MUSIC - PURPLE MOTION', 'CODE - PSI'],
   ['', 'MUSIC - PURPLE MOTION', 'CODE - WILDFIRE'],
   ['', 'MUSIC - PURPLE MOTION', 'CODE - WILDFIRE'],
   ['', 'MUSIC - PURPLE MOTION', 'CODE - PSI'],
   ['GRAPHICS - PIXEL', 'MUSIC - PURPLE MOTION', 'CODE - TRUG', 'RENDERING - TRUG'],
   ['', 'MUSIC - PURPLE MOTION', 'CODE - PSI'],
   ['GRAPHICS - MARVEL', 'MUSIC - PURPLE MOTION', 'CODE - PSI'],
-  ['', 'MUSIC - SKAVEN', 'CODE - PSI'],
-  ['', 'GRAPHICS - PIXEL', 'MUSIC - PURPLE MOTION'],
-  ['GRAPHICS - PIXEL', 'MUSIC - PURPLE MOTION', 'CODE - WILDFIRE'],
+  ['MUSIC - SKAVEN', 'CODE - PSI', 'WORLD - TRUG'],
+  ['GRAPHICS - PIXEL', 'MUSIC - SKAVEN'],
+  ['GRAPHICS - PIXEL', 'MUSIC - SKAVEN', 'CODE - WILDFIRE'],
 ]);
 
 // screenin()'s entrance: MAIN.C:176 `for(y=200*128;y>0;y=y*12L/13)`, one
