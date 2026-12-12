@@ -26,7 +26,8 @@
     "firstLineCycle": 477.41807348112496,
     "rowCycle": 763.868914829468,
     "packedBytes": 835375,
-    "packedSha256": "8aa4e15f350d70ec11c39e419bfd2afafbc71f7dbae0bf82e3dc5540ddbe8c46"
+    "packedSha256": "8aa4e15f350d70ec11c39e419bfd2afafbc71f7dbae0bf82e3dc5540ddbe8c46",
+    "firstFrameCycle": 545086
   },
   "renderer": "production DotsEffect",
   "comparedFrames": 2586,
@@ -93,7 +94,7 @@
   },
   "productionHashes": {
     "js/parts/DOTS.js": "b0a285b5b408730f7661e3719113b2fa5f20dbc6104294dd3242c8604a976157",
-    "js/runtime/DOTS_TIMING.js": "6a0c23b37c918c8ebf0a09abaa462e4b80cc84849376f67459fe62a89ddb4e37"
+    "js/runtime/DOTS_TIMING.js": "d27fb77f7739e86bdb8cc4dd7ae5752de89ddc16d0bc804345eb7a93b48ffe5c"
   },
   "releasedImageSha256": "f057b310e106daac6c758b2daeead8393ab14d291e9ea296a4f5134f937d140a",
   "tests": [

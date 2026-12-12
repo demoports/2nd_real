@@ -1,5 +1,6 @@
 import { CREDIT_NAMES, loadSecondRealityAssets } from './ASSETS.js';
 import { SecondRealityMusic } from './audio/SecondRealityMusic.js';
+import { usesNative486Clock } from './audio/SecondRealityNativeClock.js';
 import {
   SECOND_REALITY_LOOPING, SECOND_REALITY_PROGRAMS, SECOND_REALITY_SAMPLE_RATE,
 } from './audio/SecondRealityReplay.js';
@@ -306,12 +307,14 @@ function freshMode13BegPalette() {
 export function createSecondRealityEffects(assets, {
   program = SECOND_REALITY_PROGRAMS.normal,
   pacing = 'ideal',
+  looping = SECOND_REALITY_LOOPING.disabled,
   reuse = null,
   reuseProgram = null,
 } = {}) {
   const resolvedPacing = getPacingProfile(pacing);
   const normal486Scanout = program === SECOND_REALITY_PROGRAMS.normal
     && resolvedPacing.id === '486dx33';
+  const native486Scanout = usesNative486Clock(program, resolvedPacing, looping);
   // Looping partial starts reuse compatible renderers when joining the normal
   // graph, avoiding full-graph allocation inside rAF.
   const normalReplacements = reuse && program === SECOND_REALITY_PROGRAMS.normal
@@ -329,6 +332,12 @@ export function createSecondRealityEffects(assets, {
     normalReplacements.add('tunnel');
     normalReplacements.add('techno');
     normalReplacements.add('plz');
+    normalReplacements.add('outta');
+    normalReplacements.add('dots');
+    normalReplacements.add('water');
+    normalReplacements.add('coman');
+    normalReplacements.add('u2e');
+    normalReplacements.add('end');
   }
   if (reuse && !normalReplacements) {
     throw new Error('Effect reuse is only valid when a partial start joins the normal route');
@@ -350,7 +359,7 @@ export function createSecondRealityEffects(assets, {
   const standaloneEnd = program === SECOND_REALITY_PROGRAMS.start5;
   const u2e = use('u2e', () => new U2EEffect(
     assets.scene.u2e, standaloneU2e ? null : assets.images.jelly,
-    { pacing: resolvedPacing },
+    { pacing: resolvedPacing, normal486Scanout: native486Scanout },
   ));
   const credits = use('credits', () => new CreditsEffect(
     CREDIT_NAMES.map((name) => assets.credits[name]), assets.creditsFontSource,
@@ -360,7 +369,7 @@ export function createSecondRealityEffects(assets, {
     assets.scene.u2a, assets.images.introShipBackground, alku, { pacing: resolvedPacing },
   ));
   const praxis = use('outta', () => new PraxisEffect(
-    assets.pamFli, u2a, { pacing: resolvedPacing },
+    assets.pamFli, u2a, { pacing: resolvedPacing, normal486Scanout: native486Scanout },
   ));
   const panic = use('panic', () => (
     new PanicEffect(assets.images.troll, { pacing: resolvedPacing })
@@ -376,7 +385,9 @@ export function createSecondRealityEffects(assets, {
     standalone: standaloneForest,
     successor: lens,
   }));
-  const water = use('water', () => new WaterEffect(assets, { pacing: resolvedPacing }));
+  const water = use('water', () => new WaterEffect(assets, {
+    pacing: resolvedPacing, normal486Scanout: native486Scanout,
+  }));
   return Object.freeze({
     alku,
     u2a,
@@ -402,7 +413,9 @@ export function createSecondRealityEffects(assets, {
     plz: use('plz', () => new PlasmaEffect(assets.effects.plz, {
       pacing: resolvedPacing, normal486Scanout,
     })),
-    dots: use('dots', () => new DotsEffect({ pacing: resolvedPacing })),
+    dots: use('dots', () => new DotsEffect({
+      pacing: resolvedPacing, healthy486Scanout: native486Scanout,
+    })),
     water,
     coman: use('coman', () => new HeightFieldEffect(
       assets.images.heightFieldBackground,
@@ -482,6 +495,7 @@ export class SecondRealityDemo {
       : createSecondRealityEffects(this.assets, {
         program,
         pacing: this.pacing,
+        looping: this.looping,
         reuse,
         reuseProgram,
       });

@@ -20,6 +20,7 @@ import {
   SECOND_REALITY_TRACKS,
   prepareSecondRealityModule,
 } from './SecondRealitySoundtrack.js';
+import { NATIVE_486_SONGS, native486SongSchedule, usesNative486Clock } from './SecondRealityNativeClock.js';
 
 export {
   SKAVEN_PLAYBACK_TEMPO,
@@ -47,9 +48,12 @@ function ibxmOptionsFor(moduleIndex, pacing) {
   });
 }
 
-function createSegmentReplay(modules, moduleIndex, sampleRate, pacing) {
+function createSegmentReplay(modules, moduleIndex, sampleRate, pacing, nativeSongIndex = null) {
+  const options = nativeSongIndex === null
+    ? ibxmOptionsFor(moduleIndex, pacing)
+    : { ...native486SongSchedule(nativeSongIndex), pitchScale: { numerator: 1, denominator: 1 } };
   return new IBXMReplay(
-    modules[moduleIndex], sampleRate, ibxmOptionsFor(moduleIndex, pacing),
+    modules[moduleIndex], sampleRate, options,
   );
 }
 
@@ -230,6 +234,9 @@ function routeSpecs(program, timing, includeEndScroll) {
 }
 
 function segmentSpecsForOptions(program, pacing, looping) {
+  if (usesNative486Clock(program, pacing, looping)) {
+    return Object.freeze({ specs: NATIVE_486_SONGS, openEnded: false, loopStartSegmentIndex: null });
+  }
   if (program === SECOND_REALITY_PROGRAMS.hidden) {
     return Object.freeze({
       specs: HIDDEN_SEGMENT_SPECS,
@@ -321,6 +328,11 @@ function buildSegmentLayout(modules, sampleRate, specs, pacing = 'ideal') {
       startTime: startFrame / sampleRate,
       endTime: (startFrame + durationFrames) / sampleRate,
       duration: durationFrames / sampleRate,
+      ...(spec.nativeSongIndex === undefined ? {} : {
+        nativeSongIndex: spec.nativeSongIndex,
+        activeStartFrames: spec.activeStartFrames,
+        activeEndFrames: spec.activeEndFrames,
+      }),
       openEnded: Boolean(spec.openEnded),
       ...(spec.fadeStartFrames === undefined ? {} : {
         fadeStartFrames: spec.fadeStartFrames,
@@ -360,6 +372,7 @@ export class SecondRealityReplay {
     }
     this.pacing = getPacingProfile(options.pacing ?? 'ideal').id;
     this.looping = assertSecondRealityLooping(options.looping ?? SECOND_REALITY_LOOPING.disabled);
+    this.nativeClock = usesNative486Clock(this.program, this.pacing, this.looping);
     this.modules = createSecondRealityModules(moduleSources);
     this.metadata = Object.freeze(this.modules.map(moduleMetadata));
     const layout = segmentSpecsForOptions(this.program, this.pacing, this.looping);
@@ -400,7 +413,7 @@ export class SecondRealityReplay {
     this.segmentIndex = clamp(Math.trunc(index), 0, this.segments.length - 1);
     const segment = this.segments[this.segmentIndex];
     this.replay = createSegmentReplay(
-      this.modules, segment.moduleIndex, this.sampleRate, this.pacing,
+      this.modules, segment.moduleIndex, this.sampleRate, this.pacing, segment.nativeSongIndex ?? null,
     );
     this.replay.setInterpolation(true);
     this.replay.setSequencePos(segment.startOrder);
@@ -531,12 +544,22 @@ export class SecondRealityReplay {
         continue;
       }
 
-      const amount = Math.min(
+      let amount = Math.min(
         requested - outputOffset, segmentRemaining, transportRemaining,
       );
+      const observed = segment.nativeSongIndex !== undefined;
+      let silent = false;
+      if (observed) {
+        if (this.segmentPositionFrames < segment.activeStartFrames) {
+          amount = Math.min(amount, segment.activeStartFrames - this.segmentPositionFrames);
+          silent = true;
+        } else if (this.segmentPositionFrames >= segment.activeEndFrames) silent = true;
+        else amount = Math.min(amount, segment.activeEndFrames - this.segmentPositionFrames);
+      }
       const leftSlice = left.subarray(outputOffset, outputOffset + amount);
       const rightSlice = right.subarray(outputOffset, outputOffset + amount);
-      this.replay.getAudio(leftSlice, rightSlice, amount);
+      if (silent) { leftSlice.fill(0); rightSlice.fill(0); }
+      else this.replay.getAudio(leftSlice, rightSlice, amount);
       if (segment.fadeStartFrames !== undefined) {
         const fadeStart = segment.fadeStartFrames;
         const fadeEnd = fadeStart + segment.fadeLengthFrames;
@@ -590,6 +613,24 @@ export class SecondRealityReplay {
       maximumTarget,
     );
     let playbackTarget = target;
+    if (segment.nativeSongIndex !== undefined) {
+      // Silent song-enable leads and loader gaps do not advance the tracker.
+      const activeLength = segment.activeEndFrames - segment.activeStartFrames;
+      playbackTarget = Math.max(0, Math.min(activeLength, target - segment.activeStartFrames));
+      // Seeking exactly to the finite schedule end must not peek at a tick
+      // that never happened. Mix its final sample after the fast seek.
+      const seekTarget = Math.min(playbackTarget, activeLength - 1);
+      const reached = this.replay.seekFromSequencePos(segment.startOrder, seekTarget);
+      let remainder = playbackTarget - reached;
+      while (remainder > 0) {
+        const amount = Math.min(remainder, this.discardLeft.length);
+        this.replay.getAudio(this.discardLeft.subarray(0, amount), this.discardRight.subarray(0, amount), amount);
+        remainder -= amount;
+      }
+      this.segmentPositionFrames = target;
+      this.positionFrames = segment.startFrame + target;
+      return;
+    }
     const trackerLoopEndFrames = segment.loopLengthFrames === null
       ? null : segment.loopStartFrames + segment.loopLengthFrames;
     if (trackerLoopEndFrames !== null && target >= trackerLoopEndFrames) {

@@ -9,6 +9,14 @@ export const LOADER_SAMPLE_RATE = 44_100;
 export const LOADER_RETRACE_RATE = 70;
 export const LOADER_FRAMES_PER_RETRACE = LOADER_SAMPLE_RATE / LOADER_RETRACE_RATE;
 
+// The normal release's corrupted MINVBALL returns early. The working START3
+// renderer is retained until WATER's first nonblack completed native scan
+// (AVI008 frame2600), while WATER keeps its original process-dispatch clock.
+export const NORMAL_486_WATER_FIRST_VISIBLE_PIC_MS = 415204.8379232881;
+// Healthy START3 MINVBALL reaches its first completed mode13 scan after these
+// measured normal-core cycles. Its first three scans still belong to PLZ.
+export const NORMAL_486_DOTS_FIRST_VISIBLE_DELAY_MS = 545086 / 12019;
+
 export const SECOND_REALITY_LOOPING = Object.freeze({
   disabled: 0,
   enabled: 1,

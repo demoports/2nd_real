@@ -9,6 +9,7 @@ import { vga6ToRgb8 } from '../../js/runtime/VGA.js';
 import { PAM_NORMAL_486_PROVENANCE } from '../../js/runtime/PAM_PACING.js';
 const production = process.argv.includes('--production');
 const { demo } = await createRenderer(), effect = demo.effects.outta;
+if (production) effect.normal486Scanout = true;
 effect.inherited.render(demo.screen, 1000 / 70);
 const inherited = demo.screen.pixels.slice();
 const palette = Uint8Array.from(demo.screen.palette, value => value >>> 2);

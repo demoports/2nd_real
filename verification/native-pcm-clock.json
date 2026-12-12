@@ -1,0 +1,1222 @@
+{
+  "schema": 1,
+  "fixedWavOffsetSeconds": 3.971857974873118,
+  "referenceEpochPicMs": 3972.608370080706,
+  "mixerEpochPicMs": 0.750395207588,
+  "portAudioSha256": "5679cf58c04c3558e2092c00d776798342bd4bcbe8e8d00bbe63ea3b0fb68ee7",
+  "nativeWavSha256": "4763c21b29920a40f9fa7e3840a77c30be64a6872360189110285b51dfa70f76",
+  "portOutputRate": 11025,
+  "portOutputFrames": 10871897,
+  "allSamplesFinite": true,
+  "method": "Every six-second window at ten-second spacing; 24 spectral bands, 512-sample FFT, 55-sample hop. Search limited to \u00b175ms around the observed 1:1 clock. No windows discarded and no correction applied to playback.",
+  "limitations": [
+    "GUS and IBXM differ in sample interpolation, channel envelopes, volume quantization and small DC residue during loader gaps.",
+    "Broad sustained notes have ambiguous envelope maxima. Correlation offsets are diagnostics, not exact source tick errors.",
+    "The 44.1kHz PCM onset fixtures separately test exact first attacks of all three songs.",
+    "Browser device timestamps compensate output buffering; physical display/audio latency is device-dependent and is not measured by this offline audit."
+  ],
+  "results": [
+    {
+      "method": "spectral-envelope",
+      "summary": [
+        {
+          "song": "intro",
+          "windows": 10,
+          "medianResidualMs": 3.5629130505796525,
+          "minimumResidualMs": 1.314378554582163,
+          "maximumResidualMs": 58.23381314011655,
+          "minimumCorrelation": 0.8623990416526794
+        },
+        {
+          "song": "purple-motion",
+          "windows": 36,
+          "medianResidualMs": 1.230699783008049,
+          "minimumResidualMs": 0.07737910743799148,
+          "maximumResidualMs": 3.33696308399567,
+          "minimumCorrelation": 0.882395327091217
+        },
+        {
+          "song": "finale",
+          "windows": 49,
+          "medianResidualMs": 1.640933832504743,
+          "minimumResidualMs": -34.210012600283335,
+          "maximumResidualMs": 6.0370133030573925,
+          "minimumCorrelation": 0.780576229095459
+        }
+      ],
+      "anchors": [
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 8.0,
+          "fixedClockResidualMs": 58.23381314011655,
+          "correlation": 0.961321234703064
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 18.0,
+          "fixedClockResidualMs": 34.197212766954976,
+          "correlation": 0.8917531967163086
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 28.0,
+          "fixedClockResidualMs": 40.960038897122075,
+          "correlation": 0.9022559523582458
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 38.0,
+          "fixedClockResidualMs": 3.288935303409346,
+          "correlation": 0.916700541973114
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 48.0,
+          "fixedClockResidualMs": 3.812576549378832,
+          "correlation": 0.8623990416526794
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 58.0,
+          "fixedClockResidualMs": 3.3132495517804728,
+          "correlation": 0.8680235743522644
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 68.0,
+          "fixedClockResidualMs": 2.9661833964098605,
+          "correlation": 0.8860839605331421
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 78.0,
+          "fixedClockResidualMs": 2.510098818476081,
+          "correlation": 0.9047667384147644
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 88.0,
+          "fixedClockResidualMs": 1.314378554582163,
+          "correlation": 0.906315267086029
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 98.0,
+          "fixedClockResidualMs": 10.85602311265177,
+          "correlation": 0.9357553720474243
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 118.42079365079366,
+          "fixedClockResidualMs": 1.9836151540317815,
+          "correlation": 0.9859284162521362
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 128.42079365079366,
+          "fixedClockResidualMs": 1.267745853795077,
+          "correlation": 0.9519297480583191
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 138.42079365079366,
+          "fixedClockResidualMs": 1.303101355773606,
+          "correlation": 0.9515735507011414
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 148.42079365079366,
+          "fixedClockResidualMs": 1.4274102754541218,
+          "correlation": 0.9451676607131958
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 158.42079365079366,
+          "fixedClockResidualMs": 2.6261130827833767,
+          "correlation": 0.9155269861221313
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 168.42079365079366,
+          "fixedClockResidualMs": 2.2116312764239865,
+          "correlation": 0.8998687267303467
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 178.42079365079366,
+          "fixedClockResidualMs": 2.0915082652379624,
+          "correlation": 0.9112721681594849
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 188.42079365079366,
+          "fixedClockResidualMs": 2.5957707098882565,
+          "correlation": 0.9811837673187256
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 198.42079365079366,
+          "fixedClockResidualMs": 1.373960438741051,
+          "correlation": 0.8958748579025269
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 208.42079365079366,
+          "fixedClockResidualMs": 0.9831691945123566,
+          "correlation": 0.9456813335418701
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 218.42079365079366,
+          "fixedClockResidualMs": 0.8878253344164477,
+          "correlation": 0.9645673632621765
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 228.42079365079366,
+          "fixedClockResidualMs": 3.33696308399567,
+          "correlation": 0.9890503883361816
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 238.42079365079366,
+          "fixedClockResidualMs": 0.374380057593271,
+          "correlation": 0.9834769368171692
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 248.42079365079366,
+          "fixedClockResidualMs": 0.7566760856434485,
+          "correlation": 0.9538991451263428
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 258.42079365079366,
+          "fixedClockResidualMs": 1.4468313744373518,
+          "correlation": 0.882983386516571
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 268.42079365079366,
+          "fixedClockResidualMs": 1.373445135698148,
+          "correlation": 0.966738760471344
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 278.42079365079366,
+          "fixedClockResidualMs": 0.8186227740338836,
+          "correlation": 0.9654309153556824
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 288.42079365079366,
+          "fixedClockResidualMs": 0.9195069602014883,
+          "correlation": 0.9468128085136414
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 298.42079365079366,
+          "fixedClockResidualMs": 0.9649269293845464,
+          "correlation": 0.93818598985672
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 308.42079365079366,
+          "fixedClockResidualMs": 1.711965823119499,
+          "correlation": 0.9681158661842346
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 318.42079365079366,
+          "fixedClockResidualMs": 2.2986555039778978,
+          "correlation": 0.9734890460968018
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 328.42079365079366,
+          "fixedClockResidualMs": 1.1936537122210211,
+          "correlation": 0.9521351456642151
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 338.42079365079366,
+          "fixedClockResidualMs": 1.3612338199209262,
+          "correlation": 0.9502072334289551
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 348.42079365079366,
+          "fixedClockResidualMs": 0.74638622902512,
+          "correlation": 0.9107043147087097
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 358.42079365079366,
+          "fixedClockResidualMs": 1.902659192921874,
+          "correlation": 0.8970602750778198
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 368.42079365079366,
+          "fixedClockResidualMs": 1.7433084728395443,
+          "correlation": 0.882395327091217
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 378.42079365079366,
+          "fixedClockResidualMs": 3.0125684811537212,
+          "correlation": 0.9662193655967712
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 388.42079365079366,
+          "fixedClockResidualMs": 0.7820319420943633,
+          "correlation": 0.9005401730537415
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 398.42079365079366,
+          "fixedClockResidualMs": 1.0501929415909217,
+          "correlation": 0.8935658931732178
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 408.42079365079366,
+          "fixedClockResidualMs": 1.0152791492714641,
+          "correlation": 0.9131308197975159
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 418.42079365079366,
+          "fixedClockResidualMs": 0.6985504605836468,
+          "correlation": 0.9705642461776733
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 428.42079365079366,
+          "fixedClockResidualMs": 0.5326609216922407,
+          "correlation": 0.9318422079086304
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 438.42079365079366,
+          "fixedClockResidualMs": 0.6651776712942592,
+          "correlation": 0.9301779270172119
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 448.42079365079366,
+          "fixedClockResidualMs": 0.21928988024910723,
+          "correlation": 0.9400621652603149
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 458.42079365079366,
+          "fixedClockResidualMs": 0.07737910743799148,
+          "correlation": 0.9421563148498535
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 468.42079365079366,
+          "fixedClockResidualMs": 0.3146132976894478,
+          "correlation": 0.9205684065818787
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 489.9184126984127,
+          "fixedClockResidualMs": 2.7598788403224717,
+          "correlation": 0.8955512642860413
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 499.9184126984127,
+          "fixedClockResidualMs": 1.0461078338721563,
+          "correlation": 0.8830010890960693
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 509.9184126984127,
+          "fixedClockResidualMs": 2.761466080869468,
+          "correlation": 0.9160987734794617
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 519.9184126984127,
+          "fixedClockResidualMs": 1.8704763880350583,
+          "correlation": 0.9121289253234863
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 529.9184126984127,
+          "fixedClockResidualMs": 2.6591744006054796,
+          "correlation": 0.9063286185264587
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 539.9184126984127,
+          "fixedClockResidualMs": 2.3659873030510425,
+          "correlation": 0.9135670065879822
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 549.9184126984127,
+          "fixedClockResidualMs": 1.8235158617017078,
+          "correlation": 0.9167323708534241
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 559.9184126984127,
+          "fixedClockResidualMs": 1.19093551052174,
+          "correlation": 0.8951975107192993
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 569.9184126984127,
+          "fixedClockResidualMs": 2.630472047485455,
+          "correlation": 0.916053056716919
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 579.9184126984127,
+          "fixedClockResidualMs": 1.1681265835932209,
+          "correlation": 0.9393240809440613
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 589.9184126984127,
+          "fixedClockResidualMs": 0.8083648822321265,
+          "correlation": 0.9382144808769226
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 599.9184126984127,
+          "fixedClockResidualMs": 4.4869449567386255,
+          "correlation": 0.9049406051635742
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 609.9184126984127,
+          "fixedClockResidualMs": 4.3525219684852345,
+          "correlation": 0.8922399878501892
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 619.9184126984127,
+          "fixedClockResidualMs": 0.7277021056779631,
+          "correlation": 0.9273433685302734
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 629.9184126984127,
+          "fixedClockResidualMs": 0.7906950108917954,
+          "correlation": 0.9210280776023865
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 639.9184126984127,
+          "fixedClockResidualMs": 0.7130671109507603,
+          "correlation": 0.941070556640625
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 649.9184126984127,
+          "fixedClockResidualMs": 1.1147124286026155,
+          "correlation": 0.903251051902771
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 659.9184126984127,
+          "fixedClockResidualMs": 3.740885859883747,
+          "correlation": 0.8438902497291565
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 669.9184126984127,
+          "fixedClockResidualMs": -6.543580684819972,
+          "correlation": 0.9305651783943176
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 679.9184126984127,
+          "fixedClockResidualMs": -10.918987107515932,
+          "correlation": 0.931795597076416
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 689.9184126984127,
+          "fixedClockResidualMs": -2.1474873134366135,
+          "correlation": 0.9333639144897461
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 699.9184126984127,
+          "fixedClockResidualMs": -1.794260788074098,
+          "correlation": 0.784175455570221
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 709.9184126984127,
+          "fixedClockResidualMs": 2.054366299944377,
+          "correlation": 0.8424215316772461
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 719.9184126984127,
+          "fixedClockResidualMs": 2.879024990875223,
+          "correlation": 0.8594967126846313
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 729.9184126984127,
+          "fixedClockResidualMs": 3.2461297614645446,
+          "correlation": 0.8609029054641724
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 739.9184126984127,
+          "fixedClockResidualMs": 2.211273567468197,
+          "correlation": 0.8352401256561279
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 749.9184126984127,
+          "fixedClockResidualMs": 1.9622413743718425,
+          "correlation": 0.9195600748062134
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 759.9184126984127,
+          "fixedClockResidualMs": 2.2222831535145815,
+          "correlation": 0.9278855919837952
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 769.9184126984127,
+          "fixedClockResidualMs": 1.640933832504743,
+          "correlation": 0.90599524974823
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 779.9184126984127,
+          "fixedClockResidualMs": 1.7267749146867573,
+          "correlation": 0.9180552363395691
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 789.9184126984127,
+          "fixedClockResidualMs": -0.18320681760997104,
+          "correlation": 0.9793465733528137
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 799.9184126984127,
+          "fixedClockResidualMs": 1.931250486677527,
+          "correlation": 0.8640163540840149
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 809.9184126984127,
+          "fixedClockResidualMs": 2.0856859051718857,
+          "correlation": 0.9068609476089478
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 819.9184126984127,
+          "fixedClockResidualMs": 0.7930654646770563,
+          "correlation": 0.9363771080970764
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 829.9184126984127,
+          "fixedClockResidualMs": 1.274797745509204,
+          "correlation": 0.9160823225975037
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 839.9184126984127,
+          "fixedClockResidualMs": 1.3778998462612435,
+          "correlation": 0.9238159656524658
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 849.9184126984127,
+          "fixedClockResidualMs": 0.8840334112392156,
+          "correlation": 0.9381871819496155
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 859.9184126984127,
+          "fixedClockResidualMs": 3.4576825740941786,
+          "correlation": 0.9200541973114014
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 869.9184126984127,
+          "fixedClockResidualMs": 2.5570797130285428,
+          "correlation": 0.8751380443572998
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 879.9184126984127,
+          "fixedClockResidualMs": 0.8415918224500274,
+          "correlation": 0.9329853057861328
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 889.9184126984127,
+          "fixedClockResidualMs": 0.7164452750885175,
+          "correlation": 0.9255709648132324
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 899.9184126984127,
+          "fixedClockResidualMs": 0.9375728981240172,
+          "correlation": 0.9362622499465942
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 909.9184126984127,
+          "fixedClockResidualMs": 3.053994553852135,
+          "correlation": 0.8971680402755737
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 919.9184126984127,
+          "fixedClockResidualMs": 6.0370133030573925,
+          "correlation": 0.8946844935417175
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 929.9184126984127,
+          "fixedClockResidualMs": -11.11111689306199,
+          "correlation": 0.9257611036300659
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 939.9184126984127,
+          "fixedClockResidualMs": -34.210012600283335,
+          "correlation": 0.9010366797447205
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 949.9184126984127,
+          "fixedClockResidualMs": -4.0399275540039525,
+          "correlation": 0.8828505873680115
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 959.9184126984127,
+          "fixedClockResidualMs": 1.2434562852376985,
+          "correlation": 0.780576229095459
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 969.9184126984127,
+          "fixedClockResidualMs": 5.753509770670462,
+          "correlation": 0.8265562653541565
+        }
+      ]
+    },
+    {
+      "method": "spectral-flux",
+      "summary": [
+        {
+          "song": "intro",
+          "windows": 10,
+          "medianResidualMs": 6.265094163630636,
+          "minimumResidualMs": 0.9730294983256726,
+          "maximumResidualMs": 55.4782585621858,
+          "minimumCorrelation": 0.3061220943927765
+        },
+        {
+          "song": "purple-motion",
+          "windows": 36,
+          "medianResidualMs": 1.0015234109346238,
+          "minimumResidualMs": 0.0006442904805226135,
+          "maximumResidualMs": 3.7340889065262672,
+          "minimumCorrelation": 0.5356261134147644
+        },
+        {
+          "song": "finale",
+          "windows": 49,
+          "medianResidualMs": 1.6448014306433834,
+          "minimumResidualMs": -65.51779706319394,
+          "maximumResidualMs": 6.609439970929998,
+          "minimumCorrelation": 0.39247798919677734
+        }
+      ],
+      "anchors": [
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 8.0,
+          "fixedClockResidualMs": 55.4782585621858,
+          "correlation": 0.39833366870880127
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 18.0,
+          "fixedClockResidualMs": 33.31348773653531,
+          "correlation": 0.3325270414352417
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 28.0,
+          "fixedClockResidualMs": 35.36391439296338,
+          "correlation": 0.3061220943927765
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 38.0,
+          "fixedClockResidualMs": 3.73593179153886,
+          "correlation": 0.3792780339717865
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 48.0,
+          "fixedClockResidualMs": 41.29904024669884,
+          "correlation": 0.4458462595939636
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 58.0,
+          "fixedClockResidualMs": 3.6256510175931567,
+          "correlation": 0.5088407397270203
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 68.0,
+          "fixedClockResidualMs": 3.295697653086904,
+          "correlation": 0.6051101088523865
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 78.0,
+          "fixedClockResidualMs": 2.3142784355343338,
+          "correlation": 0.4897597134113312
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 88.0,
+          "fixedClockResidualMs": 0.9730294983256726,
+          "correlation": 0.5517483353614807
+        },
+        {
+          "song": "intro",
+          "canonicalCenterSeconds": 98.0,
+          "fixedClockResidualMs": 8.794256535722411,
+          "correlation": 0.35043442249298096
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 118.42079365079366,
+          "fixedClockResidualMs": 2.001938446312579,
+          "correlation": 0.7270573377609253
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 128.42079365079366,
+          "fixedClockResidualMs": 1.0532780698895294,
+          "correlation": 0.8292822241783142
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 138.42079365079366,
+          "fixedClockResidualMs": 1.1508350869462447,
+          "correlation": 0.8295551538467407
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 148.42079365079366,
+          "fixedClockResidualMs": 1.4147481809914098,
+          "correlation": 0.8333251476287842
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 158.42079365079366,
+          "fixedClockResidualMs": 3.2689212192735795,
+          "correlation": 0.7714880704879761
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 168.42079365079366,
+          "fixedClockResidualMs": 2.7543119016115725,
+          "correlation": 0.736374020576477
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 178.42079365079366,
+          "fixedClockResidualMs": 2.685625536344105,
+          "correlation": 0.733285129070282
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 188.42079365079366,
+          "fixedClockResidualMs": 3.0137904303728646,
+          "correlation": 0.8477131128311157
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 198.42079365079366,
+          "fixedClockResidualMs": 1.1655815869460184,
+          "correlation": 0.7106407284736633
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 208.42079365079366,
+          "fixedClockResidualMs": 0.7117784071795086,
+          "correlation": 0.818455696105957
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 218.42079365079366,
+          "fixedClockResidualMs": 0.7148871746096574,
+          "correlation": 0.8316240310668945
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 228.42079365079366,
+          "fixedClockResidualMs": 1.6705396759277846,
+          "correlation": 0.5356261134147644
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 238.42079365079366,
+          "fixedClockResidualMs": 0.3865837909984293,
+          "correlation": 0.7413116693496704
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 248.42079365079366,
+          "fixedClockResidualMs": 0.3459336462583451,
+          "correlation": 0.7368177175521851
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 258.42079365079366,
+          "fixedClockResidualMs": 0.6493066032930983,
+          "correlation": 0.6489565968513489
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 268.42079365079366,
+          "fixedClockResidualMs": 1.7783712362415827,
+          "correlation": 0.8104170560836792
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 278.42079365079366,
+          "fixedClockResidualMs": 0.8881750150067091,
+          "correlation": 0.8403807878494263
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 288.42079365079366,
+          "fixedClockResidualMs": 0.8453899900473516,
+          "correlation": 0.8589772582054138
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 298.42079365079366,
+          "fixedClockResidualMs": 0.9394478224749037,
+          "correlation": 0.8227317333221436
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 308.42079365079366,
+          "fixedClockResidualMs": 1.7917371520184133,
+          "correlation": 0.8095455169677734
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 318.42079365079366,
+          "fixedClockResidualMs": 2.7220682892448167,
+          "correlation": 0.846709668636322
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 328.42079365079366,
+          "fixedClockResidualMs": 0.8945042038135398,
+          "correlation": 0.7869834899902344
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 338.42079365079366,
+          "fixedClockResidualMs": 1.1051647512090312,
+          "correlation": 0.7956769466400146
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 348.42079365079366,
+          "fixedClockResidualMs": 0.5218510043505376,
+          "correlation": 0.7573032379150391
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 358.42079365079366,
+          "fixedClockResidualMs": 2.2596624021957723,
+          "correlation": 0.697953999042511
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 368.42079365079366,
+          "fixedClockResidualMs": 2.0980451512855325,
+          "correlation": 0.686021089553833
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 378.42079365079366,
+          "fixedClockResidualMs": 3.7340889065262672,
+          "correlation": 0.8738991618156433
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 388.42079365079366,
+          "fixedClockResidualMs": 0.8808940170297319,
+          "correlation": 0.7452567219734192
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 398.42079365079366,
+          "fixedClockResidualMs": 0.977336129892592,
+          "correlation": 0.7311891913414001
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 408.42079365079366,
+          "fixedClockResidualMs": 1.0257106919766557,
+          "correlation": 0.7654054760932922
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 418.42079365079366,
+          "fixedClockResidualMs": 0.2750135328142278,
+          "correlation": 0.7734625935554504
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 428.42079365079366,
+          "fixedClockResidualMs": 0.31404997298523085,
+          "correlation": 0.7392141819000244
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 438.42079365079366,
+          "fixedClockResidualMs": 0.5151678234369683,
+          "correlation": 0.6949015259742737
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 448.42079365079366,
+          "fixedClockResidualMs": 0.046443898099823855,
+          "correlation": 0.727156937122345
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 458.42079365079366,
+          "fixedClockResidualMs": 0.0006442904805226135,
+          "correlation": 0.7054089307785034
+        },
+        {
+          "song": "purple-motion",
+          "canonicalCenterSeconds": 468.42079365079366,
+          "fixedClockResidualMs": 0.5403211862926582,
+          "correlation": 0.6261860132217407
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 489.9184126984127,
+          "fixedClockResidualMs": 3.0067965213902426,
+          "correlation": 0.6722962856292725
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 499.9184126984127,
+          "fixedClockResidualMs": 0.8568574912146687,
+          "correlation": 0.537021815776825
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 509.9184126984127,
+          "fixedClockResidualMs": 2.5434161524344745,
+          "correlation": 0.5735167860984802
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 519.9184126984127,
+          "fixedClockResidualMs": 1.6448014306433834,
+          "correlation": 0.5780432820320129
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 529.9184126984127,
+          "fixedClockResidualMs": 2.8196819509958004,
+          "correlation": 0.5338576436042786
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 539.9184126984127,
+          "fixedClockResidualMs": 2.3424816910164736,
+          "correlation": 0.5555249452590942
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 549.9184126984127,
+          "fixedClockResidualMs": 1.9064618205675288,
+          "correlation": 0.6777759790420532
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 559.9184126984127,
+          "fixedClockResidualMs": 1.2379525328469754,
+          "correlation": 0.6277971267700195
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 569.9184126984127,
+          "fixedClockResidualMs": 2.7584355158296603,
+          "correlation": 0.668973982334137
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 579.9184126984127,
+          "fixedClockResidualMs": 0.8272830179976154,
+          "correlation": 0.6734106540679932
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 589.9184126984127,
+          "fixedClockResidualMs": 0.5720816091070446,
+          "correlation": 0.7264519333839417
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 599.9184126984127,
+          "fixedClockResidualMs": 4.949210755967215,
+          "correlation": 0.5227380394935608
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 609.9184126984127,
+          "fixedClockResidualMs": 4.7376250863635505,
+          "correlation": 0.4860478341579437
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 619.9184126984127,
+          "fixedClockResidualMs": 0.5771500448190636,
+          "correlation": 0.6431562304496765
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 629.9184126984127,
+          "fixedClockResidualMs": 0.5939577571325572,
+          "correlation": 0.7223394513130188
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 639.9184126984127,
+          "fixedClockResidualMs": 0.5317763129824016,
+          "correlation": 0.7032213807106018
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 649.9184126984127,
+          "fixedClockResidualMs": 1.0691104827174058,
+          "correlation": 0.6892255544662476
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 659.9184126984127,
+          "fixedClockResidualMs": 4.1630157164718185,
+          "correlation": 0.6410055756568909
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 669.9184126984127,
+          "fixedClockResidualMs": -6.257940004957163,
+          "correlation": 0.6056491732597351
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 679.9184126984127,
+          "fixedClockResidualMs": -10.372951664635366,
+          "correlation": 0.5869929194450378
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 689.9184126984127,
+          "fixedClockResidualMs": -2.4362208898764948,
+          "correlation": 0.5338113307952881
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 699.9184126984127,
+          "fixedClockResidualMs": 0.23615929217157827,
+          "correlation": 0.39247798919677734
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 709.9184126984127,
+          "fixedClockResidualMs": 0.8583293609945031,
+          "correlation": 0.42903733253479004
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 719.9184126984127,
+          "fixedClockResidualMs": 2.251379640711093,
+          "correlation": 0.4247952401638031
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 729.9184126984127,
+          "fixedClockResidualMs": 1.9938204153504557,
+          "correlation": 0.4356193542480469
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 739.9184126984127,
+          "fixedClockResidualMs": 2.170345477225055,
+          "correlation": 0.596561074256897
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 749.9184126984127,
+          "fixedClockResidualMs": 2.1210254990364774,
+          "correlation": 0.720557689666748
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 759.9184126984127,
+          "fixedClockResidualMs": 2.4190211506720516,
+          "correlation": 0.738045871257782
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 769.9184126984127,
+          "fixedClockResidualMs": 1.7986510745231499,
+          "correlation": 0.7318581938743591
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 779.9184126984127,
+          "fixedClockResidualMs": 1.8266047068209446,
+          "correlation": 0.7363283038139343
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 789.9184126984127,
+          "fixedClockResidualMs": -0.1080770077805937,
+          "correlation": 0.6746788620948792
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 799.9184126984127,
+          "fixedClockResidualMs": 2.582311872856735,
+          "correlation": 0.5962347984313965
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 809.9184126984127,
+          "fixedClockResidualMs": 2.574681045757643,
+          "correlation": 0.6378126740455627
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 819.9184126984127,
+          "fixedClockResidualMs": 0.7115519771332401,
+          "correlation": 0.7047668099403381
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 829.9184126984127,
+          "fixedClockResidualMs": 1.1704885629342243,
+          "correlation": 0.5995120406150818
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 839.9184126984127,
+          "fixedClockResidualMs": 1.2979902506913277,
+          "correlation": 0.586265504360199
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 849.9184126984127,
+          "fixedClockResidualMs": 0.6165867889649235,
+          "correlation": 0.7397153973579407
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 859.9184126984127,
+          "fixedClockResidualMs": 3.6459848245158355,
+          "correlation": 0.5487790703773499
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 869.9184126984127,
+          "fixedClockResidualMs": 2.315687862278537,
+          "correlation": 0.45189154148101807
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 879.9184126984127,
+          "fixedClockResidualMs": 0.7159671404224355,
+          "correlation": 0.6850476861000061
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 889.9184126984127,
+          "fixedClockResidualMs": 0.5234355687662173,
+          "correlation": 0.7218915820121765
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 899.9184126984127,
+          "fixedClockResidualMs": 0.6668938118536971,
+          "correlation": 0.6755902767181396
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 909.9184126984127,
+          "fixedClockResidualMs": 3.147970244071985,
+          "correlation": 0.647502601146698
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 919.9184126984127,
+          "fixedClockResidualMs": 6.609439970929998,
+          "correlation": 0.6350530982017517
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 929.9184126984127,
+          "fixedClockResidualMs": -11.033311272285573,
+          "correlation": 0.606921374797821
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 939.9184126984127,
+          "fixedClockResidualMs": -65.51779706319394,
+          "correlation": 0.5553097724914551
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 949.9184126984127,
+          "fixedClockResidualMs": -4.724756309542499,
+          "correlation": 0.4993472397327423
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 959.9184126984127,
+          "fixedClockResidualMs": 1.7699518435847494,
+          "correlation": 0.4027610719203949
+        },
+        {
+          "song": "finale",
+          "canonicalCenterSeconds": 969.9184126984127,
+          "fixedClockResidualMs": 4.944409338236255,
+          "correlation": 0.3976142704486847
+        }
+      ]
+    }
+  ]
+}

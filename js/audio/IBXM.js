@@ -32,6 +32,7 @@ function positiveRationalTerm( value, label ) {
 
 function IBXMReplay( module, samplingRate, options ) {
 	options = options || {};
+	var instance = this;
 	/* Return a String representing the version of the replay. */
 	this.getVersion = function() {
 		return "20260303 (c)2026 mumart@gmail.com";
@@ -117,6 +118,7 @@ function IBXMReplay( module, samplingRate, options ) {
 		}
 		mixIdx = mixLen = 0;
 		tickClockPhase = 0n;
+		tickSchedulePosition = -1;
 		seqTick();
 	}
 	/* Returns the song duration in samples at the current sampling rate. */
@@ -267,6 +269,12 @@ function IBXMReplay( module, samplingRate, options ) {
 		return ( ( sampleRate * 5 ) / ( tempo * 2 ) ) | 0;
 	}
 	var nextTickLen = function() {
+		if( tickSchedule ) {
+			if( tickSchedulePosition >= tickSchedule.length ) {
+				throw new RangeError( "Observed tracker schedule is exhausted!" );
+			}
+			return tickSchedule[ tickSchedulePosition ];
+		}
 		if( tickClockNumerator == 0n ) return calculateTickLen( tempo, samplingRate );
 		tickClockPhase += tickClockNumerator;
 		var length = tickClockPhase / tickClockDenominator;
@@ -292,6 +300,12 @@ function IBXMReplay( module, samplingRate, options ) {
 		}
 	}
 	var seqTick = function() {
+		// Observed schedules are indexed by sequencer state, not by calls to
+		// nextTickLen: seek peeks at tick lengths before mixing the landing tick.
+		tickSchedulePosition++;
+		if( tickGlobalVolumes && tickSchedulePosition < tickGlobalVolumes.length ) {
+			instance.globalVol = tickGlobalVolumes[ tickSchedulePosition ];
+		}
 		if( --tick <= 0 ) {
 			tick = speed;
 			seqRow();
@@ -426,6 +440,24 @@ function IBXMReplay( module, samplingRate, options ) {
 	var interpolation = true;
 	var pitchScale = 1;
 	var tickClockNumerator = 0n, tickClockDenominator = 1n, tickClockPhase = 0n;
+	var tickSchedule = null, tickSchedulePosition = -1, tickGlobalVolumes = null;
+	if( options.tickFrames ) {
+		if( !Array.isArray( options.tickFrames ) && !( options.tickFrames instanceof Uint32Array ) ) {
+			throw new TypeError( "Observed tracker ticks must be an array of sample lengths!" );
+		}
+		var maxObservedTick = calculateTickLen( 32, 128000 );
+		if( options.tickFrames.length == 0 || Array.from( options.tickFrames ).some(
+			length => !Number.isSafeInteger( length ) || length < 1 || length > maxObservedTick
+		) ) throw new RangeError( "Observed tracker tick length is outside the supported range!" );
+		tickSchedule = Uint32Array.from( options.tickFrames );
+	}
+	if( options.tickGlobalVolumes ) {
+		if( !tickSchedule || options.tickGlobalVolumes.length != tickSchedule.length ||
+			Array.from( options.tickGlobalVolumes ).some( volume => !Number.isInteger( volume ) || volume < 0 || volume > 64 ) ) {
+			throw new RangeError( "Observed global volumes must match the tick schedule!" );
+		}
+		tickGlobalVolumes = Uint8Array.from( options.tickGlobalVolumes );
+	}
 	if( options.pitchScale ) {
 		var pitchNumerator = positiveRationalTerm(
 			options.pitchScale.numerator, "Pitch-scale numerator"

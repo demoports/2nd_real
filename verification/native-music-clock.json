@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "traceSha256": "59f390b13a55aec70ee240d5e41de907456b51258c3a18617e8d7eb9721759b6",
+  "releaseSha256": "a0b637b1c6729aeee8874cb7de701f608fe6ec3028fd72652a962a3a2bd25d8f",
+  "sourceClock": "DOSBox-X normal 486, fixed12019 cycles/ms",
+  "validatedPollPairs": 68977,
+  "observedTrackerTicks": 48799,
+  "accumulatorErrors": 0,
+  "trackerCounterErrors": 0,
+  "pollSequenceSha256": "ee9ec100f16b88eb1d3454f87697e201993edef1c9ef180e02dd1931230618e7",
+  "songs": [
+    {
+      "start": {
+        "picMs": 3972.608370080706,
+        "process": 2,
+        "increment": 45000,
+        "accumulator": 0,
+        "tickCounter": 0,
+        "soundEnabled": 1,
+        "playing": 1,
+        "publicOrder": 0,
+        "publicRow": 0,
+        "startOrder": 0
+      },
+      "stop": {
+        "picMs": 112951.2106664448,
+        "process": 6,
+        "increment": 45000,
+        "accumulator": 14752,
+        "tickCounter": 5243,
+        "soundEnabled": 1,
+        "playing": 0,
+        "publicOrder": 14,
+        "publicRow": 5
+      },
+      "polls": 7636,
+      "trackerTicks": 5243,
+      "firstPollMs": 3987.629253681671,
+      "lastPollMs": 112939.16665279973,
+      "minimumPollIntervalMs": 14.058407521413756,
+      "maximumPollIntervalMs": 14.86654463765717,
+      "meanPollIntervalMs": 14.27001144716674,
+      "enabledDurationMs": 108978.60229636409
+    },
+    {
+      "start": {
+        "picMs": 114393.40668940844,
+        "process": 7,
+        "increment": 48700,
+        "accumulator": 59752,
+        "tickCounter": 5243,
+        "soundEnabled": 1,
+        "playing": 1,
+        "publicOrder": 14,
+        "publicRow": 5,
+        "startOrder": 0
+      },
+      "stop": {
+        "picMs": 484964.526250104,
+        "process": 18,
+        "increment": 48700,
+        "accumulator": 54968,
+        "tickCounter": 24537,
+        "soundEnabled": 1,
+        "playing": 0,
+        "publicOrder": 98,
+        "publicRow": 50
+      },
+      "polls": 25964,
+      "trackerTicks": 19294,
+      "firstPollMs": 114408.77685331559,
+      "lastPollMs": 484950.4047757717,
+      "minimumPollIntervalMs": 14.144770779588725,
+      "maximumPollIntervalMs": 14.391962725683697,
+      "meanPollIntervalMs": 14.271911101277054,
+      "enabledDurationMs": 370571.1195606956
+    },
+    {
+      "start": {
+        "picMs": 485891.014477078,
+        "process": 19,
+        "increment": 45000,
+        "accumulator": 38132,
+        "tickCounter": 24537,
+        "soundEnabled": 1,
+        "playing": 1,
+        "publicOrder": 65535,
+        "publicRow": 50,
+        "startOrder": 18
+      },
+      "stop": null,
+      "polls": 35334,
+      "trackerTicks": 24262,
+      "firstPollMs": 485906.3645894001,
+      "lastPollMs": 990068.4126799235,
+      "minimumPollIntervalMs": 14.168233630130999,
+      "maximumPollIntervalMs": 14.369498294312507,
+      "meanPollIntervalMs": 14.268871822107473,
+      "shutdownBoundsMs": [
+        990068.7617106248,
+        990093.5800815376
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "event": "stop_done",
+      "picMs": 3034.543389633081,
+      "process": 1,
+      "increment": 0,
+      "accumulator": 0,
+      "tickCounter": 0,
+      "soundEnabled": 0,
+      "playing": 0,
+      "publicOrder": 0,
+      "publicRow": 0
+    },
+    {
+      "event": "shutup_done",
+      "picMs": 3040.731758049755,
+      "process": 1,
+      "increment": 0,
+      "accumulator": 0,
+      "tickCounter": 0,
+      "soundEnabled": 0,
+      "playing": 0,
+      "publicOrder": 0,
+      "publicRow": 0
+    },
+    {
+      "event": "play_enabled",
+      "picMs": 3972.608370080706,
+      "process": 2,
+      "increment": 45000,
+      "accumulator": 0,
+      "tickCounter": 0,
+      "soundEnabled": 1,
+      "playing": 1,
+      "publicOrder": 0,
+      "publicRow": 0,
+      "startOrder": 0
+    },
+    {
+      "event": "stop_done",
+      "picMs": 112951.2106664448,
+      "process": 6,
+      "increment": 45000,
+      "accumulator": 14752,
+      "tickCounter": 5243,
+      "soundEnabled": 1,
+      "playing": 0,
+      "publicOrder": 14,
+      "publicRow": 5
+    },
+    {
+      "event": "shutup_done",
+      "picMs": 112957.53556868291,
+      "process": 6,
+      "increment": 45000,
+      "accumulator": 59752,
+      "tickCounter": 5243,
+      "soundEnabled": 0,
+      "playing": 0,
+      "publicOrder": 14,
+      "publicRow": 5
+    },
+    {
+      "event": "play_enabled",
+      "picMs": 114393.40668940844,
+      "process": 7,
+      "increment": 48700,
+      "accumulator": 59752,
+      "tickCounter": 5243,
+      "soundEnabled": 1,
+      "playing": 1,
+      "publicOrder": 14,
+      "publicRow": 5,
+      "startOrder": 0
+    },
+    {
+      "event": "stop_done",
+      "picMs": 484964.526250104,
+      "process": 18,
+      "increment": 48700,
+      "accumulator": 54968,
+      "tickCounter": 24537,
+      "soundEnabled": 1,
+      "playing": 0,
+      "publicOrder": 98,
+      "publicRow": 50
+    },
+    {
+      "event": "shutup_done",
+      "picMs": 484970.84607704467,
+      "process": 18,
+      "increment": 48700,
+      "accumulator": 38132,
+      "tickCounter": 24537,
+      "soundEnabled": 0,
+      "playing": 0,
+      "publicOrder": 65535,
+      "publicRow": 50
+    },
+    {
+      "event": "play_enabled",
+      "picMs": 485891.014477078,
+      "process": 19,
+      "increment": 45000,
+      "accumulator": 38132,
+      "tickCounter": 24537,
+      "soundEnabled": 1,
+      "playing": 1,
+      "publicOrder": 65535,
+      "publicRow": 50,
+      "startOrder": 18
+    }
+  ],
+  "sourceEvidence": {
+    "pollEntry": "STMIK:261B",
+    "pollReturn": "STMIK:262A",
+    "accumulatorAdd": "STMIK:516E",
+    "trackerTickCounter": "STMIK:51AC",
+    "playEnabled": "STMIK:25A0",
+    "stopDone": "STMIK:25DE",
+    "shutupDone": "STMIK:2606"
+  },
+  "limitations": [
+    "Poll entry/return bound the tracker update; voice changes occur within that interval.",
+    "The source retains its fractional accumulator when changing songs.",
+    "This report establishes the original clock, not browser/global-timeline equivalence."
+  ]
+}

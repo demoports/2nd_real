@@ -14,6 +14,7 @@ export const DOTS_HEALTHY_486_PROVENANCE = Object.freeze({
   "method": "Every source VGA store address and value validated against released instructions; sparse measured CPU stalls. No pixel input.",
   "heapSha256": "dcd8a070b887bf3d356cabe2c9bc156d70c6dd4e29435d0c33dabaad381831fa",
   "frames": 2586,
+  "firstFrameCycle": 545086,
   "draws": 2450,
   "writes": 9805409,
   "validation": {

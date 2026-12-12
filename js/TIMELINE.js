@@ -22,11 +22,19 @@ import {
 } from './audio/SecondRealityReplay.js';
 import { getPacingProfile } from './runtime/PACING.js';
 import {
+  NATIVE_486_CLOCK_PROVENANCE,
+  NATIVE_486_PROCESSES,
+  NATIVE_486_SONGS,
+  usesNative486Clock,
+} from './audio/SecondRealityNativeClock.js';
+import {
   assertSecondRealityLooping,
   FADE_MUSIC_FRAMES,
   JPLOGO_PROCESS_LEAD_AUDIO_FRAMES,
   loaderTiming,
   SECOND_REALITY_LOOPING,
+  NORMAL_486_WATER_FIRST_VISIBLE_PIC_MS,
+  NORMAL_486_DOTS_FIRST_VISIBLE_DELAY_MS,
 } from './runtime/LOADER_TIMING.js';
 import {
   CREDIT_PACING_CARD_COUNT,
@@ -236,6 +244,16 @@ function routeMusicSpecs(program, timing, includeEndScroll) {
 function musicLayout(program, pacing = 'ideal', looping = 0) {
   const profile = getPacingProfile(pacing);
   const loopMode = assertSecondRealityLooping(looping);
+  if (usesNative486Clock(program, profile, loopMode)) {
+    return {
+      specs: NATIVE_486_SONGS.map(song => ({
+        ...song, kind: 'music', sourceStart: { order: song.startOrder, row: 0 },
+        sourceEnd: { nativeShutdown: true },
+      })),
+      openEnded: false,
+      loopStartSegmentIndex: null,
+    };
+  }
   if (program === SECOND_REALITY_PROGRAMS.hidden) {
     return { specs: hiddenMusicSpecs(profile), openEnded: true, loopStartSegmentIndex: null };
   }
@@ -417,6 +435,30 @@ const SCENE_SPECS = [
 ];
 
 const NORMAL_SCENE_SPEC_BY_ID = new Map(SCENE_SPECS.map((spec) => [spec[0], spec]));
+
+const NATIVE_486_VISUAL_PROCESSES = Object.freeze([
+  [3, 'alkutekstit-i'], [4, 'alkutekstit-ii'], [5, 'alkutekstit-iii'], [6, 'logo'],
+  [8, 'glenz'], [9, 'dottitunneli'], [10, 'techno'], [11, 'panicfake'],
+  [12, 'vuori-scrolli'], [13, 'rotazoomer'], [14, 'plasmacube'],
+  [15, 'mini-vector-balls'], [16, 'peilipalloscroll'], [17, '3d-sinusfield'],
+  [18, 'jellypic'], [20, 'vector-part-ii'], [21, 'endpictureflash'],
+  [22, 'credits-greetings'], [23, 'end-scrolling'],
+]);
+
+function native486Scenes() {
+  const origin = NATIVE_486_CLOCK_PROVENANCE.referenceEpochPicMs;
+  const specs = NATIVE_486_VISUAL_PROCESSES.map(([process, id], index) => {
+    const source = NORMAL_SCENE_SPEC_BY_ID.get(id);
+    const dispatch = NATIVE_486_PROCESSES.find(entry => entry.process === process).picMs;
+    const visible = index === 0 ? origin
+      : process === 15 ? dispatch + NORMAL_486_DOTS_FIRST_VISIBLE_DELAY_MS
+      : process === 16 ? NORMAL_486_WATER_FIRST_VISIBLE_PIC_MS : dispatch;
+    return [source[0], source[1], source[2], Math.ceil((visible - origin) * 44.1),
+      Object.freeze({ kind: 'native-process', process, dispatchPicMs: dispatch }),
+      { ...(source[5] ?? {}), nativeProcess: process, nativeProcessStartPicMs: dispatch, nativeVisualStartPicMs: visible }];
+  });
+  return makeScenes(specs, NATIVE_486_CLOCK_PROVENANCE.durationFrames, { native486Clock: true });
+}
 const loaderStart = (command, track, order, {
   freshMode13 = false,
 } = {}) => Object.freeze({
@@ -610,6 +652,7 @@ function makeScenes(specs, endFrame, {
   openEnded: programOpenEnded = false,
   loopStartFrame = null,
   loopEndFrame = null,
+  native486Clock = false,
 } = {}) {
   const scenes = specs.map((spec, index) => {
     const [id, title, renderer, startFrame, source, fields] = spec;
@@ -635,6 +678,7 @@ function makeScenes(specs, endFrame, {
     openEnded: { value: programOpenEnded, enumerable: false },
     loopStartFrame: { value: loopStartFrame, enumerable: false },
     loopEndFrame: { value: loopEndFrame, enumerable: false },
+    native486Clock: { value: native486Clock, enumerable: false },
   });
   return Object.freeze(scenes);
 }
@@ -911,6 +955,11 @@ export function scenesForProgram(
   const key = `${resolvedPacing.id}:${program}:${loopMode}`;
   let pacedScenes = PACED_PROGRAM_SCENES.get(key);
   if (!pacedScenes) {
+    if (usesNative486Clock(program, resolvedPacing, loopMode)) {
+      pacedScenes = native486Scenes();
+      PACED_PROGRAM_SCENES.set(key, pacedScenes);
+      return pacedScenes;
+    }
     const segments = segmentsForProgram(program, resolvedPacing, loopMode);
     const includeEndScroll = loopMode === SECOND_REALITY_LOOPING.disabled;
     let specs = routeSceneSpecs(program, resolvedPacing, includeEndScroll);
@@ -1104,6 +1153,24 @@ export function sceneAtInScenes(time, scenes) {
   const infiniteFrame = scenes.openEnded || lastScene.openEnded
     ? MAX_TRANSPORT_FRAMES : lastScene.endFrame;
   const frame = normalizedFrame(time, infiniteFrame);
+  if (scenes.native486Clock) {
+    const numeric = Number(time);
+    const elapsedMs = Math.min(NATIVE_486_CLOCK_PROVENANCE.endPicMs - NATIVE_486_CLOCK_PROVENANCE.referenceEpochPicMs,
+      numeric === Infinity ? Infinity : Math.max(0, Number.isFinite(numeric) ? numeric * 1000 : 0));
+    const sourcePicMs = NATIVE_486_CLOCK_PROVENANCE.referenceEpochPicMs + elapsedMs;
+    let low = 0, high = scenes.length;
+    while (low + 1 < high) {
+      const middle = (low + high) >>> 1;
+      if (scenes[middle].nativeVisualStartPicMs <= sourcePicMs + 1e-7) low = middle;
+      else high = middle;
+    }
+    const scene = scenes[low];
+    const processLocalMs = Math.max(0, sourcePicMs - scene.nativeProcessStartPicMs);
+    return positionResult(scene, frame, {
+      processLocalMs, sourcePicMs, localTime: processLocalMs / 1000,
+      loopCount: 0, ended: frame >= lastScene.endFrame,
+    });
+  }
   const folded = foldProgramFrame(scenes, frame);
   return positionResult(
     locate(scenes, folded.playbackFrame),

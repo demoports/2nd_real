@@ -13,6 +13,7 @@ import {
   assertSecondRealityLooping, SECOND_REALITY_LOOPING,
 } from '../runtime/LOADER_TIMING.js';
 import { getPacingProfile } from '../runtime/PACING.js';
+import { usesNative486Clock } from './SecondRealityNativeClock.js';
 
 // Maximum time for soundtrack authentication and worklet compilation.
 const LOAD_TIMEOUT = 20000;
@@ -64,9 +65,9 @@ export class SecondRealityMusic extends EventTarget {
     // Send the profile id because object identity does not survive postMessage.
     const pacingProfile = getPacingProfile(pacing);
     this.pacing = pacingProfile.id;
-    this.soundtrackTimeScale = pacingProfile.soundtrackTimeNumerator
-      / pacingProfile.soundtrackTimeDenominator;
     this.looping = assertSecondRealityLooping(looping);
+    this.soundtrackTimeScale = usesNative486Clock(program, this.pacing, this.looping)
+      ? 1 : pacingProfile.soundtrackTimeNumerator / pacingProfile.soundtrackTimeDenominator;
     this.node = null;
     this.muteGain = null;
     this.duration = 0;

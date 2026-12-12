@@ -58,7 +58,7 @@ for(const page of trace.pages){
 integer(frames.length);previous=0;
 for(const frame of frames){integer(frame.cycle-previous);previous=frame.cycle;double(frame.verticalCycle);integer(frame.drawFrame);integer(frame.palette);integer(frame.events.length);for(const event of frame.events){integer(event.pixelOffset);integer(event.index);packed.push(...event.rgb);}}
 const bytes=Buffer.from(packed);
-const provenance={...trace.provenance,backgroundTail:undefined,heapSha256:trace.provenance.backgroundTail.sha256,frames:frames.length,draws:trace.pages.length,writes:trace.validation.writes,validation:trace.validation,
+const provenance={...trace.provenance,backgroundTail:undefined,heapSha256:trace.provenance.backgroundTail.sha256,frames:frames.length,firstFrameCycle:frames[0].cycle,draws:trace.pages.length,writes:trace.validation.writes,validation:trace.validation,
  firstLineCycle:1.25*trace.vga.horizontalTotalMs*cyclesPerMs,rowCycle:2*trace.vga.singlelineDelayMs*cyclesPerMs,
  packedBytes:bytes.length,packedSha256:createHash('sha256').update(bytes).digest('hex')};
 fs.writeFileSync(output,JSON.stringify({provenance,frames,palettes},null,2)+'\n');

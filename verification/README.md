@@ -41,7 +41,7 @@ Corrections made during the audit:
 | GLENZ process clock | Preserve the inherited title, partial first wipe and distinct zoom/bounce clocks using observed completed scans. | All 3,054 frames owned by the executable match exactly: 227,456,000 pixels. Global music-clock integration remains separate. |
 | VISU shading | Skip the first color increment when entering the generated Gouraud fill code. | Three native city frames match exactly, eliminating 637 / 660 / 714 differing pixels. |
 | VISU clipping | Preserve the released clipper's strict boundary test while an edge is hidden. | Two native regression frames match exactly; this resolves five residual pixels in the complete city animation comparison. |
-| U2E page/palette timing | Replay independently observed normal-route queues, VGA latches and DAC commits; inherit JPLOGO's normal-route row-cache history. | All 3,896 process frames match exactly: 262,400,000 pixels. The schedule is opt-in pending global source-clock integration. |
+| U2E page/palette timing | Replay independently observed normal-route queues, VGA latches and DAC commits; inherit JPLOGO's normal-route row-cache history. | All 3,896 process frames match exactly: 262,400,000 pixels. Normal non-looping 486 playback uses the shared native clock. |
 | Mini-ball initialization | Start the 486 permutation cursor at the healthy original run's observed value 20. Keep seek checkpoints separate from other profiles. | Two independently traced completed states now match native frames exactly; other frames still expose in-place scanout differences. |
 | Mini-ball scanout | Reproduce every released VGA write, palette commit and the healthy run's observed background-allocation tail. | All 2,586 healthy START3 frames match exactly: 165,504,000 pixels. All 9,805,409 source stores validate independently. See `dots-healthy-486-comparison.json`. |
 | Water scanout | Apply the original scattered source stores and palette uploads at their observed CPU/VGA times. | All 4,267 WATER-owned frames match exactly: 273,088,000 pixels, including all 2,069 visible frames. The healthy mini-balls handoff excludes the corrupted route's inherited particles and long black wait. See `water-comparison.json`. |
@@ -129,7 +129,7 @@ integer duplication of pixels or scanlines is permitted when the emulator and
 port express the same physical raster at different native sizes. No pixels are
 discarded, blurred, cropped, color-normalized, or masked out.
 
-Audio independently anchors each of the three loader songs. AVI audio offsets
+The historical comparison independently anchored each of the three loader songs. AVI audio offsets
 are found by unique, byte-exact PCM matches in the full WAV; summing AVI
 durations would lose gaps at mode changes. The fitted correspondence has about
 8–14 ms RMS uncertainty, with larger individual residuals. Song loads introduce
@@ -146,12 +146,42 @@ The raw-frame harness bypasses browser scheduling. It does not establish that a
 physical 60 Hz monitor can display every VGA retrace. The separate scheduling
 test checks that the port itself no longer imposes a 60 Hz software limit.
 
+## Music and visual synchronization
+
+Normal non-looping 486 playback now uses one native elapsed-time clock for
+music and visuals. It replays all 48,799 observed tracker calls, three song
+enables, loader silences, final volume writes and shutdown. Independent checks
+validate 68,977 polling transitions and the complete tracker order/row
+sequence. Tick times are rounded to 44.1 kHz samples, with at most 11.34
+microseconds of quantization. The previous global tempo stretch and fitted
+audio alignments are not used by this route.
+
+Every visual scene receives time since its actual executable dispatch. Global
+renderer fixtures independently verify PAM, GLENZ, TUNNEL, TECHNO, PLZ and U2E
+against this clock, in both seek directions. The selected healthy DOTS run
+replaces the original corrupted sequence and remains visible until WATER's
+original musical entrance. Other routes retain their existing timing.
+
+The three first audible attacks differ from captured GUS PCM by 1.44, 114.81
+and 1.44 microseconds, within the original sequencer's voice-update span. This
+does **not** establish waveform identity: GUS and IBXM differ in interpolation,
+volume quantization and envelopes. All 95 full-song diagnostic windows are
+retained, including ambiguous correlation outliers; none adjusts the clock.
+Browser device-clock projection is tested, but physical audio/display latency
+has not been measured. Whole-demo visual synchronization remains unverified
+until all renderers pass through the shared clock.
+
+See [native clock evidence](native-music-ticks.json),
+[tracker sequence audit](native-tracker-sequence.json),
+[PCM diagnostics](native-pcm-clock.json), and
+[implementation and reproduction](../tools/reference-timing/NATIVE-MUSIC.md).
+
 ## Remaining failures and reference limitations
 
-- **Timing still differs.** Several sampled TECHNO, COMAN, and JPLOGO rasters
-  match exactly at nearby source states but fail at the audio-aligned time.
-  These diagnostic matches do not change the strict counts. Loader delays and
-  the original's discrete tracker polling need state-level calibration.
+- **Some scene timing remains unverified.** Normal non-looping 486 playback now
+  uses the observed music and loader clock described above. Several renderers
+  still need their internal page, drawing and palette schedules calibrated to
+  that clock. Historical nearest-state matches do not change strict counts.
 - **Scanout differences remain.** The confirmed fixes above make independent
   completed-page samples in GLENZ, tunnel, U2E, and credits exact. Full playback
   still needs accurate page and palette timing. The normal 486 tunnel now

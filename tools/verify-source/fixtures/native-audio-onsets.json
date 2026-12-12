@@ -1,0 +1,31 @@
+{
+  "scope": "Independent native GUS PCM snippets, unfiltered. Search each complete snippet for its first adjacent-sample change greater than one PCM16 unit; gradual DC residue remains below that threshold. No port-derived search window or playback offset is used.",
+  "sampleRate": 44100,
+  "channels": 2,
+  "mixerEpochPicMs": 0.750395207588,
+  "capture": "second_000.wav",
+  "captureSha256": "4763c21b29920a40f9fa7e3840a77c30be64a6872360189110285b51dfa70f76",
+  "frames": [
+    {
+      "songIndex": 0,
+      "wavStartSample": 175159,
+      "nativeActivitySample": 176479,
+      "file": "native-audio-onset-0.s16.gz",
+      "pcmSha256": "f65a37ebacfe218400c5d78fd8f8751d5ebf4e471f5d8224959da72a29589358"
+    },
+    {
+      "songIndex": 1,
+      "wavStartSample": 5044716,
+      "nativeActivitySample": 5055468,
+      "file": "native-audio-onset-1.s16.gz",
+      "pcmSha256": "a88178fb18a3aab5a8e347540969ea13853ba694c8b42be8c6fc974e1d1a2287"
+    },
+    {
+      "songIndex": 2,
+      "wavStartSample": 21427761,
+      "nativeActivitySample": 21428439,
+      "file": "native-audio-onset-2.s16.gz",
+      "pcmSha256": "9867c8b0f9f8c90faf6bbabae27504c47c1a4ba20b0a5cb461ee6d01e52e776d"
+    }
+  ]
+}

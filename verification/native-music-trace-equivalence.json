@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "passed": true,
+  "prefixAllowed": false,
+  "scope": "Compressed lossless video packets only; audio is not checked.",
+  "control": ".verification/reference/capture",
+  "trace": ".verification/reference/trace-music-native",
+  "comparedFrames": 69091,
+  "files": [
+    {
+      "file": "second_001.avi",
+      "controlFrames": 5599,
+      "traceFrames": 5599,
+      "comparedFrames": 5599,
+      "commonPrefixIdentical": true,
+      "completeStreamsIdentical": true,
+      "controlComparedPacketSha256": "7966a43b021cbb123a811ce0af4cf0cd9637e6da944f93749163479b2398e48f",
+      "traceComparedPacketSha256": "7966a43b021cbb123a811ce0af4cf0cd9637e6da944f93749163479b2398e48f"
+    },
+    {
+      "file": "second_002.avi",
+      "controlFrames": 1885,
+      "traceFrames": 1885,
+      "comparedFrames": 1885,
+      "commonPrefixIdentical": true,
+      "completeStreamsIdentical": true,
+      "controlComparedPacketSha256": "6bce7e8531d150a006dc072a24941a3201017dea6674184dc2eba41a76c095f8",
+      "traceComparedPacketSha256": "6bce7e8531d150a006dc072a24941a3201017dea6674184dc2eba41a76c095f8"
+    },
+    {
+      "file": "second_003.avi",
+      "controlFrames": 742,
+      "traceFrames": 742,
+      "comparedFrames": 742,
+      "commonPrefixIdentical": true,
+      "completeStreamsIdentical": true,
+      "controlComparedPacketSha256": "2679a9f2c3ec12c4a637545f984f3b1db3593060c31f42a9359e0b927f269608",
+      "traceComparedPacketSha256": "2679a9f2c3ec12c4a637545f984f3b1db3593060c31f42a9359e0b927f269608"
+    },
+    {
+      "file": "second_004.avi",
+      "controlFrames": 7024,
+      "traceFrames": 7024,
+      "comparedFrames": 7024,
+      "commonPrefixIdentical": true,
+      "completeStreamsIdentical": true,
+      "controlComparedPacketSha256": "0f95441a4f714c99ac5b1da02dfc37f08610c9ee5e96358afa4664753bd57638",
+      "traceComparedPacketSha256": "0f95441a4f714c99ac5b1da02dfc37f08610c9ee5e96358afa4664753bd57638"
+    },
+    {
+      "file": "second_005.avi",
+      "controlFrames": 601,
+      "traceFrames": 601,
+      "comparedFrames": 601,
+      "commonPrefixIdentical": true,
+      "completeStreamsIdentical": true,
+      "controlComparedPacketSha256": "a8bc788e4003272484c2b73ea9dfe128a301718dcc54f897b1902474031aea92",
+      "traceComparedPacketSha256": "a8bc788e4003272484c2b73ea9dfe128a301718dcc54f897b1902474031aea92"
+    },
+    {
+      "file": "second_006.avi",
+      "controlFrames": 5712,
+      "traceFrames": 5712,
+      "comparedFrames": 5712,
+      "commonPrefixIdentical": true,
+      "completeStreamsIdentical": true,
+      "controlComparedPacketSha256": "e8f027427e7261c52dc446ed6a9beeda3c19b1502edacc654bd273e12322abbc",
+      "traceComparedPacketSha256": "e8f027427e7261c52dc446ed6a9beeda3c19b1502edacc654bd273e12322abbc"
+    },
+    {
+      "file": "second_007.avi",
+      "controlFrames": 4636,
+      "traceFrames": 4636,
+      "comparedFrames": 4636,
+      "commonPrefixIdentical": true,
+      "completeStreamsIdentical": true,
+      "controlComparedPacketSha256": "c6052b184790345f8f4001e0a13a105c7d7a108c4947ad5bcabd95c6df513243",
+      "traceComparedPacketSha256": "c6052b184790345f8f4001e0a13a105c7d7a108c4947ad5bcabd95c6df513243"
+    },
+    {
+      "file": "second_008.avi",
+      "controlFrames": 6690,
+      "traceFrames": 6690,
+      "comparedFrames": 6690,
+      "commonPrefixIdentical": true,
+      "completeStreamsIdentical": true,
+      "controlComparedPacketSha256": "aebce93bceedadea48bea9e3cefbfce802199703352c3e7ebf179e786a1e5505",
+      "traceComparedPacketSha256": "aebce93bceedadea48bea9e3cefbfce802199703352c3e7ebf179e786a1e5505"
+    },
+    {
+      "file": "second_009.avi",
+      "controlFrames": 935,
+      "traceFrames": 935,
+      "comparedFrames": 935,
+      "commonPrefixIdentical": true,
+      "completeStreamsIdentical": true,
+      "controlComparedPacketSha256": "b6f3835437f32341ac51ea07c90387e3a5d13b9cdf725559f1ff1d35927a9bdb",
+      "traceComparedPacketSha256": "b6f3835437f32341ac51ea07c90387e3a5d13b9cdf725559f1ff1d35927a9bdb"
+    },
+    {
+      "file": "second_010.avi",
+      "controlFrames": 3835,
+      "traceFrames": 3835,
+      "comparedFrames": 3835,
+      "commonPrefixIdentical": true,
+      "completeStreamsIdentical": true,
+      "controlComparedPacketSha256": "33f9af48bc501f186ca64e1c5fbfde78e5e41150e7a1eab70de3ac0bce91496d",
+      "traceComparedPacketSha256": "33f9af48bc501f186ca64e1c5fbfde78e5e41150e7a1eab70de3ac0bce91496d"
+    },
+    {
+      "file": "second_011.avi",
+      "controlFrames": 617,
+      "traceFrames": 617,
+      "comparedFrames": 617,
+      "commonPrefixIdentical": true,
+      "completeStreamsIdentical": true,
+      "controlComparedPacketSha256": "46fe198b3e70d46814b8747a64927c50a38deae066ad403130b5e5ed6a18e4ea",
+      "traceComparedPacketSha256": "46fe198b3e70d46814b8747a64927c50a38deae066ad403130b5e5ed6a18e4ea"
+    },
+    {
+      "file": "second_012.avi",
+      "controlFrames": 7779,
+      "traceFrames": 7779,
+      "comparedFrames": 7779,
+      "commonPrefixIdentical": true,
+      "completeStreamsIdentical": true,
+      "controlComparedPacketSha256": "3dcd1d7db20468c4507f5100fbae81f743cae157d3281192044afeaad347fb75",
+      "traceComparedPacketSha256": "3dcd1d7db20468c4507f5100fbae81f743cae157d3281192044afeaad347fb75"
+    },
+    {
+      "file": "second_013.avi",
+      "controlFrames": 23036,
+      "traceFrames": 23036,
+      "comparedFrames": 23036,
+      "commonPrefixIdentical": true,
+      "completeStreamsIdentical": true,
+      "controlComparedPacketSha256": "2b834ea26cc3d649075234613f3e575b279ddc9ddfbe77e2c58456632b53cc96",
+      "traceComparedPacketSha256": "2b834ea26cc3d649075234613f3e575b279ddc9ddfbe77e2c58456632b53cc96"
+    }
+  ]
+}

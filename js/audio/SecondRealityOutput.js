@@ -39,8 +39,8 @@ export class SecondRealityOutput {
     this.program = this.replay.program;
     this.pacing = this.replay.pacing;
     const profile = getPacingProfile(this.pacing);
-    this.timeScaleNumerator = profile.soundtrackTimeNumerator;
-    this.timeScaleDenominator = profile.soundtrackTimeDenominator;
+    this.timeScaleNumerator = this.replay.nativeClock ? 1 : profile.soundtrackTimeNumerator;
+    this.timeScaleDenominator = this.replay.nativeClock ? 1 : profile.soundtrackTimeDenominator;
     this.sourceStepNumerator = this.sourceSampleRate * this.timeScaleDenominator;
     this.sourceStepDenominator = this.sampleRate * this.timeScaleNumerator;
     this.looping = this.replay.looping;
