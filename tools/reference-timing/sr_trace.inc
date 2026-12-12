@@ -23,6 +23,7 @@ static bool plz_enabled = false;
 static bool irq_enabled = false;
 static bool dac_enabled = false;
 static bool planes_enabled = false;
+static bool raster_enabled = false;
 static unsigned user_slice_start = 0, user_slice_end = 0;
 static unsigned plz_copper = 0, plz_data = 0;
 static std::string user_watch_names[16];
@@ -53,6 +54,7 @@ static bool enabled() {
             irq_enabled = getenv("SR_TRACE_IRQ") != nullptr;
             dac_enabled = getenv("SR_TRACE_DAC") != nullptr;
             planes_enabled = getenv("SR_TRACE_PLANES") != nullptr;
+            raster_enabled = getenv("SR_TRACE_RASTER") != nullptr;
             const char *watches = getenv("SR_TRACE_WATCHES");
             if (watches) {
                 char *copy = strdup(watches), *save = nullptr;
@@ -225,6 +227,16 @@ void SRTraceLatch(unsigned previous, unsigned current) {
 }
 void SRTraceVertical(double scheduled) {
     using namespace srtrace; if (!enabled()) return; vertical_time = scheduled;
+}
+void SRTraceRaster(bool split) {
+    using namespace srtrace; if (!enabled() || !raster_enabled) return;
+    if (user_process && process_sequence != user_process) return;
+    if (!physical_filter_passes()) return;
+    begin(split ? "vga_split" : "vga_scanout");
+    fprintf(output, ",\"drawAddress\":%u,\"drawPanning\":%u,\"splitLine\":%u,\"addressAdd\":%u,\"addressLine\":%u,\"attributeMode\":%u",
+        (unsigned)vga.draw.address, (unsigned)vga.draw.panning, (unsigned)vga.draw.split_line,
+        (unsigned)vga.draw.address_add, (unsigned)vga.draw.address_line, (unsigned)vga.attr.mode_control);
+    state(); finish();
 }
 void SRTraceInterrupt(unsigned number, unsigned type, unsigned old_ip) {
     using namespace srtrace;

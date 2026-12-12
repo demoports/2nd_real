@@ -32,8 +32,16 @@ hardware = root / 'src/hardware/hardware.cpp'
 if '#include "sr_trace.inc"' not in hardware.read_text():
     with hardware.open('a') as file:
         file.write('\n#include "sr_trace.inc"\n')
+vga_draw = root / 'src/hardware/vga_draw.cpp'
+vga_text = vga_draw.read_text()
+legacy_include = '#include "sr_trace.h"\n\nstatic void VGA_DisplayStartLatch(Bitu /*val*/) {'
+if legacy_include in vga_text:
+    vga_draw.write_text(vga_text.replace(legacy_include, 'static void VGA_DisplayStartLatch(Bitu /*val*/) {'))
 edit('src/hardware/vga_draw.cpp', [
-    ('static void VGA_DisplayStartLatch(Bitu /*val*/) {', '#include "sr_trace.h"\n\nstatic void VGA_DisplayStartLatch(Bitu /*val*/) {'),
+    ('#include "vga.h"', '#include "vga.h"\n#include "sr_trace.h"'),
+    ('static void VGA_ProcessSplit() {', 'static void VGA_ProcessSplit() {\n    SRTraceRaster(true);'),
+    ('static void VGA_DrawSingleLine(Bitu /*blah*/) {', 'static void VGA_DrawSingleLine(Bitu /*blah*/) {\n    if (vga.draw.lines_done == 0 && vga.draw.render_step == 0) SRTraceRaster(false);'),
+    ('static void VGA_DrawEGASingleLine(Bitu /*blah*/) {', 'static void VGA_DrawEGASingleLine(Bitu /*blah*/) {\n    if (vga.draw.lines_done == 0 && vga.draw.render_step == 0) SRTraceRaster(false);'),
     ('vga.config.real_start = vga.config.display_start & vga.mem.memmask;', 'vga.config.real_start = vga.config.display_start & vga.mem.memmask;\n    SRTraceLatch(old_start, vga.config.real_start);'),
     ('static void VGA_VerticalTimer(Bitu /*val*/) {\n\tdouble current_time = PIC_GetCurrentEventTime();', 'static void VGA_VerticalTimer(Bitu /*val*/) {\n\tdouble current_time = PIC_GetCurrentEventTime();\n    SRTraceVertical(current_time);'),
 ])

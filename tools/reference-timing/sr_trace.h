@@ -5,6 +5,7 @@ void SRTraceFrame(const char *path, unsigned long long frame, unsigned width, un
 void SRTraceAudio(const char *path, unsigned frequency, unsigned length, unsigned long long sample);
 void SRTraceLatch(unsigned previous, unsigned current);
 void SRTraceVertical(double scheduled);
+void SRTraceRaster(bool split);
 void SRTraceInterrupt(unsigned number, unsigned type, unsigned old_ip);
 void SRTraceIret();
 void SRTraceFarJump(unsigned selector, unsigned offset, unsigned old_ip);
