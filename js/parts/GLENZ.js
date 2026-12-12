@@ -7,6 +7,7 @@ import { signed16, truncDiv } from '../runtime/MATH.js';
 import { glenzTimelineFrameAt } from '../runtime/EFFECT_PACING.js';
 import { getPacingProfile } from '../runtime/PACING.js';
 import { GlenzNormal486Scanout } from '../runtime/GLENZ_SCANOUT.js';
+import { glenzNormal486ProcessStateAt } from '../runtime/GLENZ_PROCESS.js';
 
 const SOURCE_RATE = 70;
 const WIDTH = 320;
@@ -865,6 +866,8 @@ export class GlenzEffect {
 
   reset() {
     this.scanout?.reset();
+    this.processSource?.reset();
+    this.processFrame = null;
     this.historyFrame = 0;
     // Calibrated machines enter the first vector page at tracker-local tick
     // 450. This is an output-page clock, separate from the logical `frame`
@@ -1069,7 +1072,11 @@ export class GlenzEffect {
 
   // zoomer2 wipes BEGLOGO's inherited 320x400 mode; every later phase is the
   // 320x200 page render() writes.
-  presentationFrame(localTime) {
+  presentationFrame(localTime, state = {}) {
+    if (this.normal486Scanout && state.processLocalMs !== undefined) {
+      return this.normalProcessFrame(state.processLocalMs).presentation;
+    }
+    this.processFrame = null;
     const localTick = sourceFrame(localTime);
     if (this.normal486Scanout && localTick >= 449) return this.normalScanout().render(localTick);
     const timelineFrame = glenzTimelineFrameAt(sourceFrame(localTime), this.pacing);
@@ -1086,10 +1093,78 @@ export class GlenzEffect {
     return this.scanout;
   }
 
-  render(screen, localTime) {
+  // Optional whole-process clock, measured from the original loader dispatch.
+  // Without it, the existing local-retrace diagnostic API is unchanged.
+  normalProcessFrame(processLocalMs) {
+    const timing = glenzNormal486ProcessStateAt(processLocalMs);
+    const key = `${timing.phase}/${timing.frame ?? timing.localRetrace ?? ''}/${timing.firstScan ?? false}`;
+    if (this.processFrame?.key === key) return this.processFrame;
+    let presentation, palette6, completedPixels;
+    if (timing.phase === 'vectors') {
+      const scanout = this.normalScanout();
+      presentation = scanout.render(timing.localRetrace);
+      palette6 = scanout.source.history.palette;
+      completedPixels = scanout.completedPixels;
+    } else {
+      let pixels, height;
+      if (timing.phase === 'title') {
+        pixels = this.title.pixels;
+        height = PHYSICAL_HEIGHT;
+        palette6 = Uint8Array.from(this.titlePalette);
+        palette6.fill(0, 255 * 3);
+      } else {
+        this.processSource ??= new GlenzEffect(this.background, this.title, { pacing: '486dx33' });
+        this.processScreen ??= {
+          width: WIDTH, height: HEIGHT,
+          pixels: new Uint8Array(WIDTH * HEIGHT),
+          palette: new Uint8ClampedArray(PALETTE_BYTES),
+          setPalette(palette) { this.palette.set(palette); },
+        };
+        const time = (timing.phase === 'zoom' ? timing.frame : timing.localRetrace) / SOURCE_RATE;
+        this.processSource.render(this.processScreen, time);
+        const frame = this.processSource.presentationFrame(time) ?? this.processScreen;
+        pixels = frame.pixels;
+        height = frame.height;
+        palette6 = Uint8Array.from(this.processScreen.palette, value => value >>> 2);
+        if (timing.firstScan) {
+          // The DIS reset occurs with58 physical rows already scanned. The
+          // first ZOOMER pass writes only rows0 and399, so row0 still shows
+          // the inherited title while the bottom wipe is already visible.
+          pixels.set(this.title.pixels.subarray(0, WIDTH), 0);
+        }
+      }
+      const resolvedRgb6 = new Uint8Array(pixels.length * 3);
+      for (let pixel = 0; pixel < pixels.length; pixel += 1) {
+        const color = pixels[pixel] * 3, component = pixel * 3;
+        resolvedRgb6[component] = palette6[color];
+        resolvedRgb6[component + 1] = palette6[color + 1];
+        resolvedRgb6[component + 2] = palette6[color + 2];
+      }
+      presentation = { pixels, width: WIDTH, height, resolvedRgb6 };
+      if (height === HEIGHT) completedPixels = pixels;
+      else {
+        this.processLogical ??= new Uint8Array(WIDTH * HEIGHT);
+        for (let y = 0; y < HEIGHT; y += 1) {
+          this.processLogical.set(pixels.subarray(y * 2 * WIDTH, (y * 2 + 1) * WIDTH), y * WIDTH);
+        }
+        completedPixels = this.processLogical;
+      }
+    }
+    this.processFrame = { key, presentation, palette6, completedPixels };
+    return this.processFrame;
+  }
+
+  render(screen, localTime, state = {}) {
     if (screen.width !== WIDTH || screen.height !== HEIGHT) {
       throw new Error('GLENZ requires a 320x200 indexed framebuffer');
     }
+    if (this.normal486Scanout && state.processLocalMs !== undefined) {
+      const frame = this.normalProcessFrame(state.processLocalMs);
+      screen.pixels.set(frame.completedPixels);
+      screen.setPalette(expandPalette6(frame.palette6));
+      return;
+    }
+    this.processFrame = null;
     const localTick = sourceFrame(localTime);
     if (this.normal486Scanout && localTick >= 449) {
       const scanout = this.normalScanout();

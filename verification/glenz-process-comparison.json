@@ -1,0 +1,54 @@
+{
+  "scope": "Every completed native scan owned by normal486 GLENZ process8. Observed PIC completion times relative to dispatch; no time search.",
+  "timing": {
+    "route": "normal",
+    "pacing": "486dx33",
+    "process": 8,
+    "executableSha256": "78851b8516036a43c71c9f834bb01a850d827983c07719185b0944706a89568c",
+    "traceSha256": "8bf661f7041abce160e34048add8240abb88cc9557cc937111fa82411885accb",
+    "rawTraceBytes": 199376000,
+    "dispatchPicMs": 114443.27647890839,
+    "nextDispatchPicMs": 158009.30252100842,
+    "processDurationMs": 43566.02604210003,
+    "capturedFrames": 3054,
+    "resetPicMs": 120886.63358016474,
+    "resetScanline": 58,
+    "firstWipeCapture": {
+      "file": "second_003.avi",
+      "frame": 694
+    },
+    "videoTransition": {
+      "lastPlanarFrame": 741,
+      "firstChainedFrame": 0
+    },
+    "packedSha256": "13eba205c6817d4e7b1801134c87006818ea8040614c8da2874979c00fb190f4",
+    "packedBytes": 24432
+  },
+  "frames": 3054,
+  "exactFrames": 3054,
+  "totalPixels": 227456000,
+  "changedPixels": 0,
+  "files": [
+    {
+      "file": "second_003.avi",
+      "captureFrames": [
+        242,
+        741
+      ],
+      "frames": 500,
+      "exactFrames": 500,
+      "sha256": "33d359bc1a6c36e66fd178d63702958a456408bb6e8a331bfc2c78cbd5bf25d8"
+    },
+    {
+      "file": "second_004.avi",
+      "captureFrames": [
+        0,
+        2553
+      ],
+      "frames": 2554,
+      "exactFrames": 2554,
+      "sha256": "f2db4ab1e505a4288b1a28026540af2b46196362fec90e290a0aa839c6fc6c33"
+    }
+  ],
+  "failures": []
+}
