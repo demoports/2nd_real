@@ -1,17 +1,17 @@
 # Asynchronous GUS preparation and seek protocol
 
-The standalone worker builds the authenticated normal486 source plan, source
+The worker builds the authenticated normal486 source plan, source
 display metadata, and the complete canonical one-second checkpoint index. It
 retains that index across seeks. The main-thread client sends preparation and
 seek requests; it does not render PCM, construct checkpoints or catch up an audio
-engine. Existing `SecondRealityMusic`, `SecondRealityWorklet` and
-`SecondRealityOutput` are not changed by these files.
+engine. `SecondRealityMusic` uses it for `normal` / `486dx33` / `looping=0`,
+then installs the prepared vendor replay in `SecondRealityWorklet` through
+`SecondRealityOutput`. Other routes keep the existing IBXM path.
 
 ```js
 const client = new SecondRealityGusWorkerClient({ onProgress, onError });
 const prepared = await client.prepare(pack, { generation, signal });
-// Later: forward prepared.assets/replayMetadata/state to an explicit install
-// interface. Existing worklet commands are not changed by this component.
+// Music forwards prepared.assets/replayMetadata/state in load.gusPrepared.
 const seek = await client.seekFrames(canonicalFrame, { generation: nextGeneration, signal });
 // Install seek.state only if its generation still matches the transport.
 client.dispose();
@@ -24,6 +24,36 @@ index; they never regenerate the complete soundtrack. `seekFrames` accepts an
 integer canonical 44.1 kHz frame in the finite route. Device-rate fractional
 position remains an outer transport concern and must not be rounded away when
 the prepared state is installed.
+
+## Browser transport
+
+`load.gusPrepared` carries `{planId, assets, replayMetadata, frame:0, state}`.
+The worklet copies and structurally validates the trusted worker plan, restores
+the complete prepared facade, and creates the existing device-rate output
+adapter. It performs no source generation, prehistory rendering or full-route
+seek catch-up during installation.
+
+For seek/select/pause, Music preserves the exact coordinate
+`{sourceFrame, phase}` with denominator equal to the device rate on this 1:1
+route. It asks the worker for the integer canonical frame, then sends
+`installPrepared` with the prepared envelope, coordinate, operation, explicit
+playing intent, generation and request ID. Validation completes before state is
+replaced. Seek/select retain a pending scheduled start; pause clears it. Explicit
+playing intent survives an old render reaching EOF during worker preparation.
+
+Pause closes the main-thread gain immediately and sends `hold` to stop rendering
+without waiting for worker restoration. `hold` has no acknowledgement; the
+completed prepared pause supplies the final position. Stale generations cannot
+install old state or reopen the gate. Reset restores the retained frame-zero
+checkpoint; returning to the launcher reuses the index and context. Disposal or
+fatal errors close the gate and release the worker. Ordinary pause suspends the
+context after restoration; visibility pause keeps it available for a later
+gesture-driven resume.
+
+The launcher displays preparation progress before enabling START. Native
+preparation has a 120-second timeout; legacy loading retains 20 seconds and
+transport commands retain a five-second guard. Measured preparation took about
+30 seconds in the recorded browser run; machine/browser speed can vary.
 
 ## Messages and ownership
 
@@ -90,27 +120,45 @@ only validates and installs a completed state at a safe boundary.
 
 ```sh
 node --test tools/verify-gus/worker-protocol.test.mjs \
-  tools/verify-gus/worker-checkpoints.test.mjs
+  tools/verify-gus/worker-checkpoints.test.mjs \
+  tools/verify-gus/gus-worklet.test.mjs \
+  tools/verify-gus/gus-music-transport.test.mjs
 node tools/verify-gus/audit-worker-preparation.mjs
 ```
 
-Fifteen focused tests cover actual-provider continuation at checkpoint edges,
+Focused tests cover actual-provider continuation at checkpoint edges,
 EOF and rewinds, complete future-state/PCM equality, cancellation, stale and
 equal-generation requests, buffer transfer/alias ownership, worker failure,
-malformed requests, disposal and the ready-response cancellation race.
+malformed requests, disposal and the ready-response cancellation race. The
+worklet suite imports the actual processor without WebCrypto or `structuredClone`
+and checks fractional pause/resume, prepared windows at 44.1/48/96 kHz, scheduled
+starts, EOF recovery, mono advancement and legacy controls. Transport tests use
+controlled browser endpoints to exercise initialization/control races and
+fail-closed behavior without substituting those mocks for synthesis tests.
 
 The [full-route backend audit](../../verification/native-gus-worker-preparation.json)
 builds all 988 checkpoints and restores ten real-route targets from transferred
 assets. It verifies the catch-up bound, provider structural restoration and
 unchanged code throughout the run. Transferable plan/RAM assets occupy
 21,340,736 bytes. The recorded Node run takes about 25 seconds including cooperative
-yields; this is not a browser audio deadline measurement. An existing 20-second
-audio-load timeout cannot be assumed sufficient for this new preparation pass.
+yields; this is not a browser audio deadline measurement.
 
 Plan generation currently includes a synchronous phase (roughly four seconds
 on the development host). A client cancellation rejects immediately, but that
 worker phase observes cancellation at its next yield; `dispose()` can terminate
-it immediately. The longer checkpoint pass is cooperative. Browser timing,
-worklet installation cost, transport integration and audible gain remain
-separate checks. The provider uses its declared vendor service convention;
-these tests do not claim original or physical-card PCM identity.
+it immediately. The longer checkpoint pass is cooperative.
+
+The [real browser report](../../verification/native-gus-browser-transport.json)
+records six passing checks using the production worker, transport and worklet
+at a 48 kHz device rate: running clock, pause/resume, fractional cross-song seeks,
+seek/pause cancellation, reset reuse, and single EOF completion followed by
+restart/disposal. The audio graph renders with the destination muted; this is
+not a listening or physical-latency measurement. To reproduce, serve the
+repository on localhost or HTTPS, open
+`tools/verify-gus/browser-transport.html`, and use its Prepare and Run buttons.
+The page displays the complete result and fails on any failed assertion.
+
+The provider uses its declared vendor service convention. The unchanged
+application gain and full-route output bounds are measured in
+[VENDOR-PROVIDER.md](VENDOR-PROVIDER.md). These tests do not claim original or
+physical-card PCM identity; the exact emulator PCM diagnostic remains separate.

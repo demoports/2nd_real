@@ -1,6 +1,11 @@
 # GF1 digital voice core
 
-`js/audio/GravisUltrasound.js` is a standalone register-driven synthesizer foundation. It is not connected to the existing replay. Its tests establish agreement with explicit vendor equations and the declared digital model, **not bit-exact agreement with physical GUS audio or DOSBox PCM**.
+`js/audio/GravisUltrasound.js` is the register-driven synthesizer used by normal,
+non-looping `486dx33` browser playback. The [source plan/provider](VENDOR-PROVIDER.md),
+[worker](WORKER.md) and prepared replay connect it to AudioWorklet. Other routes,
+machine profiles and looping modes keep IBXM. Core tests establish agreement
+with explicit vendor equations and the declared digital model, **not bit-exact
+agreement with physical GUS audio or DOSBox PCM**.
 
 ```sh
 python3 tools/verify-gus/generate-fixtures.py
@@ -31,7 +36,7 @@ const stereo = gus.renderFrames(1000); // Interleaved Float64, at 38587.5 Hz.
 
 RAM is 1 MiB of signed eight-bit sample bytes. Uploads are bounds checked. Sample reads wrap on the 20-bit RAM bus. Start/end addresses retain four fractional bits; current position retains nine. Sixteen-bit playback and PCM rollover are rejected explicitly because they are outside this demo's observed path and require additional verification.
 
-The nominal service clock is the rational `617400 / activeVoices`. `sampleRateNumerator` and `sampleRateDenominator` preserve it; no integer-Hz rounding occurs. `clockTicks` accumulates integer units of `1/617400` second, including active-voice count changes. The supported count is the SDK range 14–32. Register writes take effect **between native frames**. Per-voice service phase and asynchronous register latching require a future timing scheduler; this core does not approximate them using fitted note delays.
+The nominal service clock is the rational `617400 / activeVoices`. `sampleRateNumerator` and `sampleRateDenominator` preserve it; no integer-Hz rounding occurs. `clockTicks` accumulates integer units of `1/617400` second, including active-voice count changes. The supported count is the SDK range 14–32. Register writes take effect **between native frames**. The live provider declares cycle zero as its service epoch and applies writes at or before each whole-frame boundary before that service. It preserves phase through the route's 14/16-voice changes. Actual per-voice phase and asynchronous hardware latching remain unmeasured; no fitted note delay is used.
 
 ## Digital arithmetic
 
@@ -43,13 +48,13 @@ Each sample is interpolated as a signed eight-bit value with nine fractional bit
 
 Rate 9, the only ramp-rate value observed in the demo, adds or subtracts nine volume units per native frame. For example, starting at 2303 with end 2544 holds 2537 after the first crossing, rather than inventing an exact-target clamp. Slower GF1 SDK banks use whole increments at periods 8, 64 or 512. The core resets that divider when its rate register is written; its initial phase is an explicit deterministic policy pending physical measurement. InterWave's enhanced fractional-ramp behavior is not substituted for the GF1 SDK rule.
 
-## Limits before replay integration
+## Physical accuracy limits
 
 The core deliberately retains exact equation products. Actual GF1 intermediate truncation, accumulator width, overflow/saturation, and stereo DAC scaling remain unmeasured. Consequently its normalized output is not a claim about a card's line-out voltage, physical 16-bit DAC codes, or DOSBox-X capture amplitude. Zero-volume/hard-pan endpoint behavior follows the SDK contract; its lowest-level digital encoding still needs measurement.
 
 Also unresolved are the original GF1 versus InterWave implementation differences, interpolation behavior at increments above one, slower-ramp divider phase, reset/write latching within a service, stopped-voice IRQ retriggering, and analog reconstruction/DC response. An oversized looping ramp that would exceed the 12-bit range is rejected; the SDK warns about behavior near the rails, so the core does not invent a saturating clamp. A register write during a rendered frame cannot currently affect just the later voices in that frame. These limitations must be resolved or bounded before a complete waveform-accuracy claim.
 
-Host sample-rate conversion belongs after this core and must preserve the native fractional clock. The original tracker should generate commands from released STMIK logic, including sample uploads, voice allocation, overlapping ramps and extra restarts. Do not feed prerecorded commands or PCM into production to manufacture equality. See [the hardware cross-check](../reference-audit/GUS-HARDWARE.md) for emulator disagreements and a physical-card test protocol.
+The live source program generates sample uploads, voice allocation, overlapping ramps and extra restarts from released STMIK logic. Its provider preserves native timestamps, reconstructs canonical 44.1 kHz output, and passes that output through the existing device-rate adapter. No captured commands or PCM feed production synthesis. See [the hardware cross-check](../reference-audit/GUS-HARDWARE.md) for emulator disagreements and a physical-card test protocol.
 
 ## Standalone rational output adapter
 
@@ -91,4 +96,29 @@ The tests independently evaluate direct-coordinate constant, ramp and impulse eq
 
 The [production sequencer boundary](SEQUENCER.md) generates all 7,027,056 checked logical driver-input fields from the music modules and source handlers. The [register driver](DRIVER.md) reproduces 924,193 active-tick writes and 97 shutdown writes. The separate [initialization routines](INITIALIZATION.md) reproduce another 859 writes, covering all 925,149 observed voice/reset writes in the normal route. [Sample preparation](SAMPLES.md) reconstructs all 853,602 known upload bytes and declares the twelve unknown heap bytes explicitly.
 
-These components are verified independently of audible playback. The browser still uses the existing PCM mixer. [Instruction scheduling and GF1 phase](SCHEDULING.md), followed by the [output stages](RESAMPLING.md), remain necessary before waveform equality can be assessed.
+The [complete source timing factory](../../js/audio/SecondRealityTimedGusProgram.js)
+generates all 925,149 writes with exact CPU-cycle agreement against the pinned
+execution trace. Dispatcher-entry anchors and CPU slice placement remain
+explicit execution-environment calibration. The program supplies three module
+upload groups; the provider applies them after the preceding clear's final data
+OUT only after verifying all 32 voices are stopped with zero gains.
+
+The live [vendor audit](../../verification/native-gus-vendor-provider.json)
+covers all 43,488,678 public stereo frames and finds no unknown audible RAM reads.
+With the unchanged application gain `0.5503638706`, peak output is `0.9806108493`
+and no sample exceeds unity. This is a measurement, not a fitted gain change.
+The separate [DOSBox-X waveform diagnostic](WAVEFORM.md) reproduces all
+43,703,011 captured stereo PCM frames exactly. It implements the emulator's
+different arithmetic/mixer stages and does not replace the vendor browser core.
+
+Run the current audio regressions with:
+
+```sh
+node --test tools/verify-tracker-channels/*.test.mjs tools/verify-gus/*.test.mjs
+```
+
+The [browser transport report](../../verification/native-gus-browser-transport.json)
+checks worker preparation, live AudioWorklet playback and transport at a 48 kHz
+device rate. Physical latch phase, analog output and audio/display latency are
+outside those tests; see [instruction scheduling](SCHEDULING.md) and
+[output reconstruction](RESAMPLING.md).

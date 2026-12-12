@@ -14,6 +14,9 @@ sample (maximum quantization error 11.34 microseconds). Source polling validates
 68,977 accumulator additions and tick-counter transitions with zero errors.
 The independent tracker audit compares every private next-row/order cursor to
 the S3M replay, including seven explicitly checked bootstrap cursor states.
+This rounded table remains for logical source/UI metadata and legacy IBXM
+replay. Current normal non-looping 486 synthesis uses fine CPU-cycle write
+times, rather than rounding every hardware write to that table.
 
 Released STMIK selects the starting pattern in `_zplaysong` but reads its first
 notes on the first overflow sequencer call. The three song enables are at PIC
@@ -34,7 +37,55 @@ voice shutdown are unchanged. The independently verified exit trace and
 source derivation are recorded in `verification/endscroll-profile.json` and
 `tools/verify-endscroll/README.md`.
 
-## Audio evidence and limits
+## Current source-timed vendor playback
+
+`createCompleteNormal486StmikGusProgram` generates all 925,149 released STMIK
+voice/reset writes with source values, ordering and CPU-cycle timestamps.
+The [complete timing comparison](../../verification/native-stmik-gus-complete-timing.json)
+checks every tuple and cycle against the pinned original execution. Dispatcher
+entries, initialization first-write anchors and CPU slice placement are explicit
+normal-core environment calibration; instruction paths and costs generate the
+intermediate write times. Captured register values, RAM and PCM are assertion
+targets only, never production synthesis inputs.
+
+The browser uses [the vendor provider](../verify-gus/VENDOR-PROVIDER.md) for
+`normal` / `486dx33` / `looping=0`. Its declared service epoch is machine cycle
+zero. Writes at or before each native service boundary apply before that whole
+frame; the following interval uses that boundary's 14/16 active-voice count.
+Phase continues across songs and reset. Public frame zero is CPU cycle
+47,746,780, with prehistory retained. Integer timestamp units preserve both the
+nominal 617,400-Hz voice clock and canonical 44.1 kHz output. Linear reconstruction
+uses the native frames surrounding each output timestamp. This convention is
+explicit and unfitted; actual physical service/latch phase remains unmeasured.
+
+The [preparation worker](../verify-gus/WORKER.md) builds the authenticated plan,
+display cues and all 988 one-second/final checkpoints before enabling playback.
+Seek catch-up is less than one canonical second and preserves the complete
+already-consumed interpolation pair. The worklet installs prepared state with
+the exact device-rate fraction; it does not rebuild the source route. The
+[browser report](../../verification/native-gus-browser-transport.json) records
+six passing real-worker/AudioWorklet checks at 48 kHz, including pause/resume,
+cross-song seeks, cancellation, reset reuse and EOF/restart/disposal.
+
+The [full vendor render](../../verification/native-gus-vendor-provider.json)
+checks every audible RAM read and all 43,488,678 public stereo frames. The
+unchanged application gain `0.5503638706` leaves peak output `0.9806108493` and
+zero samples above unity. No gain or phase is fitted to captured music.
+Physical DAC codes, analog output and speaker/display delay remain outside
+this evidence.
+
+The separate [offline DOSBox-X composer](../verify-gus/WAVEFORM.md) reproduces
+all **43,703,011** captured stereo PCM frames exactly, including emulator voice
+arithmetic, mixer interpolation, DC correction and capture bookkeeping. It
+consumes the same source-generated command program but is not the live vendor
+core or a physical-card oracle. Its full source-timed result is preserved in
+[`native-stmik-gus-source-timed-waveform.json`](../../verification/native-stmik-gus-source-timed-waveform.json).
+
+## Historical IBXM audio evidence
+
+The following onset and correlation results describe the earlier IBXM playback
+path and their frozen captures. They remain useful historical evidence; their
+attack offsets are not measurements of the current vendor provider.
 
 `native-audio-onsets.json` and the three compressed PCM16 fixtures come from
 the original trace-enabled GUS WAV. Its complete 44,694,953-sample PCM prefix
@@ -68,6 +119,8 @@ and spectral flux. Broad sustained notes have ambiguous correlation maxima,
 including outliers of tens of milliseconds. These diagnostics neither move
 the clock nor establish exact per-voice waveform correspondence.
 
+## Browser audible clock
+
 The browser uses its AudioContext output timestamp to project the audible
 sample position to the requested display presentation time. With that API,
 output latency is already included and must not be subtracted twice. Browsers
@@ -89,11 +142,30 @@ PIC 415204.8379232881 ms. WATER still receives elapsed time from its actual
 383640.23288127134 ms dispatch.
 
 The global regression renders independent PAM, GLENZ, TUNNEL, TECHNO, PLZ and
-U2E fixtures at absolute native times, forward and backward. It also checks
-44.1/48 kHz transport, device timestamp projection, all-song uninterrupted PCM
-against late seek/fade/end windows, and the three captured audio onsets.
+U2E fixtures at absolute native times, forward and backward. The original
+`native-clock.test.mjs` also preserves 44.1/48 kHz legacy IBXM transport,
+device timestamp projection, late seek/fade/end PCM windows and the historical
+captured onset checks. Current vendor replay and worklet tests separately check
+prepared continuations, device fractions, startup and EOF; passing the old
+onset test alone is not a check of current GF1 audio.
 
 ## Reproduction
+
+Current vendor and transport checks:
+
+```sh
+node --test tools/verify-source/native-clock.test.mjs tools/verify-tracker-channels/*.test.mjs tools/verify-gus/*.test.mjs
+node tools/verify-gus/audit-vendor-provider.mjs
+node tools/verify-gus/audit-worker-preparation.mjs
+```
+
+For the real browser check, serve the repository on localhost or HTTPS and
+open `tools/verify-gus/browser-transport.html`. Its Prepare and Run buttons use
+the actual worker, Music transport and AudioWorklet while muting the destination.
+The displayed report includes every assertion and the device sample rate.
+
+The following commands reproduce the older tick-clock and IBXM onset audits;
+they do not replace the source-write timing or vendor-output checks above.
 
 The final read-only trace includes `play_enabled`, `stop_done`, `shutup_done`,
 `poll_begin`, `poll_done`, `tick_call`, `tick_done`, MAIN's 64 `fade_step`
@@ -122,7 +194,7 @@ window uses the validated mixer accumulator, with its expected WAV sample
 stored in the report. Its output records both input hashes and every window;
 no correlation-derived correction enters runtime.
 
-## Channel and hardware audit
+## Historical channel and hardware audits
 
 The original order/row check above does not establish channel-state equality.
 The baseline audit in `../verify-tracker-channels/`, frozen at revision
@@ -135,8 +207,8 @@ parameter for E/F pitch slides and D/K/L volume slides; the port can reuse the
 wrong speed on F00 after E02 while a sample is audible. The compact
 result is `verification/native-tracker-channels.json`.
 
-`verification/gus-waveform-observations.json` records the additional hardware
-differences: 16 voices at 38,588 Hz, different panning, overlapping volume
+`verification/gus-waveform-observations.json` records the additional baseline
+emulator/IBXM differences: 16 emulator voices at rounded 38,588 Hz, different panning, overlapping volume
 ramps, 127 extra sample restarts, and register writes after sequencer return.
 Stopped GUS
 voices can output held sample values, so a start-control write cannot by
@@ -153,7 +225,7 @@ rows, and resolves E/F and D/K/L zero parameters from their shared memory.
 The full comparison retains 60 memory-state differences caused by missing
 source silence retirement, including 48 after reactivation. It does not claim
 all active channel state is identical. Pitch rounding, volume limits and GUS rendering
-remain separate work; this correction does not claim waveform identity.
+remained separate work at that revision; this correction did not claim waveform identity.
 
 The volume-limit follow-up in `verification/native-volume-ceiling-fix.json`
 now clamps STMIK channel volume to 63 at assignment and after arithmetic.
@@ -167,3 +239,12 @@ the native tick-zero dispatch is a return, so combined volume slides begin
 on later ticks even when standalone D slides are fast. All 625 numerical
 volume differences remaining after the ceiling fix are resolved; retained
 key-off/dormant values and GUS output remain separate checks.
+
+Those remaining items were addressed by subsequent key-off, retirement,
+retained-state and [modulation](../../verification/native-modulation-fix.json)
+corrections. All 390,392 logical channel states now match the checked original
+fields; source driver generation and exact write-cycle coverage are separately
+verified. The older counts above remain attached to their individual revisions,
+not claims of outstanding differences in the current browser path. The vendor
+core's physical accuracy limits remain explicit even though the separate pinned
+emulator diagnostic now reproduces its complete WAV exactly.

@@ -4,8 +4,9 @@ A source-based browser port of Future Crew's *Second Reality* (1993). It uses
 exact runtime data from the public-domain source snapshot and released assets;
 it is neither a video capture nor an emulator wrapper.
 
-The port is plain JavaScript with Canvas2D indexed framebuffers and an
-AudioWorklet S3M player. It has no build step, WebAssembly, or WebGL dependency.
+The port is plain JavaScript with Canvas2D indexed framebuffers and AudioWorklet
+audio. Normal 486 playback uses a source-driven GF1 synthesizer; other routes
+use the S3M replay. It has no build step, WebAssembly, or WebGL dependency.
 
 ## Controls
 
@@ -18,6 +19,10 @@ AudioWorklet S3M player. It has no build step, WebAssembly, or WebGL dependency.
 Browsers use the first `Esc` press to leave fullscreen; press it again to stop
 the demo. Hiding the page pauses audio and visuals. Return to the page and
 press `Space` to resume; playback never restarts without a user gesture.
+
+The default route prepares its audio and seek checkpoints in a module worker
+before enabling START. Progress appears in the launcher. Preparation is done
+once; pauses, seeks and returning to the launcher reuse the prepared state.
 
 ## Programs and options
 
@@ -65,19 +70,28 @@ scan as one complete browser frame.
 
 The player authenticates `MAIN/DATA/REALITY.FC`, extracts its embedded S3M
 modules, applies the released Skaven tempo patch, and follows the distinct song
-routes used by complete, partial, and hidden starts. Normal, non-looping 486
-playback uses the original sequencer call times at one native second per
-playback second, including song-loading silences and the final fade. Other
-routes retain their pacing profiles. Output resampling remains deterministic
-at other device rates. GUS and IBXM produce different waveforms; the measured
-timing and its limits are documented in the fidelity audit.
+routes used by complete, partial, and hidden starts. The normal `486dx33` route
+with `looping=0` generates all 925,149 released STMIK voice/reset writes with
+independently verified CPU-cycle timing, then renders them through the vendor
+GF1 core. It retains one native second per playback second, including loading
+silences and the final fade. Other routes, machines and looping modes retain
+IBXM playback and their pacing profiles.
+
+The [vendor provider](tools/verify-gus/VENDOR-PROVIDER.md) declares its service
+epoch and write-latch policy explicitly; physical-card phase and DAC output
+remain unmeasured. The existing application gain is unchanged. A separate
+[offline DOSBox-X diagnostic](tools/verify-gus/WAVEFORM.md) reproduces every
+sample of the reference WAV, including emulator-specific arithmetic and output
+processing. That diagnostic is not the browser synthesizer. Device-rate
+conversion, prepared seeks and audible-clock projection are covered by the
+[browser transport checks](verification/native-gus-browser-transport.json).
 
 ## Repository layout
 
 - `index.html` — launcher and browser entry point
 - `js/SECONDREALITY.js` — launcher, controls, and audio-clocked renderer
 - `js/TIMELINE.js` — scene routes, loader starts, and tracker-derived cues
-- `js/audio/` — S3M decoding, replay, and AudioWorklet transport
+- `js/audio/` — source tracker/GF1 synthesis, worker preparation, legacy S3M replay, and AudioWorklet transport
 - `js/runtime/` — asset decoders, pacing profiles, and Canvas2D presentation
 - `js/parts/` — deterministic effect implementations
 - `data/` — exact runtime assets used by the port
@@ -86,11 +100,13 @@ timing and its limits are documented in the fidelity audit.
 
 The [fidelity audit](verification/README.md) records release/source checks,
 the 486DX-33 emulator reference, known differences, and reproducible commands.
-The complete normal, non-looping 486 run matches **69,091/69,091 graphical
+The frozen normal, non-looping 486 comparison records **69,091/69,091 graphical
 frame times with zero differing RGB pixels**, using the selected healthy
 mini-balls run in place of the original's memory corruption. All **2,586**
 healthy mini-balls frames also pass at their own capture times. See the
 [frozen comparison report](verification/native-final-001.json).
+That report retains its original production fingerprint; the full visual
+rerun following the browser audio integration is pending.
 
 This verifies the pinned DOSBox-X 486 reference. Other machines, partial starts,
 physical monitor latency and exact GUS audio waveforms are outside that claim.
@@ -100,7 +116,12 @@ Run the regressions with:
 
 ```sh
 node --test tools/verify-source/*.test.mjs tools/verify-alku/process.test.mjs tools/verify-u2a/process.test.mjs tools/verify/native-*.test.mjs
+node --test tools/verify-tracker-channels/*.test.mjs tools/verify-gus/*.test.mjs
 ```
+
+The audio suite includes one-time full-route preparation tests and takes longer
+than the small arithmetic tests. See the [worker guide](tools/verify-gus/WORKER.md)
+for the real-browser transport check and full preparation audit.
 
 The [native frame comparison tools](tools/verify/native-README.md) compare every
 captured frame with zero pixel tolerance. Large local captures and per-frame

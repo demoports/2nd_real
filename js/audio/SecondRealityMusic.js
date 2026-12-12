@@ -14,9 +14,14 @@ import {
 } from '../runtime/LOADER_TIMING.js';
 import { getPacingProfile } from '../runtime/PACING.js';
 import { usesNative486Clock } from './SecondRealityNativeClock.js';
+import { secondRealityOutputCoordinateAt } from './SecondRealityOutput.js';
+import { SecondRealityGusWorkerClient } from './SecondRealityGusWorkerClient.js';
+import { secondRealityGusTransferables } from './SecondRealityGusWorkerProtocol.js';
 
 // Maximum time for soundtrack authentication and worklet compilation.
 const LOAD_TIMEOUT = 20000;
+// Native synthesis builds its seek index once in a cancellable worker.
+const GUS_PREPARATION_TIMEOUT = 120000;
 // An unanswered transport command indicates a failed processor.
 const COMMAND_TIMEOUT = 5000;
 // Lead for the arm/play round trip before scheduled rendering begins.
@@ -66,7 +71,9 @@ export class SecondRealityMusic extends EventTarget {
     const pacingProfile = getPacingProfile(pacing);
     this.pacing = pacingProfile.id;
     this.looping = assertSecondRealityLooping(looping);
-    this.soundtrackTimeScale = usesNative486Clock(program, this.pacing, this.looping)
+    this.nativeGus = usesNative486Clock(program, this.pacing, this.looping);
+    this.gusWorker = null;
+    this.soundtrackTimeScale = this.nativeGus
       ? 1 : pacingProfile.soundtrackTimeNumerator / pacingProfile.soundtrackTimeDenominator;
     this.node = null;
     this.muteGain = null;
@@ -85,6 +92,7 @@ export class SecondRealityMusic extends EventTarget {
     this.anchorScheduled = false;
     this.clockAnchors = [];
     this.heldPosition = 0;
+    this.pendingPausePosition = null;
     this.isPaused = true;
     this.isMuted = false;
     this.visibilityBlocked = false;
@@ -102,6 +110,8 @@ export class SecondRealityMusic extends EventTarget {
     this.contextWaiters = new Set();
     this.contextClosing = null;
     this.ready = this.initialize(moduleUrls).catch(async (error) => {
+      this.gusWorker?.dispose();
+      this.gusWorker = null;
       this.loaded = null;
       if (this.node) {
         const generation = ++this.generation;
@@ -145,7 +155,7 @@ export class SecondRealityMusic extends EventTarget {
       this.cancelInitialization(
         new Error('Timed out loading the Second Reality soundtrack and audio worklet'),
       );
-    }, LOAD_TIMEOUT);
+    }, this.nativeGus ? GUS_PREPARATION_TIMEOUT : LOAD_TIMEOUT);
 
     let initialized = false;
     try {
@@ -163,10 +173,26 @@ export class SecondRealityMusic extends EventTarget {
   }
 
   async finishInitialization(moduleUrls, signal) {
-    const modulesPromise = Promise.all(moduleUrls.map((url) => fetchModule(url, signal)))
-      .then(authenticateSecondRealitySoundtrack);
-    const [modules] = await Promise.all([
+    const sourcesPromise = Promise.all(moduleUrls.map((url) => fetchModule(url, signal)));
+    const modulesPromise = sourcesPromise.then(authenticateSecondRealitySoundtrack);
+    const preparationPromise = this.nativeGus ? (async () => {
+      // Embedded-module callers retain their authentication contract. Native
+      // preparation also authenticates the exact release container/profile.
+      const pack = moduleUrls.length === 1
+        ? (await sourcesPromise)[0] : await fetchModule(SECOND_REALITY_PACK_URL, signal);
+      await modulesPromise;
+      if (signal.aborted || this.disposed) throw abortError();
+      this.gusWorker = new SecondRealityGusWorkerClient({ onError: error => this.reportError(error), onProgress: progress => {
+        if (signal.aborted || this.disposed || !this.initialization) return;
+        const fraction = progress.phase === 'checkpoints'
+          ? 0.05 + 0.95 * progress.fraction : 0.05 * progress.fraction;
+        this.dispatchEvent(new CustomEvent('progress', { detail: { fraction } }));
+      } });
+      return this.gusWorker.prepare(pack, { signal });
+    })() : Promise.resolve(null);
+    const [modules, gusPrepared] = await Promise.all([
       modulesPromise,
+      preparationPromise,
       this.context.audioWorklet.addModule(WORKLET_URL),
     ]);
     if (signal.aborted || this.disposed) throw abortError();
@@ -192,15 +218,15 @@ export class SecondRealityMusic extends EventTarget {
       };
     });
     try {
-      this.node.port.postMessage({
+      const message = {
         type: 'load',
-        music0: modules[0],
-        music1: modules[1],
+        ...(gusPrepared ? { gusPrepared } : { music0: modules[0], music1: modules[1] }),
         program: this.program,
         pacing: this.pacing,
         looping: this.looping,
         generation: this.generation,
-      }, modules);
+      };
+      this.node.port.postMessage(message, gusPrepared ? secondRealityGusTransferables(gusPrepared) : modules);
     } catch (error) {
       this.loaded.reject(error);
     }
@@ -425,6 +451,9 @@ export class SecondRealityMusic extends EventTarget {
 
   cancelRequests(error = abortError()) {
     for (const [requestId] of this.requests) this.settleRequest(requestId, null, error);
+    // Keep an in-progress initial index build alive for a title reset. Once
+    // ready, cancellation only supersedes seeks and retains the reusable index.
+    if (this.gusWorker?.prepared) this.gusWorker.cancel();
   }
 
   updateOutputGate() {
@@ -451,6 +480,8 @@ export class SecondRealityMusic extends EventTarget {
     this.generation += 1;
     this.cancelRequests(error);
     this.cancelContextTransitions(error);
+    this.gusWorker?.dispose();
+    this.gusWorker = null;
     try {
       this.node?.port.postMessage({ type: 'dispose', generation: this.generation });
       this.node?.disconnect();
@@ -513,6 +544,7 @@ export class SecondRealityMusic extends EventTarget {
     const contextTransitionPending = (this.contextWaiters?.size ?? 0) > 0;
     this.cancelAudibleCompletion();
     this.controlVersion += 1;
+    this.pendingPausePosition = null;
     this.isPaused = true;
     this.updateOutputGate();
     this.cancelRequests(error);
@@ -537,10 +569,15 @@ export class SecondRealityMusic extends EventTarget {
 
   control(action) {
     const version = this.controlVersion;
-    const result = this.controls.then(() => {
+    const result = this.controls.then(async () => {
       if (this.failed) throw this.failed;
       if (this.disposed) throw new Error('Second Reality music has been disposed');
       if (version !== this.controlVersion) throw abortError();
+      // Preparation may take seconds. Stop/pause can supersede a control that
+      // has already entered this queue but has not reached the processor yet.
+      await this.ready;
+      if (this.failed) throw this.failed;
+      if (this.disposed || version !== this.controlVersion) throw abortError();
       return action();
     });
     this.controls = result.catch(() => {});
@@ -563,11 +600,37 @@ export class SecondRealityMusic extends EventTarget {
       this.requests.set(requestId, { generation, resolve, reject, timeout });
     });
     try {
-      this.node.port.postMessage({ type, ...fields, generation, requestId });
+      if (this.nativeGus
+        && (type === 'seek' || type === 'select' || (type === 'pause' && Number.isFinite(fields.position)))) {
+        if (!this.gusWorker?.prepared) throw new Error('The GUS seek worker is unavailable');
+        const coordinate = this.gusCoordinate(type, fields);
+        const playing = !this.isPaused;
+        if (type === 'pause') this.node.port.postMessage({ type: 'hold', generation });
+        this.gusWorker.seekFrames(coordinate.sourceFrame).then(prepared => {
+          if (!this.requests.has(requestId) || generation !== this.generation || this.disposed || this.failed) return;
+          this.node.port.postMessage({ type: 'installPrepared', operation: type, prepared, coordinate,
+            playing, generation, requestId }, secondRealityGusTransferables(prepared));
+        }).catch(error => {
+          if (!this.requests.has(requestId)) return;
+          if (error?.name === 'AbortError') this.settleRequest(requestId, null, error);
+          else this.reportError(error);
+        });
+      } else {
+        this.node.port.postMessage({ type, ...fields, generation, requestId });
+      }
     } catch (error) {
       this.reportError(error);
     }
     return promise;
+  }
+
+  gusCoordinate(type, fields) {
+    if (type === 'select') {
+      const segment = this.segments.find(candidate => candidate.id === fields.segment);
+      if (!segment) throw new Error(`Unknown Second Reality music segment: ${fields.segment}`);
+      return { sourceFrame: segment.startFrame + secondRealityFrameAt(fields.localTime ?? 0, segment.durationFrames), phase: 0 };
+    }
+    return secondRealityOutputCoordinateAt(fields.position, this.context.sampleRate, this.segments.at(-1).endFrame);
   }
 
   positionAtRenderContextTime(contextTime) {
@@ -785,9 +848,28 @@ export class SecondRealityMusic extends EventTarget {
     return this.control(() => this.performPlay());
   }
 
-  async performPause() {
+  interruptForPause() {
+    const position = !this.isPaused || this.requests.size > 0
+      ? this.renderTime : this.pendingPausePosition;
+    this.pendingPausePosition = position;
+    if (position !== null) this.heldPosition = position;
+    this.cancelAudibleCompletion();
+    this.controlVersion += 1;
+    this.isPaused = true;
+    this.updateOutputGate();
+    this.cancelRequests();
+    this.cancelContextTransitions();
+    // Do not invalidate the initial load acknowledgement. Once loaded, stop
+    // rendering immediately while the worker restores the exact pause frame.
+    if (this.node && !this.loaded) {
+      this.node.port.postMessage({ type: 'hold', generation: ++this.generation });
+    }
+    return position;
+  }
+
+  async performPause(position = null) {
     await this.ready;
-    if (this.isPaused) {
+    if (this.isPaused && position === null) {
       this.updateOutputGate();
       await this.setContextRunning(false);
       return this.heldPosition;
@@ -795,12 +877,13 @@ export class SecondRealityMusic extends EventTarget {
     // Close the gate synchronously and rewind the worklet to that render-head
     // coordinate. This excludes command latency without replaying audio already
     // queued in base/device buffers; a lost ack leaves the gate fail-closed.
-    this.heldPosition = this.renderTime;
+    this.heldPosition = position ?? this.renderTime;
     this.isPaused = true;
     this.updateOutputGate();
     try {
       const state = await this.request('pause', { position: this.heldPosition });
       this.heldPosition = state.position;
+      this.pendingPausePosition = null;
       await this.setContextRunning(false);
       return state.position;
     } catch (error) {
@@ -814,25 +897,26 @@ export class SecondRealityMusic extends EventTarget {
   }
 
   pause() {
-    this.cancelAudibleCompletion();
-    return this.control(() => this.performPause());
+    const position = this.interruptForPause();
+    return this.control(() => this.performPause(position));
   }
 
-  async performVisibilityPause() {
+  async performVisibilityPause(position = null) {
     await this.ready;
-    if (this.isPaused) {
+    if (this.isPaused && position === null) {
       this.updateOutputGate();
       return this.heldPosition;
     }
     // Visibility has its own synchronous gate. Rewind to its render-head
     // coordinate but leave AudioContext running because suspend() may remain
     // pending and block a later gesture-driven resume or reset.
-    this.heldPosition = this.renderTime;
+    this.heldPosition = position ?? this.renderTime;
     this.isPaused = true;
     this.updateOutputGate();
     try {
       const state = await this.request('pause', { position: this.heldPosition });
       this.heldPosition = state.position;
+      this.pendingPausePosition = null;
       return state.position;
     } catch (error) {
       this.updateOutputGate();
@@ -842,12 +926,12 @@ export class SecondRealityMusic extends EventTarget {
   }
 
   pauseForVisibility() {
-    this.cancelAudibleCompletion();
-    return this.control(() => this.performVisibilityPause());
+    const position = this.interruptForPause();
+    return this.control(() => this.performVisibilityPause(position));
   }
 
   toggle() {
-    if (!this.isPaused) this.cancelAudibleCompletion();
+    if (!this.isPaused) return this.pause();
     return this.control(() => (this.isPaused ? this.performPlay() : this.performPause()));
   }
 
@@ -940,6 +1024,7 @@ export class SecondRealityMusic extends EventTarget {
       // Reset the worklet before suspension; the closed gate hides interim PCM.
       const state = await this.request('reset');
       this.heldPosition = 0;
+      this.pendingPausePosition = null;
       this.completed = false;
       this.anchorPosition = 0;
       this.anchorRenderContextTime = this.context.currentTime;
@@ -975,6 +1060,8 @@ export class SecondRealityMusic extends EventTarget {
       return;
     }
     this.disposed = true;
+    this.gusWorker?.dispose();
+    this.gusWorker = null;
     this.cancelAudibleCompletion();
     this.controlVersion += 1;
     this.isPaused = true;

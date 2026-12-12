@@ -919,6 +919,9 @@ if (canvas && display && stage && boot && startButton && loadStatus) {
     });
     // Attach the error listener before awaiting visual assets.
     music.addEventListener('error', (event) => fail(event.detail));
+    music.addEventListener('progress', (event) => {
+      if (!failed) loadStatus.textContent = `Preparing audio · ${Math.round(event.detail.fraction * 100)}%`;
+    });
     music.addEventListener('complete', () => {
       // Completion is emitted only after EOF crosses device buffers.
       if (!failed && started) stopToTitle().catch(fail);
