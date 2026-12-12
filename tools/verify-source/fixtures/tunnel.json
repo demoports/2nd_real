@@ -1,0 +1,73 @@
+{
+  "source": "Lossless native DOSBox-X capture of scene.org Second Reality release",
+  "capture": {
+    "name": "second_004.avi",
+    "sha256": "f2db4ab1e505a4288b1a28026540af2b46196362fec90e290a0aa839c6fc6c33",
+    "emulator": "DOSBox-X 2026.12.01 (5ca87b1)",
+    "profile": "486 / fixed 12019 cycles / normal core / ET4000 / GUS",
+    "refresh": "native",
+    "frameRate": "2190197/31250",
+    "decodedFormat": "rgb24",
+    "extraction": "ffmpeg select=eq(n,FRAME), passthrough, rgb24; no scaling, cropping, shifting, or filtering"
+  },
+  "executable": {
+    "name": "TUNNELI.EXE",
+    "sha256": "b3dd2778f63594270aa8c148e4b2ce319146d7fff85acfbd874b0a01195551e3",
+    "binding": "Released executable matches original-source MAIN/DATA/TUNNELI.EXE byte-for-byte; de-PKLITE load image offsets below.",
+    "corrections": [
+      {
+        "imageOffset": "0x031d",
+        "instruction": "mov word ptr [0xfc1e], 0x4a",
+        "meaning": "Start drawing at ring 74, not the surviving Pascal source value 80."
+      },
+      {
+        "imageOffset": "0x01d9, 0x01ed, 0x0201",
+        "instruction": "mov cx, 5; idiv cx",
+        "meaning": "Dark palette RGB ramp divides by five, not the surviving Pascal source divisor four."
+      }
+    ]
+  },
+  "alignment": {
+    "formula": "localRetrace = captureFrame - 2557",
+    "scope": "One fixed source-state phase for all three samples. This validates completed-page rasterization; it does not assert audio-clock or uninterrupted scanout equivalence. Later captured frames contain partial in-place updates."
+  },
+  "frames": [
+    {
+      "captureFrame": 2588,
+      "localRetrace": 31,
+      "file": "tunnel-2588.rgb.gz",
+      "width": 320,
+      "height": 200,
+      "rgbSha256": "6bc504efc08f1ff2953d6dd53917db54e07117500fdd03c1c465808048e6fc61"
+    },
+    {
+      "captureFrame": 2600,
+      "localRetrace": 43,
+      "file": "tunnel-2600.rgb.gz",
+      "width": 320,
+      "height": 200,
+      "rgbSha256": "f5b67b243961d596f7b6085ec306a4d5bea717552dc0c8cb78b33bcde3d16b4c"
+    },
+    {
+      "captureFrame": 2620,
+      "localRetrace": 63,
+      "file": "tunnel-2620.rgb.gz",
+      "width": 320,
+      "height": 200,
+      "rgbSha256": "727c7fed74f85544989b48370bdd46a397d9c45b5c1a621737b774161dd6e293"
+    }
+  ],
+  "sensitivity": {
+    "revertingRingLimit": {
+      "2588": 64,
+      "2600": 112,
+      "2620": 57
+    },
+    "revertingDarkRampDivisor": {
+      "2588": 0,
+      "2600": 128,
+      "2620": 499
+    },
+    "unit": "differing pixels in independent native RGB samples"
+  }
+}

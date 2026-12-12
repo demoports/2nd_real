@@ -41,7 +41,9 @@ const HEIGHT = 200;
 const VISIBLE_BYTES = WIDTH * HEIGHT;
 const VGA_SEGMENT_BYTES = 65536;
 const FIRST_RING = 4;
-const LAST_RING = 80;
+// The released TUNNELI.EXE starts at ring 74 (image offset 0x031d).
+// The surviving TUN10.PAS says 80 and is an older revision.
+const LAST_RING = 74;
 const ACTIVE_RING_COUNT = LAST_RING - FIRST_RING + 1;
 const PIPE_RECORDS = 103;
 const FADE_INSERT_FRAME = TUNNEL_EXIT_FRAME - 102;
@@ -119,7 +121,9 @@ function createPalette() {
 
   for (let step = 0; step <= 64; step += 1) setGray(64 + step, 64 - step);
   for (let step = 0; step <= 64; step += 1) {
-    setGray(128 + step, Math.floor((64 - step) * 3 / 4));
+    // Released code divides by five at 0x01dc/0x01f0/0x0204; TUN10.PAS's
+    // divisor four makes this entire ramp too bright.
+    setGray(128 + step, Math.floor((64 - step) * 3 / 5));
   }
   setGray(68, 0);
   setGray(132, 0);
@@ -141,8 +145,8 @@ function createState() {
     // TUN10.PAS:67 over-declares `oldpos : array[0..7500] of word`, but the
     // inner loop indexes it through `ry`, a BYTE offset that starts at zero
     // each page (:152) and advances by two per plotted point (`add ax,2`).
-    // With at most 77 drawn rings (:153 `for x := 80 downto 4`) of 64 points,
-    // ry never passes 77*64*2, so only the first 77*64 words are reachable.
+    // With the release's 71 drawn rings (74 down to 4) of 64 points,
+    // ry never passes 71*64*2, so only the first 71*64 words are reachable.
     oldPositions: new Uint16Array(ACTIVE_RING_COUNT * TUNNEL_RING_POINTS),
     pipeX: new Int16Array(PIPE_RECORDS),
     pipeY: new Int16Array(PIPE_RECORDS),

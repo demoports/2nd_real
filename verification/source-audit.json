@@ -313,5 +313,61 @@
       "totalPixels": 256000,
       "qualification": "Separate local time search, not a strict full-sequence pass. Residual pixel differences remain."
     }
+  },
+  "tunnelReleasedRaster": {
+    "finding": "The released executable differs from surviving TUN10.PAS: 74 is the highest ring, and the dark ramp uses divisor five.",
+    "name": "TUNNELI.EXE",
+    "sha256": "b3dd2778f63594270aa8c148e4b2ce319146d7fff85acfbd874b0a01195551e3",
+    "binding": "Released executable matches original-source MAIN/DATA/TUNNELI.EXE byte-for-byte; de-PKLITE load image offsets below.",
+    "corrections": [
+      {
+        "imageOffset": "0x031d",
+        "instruction": "mov word ptr [0xfc1e], 0x4a",
+        "meaning": "Start drawing at ring 74, not the surviving Pascal source value 80."
+      },
+      {
+        "imageOffset": "0x01d9, 0x01ed, 0x0201",
+        "instruction": "mov cx, 5; idiv cx",
+        "meaning": "Dark palette RGB ramp divides by five, not the surviving Pascal source divisor four."
+      }
+    ],
+    "regression": "node --test tools/verify-source/tunnel.test.mjs",
+    "snapshots": [
+      {
+        "captureFrame": 2588,
+        "localRetrace": 31,
+        "referenceRgbSha256": "6bc504efc08f1ff2953d6dd53917db54e07117500fdd03c1c465808048e6fc61",
+        "changedPixelsAfter": 0,
+        "rmseAfter": 0
+      },
+      {
+        "captureFrame": 2600,
+        "localRetrace": 43,
+        "referenceRgbSha256": "f5b67b243961d596f7b6085ec306a4d5bea717552dc0c8cb78b33bcde3d16b4c",
+        "changedPixelsAfter": 0,
+        "rmseAfter": 0
+      },
+      {
+        "captureFrame": 2620,
+        "localRetrace": 63,
+        "referenceRgbSha256": "727c7fed74f85544989b48370bdd46a397d9c45b5c1a621737b774161dd6e293",
+        "changedPixelsAfter": 0,
+        "rmseAfter": 0
+      }
+    ],
+    "sensitivity": {
+      "revertingRingLimit": {
+        "2588": 64,
+        "2600": 112,
+        "2620": 57
+      },
+      "revertingDarkRampDivisor": {
+        "2588": 0,
+        "2600": 128,
+        "2620": 499
+      },
+      "unit": "differing pixels in independent native RGB samples"
+    },
+    "scope": "One fixed source-state phase for all three samples. This validates completed-page rasterization; it does not assert audio-clock or uninterrupted scanout equivalence. Later captured frames contain partial in-place updates."
   }
 }
