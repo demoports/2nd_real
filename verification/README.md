@@ -208,6 +208,17 @@ dormant state, all port-inactive; this does not establish matching GUS ramp
 tails or hardware output. Captured K01/K00/K02/carry fixtures and a separate
 source-rule L check retain generic IBXM behavior as a control.
 
+The [key-off state correction](native-keyoff-fix.json) clears current volume
+and sample availability for the 106 effective cuts, while preserving the
+source's treatment of 22 cuts before instrument selection. Explicit volume
+is applied after a valid cut; another note without an instrument cannot
+restore the cleared sample. All 8,848 retained key-off volume discrepancies
+disappear. The remaining 1,050 raw volume differences are dormant values
+carried across song boundaries. All 48,799 ticks still pass the event checks.
+The port PCM is unchanged across all 43,381,003 audited sample frames, since
+its existing mixer already muted these cuts. Native period sentinels,
+silent-channel retirement and GUS ramp tails remain separate work.
+
 The new observer's [full on/off control](music-channel-trace-equivalence.json)
 matches all 69,091 graphics frames and 43,703,011 stereo PCM frames exactly.
 Against the [earlier emulator build](music-channel-previous-build-comparison.json),

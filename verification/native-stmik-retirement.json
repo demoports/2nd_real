@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "provenance": {
+    "traceSha256": "91b65f2ba29a676e0d026a459d28f8904752491464ba3480520dab9941e1f529",
+    "sourceSegmentSha256": "294f0bcdd96b9ddc9605178e1d954504f4227a7d27e3efee82e30eb56865d92e",
+    "originalSnapshotsSha256": "ce48f7e5f9b0b97d4286b859e534170bdfdc80f2e92f46eff0174909f6964a87",
+    "sourceEvidence": "verification/native-stmik-channel-source.json"
+  },
+  "ticks": 48799,
+  "counts": {
+    "keyOffs": 128,
+    "keyOffEffect01": 11,
+    "keyOffsIgnoredBeforeInstrument": 22,
+    "keyOffEffect00": 117,
+    "tickZeroChannelStates": 152400,
+    "rowReactivations": 412,
+    "retirements": 391,
+    "effectiveKeyOffs": 106,
+    "zeroCounterReactivationWrapsTo255": 63
+  },
+  "errors": {},
+  "examples": {
+    "reactivationWrap": [
+      {
+        "song": 0,
+        "tick": 1212,
+        "slot": 11,
+        "counter": 255,
+        "rawEffect": 4,
+        "rawParam": 1,
+        "sampleEnd": 0,
+        "channelUsed": 129,
+        "volume": 0
+      },
+      {
+        "song": 0,
+        "tick": 1722,
+        "slot": 10,
+        "counter": 255,
+        "rawEffect": 5,
+        "rawParam": 4,
+        "sampleEnd": 0,
+        "channelUsed": 129,
+        "volume": 0
+      },
+      {
+        "song": 0,
+        "tick": 1752,
+        "slot": 2,
+        "counter": 255,
+        "rawEffect": 5,
+        "rawParam": 4,
+        "sampleEnd": 0,
+        "channelUsed": 129,
+        "volume": 0
+      },
+      {
+        "song": 0,
+        "tick": 2220,
+        "slot": 9,
+        "counter": 255,
+        "rawEffect": 4,
+        "rawParam": 242,
+        "sampleEnd": 0,
+        "channelUsed": 129,
+        "volume": 0
+      },
+      {
+        "song": 0,
+        "tick": 2238,
+        "slot": 2,
+        "counter": 255,
+        "rawEffect": 4,
+        "rawParam": 244,
+        "sampleEnd": 0,
+        "channelUsed": 129,
+        "volume": 0
+      },
+      {
+        "song": 0,
+        "tick": 3438,
+        "slot": 10,
+        "counter": 255,
+        "rawEffect": 4,
+        "rawParam": 242,
+        "sampleEnd": 0,
+        "channelUsed": 129,
+        "volume": 0
+      },
+      {
+        "song": 0,
+        "tick": 4338,
+        "slot": 11,
+        "counter": 255,
+        "rawEffect": 4,
+        "rawParam": 244,
+        "sampleEnd": 0,
+        "channelUsed": 129,
+        "volume": 0
+      },
+      {
+        "song": 0,
+        "tick": 4500,
+        "slot": 1,
+        "counter": 255,
+        "rawEffect": 4,
+        "rawParam": 1,
+        "sampleEnd": 0,
+        "channelUsed": 129,
+        "volume": 0
+      }
+    ]
+  },
+  "initialSongStates": [
+    {
+      "song": 0,
+      "states": [
+        {
+          "slot": 0,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 1,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 2,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 3,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 4,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 5,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 6,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 7,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 8,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 9,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 10,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 11,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 12,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 13,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 14,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 15,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        }
+      ]
+    },
+    {
+      "song": 1,
+      "states": [
+        {
+          "slot": 0,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 1,
+          "volume": 63,
+          "channelUsed": 0,
+          "counter": 3
+        },
+        {
+          "slot": 2,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 218
+        },
+        {
+          "slot": 3,
+          "volume": 63,
+          "channelUsed": 0,
+          "counter": 3
+        },
+        {
+          "slot": 4,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 5,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 6,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 7,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 8,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 9,
+          "volume": 63,
+          "channelUsed": 0,
+          "counter": 3
+        },
+        {
+          "slot": 10,
+          "volume": 63,
+          "channelUsed": 0,
+          "counter": 3
+        },
+        {
+          "slot": 11,
+          "volume": 63,
+          "channelUsed": 0,
+          "counter": 3
+        },
+        {
+          "slot": 12,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 13,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 14,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 15,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        }
+      ]
+    },
+    {
+      "song": 2,
+      "states": [
+        {
+          "slot": 0,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 253
+        },
+        {
+          "slot": 1,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 1
+        },
+        {
+          "slot": 2,
+          "volume": 20,
+          "channelUsed": 0,
+          "counter": 3
+        },
+        {
+          "slot": 3,
+          "volume": 40,
+          "channelUsed": 0,
+          "counter": 3
+        },
+        {
+          "slot": 4,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 5,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 6,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 7,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 8,
+          "volume": 53,
+          "channelUsed": 0,
+          "counter": 3
+        },
+        {
+          "slot": 9,
+          "volume": 20,
+          "channelUsed": 0,
+          "counter": 3
+        },
+        {
+          "slot": 10,
+          "volume": 1,
+          "channelUsed": 0,
+          "counter": 3
+        },
+        {
+          "slot": 11,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 12,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 13,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 14,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        },
+        {
+          "slot": 15,
+          "volume": 0,
+          "channelUsed": 0,
+          "counter": 0
+        }
+      ]
+    }
+  ],
+  "scope": "Original-only transition checks, using observed prior state and source tick phase.",
+  "sourceRules": {
+    "entry": "4733 sets channelUsed=1 before SDx gate; deferred entry475E sets81h.",
+    "gate": "3C77 flags&8. volume0 + noteFF/ins0/volumeFF decrements byte31 modulo256; otherwise reset3.",
+    "retire": "3C9C writes sampleEnd0, commandPosition lowwordFFFF, channelUsed0; skips memory/effect processing.",
+    "keyOff": "Valid-instrument FE cuts set volume0, sampleEnd lowword0, position1/fraction0, loop lowwordFFFF, base/targetperiodFFFF via490C->4954. Currentperiod is initially retained, then no-effect tickzero restoresFFFF.",
+    "initialize": "5614 resets channelUsed80h but does not reset currentVolume1A or silenceCounter31. Driver clears dirty bit."
+  }
+}

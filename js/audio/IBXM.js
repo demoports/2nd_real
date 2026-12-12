@@ -516,6 +516,7 @@ function IBXMChannel( replay, id ) {
 	var period = 0, portaPeriod = 0, retrigCount = 0, fxCount = 0, autoVibratoCount = 0;
 	var portaUpParam = 0, portaDownParam = 0, tonePortaParam = 0, offsetParam = 0;
 	var stmikLastEffectParam = 0;
+	var stmikInstrumentSelected = false, stmikSampleAvailable = false;
 	var finePortaUpParam = 0, finePortaDownParam = 0, extraFinePortaParam = 0;
 	var arpeggioParam = 0, vslideParam = 0, globalVslideParam = 0, panningSlideParam = 0;
 	var fineVslideUpParam = 0, fineVslideDownParam = 0;
@@ -1009,6 +1010,7 @@ function IBXMChannel( replay, id ) {
 		var envVol = keyOn ? 64 : 0;
 		if( instrument.volumeEnvelope.enabled )
 			envVol = instrument.volumeEnvelope.calculateAmpl( volEnvTick );
+		if( replay.stmikCompatibility && !stmikSampleAvailable ) envVol = 0;
 		var vol = volume + tremoloAdd;
 		if( vol > volumeLimit ) vol = volumeLimit;
 		if( vol < 0 ) vol = 0;
@@ -1024,6 +1026,10 @@ function IBXMChannel( replay, id ) {
 		if( noteIns > 0 && noteIns <= replay.module.numInstruments ) {
 			instrument = replay.module.instruments[ noteIns ];
 			var sam = instrument.samples[ instrument.keyToSample[ noteKey < 97 ? noteKey : 0 ] ];
+			if( replay.stmikCompatibility ) {
+				stmikInstrumentSelected = true;
+				stmikSampleAvailable = sam.loopStart + sam.loopLength > 0;
+			}
 			volume = sam.volume >= volumeLimit ? volumeLimit : sam.volume & 0x3F;
 			if( sam.panning >= 0 ) panning = sam.panning & 0xFF;
 			if( period > 0 && sam.loopLength > 1 ) sample = sam; /* Amiga trigger.*/
@@ -1035,7 +1041,8 @@ function IBXMChannel( replay, id ) {
 			if( noteParam > 0 ) offsetParam = noteParam;
 			sampleOffset = offsetParam << 8;
 		}
-		if( noteVol >= 0x10 && noteVol < 0x60 )
+		if( noteVol >= 0x10 && noteVol < 0x60 &&
+			( !replay.stmikCompatibility || stmikInstrumentSelected ) )
 			volume = noteVol < 0x50 ? noteVol - 0x10 : volumeLimit;
 		switch( noteVol & 0xF0 ) {
 			case 0x80: /* Fine Vol Down.*/
@@ -1063,6 +1070,14 @@ function IBXMChannel( replay, id ) {
 		if( noteKey > 0 ) {
 			if( noteKey > 96 ) {
 				keyOn = false;
+				if( replay.stmikCompatibility && stmikInstrumentSelected ) {
+					/* Released STMIK 48F2 clears the current volume and sample
+					   end. Its explicit volume field is applied after the cut.
+					   A later note alone cannot restore the missing sample. */
+					volume = noteVol >= 0x10 && noteVol < 0x60
+						? Math.min( noteVol - 0x10, volumeLimit ) : 0;
+					stmikSampleAvailable = false;
+				}
 			} else {
 				var isPorta = ( noteVol & 0xF0 ) == 0xF0 ||
 					noteEffect == 0x03 || noteEffect == 0x05 ||
