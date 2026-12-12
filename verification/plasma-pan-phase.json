@@ -1,0 +1,49 @@
+{
+  "change": "Latch the previous copper2 cop_scrl at copper1 before the next retrace, while using the current copper2 line compare.",
+  "reference": "tools/verify-plasma/fixtures/scanout-phase.json",
+  "sourceEvidence": [
+    "DIS/DISINT.ASM:284-287 callback1 runs before retrace and callback2 in retrace",
+    "PLZPART/COPPER.ASM:47-65 registers copper1/2 in those slots",
+    "PLZPART/COPPER.ASM:68-81 copper1 writes cop_scrl to VGA pel pan",
+    "PLZPART/COPPER.ASM:123-137 pompota changes cop_scrl while writing current line compare"
+  ],
+  "sameTimeComparison": {
+    "capture": "second_007.avi",
+    "captureFrame": 2325,
+    "canonicalTime": 339.9386236264126,
+    "sourceFrame": 2325,
+    "before": {
+      "exact": false,
+      "changedPixels": 34838,
+      "totalPixels": 256000,
+      "changedFraction": 0.1360859375,
+      "changedChannels": 97180,
+      "mae": 0.6595390625,
+      "rmse": 2.02787026520436,
+      "maxError": 21,
+      "bounds": {
+        "x": 0,
+        "y": 62,
+        "width": 640,
+        "height": 280
+      }
+    },
+    "after": {
+      "exact": false,
+      "changedPixels": 20392,
+      "totalPixels": 256000,
+      "changedFraction": 0.07965625,
+      "changedChannels": 55700,
+      "mae": 0.32417708333333334,
+      "rmse": 1.2592367066335595,
+      "maxError": 16,
+      "bounds": {
+        "x": 0,
+        "y": 62,
+        "width": 640,
+        "height": 280
+      }
+    }
+  },
+  "remaining": "Parameters are snapshotted in four asynchronous drawing passes; the current JS renderer gives all four the same age. Runtime trace is required before modeling the pass schedule."
+}

@@ -620,11 +620,12 @@ function dtau(count) {
   return truncDiv(truncDiv(count * count, 4) * 43, 128) + PLASMA_BASE_LINE_COMPARE;
 }
 
-// Final per-retrace state left by copper2 (COPPER.ASM:86-268). pompota writes
-// CRTC 18=3Ch and pan 4, then odd retraces overwrite them with 3Dh and pan 0;
-// thus odd displays line 61/pan 0 and even line 60/pan 2. Both OUTs precede
-// scanline 60, so the overwritten 3Ch is hidden. do_drop runs afterward and
-// replaces the line compare while active, but never the alternating pan.
+// copper1 uploads cop_scrl just before retrace; copper2 then calls pompota
+// in retrace (DIS/DISINT.ASM:284-287, COPPER.ASM:47-65,68-128). pompota's
+// CRTC writes take effect for this display, but its new cop_scrl waits for
+// the next copper1 call. Thus odd displays use line compare 61/pan 2 and
+// even displays line compare 60/pan 0. do_drop runs afterward and replaces
+// the line compare while active, but never the alternating pan.
 function makePlasmaRasterStates() {
   const lineCompares = new Int16Array(PLASMA_END_FRAME + 2);
   const pans = new Uint8Array(PLASMA_END_FRAME + 2);
@@ -635,11 +636,13 @@ function makePlasmaRasterStates() {
   pans[0] = 0;
   let copDrop = 128;
   let cueIndex = 0;
+  let pendingPan = 0;
   for (let frame = 1; frame < lineCompares.length; frame += 1) {
+    const pan = pendingPan;
     // pompota: pompi equals the number of interrupts that have run.
     const odd = (frame & 1) === 1;
     let lineCompare = PLASMA_BASE_LINE_COMPARE + (odd ? 1 : 0);
-    const pan = odd ? 0 : PLASMA_PEL_PAN_PIXELS;
+    pendingPan = odd ? 0 : PLASMA_PEL_PAN_PIXELS;
     if (copDrop) {
       copDrop = (copDrop + 1) & 0xffff;
       if (copDrop <= 64) {
