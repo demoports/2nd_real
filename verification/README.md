@@ -238,6 +238,15 @@ shared effect memory, sample availability, activation and silence counters.
 This removes the 1,050 volume, 915 activation and 1,005 counter discrepancies
 without changing the port PCM. Integer pitch and GUS rendering remain open.
 
+The [integer-tuning correction](native-integer-tuning-fix.json) uses the
+released semitone table, octave shifts and exact selected-instrument C2 rate,
+with truncating period and frequency division. All 18,403 note-target periods
+now match. Nonzero-period frequency-state mismatches fall from 384,394 to
+22,159; this includes dormant state and is not an audible-error count.
+All previously corrected channel fields and event checks remain exact.
+Current/base period semantics, vibrato/arpeggio and key-off sentinels remain
+separate work, as do driver/hardware quantization and waveform equality.
+
 The [independent hardware cross-check](gus-hardware-crosscheck.json) records
 disagreements between the vendor rules and three emulator implementations.
 The [standalone GF1 core](../tools/verify-gus/README.md) implements those

@@ -13,6 +13,12 @@ const IBXM_SECOND_REALITY_S3M_EFFECTS = Object.freeze([
 	"A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "O", "Q", "S"
 ]);
 
+// Released STMIK 3.00 table at 0A24; octave shifts precede C2-rate division.
+const IBXM_STMIK_NOTE_PERIODS = Object.freeze([
+	27392, 25856, 24384, 23040, 21696, 20480,
+	19328, 18240, 17216, 16256, 15360, 14512
+]);
+
 function positiveRationalTerm( value, label ) {
 	if( typeof value == "bigint" ) {
 		if( value <= 0n ) throw new RangeError( label + " must be positive!" );
@@ -1034,6 +1040,14 @@ function IBXMChannel( replay, id, initialStmikState ) {
 		}
 	}
 	var calculateFrequency = function() {
+		if( replay.stmikCompatibility ) {
+			var nativePeriod = ( period + vibratoAdd ) / Math.pow( 2, arpeggioAdd / 12 );
+			// 582B bounds the divisor without changing stored periods when
+			// the captured flags disable Amiga limits; division truncates.
+			freq = nativePeriod == 0 ? 0 : Math.floor( 14317056 /
+				Math.max( 64, Math.min( 32767, nativePeriod ) ) );
+			return;
+		}
 		if( replay.module.amigaLimits && period > 0 ) {
 			if( period < 452 ) period = 452;
 			if( period > 3424 ) period = 3424;
@@ -1138,7 +1152,15 @@ function IBXMChannel( replay, id, initialStmikState ) {
 				if( key < 1 ) key = 1;
 				if( key > 120 ) key = 120;
 				var per = ( key << 6 ) + ( fineTune >> 1 );
-				if( replay.module.linearPeriods ) {
+				if( replay.stmikCompatibility ) {
+					var nativeKey = noteKey - 1;
+					var rawPeriod = IBXM_STMIK_NOTE_PERIODS[ nativeKey % 12 ] >> ( nativeKey / 12 | 0 );
+					var nativeRate = instrument.samples[ 0 ].stmikC2Rate;
+					// The source uses the selected instrument's exact low word,
+					// even when G retains an older sounding sample.
+					portaPeriod = nativeRate > 0 ? Math.min( 32767,
+						Math.floor( rawPeriod * 8363 / nativeRate ) ) : 32767;
+				} else if( replay.module.linearPeriods ) {
 					portaPeriod = 7744 - per;
 				} else {
 					portaPeriod = 29021 * Math.pow( 2, -per / 768 );
@@ -1583,6 +1605,7 @@ function IBXMModule( moduleData ) {
 			var sixteenBit = ( ibxmData.uByte( instOffset + 31 ) & 0x4 ) == 0x4;
 			if( packed ) throw "Packed samples not supported!";
 			var c2Rate = ibxmData.uleInt( instOffset + 32 );
+			sample.stmikC2Rate = c2Rate & 0xFFFF;
 			var tune = ( Math.log( c2Rate ) - Math.log( this.c2Rate ) ) * 12 / Math.log( 2 );
 			sample.relNote = Math.round( tune );
 			sample.fineTune = Math.round( ( tune - sample.relNote ) * 128 );

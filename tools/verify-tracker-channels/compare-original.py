@@ -91,6 +91,7 @@ def compare_tick(e):
   if original['volume']!=candidate['volume']:counts['volume63vs64' if (original['volume'],candidate['volume'])==(63,64) else 'otherVolumeDifferences']+=1
   if active and original['frequencyHz']>0 and candidate['frequencyHz']>0:counts['maximumAbsolutePitchCents']=max(counts['maximumAbsolutePitchCents'],abs(1200*math.log2(candidate['frequencyHz']/original['frequencyHz'])))
   for event in port['events']:
+   if event['channel']==ch and event['type']=='note-target':diff('noteTargetPeriod',original['slidePeriod'],event['period'],ch)
    if event['channel']==ch and event['type']=='sample-start':diff('commandOffsetOnPortSampleStart',original['commandPosition'],event['offset'],ch)
  counts['channelStates']+=len(mapping)
  return state
