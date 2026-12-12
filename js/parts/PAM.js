@@ -11,6 +11,7 @@ import {
   VGA_WHITE,
 } from './BASE.js';
 import { PAM_HANDOFF_RETRACES } from '../runtime/LOADER_TIMING.js';
+import { pamNormal486StateAt } from '../runtime/PAM_PACING.js';
 
 export const PAM_WFADE = Object.freeze([
   63, 32, 16, 8, 4, 2, 1, 0, 0, 0,
@@ -51,7 +52,7 @@ export const PAM_PACING_SCHEDULES = Object.freeze({
 });
 
 export class PraxisEffect {
-  constructor(fliData, inherited = null, { pacing = 'ideal' } = {}) {
+  constructor(fliData, inherited = null, { pacing = 'ideal', normal486Scanout = false } = {}) {
     this.animation = decodeFLI(fliData);
     this.basePalette = this.animation.frames[0].palette;
     this.finalPalette = paletteToward(
@@ -60,6 +61,7 @@ export class PraxisEffect {
       PAM_WFADE[PAM_WFADE.length - 1],
     );
     this.pacingId = pacingProfileId(pacing, 'PAM');
+    this.normal486Scanout = normal486Scanout && this.pacingId === '486dx33';
     this.timing = PAM_PACING_SCHEDULES[this.pacingId];
     this.inherited = inherited;
     // OUTTAA selects one of 46 asset-derived washes per presentation.
@@ -68,7 +70,15 @@ export class PraxisEffect {
     ));
   }
 
-  render(screen, localTime) {
+  render(screen, localTime, state) {
+    if (this.normal486Scanout && state?.processLocalMs !== undefined) {
+      const frame = pamNormal486StateAt(state.processLocalMs);
+      if (frame.sourceFrame === -2) this.inherited.render(screen, 1000 / STILL_FRAME_RATE);
+      else if (frame.sourceFrame === -1) screen.clear(0);
+      else screen.pixels.set(this.animation.frames[frame.sourceFrame].pixels);
+      if (frame.wash >= 0) screen.setPalette(this.washPalettes[frame.wash]);
+      return;
+    }
     const retrace = retraceAt(localTime);
     if (retrace < this.timing.modeSwitchRetrace) {
       if (typeof this.inherited?.render === 'function') {

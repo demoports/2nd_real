@@ -23,6 +23,7 @@ Corrections made during the audit:
 | --- | --- | --- |
 | VGA colors | Expand six-bit DAC values by bit replication, matching DOSBox-X. The old division darkened 30 levels by one RGB unit. | An aligned landscape frame went from 42,246 different pixels to zero out of 256,000. |
 | COMAN terrain | Hold completed source pages instead of interpolating the camera between them. | Interpolation changed 27,052 of 64,000 indices in the sampled frame. |
+| Praxis process clock | Use the release's preparation/music wait, completed page latches and independently validated white-wash uploads. | All 365 process frames match exactly: 23,360,000 pixels, zero differences. See `pam-process-comparison.json`. |
 | Browser presentation | Sample every display callback instead of applying an additional 60 Hz gate. | A 140 Hz callback sequence now exposes every 70 Hz source page. |
 | JPLOGO | Preserve the released row-cache quirk that leaves some cleared rows blank. | All tested source-state pages match; 77 completed 486-profile pages differed before the fix. |
 | ENDSCRL | Apply DOS text-mode CR removal before centering and parsing spacing directives. Correct the exit to 11,483 scroll calls. | Five independent emulator snapshots, including late text, match exactly with one fixed time alignment. |

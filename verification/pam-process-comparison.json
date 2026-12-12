@@ -1,0 +1,54 @@
+{
+  "renderer": "Production PraxisEffect",
+  "scope": "All365 normal486 PAM frames at original VGA completion times, including inherited page, clear, animation and final hold; no fitted phase.",
+  "provenance": {
+    "route": "normal",
+    "pacing": "486dx33",
+    "process": 5,
+    "dispatchPicMs": 105241.35809967552,
+    "nextDispatchPicMs": 110448.19177968217,
+    "processDurationMs": 5206.833680006646,
+    "frames": 365,
+    "sourceDraws": 40,
+    "sourceIterations": 45,
+    "paletteUploads": 45,
+    "dacWrites": 34560,
+    "traceSha256": "6550af4d7d219e78093ab15806de0666ebaec6533a6e6d0cd91e8b250c12a69c",
+    "packedBytes": 3650,
+    "packedSha256": "b16a316512d9a446c165ec97e3a92f0b4481f0e40941bd1cd41d651140f6a9ec",
+    "packedExecutableSha256": "1e91356f2006c2a49c8438a69d5823ee62ac775ba8a6f0c5938f039b64f5dfbf",
+    "unpackedExecutableSha256": "0867679a00d9daebb61df70fa12c99da4428d0b72b87c8da698488ff3e0b215f"
+  },
+  "capture": "second_002.avi",
+  "captureFrames": [
+    1482,
+    1846
+  ],
+  "captureSha256": "a5d0baaa0ff28bb7d3eaf87572f6404fc9f9c69bec11829aa4c376af38765714",
+  "frames": 365,
+  "exact": 365,
+  "totalPixels": 23360000,
+  "changedPixels": 0,
+  "failures": [],
+  "observerEquivalence": {
+    "schema": 1,
+    "passed": true,
+    "prefixAllowed": false,
+    "scope": "Compressed lossless video packets only; audio is not checked.",
+    "control": ".verification/reference/trace-enabled",
+    "trace": ".verification/reference/trace-pam2",
+    "comparedFrames": 1885,
+    "files": [
+      {
+        "file": "second_002.avi",
+        "controlFrames": 1885,
+        "traceFrames": 1885,
+        "comparedFrames": 1885,
+        "commonPrefixIdentical": true,
+        "completeStreamsIdentical": true,
+        "controlComparedPacketSha256": "6bce7e8531d150a006dc072a24941a3201017dea6674184dc2eba41a76c095f8",
+        "traceComparedPacketSha256": "6bce7e8531d150a006dc072a24941a3201017dea6674184dc2eba41a76c095f8"
+      }
+    ]
+  }
+}
