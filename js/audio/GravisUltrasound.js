@@ -18,6 +18,7 @@ const LOOP = 0x08;
 const BIDIRECTIONAL = 0x10;
 const IRQ_ENABLE = 0x20;
 const DECREASING = 0x40;
+const MAX_MIX_Q40 = 32 * 128 * GF1_PHASE_ONE * (511 * 2 ** 15);
 
 function integer(value, min, max, name) {
   if (!Number.isInteger(value) || value < min || value > max) {
@@ -33,6 +34,54 @@ function voiceState() {
     rampControl: STOP, rampCounter: 0, pan: 7,
     waveIRQ: false, rampIRQ: false,
   };
+}
+
+function record(value, name) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) {
+    throw new TypeError(`${name} must be an object`);
+  }
+  return value;
+}
+
+function snapshotVoice(value, index) {
+  record(value, `Checkpoint voice ${index}`);
+  const result = {};
+  for (const key of ['control', 'rampControl']) {
+    result[key] = integer(value[key], 0, 0x7f, `Checkpoint ${key}`);
+    if (result[key] & 4) {
+      throw new RangeError(key === 'control'
+        ? '16-bit GF1 samples are not implemented' : 'GF1 PCM rollover is not implemented');
+    }
+    if ((result[key] & 2) && !(result[key] & 1)) {
+      throw new RangeError(`Checkpoint ${key} has a noncanonical stop flag`);
+    }
+  }
+  result.frequency = integer(value.frequency, 0, 0xffff, 'Checkpoint frequency');
+  for (const key of ['start', 'end', 'position']) {
+    result[key] = integer(value[key], 0, ADDRESS_MASK, `Checkpoint ${key}`);
+    if (key !== 'position' && (result[key] & 31)) {
+      throw new RangeError(`Checkpoint ${key} has unsupported fractional address bits`);
+    }
+  }
+  result.volume = integer(value.volume, 0, 4095, 'Checkpoint volume');
+  for (const key of ['rampStart', 'rampEnd']) {
+    result[key] = integer(value[key], 0, 4080, `Checkpoint ${key}`);
+    if (result[key] & 15) throw new RangeError(`Checkpoint ${key} must be a multiple of 16`);
+  }
+  result.rampRate = integer(value.rampRate, 0, 255, 'Checkpoint ramp rate');
+  result.rampCounter = integer(value.rampCounter, 0,
+    2 ** (3 * (result.rampRate >>> 6)) - 1, 'Checkpoint ramp divider phase');
+  result.pan = integer(value.pan, 0, 15, 'Checkpoint pan');
+  for (const [key, control] of [['waveIRQ', 'control'], ['rampIRQ', 'rampControl']]) {
+    if (typeof value[key] !== 'boolean') throw new TypeError(`Checkpoint ${key} must be boolean`);
+    if (value[key] && !(result[control] & IRQ_ENABLE)) {
+      throw new RangeError(`Checkpoint ${key} requires its IRQ enable bit`);
+    }
+    result[key] = value[key];
+  }
+  // Partial address writes and oversized offsets may legitimately put position
+  // outside the loop or start above end. Do not clamp or reject those states.
+  return result;
 }
 
 // AMD equation 7-7, retaining all product precision. A zero volume is the
@@ -86,6 +135,73 @@ export class GravisUltrasound {
 
   getVoiceState(index = this.selectedVoice) {
     return { ...this.voices[integer(index, 0, 31, 'Voice index')] };
+  }
+
+  /** Detached state at a completed native-frame/register-write boundary.
+   * This is the GF1 layer only. Save/restore the command scheduler and adapter
+   * from the SAME consumed-input frontier, including look-ahead and fractional
+   * epoch. It is not a whole playback checkpoint or a PCM accuracy claim.
+   * Omitted RAM is explicit (null); restore then requires a separate RAM image.
+   */
+  getState(options = {}) {
+    record(options, 'Checkpoint options');
+    const includeRAM = options.includeRAM === undefined ? true : options.includeRAM;
+    if (typeof includeRAM !== 'boolean') throw new TypeError('includeRAM must be boolean');
+    return {
+      version: 1,
+      activeVoices: this.activeVoices, selectedVoice: this.selectedVoice,
+      resetControl: this.resetControl, renderedFrames: this.renderedFrames,
+      clockTicks: this.clockTicks, mixLeftQ40: this.mixLeftQ40, mixRightQ40: this.mixRightQ40,
+      voices: this.voices.map(state => ({ ...state })),
+      ram: includeRAM ? new Uint8Array(this.ram) : null,
+    };
+  }
+
+  /** Validate and copy every field before replacing live state.
+   * With state.ram===null, options.ram must supply an exact-size Uint8Array or
+   * Int8Array image from the same checkpoint; existing RAM is never reused.
+   * Embedded and external images cannot be combined. Both paths copy bytes.
+   */
+  restoreState(state, options = {}) {
+    record(state, 'GF1 checkpoint');
+    record(options, 'Checkpoint restore options');
+    if (state.version !== 1) throw new RangeError('Unsupported GF1 checkpoint version');
+    const activeVoices = integer(state.activeVoices, 14, 32, 'Checkpoint active voice count');
+    const selectedVoice = integer(state.selectedVoice, 0, 31, 'Checkpoint selected voice');
+    const resetControl = integer(state.resetControl, 0, 7, 'Checkpoint reset control');
+    const renderedFrames = integer(state.renderedFrames, 0, Number.MAX_SAFE_INTEGER, 'Checkpoint rendered frames');
+    const clockTicks = integer(state.clockTicks, 0, Number.MAX_SAFE_INTEGER, 'Checkpoint clock ticks');
+    if (BigInt(clockTicks) < BigInt(renderedFrames) * 14n
+      || BigInt(clockTicks) > BigInt(renderedFrames) * 32n) {
+      throw new RangeError('Checkpoint clock ticks are inconsistent with rendered frames');
+    }
+    const mixLeftQ40 = integer(state.mixLeftQ40, -MAX_MIX_Q40, MAX_MIX_Q40, 'Checkpoint left mix');
+    const mixRightQ40 = integer(state.mixRightQ40, -MAX_MIX_Q40, MAX_MIX_Q40, 'Checkpoint right mix');
+    if (!Array.isArray(state.voices) || state.voices.length !== 32) {
+      throw new RangeError('Checkpoint requires all 32 GF1 voices');
+    }
+    const voices = Array.from(state.voices, snapshotVoice); // Also rejects sparse arrays.
+    let sourceRAM;
+    if (state.ram === null) {
+      sourceRAM = options.ram;
+    } else {
+      if (Object.hasOwn(options, 'ram')) throw new TypeError('Checkpoint already contains RAM');
+      sourceRAM = state.ram;
+    }
+    if (!(sourceRAM instanceof Uint8Array) && !(sourceRAM instanceof Int8Array)) {
+      throw new TypeError('Checkpoint requires an explicit byte-array RAM image');
+    }
+    if (sourceRAM.length !== GF1_RAM_BYTES) throw new RangeError('Checkpoint RAM must contain exactly 1 MiB');
+    const ram = new Uint8Array(sourceRAM);
+    this.activeVoices = activeVoices;
+    this.selectedVoice = selectedVoice;
+    this.resetControl = resetControl;
+    this.renderedFrames = renderedFrames;
+    this.clockTicks = clockTicks;
+    this.mixLeftQ40 = mixLeftQ40;
+    this.mixRightQ40 = mixRightQ40;
+    this.voices = voices;
+    this.ram = ram;
   }
 
   loadRAM(address, bytes) {
