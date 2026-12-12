@@ -50,7 +50,14 @@ function IBXMReplay( module, samplingRate, options ) {
 				!Number.isInteger( state.silentRows ) || state.silentRows < 0 || state.silentRows > 255 ) {
 				throw new RangeError( "Invalid native retained volume or silence counter!" );
 			}
-			return { volume: state.volume, silentRows: state.silentRows };
+			var sourceFrequencyHz = state.sourceFrequencyHz ?? 0;
+			var c2Rate = state.c2Rate ?? 0;
+			if( !Number.isInteger( sourceFrequencyHz ) || sourceFrequencyHz < 0 || sourceFrequencyHz > 0xFFFFFFFF ||
+				!Number.isInteger( c2Rate ) || c2Rate < 0 || c2Rate > 0xFFFF ) {
+				throw new RangeError( "Invalid native retained frequency or C2 rate!" );
+			}
+			return { volume: state.volume, silentRows: state.silentRows,
+				sourceFrequencyHz: sourceFrequencyHz, c2Rate: c2Rate };
 		} );
 	}
 	/* STMIK's song initializer preserves these fields while resetting voices. */
@@ -542,10 +549,16 @@ function IBXMChannel( replay, id, initialStmikState ) {
 	var period = 0, portaPeriod = 0, retrigCount = 0, fxCount = 0, autoVibratoCount = 0;
 	var portaUpParam = 0, portaDownParam = 0, tonePortaParam = 0, offsetParam = 0;
 	var stmikLastEffectParam = 0;
+	// Source aspd is distinct from base period and portamento target. The
+	// frequency register survives a zero-period stop; playback speed does not.
+	var stmikCurrentPeriod = 0, stmikSpeed = 0;
+	var stmikSourceFrequency = initialStmikState ? initialStmikState.sourceFrequencyHz : 0;
+	var stmikC2Rate = initialStmikState ? initialStmikState.c2Rate : 0;
+	var stmikLastKey = 0, stmikTickInRow = 0;
 	var stmikInstrumentSelected = false, stmikSampleAvailable = false;
 	var stmikChannelActive = false, stmikSilentRows = initialStmikState ? initialStmikState.silentRows : 0;
 	this.getStmikRetainedState = function() {
-		return { volume: volume, silentRows: stmikSilentRows };
+		return { volume: volume, silentRows: stmikSilentRows, sourceFrequencyHz: stmikSourceFrequency, c2Rate: stmikC2Rate };
 	}
 	var finePortaUpParam = 0, finePortaDownParam = 0, extraFinePortaParam = 0;
 	var arpeggioParam = 0, vslideParam = 0, globalVslideParam = 0, panningSlideParam = 0;
@@ -604,6 +617,44 @@ function IBXMChannel( replay, id, initialStmikState ) {
 			}
 		}
 	}
+	var stmikSetCurrentPeriod = function( value ) {
+		// 582B clamps the frequency divisor, not these stored 16-bit words.
+		stmikCurrentPeriod = value & 0xFFFF;
+		if( stmikCurrentPeriod == 0 ) stmikSpeed = 0;
+		else {
+			stmikSourceFrequency = Math.floor( 14317056 / Math.max( 64, Math.min( 32767, stmikCurrentPeriod ) ) );
+			stmikSpeed = Math.floor( stmikSourceFrequency * 65536 / 38587 );
+		}
+	}
+	var stmikRowPitch = function() {
+		// 3D0C/3D21 restore base only for an empty effect or standalone D.
+		// Other commands may leave the last modulation in the current word.
+		if( noteEffect == 0 || noteEffect == 0x84 ) {
+			if( stmikCurrentPeriod != period ) stmikSetCurrentPeriod( period );
+		} else if( noteEffect != 0x88 && noteEffect != 0x8B && noteEffect != 0x92 ) vibratoPhase |= 0x80;
+	}
+	var stmikSlide = function( param, direction ) {
+		if( period == 0 ) return;
+		var delta;
+		if( fxCount > 0 ) {
+			if( param >= 0xE0 ) return;
+			delta = param * 4;
+		} else {
+			if( param <= 0xE0 ) return;
+			delta = param & 15;
+			if( param > 0xF0 ) delta *= 4;
+		}
+		delta *= direction;
+		period = ( period + delta ) & 0xFFFF;
+		stmikSetCurrentPeriod( stmikCurrentPeriod + delta );
+	}
+	var stmikArpeggio = function() {
+		var param = noteParam || stmikLastEffectParam;
+		var step = stmikTickInRow % 3;
+		var key = stmikLastKey - 1 + ( step == 1 ? param >> 4 : step == 2 ? param & 15 : 0 );
+		var raw = IBXM_STMIK_NOTE_PERIODS[ key % 12 ] >> ( key / 12 | 0 );
+		stmikSetCurrentPeriod( stmikC2Rate > 0 ? Math.min( 32767, Math.floor( raw * 8363 / stmikC2Rate ) ) : 32767 );
+	}
 	var stmikSkipRow = function() {
 		if( !stmikChannelActive ) return true;
 		/* Released STMIK 3C77 counts eligible row starts, including SEx
@@ -621,6 +672,7 @@ function IBXMChannel( replay, id, initialStmikState ) {
 		return false;
 	}
 	this.row = function( note ) {
+		stmikTickInRow = 0;
 		if( replay.stmikCompatibility && ( note.s3mTokenPresent ??
 			Boolean( note.key || note.instrument || note.volume || note.effect || note.param ) ) ) {
 			stmikChannelActive = true;
@@ -651,6 +703,7 @@ function IBXMChannel( replay, id, initialStmikState ) {
 				noteEffect == 0x86 || noteEffect == 0x8B || noteEffect == 0x8C ) ) {
 				effectParam = stmikLastEffectParam;
 			}
+			stmikRowPitch();
 		}
 		switch( noteEffect ) {
 			case 0x01: case 0x86: /* Porta Up. */
@@ -662,9 +715,10 @@ function IBXMChannel( replay, id, initialStmikState ) {
 				portamentoDown( portaDownParam );
 				break;
 			case 0x03: case 0x87: /* Tone Porta. */
-				if( noteParam > 0 ) tonePortaParam = noteParam;
+				if( !replay.stmikCompatibility && noteParam > 0 ) tonePortaParam = noteParam;
 				break;
 			case 0x04: case 0x88: /* Vibrato. */
+				if( replay.stmikCompatibility ) break;
 				if( ( noteParam >> 4 ) > 0 ) vibratoSpeed = noteParam >> 4;
 				if( ( noteParam & 0xF ) > 0 ) vibratoDepth = noteParam & 0xF;
 				vibrato( false );
@@ -676,7 +730,7 @@ function IBXMChannel( replay, id, initialStmikState ) {
 				break;
 			case 0x06: case 0x8B: /* Vibrato + Vol Slide. */
 				if( effectParam > 0 ) vslideParam = effectParam;
-				vibrato( false );
+				if( !replay.stmikCompatibility ) vibrato( false );
 				/* K shares the tick-zero RET, even with fast standalone D slides. */
 				if( !replay.stmikCompatibility || noteEffect != 0x8B ) volumeSlide();
 				break;
@@ -763,6 +817,7 @@ function IBXMChannel( replay, id, initialStmikState ) {
 				if( noteParam <= 0 ) volume = 0;
 				break;
 			case 0x8A: /* Arpeggio. */
+				if( replay.stmikCompatibility ) { stmikArpeggio(); break; }
 				if( noteParam > 0 ) arpeggioParam = noteParam;
 				break;
 			case 0x95: /* Fine Vibrato.*/
@@ -780,8 +835,10 @@ function IBXMChannel( replay, id, initialStmikState ) {
 		updateEnvelopes();
 	}
 	this.tick = function( firstTick ) {
+		stmikTickInRow = firstTick ? 0 : stmikTickInRow + 1;
 		if( replay.stmikCompatibility && ( !stmikChannelActive ||
 			( firstTick && stmikSkipRow() ) ) ) return;
+		if( replay.stmikCompatibility && firstTick ) stmikRowPitch();
 		vibratoAdd = 0;
 		if( firstTick ) {
 			fxCount = 0;
@@ -827,7 +884,8 @@ function IBXMChannel( replay, id, initialStmikState ) {
 				if( !firstTick ) tonePortamento();
 				break;
 			case 0x04: case 0x88: /* Vibrato. */
-				if( !firstTick ) vibratoPhase += vibratoSpeed;
+				if( replay.stmikCompatibility && firstTick ) break;
+				if( !replay.stmikCompatibility && !firstTick ) vibratoPhase += vibratoSpeed;
 				vibrato( false );
 				break;
 			case 0x05: case 0x8C: /* Tone Porta + Vol Slide. */
@@ -837,7 +895,8 @@ function IBXMChannel( replay, id, initialStmikState ) {
 				}
 				break;
 			case 0x06: case 0x8B: /* Vibrato + Vol Slide. */
-				if( !firstTick ) vibratoPhase += vibratoSpeed;
+				if( replay.stmikCompatibility && firstTick ) break;
+				if( !replay.stmikCompatibility && !firstTick ) vibratoPhase += vibratoSpeed;
 				vibrato( false );
 				if( !firstTick ) volumeSlide();
 				break;
@@ -880,6 +939,7 @@ function IBXMChannel( replay, id, initialStmikState ) {
 				if( noteParam == fxCount ) trigger();
 				break;
 			case 0x8A: /* Arpeggio. */
+				if( replay.stmikCompatibility ) { stmikArpeggio(); break; }
 				if( fxCount > 2 ) fxCount = 0;
 				if( fxCount == 0 ) arpeggioAdd = 0;
 				if( fxCount == 1 ) arpeggioAdd = arpeggioParam >> 4;
@@ -941,6 +1001,10 @@ function IBXMChannel( replay, id, initialStmikState ) {
 		if( volume < 0 ) volume = 0;
 	}
 	var portamentoUp = function( param ) {
+		if( replay.stmikCompatibility ) {
+			stmikSlide( param, -1 );
+			return;
+		}
 		switch( param & 0xF0 ) {
 			case 0xE0: /* Extra-fine porta.*/
 				if( fxCount == 0 ) period -= param & 0xF;
@@ -955,6 +1019,10 @@ function IBXMChannel( replay, id, initialStmikState ) {
 		if( period < 0 ) period = 0;
 	}
 	var portamentoDown = function( param ) {
+		if( replay.stmikCompatibility ) {
+			stmikSlide( param, 1 );
+			return;
+		}
 		if( period > 0 ) {
 			switch( param & 0xF0 ) {
 				case 0xE0: /* Extra-fine porta.*/
@@ -971,6 +1039,17 @@ function IBXMChannel( replay, id, initialStmikState ) {
 		}
 	}
 	var tonePortamento = function() {
+		if( replay.stmikCompatibility ) {
+			if( period == 0 ) return;
+			if( noteEffect == 0x87 && noteParam > 0 ) tonePortaParam = noteParam;
+			var current = stmikCurrentPeriod;
+			if( current == portaPeriod ) return;
+			var step = tonePortaParam * 4;
+			period = current < portaPeriod ? Math.min( portaPeriod, ( current + step ) & 0xFFFF )
+				: Math.max( portaPeriod, current - step );
+			stmikSetCurrentPeriod( period );
+			return;
+		}
 		if( period > 0 ) {
 			if( period < portaPeriod ) {
 				period += tonePortaParam << 2;
@@ -982,6 +1061,22 @@ function IBXMChannel( replay, id, initialStmikState ) {
 		}
 	}
 	var vibrato = function( fine ) {
+		if( replay.stmikCompatibility ) {
+			if( noteEffect == 0x88 ) {
+				var param = noteParam || ( ( vibratoSpeed << 4 ) | vibratoDepth );
+				if( !( param & 0xF0 ) ) param |= vibratoSpeed << 4;
+				vibratoSpeed = param >> 4; vibratoDepth = param & 15;
+			}
+			if( period == 0 ) return;
+			// Captured H/K use the default source sine table, reading the
+			// current word-offset phase before advancing it by twice speed.
+			var phase = vibratoPhase & 0x80 ? 0 : vibratoPhase;
+			var value = sineTable[ ( phase >> 1 ) & 31 ];
+			if( phase & 0x40 ) value = -value;
+			stmikSetCurrentPeriod( period + ( value * vibratoDepth >> 5 ) );
+			vibratoPhase = ( phase + vibratoSpeed * 2 ) & 0x7E;
+			return;
+		}
 		vibratoAdd = waveform( vibratoPhase, vibratoType & 0x3 ) * vibratoDepth >> ( fine ? 7 : 5 );
 	}
 	var tremolo = function() {
@@ -1041,11 +1136,10 @@ function IBXMChannel( replay, id, initialStmikState ) {
 	}
 	var calculateFrequency = function() {
 		if( replay.stmikCompatibility ) {
-			var nativePeriod = ( period + vibratoAdd ) / Math.pow( 2, arpeggioAdd / 12 );
-			// 582B bounds the divisor without changing stored periods when
-			// the captured flags disable Amiga limits; division truncates.
-			freq = nativePeriod == 0 ? 0 : Math.floor( 14317056 /
-				Math.max( 64, Math.min( 32767, nativePeriod ) ) );
+			// Retain a current-minus-base diagnostic for the legacy observer;
+			// native arpeggio and held offsets also contribute to this delta.
+			vibratoAdd = stmikCurrentPeriod - period;
+			freq = stmikSpeed == 0 ? 0 : stmikSourceFrequency;
 			return;
 		}
 		if( replay.module.amigaLimits && period > 0 ) {
@@ -1090,6 +1184,7 @@ function IBXMChannel( replay, id, initialStmikState ) {
 			if( replay.stmikCompatibility ) {
 				stmikInstrumentSelected = true;
 				stmikSampleAvailable = sam.loopStart + sam.loopLength > 0;
+				stmikC2Rate = sam.stmikC2Rate;
 			}
 			volume = sam.volume >= volumeLimit ? volumeLimit : sam.volume & 0x3F;
 			if( sam.panning >= 0 ) panning = sam.panning & 0xFF;
@@ -1138,11 +1233,15 @@ function IBXMChannel( replay, id, initialStmikState ) {
 					volume = noteVol >= 0x10 && noteVol < 0x60
 						? Math.min( noteVol - 0x10, volumeLimit ) : 0;
 					stmikSampleAvailable = false;
+					period = portaPeriod = 0xFFFF;
 				}
 			} else {
 				var isPorta = ( noteVol & 0xF0 ) == 0xF0 ||
 					noteEffect == 0x03 || noteEffect == 0x05 ||
 					noteEffect == 0x87 || noteEffect == 0x8C;
+				// 4914 only suppresses a note restart for raw G with a base.
+				// L plus a note starts that note, then slides on later ticks.
+				if( replay.stmikCompatibility ) isPorta = noteEffect == 0x87 && period != 0;
 				if( !isPorta ) sample = instrument.samples[ instrument.keyToSample[ noteKey ] ];
 				var fineTune = sample.fineTune;
 				if( noteEffect == 0x75 || noteEffect == 0xF2 ) { /* Set Fine Tune. */
@@ -1167,11 +1266,13 @@ function IBXMChannel( replay, id, initialStmikState ) {
 				}
 				if( !isPorta ) {
 					period = portaPeriod;
+					if( replay.stmikCompatibility ) stmikSetCurrentPeriod( period );
 					sampleIdx = sampleOffset;
 					if( vibratoType < 4 ) vibratoPhase = 0;
 					if( tremoloType < 4 ) tremoloPhase = 0;
 					retrigCount = autoVibratoCount = 0;
 				}
+				if( replay.stmikCompatibility ) { period = portaPeriod; stmikLastKey = noteKey; }
 			}
 		}
 	}

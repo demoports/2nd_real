@@ -4,20 +4,23 @@ import test from 'node:test';
 import { instrumentedIbXm, labelModule } from './instrument-ibxm.mjs';
 import { extractSecondRealityPack, prepareSecondRealityModule } from '../../js/audio/SecondRealitySoundtrack.js';
 import { native486SongSchedule, NATIVE_486_SONGS } from '../../js/audio/SecondRealityNativeClock.js';
-import { SECOND_REALITY_TRACKER_OPTIONS } from '../../js/audio/SecondRealityReplay.js';
+import { SECOND_REALITY_TRACKER_OPTIONS, native486StmikInitialChannels } from '../../js/audio/SecondRealityReplay.js';
 
 const fixture = JSON.parse(fs.readFileSync(new URL('../../verification/fixtures/music-keyoff.json', import.meta.url)));
 const sources = extractSecondRealityPack(fs.readFileSync(new URL('../../data/MAIN/DATA/REALITY.FC', import.meta.url)))
   .map(prepareSecondRealityModule);
 const observed = await instrumentedIbXm();
+const modules = sources.map(source => labelModule(new observed.IBXMModule(new Int8Array(source))));
+const retained = new Map();
 const slots = [0, 8, 1, 9, 2, 10, 3, 11];
 
 for (let songIndex = 0; songIndex < 3; songIndex++) {
   test(`released cuts preserve volume/sample semantics in song ${songIndex}`, () => {
     const song = NATIVE_486_SONGS[songIndex];
-    const module = labelModule(new observed.IBXMModule(new Int8Array(sources[song.moduleIndex])));
+    const module = modules[song.moduleIndex];
     const replay = new observed.IBXMReplay(module, 44100, {
       ...native486SongSchedule(songIndex), ...SECOND_REALITY_TRACKER_OPTIONS,
+      stmikInitialChannels: native486StmikInitialChannels(modules, songIndex, retained),
     });
     replay.setSequencePos(song.startOrder);
     const cases = fixture.cases.filter(c => c.song === songIndex);
@@ -28,9 +31,12 @@ for (let songIndex = 0; songIndex < 3; songIndex++) {
         assert.equal(actual.stmikInstrumentSelected, expected.input.lastInstrument !== 0);
         assert.equal(actual.stmikSampleAvailable, false);
         assert.equal(actual.keyOn, false);
-        if (expected.input.lastInstrument !== 0) assert.equal(actual.volume, expected.after.volume);
-        // Before instrument selection, source volume can be retained from the
-        // preceding song. Cross-song dormant state is a separate correction.
+        assert.equal(actual.volume, expected.after.volume);
+        assert.equal(actual.period, expected.after.originalPeriod);
+        assert.equal(actual.portamentoTargetPeriod, expected.after.slidePeriod);
+        assert.equal(actual.sourceCurrentPeriod, expected.after.period);
+        assert.equal(actual.sourceFrequencyHz, expected.after.frequencyHz);
+        assert.equal(actual.sourceSpeed, expected.after.speed);
       }
       if (tick < last) replay.auditAdvanceTick();
     }

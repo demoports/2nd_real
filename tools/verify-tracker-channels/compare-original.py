@@ -84,6 +84,25 @@ def compare_tick(e):
   if 'stmikChannelActive' in candidate:
    diff('channelActive',bool(original['channelUsed']),candidate['stmikChannelActive'],ch)
    diff('silentRowCounter',bytes.fromhex(original['bytes'])[0x31],candidate['stmikSilentRows'],ch)
+  if 'sourceCurrentPeriod' in candidate:
+   source_bytes=bytes.fromhex(original['bytes'])
+   native_fields=[('currentPeriod',original['period'],candidate['sourceCurrentPeriod']),
+    ('basePeriod',original['originalPeriod'],candidate['period']),
+    ('targetPeriod',original['slidePeriod'],candidate['portamentoTargetPeriod']),
+    ('sourceFrequencyHz',original['frequencyHz'],candidate['sourceFrequencyHz']),
+    ('speed',original['speed'],candidate['sourceSpeed']),
+    ('c2Rate',original['instrumentC2Speed'],candidate['sourceC2Rate']),
+    ('vibratoPhase',int.from_bytes(source_bytes[0x26:0x28],'little'),candidate['vibratoPhase']),
+    ('vibratoMemory',source_bytes[0x2b],(candidate['vibratoSpeed']<<4)|candidate['vibratoDepth']),
+    ('portamentoMemory',source_bytes[0x2c],candidate['effectMemory']['tonePortaParam'])]
+   for name,wanted,actual in native_fields:diff('pitch.'+name,wanted,actual,ch)
+   diff('pitch.playbackFrequencyHz',original['frequencyHz'] if original['speed'] else 0,candidate['frequencyHz'],ch)
+   if original['period']==0 and original['frequencyHz']:
+    counts['zeroPeriodRetainedFrequency']+=1
+    diff('pitch.staleFrequencyHasStoppedPlayback',True,
+     original['speed']==0 and original['sampleEnd']==0 and original['lastInstrument']==0
+     and candidate['sourceSpeed']==0 and candidate['frequencyHz']==0,ch,
+     dict(storedSourceHz=original['frequencyHz'],storedPortHz=candidate['sourceFrequencyHz']))
   diff('period',original['period'],candidate['period'],ch)
   active=original['period']>0 and candidate['period']>0
   diff('frequencyHz.activePeriod' if active else 'frequencyHz.zeroPeriod',original['frequencyHz'],candidate['frequencyHz'],ch)
@@ -132,6 +151,8 @@ with gzip.open(a.out/'original-ticks.jsonl.gz','wt') as out,a.trace.open('rb') a
    out.write(json.dumps(current,separators=(',',':'))+'\n');ticks[song]+=1;current=None
 expected=[s['ticks'] for s in ps['results']];complete=ticks==expected and current is None and not partial
 if not a.allow_prefix:assert complete,(ticks,expected)
+if complete:
+ for index,stream in enumerate(streams):assert next(stream,None) is None,('Extra port ticks',index)
 summary=dict(schema=1,traceSha256=digest.hexdigest(),portSourceSha256=ps['sourceSha256'],trackerOptions=ps.get('trackerOptions',{}),coverageComplete=complete,comparedTicks=ticks,expectedTicks=expected,counts=dict(counts),maximumClockDifferenceMs=clock_max,differences=differences,limitations=[
  'Logical STMIK records are compared; rotating GUS hardware voices require independent allocation/register analysis.',
  'Row field presence is retained; absent fields are not interpreted as notes.',

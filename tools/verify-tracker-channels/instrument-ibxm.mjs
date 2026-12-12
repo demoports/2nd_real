@@ -32,6 +32,9 @@ export async function instrumentedIbXm() {
       ...(typeof stmikChannelActive === 'undefined' ? {} : { stmikChannelActive, stmikSilentRows }),
       period, portamentoTargetPeriod: portaPeriod, frequencyHz: freq,
       selectedInstrumentC2Rate: instrument.samples[0].stmikC2Rate ?? null,
+      ...(typeof stmikCurrentPeriod === 'undefined' ? {} : {
+        sourceCurrentPeriod: stmikCurrentPeriod, sourceFrequencyHz: stmikSourceFrequency,
+        sourceSpeed: stmikSpeed, sourceC2Rate: stmikC2Rate }),
       volume, panning, mixedAmplitude: ampl, mixedPan: pann,
       sampleOffset, samplePosition: sampleIdx, loopStart: sample.loopStart, loopLength: sample.loopLength,
       vibratoAdd, arpeggioAdd, tremoloAdd, vibratoPhase, vibratoSpeed, vibratoDepth,

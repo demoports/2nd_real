@@ -45,8 +45,8 @@ test('retained input and returned snapshots cannot mutate replay reset state', (
   });
   replay.setSequencePos(18);
   assert.deepEqual(replay.getStmikRetainedState(), fixture.songs[2].firstPostTick);
-  initial.forEach(state => { state.volume = 63; state.silentRows = 99; });
-  replay.getStmikRetainedState().forEach(state => { state.volume = 0; state.silentRows = 0; });
+  initial.forEach(state => { state.volume = 63; state.silentRows = 99; state.sourceFrequencyHz = 123; state.c2Rate = 1; });
+  replay.getStmikRetainedState().forEach(state => { state.volume = 0; state.silentRows = 0; state.sourceFrequencyHz = 0; state.c2Rate = 0; });
   replay.setSequencePos(18);
   assert.deepEqual(replay.getStmikRetainedState(), fixture.songs[2].firstPostTick);
 });
@@ -70,7 +70,10 @@ test('invalid retained state and native song indices fail explicitly', () => {
   const initial = fixture.songs[1].initial;
   assert.throws(() => new IBXMReplay(modules[1], 44100, { stmikInitialChannels: initial }), RangeError);
   for (const value of [[], new Array(initial.length), initial.map((s, i) => i ? s : { volume: 64, silentRows: 0 }),
-    initial.map((s, i) => i ? s : { volume: 0, silentRows: 256 }), initial.map(() => null)]) {
+    initial.map((s, i) => i ? s : { volume: 0, silentRows: 256 }), initial.map(() => null),
+    initial.map((s, i) => i ? s : { ...s, sourceFrequencyHz: 0x100000000 }),
+    initial.map((s, i) => i ? s : { ...s, c2Rate: -1 }),
+    initial.map((s, i) => i ? s : { ...s, c2Rate: 65536 })]) {
     assert.throws(() => new IBXMReplay(modules[1], 44100, { ...SECOND_REALITY_TRACKER_OPTIONS, stmikInitialChannels: value }), RangeError);
   }
   for (const index of [-1, 3, 0.5, NaN]) assert.throws(() => native486StmikInitialChannels(modules, index), RangeError);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract source song-start state and verify both loader handoffs."""
+"""Extract retained source channel fields and verify both loader handoffs."""
 import gzip, hashlib, json
 from pathlib import Path
 
@@ -16,7 +16,8 @@ with gzip.open(source, 'rt') as stream:
 assert sorted(starts) == [0, 1, 2]
 
 def retained(record):
-    return dict(volume=record['volume'], silentRows=bytes.fromhex(record['bytes'])[0x31])
+    return dict(volume=record['volume'], silentRows=bytes.fromhex(record['bytes'])[0x31],
+        sourceFrequencyHz=record['frequencyHz'], c2Rate=record['instrumentC2Speed'])
 
 for song in [1, 2]:
     assert [retained(v) for v in starts[song]['preTick']] == [retained(v) for v in ends[song - 1]['postTick']]
@@ -30,7 +31,7 @@ for song in [0, 1, 2]:
         firstPostTick=[retained(starts[song]['postTick'][slot]) for slot in slots],
         final=[retained(ends[song]['postTick'][slot]) for slot in slots]))
 output = dict(schemaVersion=1, provenance=report['provenance'],
-    scope='Original-only song-start volume/counter records. Both previous-last-tick to next-start handoffs match exactly for all 16 source slots.',
-    handoffFieldsChecked=64, songs=songs)
+    scope='Original-only song-start volume/counter/frequency/C2-rate records. Both previous-last-tick to next-start handoffs match exactly for all 16 source slots.',
+    handoffFieldsChecked=128, songs=songs)
 Path('verification/fixtures/music-retained-state.json').write_text(json.dumps(output, indent=2) + '\n')
-print(json.dumps(dict(handoffs=2, channelFields=64)))
+print(json.dumps(dict(handoffs=2, channelFields=128)))
