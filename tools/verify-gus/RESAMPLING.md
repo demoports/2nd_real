@@ -76,6 +76,14 @@ Define gain/headroom and final conversion separately from native synthesis. The 
 
 Physical GF1 intermediate truncation, accumulator overflow/saturation, stereo DAC scaling, register latch phase and analog reconstruction/DC response remain unmeasured. No result here establishes physical PCM equality or justifies reproducing a suspected emulator bug.
 
+## Implemented fractional origin
+
+`Gf1SampleRateAdapter` now accepts a third options argument with `initialPhaseNumerator` and `initialPhaseDenominator` (default `0/1`). The fraction must be in `[0,1)`. Output frame zero interpolates between the provider's first two native frames at that exact coordinate. The provider/scheduler must supply the correct bracketing prehistory and absolute epoch; this API does not choose an epoch or fit a recording.
+
+The adapter reduces the fraction and combines it with the native/output rate using an exact common denominator. It rejects denominators that would make per-frame integer arithmetic inexact. Native phase continues across render blocks and restoration. Version-2 checkpoints bind both the initial phase and its denominator; equivalent rational origins are compatible. Version-1 checkpoints remain accepted only at the default zero origin. The caller must still restore the provider at the saved look-ahead frontier.
+
+The independent direct-coordinate tests cover fractional origins, several output rates, partitioning, EOF interpolation, large restored positions and invalid-state rejection. All previous zero-origin tests pass. This removes an integration limitation without changing the browser's current IBXM path or establishing the still-pending global scheduler epoch.
+
 ## Reproducible source provenance
 
 DOSBox-X upstream revision: `9a9f97e98453ffc8fa5f270ad6a30b57c6f0a4fc`. Retrieve exact files with `git show REV:PATH` from the emulator checkout; use these links for source review:

@@ -220,7 +220,7 @@ test('invalid rates, nonfinite samples and inconsistent checkpoints are rejected
   const adapter = new Gf1SampleRateAdapter(provider(wave), 48000);
   adapter.renderFrames(17);
   const valid = adapter.getState();
-  for (const patch of [{ version: 2 }, { outputSampleRate: 44100 }, { phase: valid.phase + 1 },
+  for (const patch of [{ version: 3 }, { outputSampleRate: 44100 }, { phase: valid.phase + 1 },
     { sourceFrame: valid.sourceFrame + 1 }, { inputFrames: valid.inputFrames + 1 },
     { pairIndex: valid.pairIndex - 1 }, { left: { left: Infinity, right: 0 } }]) {
     assert.throws(() => adapter.restoreState({ ...valid, ...patch }));

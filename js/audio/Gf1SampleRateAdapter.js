@@ -29,7 +29,9 @@ function interpolate(a, b, fraction) {
 
 /**
  * Linear stereo conversion from the fixed 16-voice GF1 clock, 617400/16 Hz.
- * Source and output frame zero share an epoch. Samples are normalized floating
+ * Output zero can start at an exact fractional native coordinate. The provider
+ * supplies the two frames bracketing that origin, including any prehistory;
+ * its scheduler owns their absolute epoch. Samples are normalized floating
  * values, not integer PCM. No gain, clipping, DC filter or fitted delay.
  *
  * Provider: live sampleRateNumerator/sampleRateDenominator and either
@@ -47,6 +49,7 @@ export class Gf1SampleRateAdapter {
   #outputRate;
   #numerator;
   #denominator;
+  #initialPhase;
   #outputFrames = 0;
   #sourceFrame = 0;
   #phase = 0;
@@ -56,7 +59,7 @@ export class Gf1SampleRateAdapter {
   #left = { left: 0, right: 0 };
   #right = { left: 0, right: 0 };
 
-  constructor(source, outputSampleRate) {
+  constructor(source, outputSampleRate, { initialPhaseNumerator = 0, initialPhaseDenominator = 1 } = {}) {
     this.#outputRate = integer(outputSampleRate, 8000, 384000, 'Output sample rate');
     if (!source || typeof source !== 'object') throw new TypeError('A frame provider is required');
     this.#source = source;
@@ -72,6 +75,22 @@ export class Gf1SampleRateAdapter {
     const divisor = gcd(GF1_VOICE_CLOCK, VOICES * this.#outputRate);
     this.#numerator = GF1_VOICE_CLOCK / divisor;
     this.#denominator = VOICES * this.#outputRate / divisor;
+    integer(initialPhaseDenominator, 1, Number.MAX_SAFE_INTEGER, 'Initial phase denominator');
+    integer(initialPhaseNumerator, 0, initialPhaseDenominator - 1, 'Initial phase numerator');
+    const phaseDivisor = gcd(initialPhaseNumerator, initialPhaseDenominator);
+    const phaseNumerator = initialPhaseNumerator / phaseDivisor;
+    const phaseDenominator = initialPhaseDenominator / phaseDivisor;
+    const scale = BigInt(phaseDenominator / gcd(this.#denominator, phaseDenominator));
+    const denominator = BigInt(this.#denominator) * scale;
+    const numerator = BigInt(this.#numerator) * scale;
+    // Every per-frame addition must remain exact, including rates below native.
+    if (denominator + numerator > BigInt(Number.MAX_SAFE_INTEGER)) {
+      throw new RangeError('Initial phase requires an inexact native clock denominator');
+    }
+    this.#denominator = Number(denominator);
+    this.#numerator = Number(numerator);
+    this.#initialPhase = Number(BigInt(phaseNumerator) * (denominator / BigInt(phaseDenominator)));
+    this.#phase = this.#initialPhase;
   }
 
   get outputSampleRate() { return this.#outputRate; }
@@ -127,7 +146,8 @@ export class Gf1SampleRateAdapter {
     this.#assertRate();
     const end = this.#outputFrames + count;
     integer(end, 0, MAX_POSITION, 'Output position');
-    if (BigInt(end) * BigInt(this.#numerator) / BigInt(this.#denominator) > BigInt(MAX_POSITION)) {
+    if ((BigInt(this.#initialPhase) + BigInt(end) * BigInt(this.#numerator))
+      / BigInt(this.#denominator) > BigInt(MAX_POSITION)) {
       throw new RangeError('Native source position exceeds exact integer range');
     }
     integer((offset + count) * 2, 0, Number.MAX_SAFE_INTEGER, 'Stereo buffer length');
@@ -152,8 +172,9 @@ export class Gf1SampleRateAdapter {
 
   getState() {
     return {
-      version: 1, outputSampleRate: this.#outputRate,
+      version: 2, outputSampleRate: this.#outputRate,
       sourceRateNumerator: GF1_VOICE_CLOCK, sourceRateDenominator: VOICES,
+      initialPhase: this.#initialPhase, phaseDenominator: this.#denominator,
       outputFrames: this.#outputFrames, sourceFrame: this.#sourceFrame, phase: this.#phase,
       inputFrames: this.#inputFrames, inputEnded: this.#inputEnded, pairIndex: this.#pairIndex,
       left: { ...this.#left }, right: { ...this.#right },
@@ -163,7 +184,10 @@ export class Gf1SampleRateAdapter {
   // Restore provider/scheduler state from the SAME checkpoint before calling.
   restoreState(state) {
     this.#assertRate();
-    if (!state || state.version !== 1 || state.outputSampleRate !== this.#outputRate
+    const compatibleOrigin = state && (state.version === 1 ? this.#initialPhase === 0
+      : state.version === 2 && state.initialPhase === this.#initialPhase
+        && state.phaseDenominator === this.#denominator);
+    if (!compatibleOrigin || state.outputSampleRate !== this.#outputRate
       || state.sourceRateNumerator !== GF1_VOICE_CLOCK || state.sourceRateDenominator !== VOICES) {
       throw new RangeError('Incompatible GF1 adapter checkpoint');
     }
@@ -175,7 +199,7 @@ export class Gf1SampleRateAdapter {
     if (typeof state.inputEnded !== 'boolean') throw new TypeError('Invalid checkpoint end flag');
     const left = stereo(state.left, 'Checkpoint left frame');
     const right = stereo(state.right, 'Checkpoint right frame');
-    const coordinate = BigInt(outputFrames) * BigInt(this.#numerator);
+    const coordinate = BigInt(this.#initialPhase) + BigInt(outputFrames) * BigInt(this.#numerator);
     const denominator = BigInt(this.#denominator);
     if (coordinate / denominator !== BigInt(sourceFrame) || coordinate % denominator !== BigInt(phase)) {
       throw new RangeError('Checkpoint phase does not match its output position');
@@ -186,7 +210,8 @@ export class Gf1SampleRateAdapter {
         throw new RangeError('Invalid initial checkpoint cache');
       }
     } else {
-      const previousIndex = Number((BigInt(outputFrames - 1) * BigInt(this.#numerator)) / denominator);
+      const previousIndex = Number((BigInt(this.#initialPhase)
+        + BigInt(outputFrames - 1) * BigInt(this.#numerator)) / denominator);
       if (pairIndex !== previousIndex
         || (!state.inputEnded && inputFrames !== pairIndex + 2)
         || (state.inputEnded && (inputFrames > pairIndex + 1
