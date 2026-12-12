@@ -12,6 +12,7 @@ import {
 import { getPacingProfile } from '../runtime/PACING.js';
 import { ENDSCROLL_EXIT_RETRACE } from '../parts/ENDSCRL.js';
 import { IBXMModule, IBXMReplay } from './IBXM.js';
+import { prepareStmikGusSamples } from './StmikGusSamples.js';
 import {
   SECOND_REALITY_SAMPLE_RATE,
   secondReality486AudioClock,
@@ -58,7 +59,8 @@ function createSegmentReplay(modules, moduleIndex, sampleRate, pacing, nativeSon
     ? ibxmOptionsFor(moduleIndex, pacing)
     : { ...SECOND_REALITY_TRACKER_OPTIONS, ...native486SongSchedule(nativeSongIndex), pitchScale: { numerator: 1, denominator: 1 } };
   return new IBXMReplay(
-    modules[moduleIndex], sampleRate, { ...options, stmikInitialChannels },
+    modules[moduleIndex], sampleRate, { ...options, stmikInitialChannels,
+      stmikGusSamples: modules[moduleIndex].stmikGusSamples },
   );
 }
 
@@ -300,7 +302,9 @@ export function createSecondRealityModules(moduleSources) {
   }
   return moduleSources.map((source, index) => {
     const bytes = prepareSecondRealityModule(source, index);
-    return new IBXMModule(new Int8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength));
+    const module = new IBXMModule(new Int8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength));
+    module.stmikGusSamples = prepareStmikGusSamples(bytes);
+    return module;
   });
 }
 

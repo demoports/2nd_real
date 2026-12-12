@@ -10,13 +10,16 @@ const fixture = JSON.parse(fs.readFileSync(new URL('../../verification/fixtures/
 const rawSources = extractSecondRealityPack(fs.readFileSync(new URL('../../data/MAIN/DATA/REALITY.FC', import.meta.url)));
 const sources = rawSources.map(prepareSecondRealityModule);
 const modules = sources.map(source => new IBXMModule(new Int8Array(source)));
+// This historical fixture predates sampleLoop; its four-field proof stays
+// frozen. driver-inputs.test.mjs verifies the additional retained loop word.
+const historicalFields = states => states.map(({ sampleLoop, ...state }) => state);
 
 test('both native handoffs derive their retained state from prior song execution', () => {
   const cache = new Map();
   assert.equal(native486StmikInitialChannels(modules, 0, cache), null);
   for (const song of fixture.songs.slice(1)) {
     const actual = native486StmikInitialChannels(modules, song.song, cache);
-    assert.deepEqual(actual, song.initial);
+    assert.deepEqual(historicalFields(actual), song.initial);
     assert.equal(native486StmikInitialChannels(modules, song.song, cache), actual);
     assert.ok(Object.isFrozen(actual) && actual.every(Object.isFrozen));
   }
@@ -27,15 +30,15 @@ test('a direct finale seek, rewind and sequential handoff use the same native in
   const replay = new SecondRealityReplay(rawSources, 44100, { program: 'normal', pacing: '486dx33', looping: 0 });
   assert.equal(replay.nativeRetainedStateCache.size, 2, 'Both handoffs are ready before live rendering');
   replay.selectSegment('finale');
-  assert.deepEqual(replay.replay.getStmikRetainedState(), fixture.songs[2].firstPostTick);
+  assert.deepEqual(historicalFields(replay.replay.getStmikRetainedState()), fixture.songs[2].firstPostTick);
   replay.reset();
-  assert.deepEqual(replay.replay.getStmikRetainedState(), fixture.songs[0].firstPostTick);
+  assert.deepEqual(historicalFields(replay.replay.getStmikRetainedState()), fixture.songs[0].firstPostTick);
   replay.seekFrames(replay.segments[0].endFrame - 1);
   replay.render(new Float32Array(1), new Float32Array(1));
   assert.equal(replay.segmentIndex, 1);
-  assert.deepEqual(replay.replay.getStmikRetainedState(), fixture.songs[1].firstPostTick);
+  assert.deepEqual(historicalFields(replay.replay.getStmikRetainedState()), fixture.songs[1].firstPostTick);
   replay.seekFrames(replay.segments[2].startFrame);
-  assert.deepEqual(replay.replay.getStmikRetainedState(), fixture.songs[2].firstPostTick);
+  assert.deepEqual(historicalFields(replay.replay.getStmikRetainedState()), fixture.songs[2].firstPostTick);
 });
 
 test('retained input and returned snapshots cannot mutate replay reset state', () => {
@@ -44,11 +47,11 @@ test('retained input and returned snapshots cannot mutate replay reset state', (
     ...SECOND_REALITY_TRACKER_OPTIONS, ...native486SongSchedule(2), stmikInitialChannels: initial,
   });
   replay.setSequencePos(18);
-  assert.deepEqual(replay.getStmikRetainedState(), fixture.songs[2].firstPostTick);
+  assert.deepEqual(historicalFields(replay.getStmikRetainedState()), fixture.songs[2].firstPostTick);
   initial.forEach(state => { state.volume = 63; state.silentRows = 99; state.sourceFrequencyHz = 123; state.c2Rate = 1; });
   replay.getStmikRetainedState().forEach(state => { state.volume = 0; state.silentRows = 0; state.sourceFrequencyHz = 0; state.c2Rate = 0; });
   replay.setSequencePos(18);
-  assert.deepEqual(replay.getStmikRetainedState(), fixture.songs[2].firstPostTick);
+  assert.deepEqual(historicalFields(replay.getStmikRetainedState()), fixture.songs[2].firstPostTick);
 });
 
 test('native carry is scoped to the complete normal route with looping disabled', () => {

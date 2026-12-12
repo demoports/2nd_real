@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "scope": "All native normal-route active PCM, new metadata-enabled replay versus baseline replay. Float32 bytes compared exactly; no captured audio is an input.",
+  "baselineRevision": "3beec4f",
+  "baselineIBXMSha256": "6d0374c01d3864ad91f3f92b7e968ced00a17c12917fb35ef6478f4cfd23d86e",
+  "currentIBXMSha256": "383eb90d9d4d5661fd03094658cdbe48f11c30294303331051bc619837d85d4c",
+  "toolSha256": "072e2429f0af2828b35ef8de2b48ca24b05a7e4d7bce754b9ef2d7194e136ab0",
+  "moduleSha256": [
+    "dfc1185bc7cd518d00c529bef309ae5d18a772870c25910bdcd6ab519ce5bcd1",
+    "b869c3e70c66010eda066452791cc3f1536bd3ad0bc01b98924c79765b03ceb2"
+  ],
+  "songs": [
+    {
+      "song": 0,
+      "ticks": 5243,
+      "stereoFrames": 4804916,
+      "pcmPerTickLeftThenRightSha256": "4ee506215c9f0117e18832c0146d4ffc48f22db6f82b47f2a3ba3d5bdb2d0a0e"
+    },
+    {
+      "song": 1,
+      "ticks": 19294,
+      "stereoFrames": 16341786,
+      "pcmPerTickLeftThenRightSha256": "14ef0d1d76ad61b43ed3a947bea060fa5420e68f4ceea1e99bd285f98ae8e450"
+    },
+    {
+      "song": 2,
+      "ticks": 24262,
+      "stereoFrames": 22234301,
+      "pcmPerTickLeftThenRightSha256": "cbf3a1e863dbef10ada06be14e6a5587bdc40fdf7ae56fdea86067325bb5f1c8"
+    }
+  ],
+  "stereoFrames": 43381003,
+  "exact": true
+}

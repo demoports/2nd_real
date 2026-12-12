@@ -50,7 +50,7 @@ export async function instrumentedIbXm() {
   replace('\t\t\tinstrument = replay.module.instruments[ noteIns ];', '\t\t\tinstrument = replay.module.instruments[ noteIns ];\n\t\t\tauditEvent("instrument", { instrument: noteIns });');
   replace('\t\t\tsampleOffset = offsetParam << 8;', '\t\t\tsampleOffset = offsetParam << 8;\n\t\t\tauditEvent("sample-offset", { offset: sampleOffset });');
   replace('\t\t\tif( noteKey > 96 ) {\n\t\t\t\tkeyOn = false;', '\t\t\tif( noteKey > 96 ) {\n\t\t\t\tauditEvent("key-off", { key: noteKey });\n\t\t\t\tkeyOn = false;');
-  replace('\t\t\t\tif( !isPorta ) {\n\t\t\t\t\tperiod = portaPeriod;', '\t\t\t\tauditEvent("note-target", { key: noteKey, instrument: instrument.auditId ?? 0, period: portaPeriod, portamento: isPorta });\n\t\t\t\tif( !isPorta ) {\n\t\t\t\t\tperiod = portaPeriod;');
+  replace('\t\t\t\tif( !isPorta ) {\n\t\t\t\t\tif( replay.stmikGusSamples', '\t\t\t\tauditEvent("note-target", { key: noteKey, instrument: instrument.auditId ?? 0, period: portaPeriod, portamento: isPorta });\n\t\t\t\tif( !isPorta ) {\n\t\t\t\t\tif( replay.stmikGusSamples');
   replace('\t\t\t\t\tsampleIdx = sampleOffset;', '\t\t\t\t\tsampleIdx = sampleOffset;\n\t\t\t\t\tauditEvent("sample-start", { key: noteKey, instrument: sample.auditInstrument ?? 0, sample: sample.auditIndex ?? 0, offset: sampleIdx, effectTick: fxCount });');
   replace('\t\t\tretrigCount = sampleIdx = 0;', '\t\t\tretrigCount = sampleIdx = 0;\n\t\t\tauditEvent("retrigger", { offset: 0, volumeCommand: retrigVolume, interval: retrigTicks });');
   replace('\t\t\t\t\tsampleIdx = 0;', '\t\t\t\t\tsampleIdx = 0;\n\t\t\t\t\tauditEvent("retrigger", { offset: 0, effect: noteEffect });');

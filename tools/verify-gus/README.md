@@ -86,3 +86,9 @@ node --test tools/verify-gus/rational-adapter.test.mjs
 ```
 
 The tests independently evaluate direct-coordinate constant, ramp and impulse equations; establish both rational phase periods; compare arbitrary block partitions bit for bit; exercise callback/generator input, EOF and explicit Float32 conversion; restore checkpoints with provider state and preroll; and reject rate changes and inconsistent state. They do not compare captured music or establish physical-card reconstruction response.
+
+## Source command generation
+
+The [production sequencer boundary](SEQUENCER.md) generates all 7,027,056 checked logical driver-input fields from the music modules and source handlers. The [register driver](DRIVER.md) reproduces 924,193 active-tick writes and 97 shutdown writes. The separate [initialization routines](INITIALIZATION.md) reproduce another 859 writes, covering all 925,149 observed voice/reset writes in the normal route. [Sample preparation](SAMPLES.md) reconstructs all 853,602 known upload bytes and declares the twelve unknown heap bytes explicitly.
+
+These components are verified independently of audible playback. The browser still uses the existing PCM mixer. [Instruction scheduling and GF1 phase](SCHEDULING.md), followed by the [output stages](RESAMPLING.md), remain necessary before waveform equality can be assessed.

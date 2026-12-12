@@ -1,0 +1,2511 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original-only driver targets and loop retention; no generated port state is a fixture input.",
+  "provenance": {
+    "sourceSha256": {
+      ".verification/stmik-driver-prototype/ticks.jsonl.gz": "84035a49b39b298a651df4244693407c962c70ff410f9d4d7439645554536281",
+      ".verification/tracker-channels/compare-original/original-ticks.jsonl.gz": "ce48f7e5f9b0b97d4286b859e534170bdfdc80f2e92f46eff0174909f6964a87"
+    },
+    "builderSha256": "fd0a658d0234f27f3e30e148b7d36f406488944c95914d1daae4cff9a446390d"
+  },
+  "retainedLoopHandoffFieldsChecked": 32,
+  "songs": [
+    {
+      "song": 0,
+      "slots": [
+        0,
+        8,
+        1,
+        9,
+        2,
+        10,
+        3,
+        11
+      ],
+      "initial": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "firstPostTick": [
+        0,
+        100,
+        0,
+        65535,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final": [
+        65535,
+        65535,
+        65535,
+        65535,
+        0,
+        65535,
+        65535,
+        65535
+      ]
+    },
+    {
+      "song": 1,
+      "slots": [
+        0,
+        8,
+        1,
+        9,
+        2,
+        10,
+        3,
+        11
+      ],
+      "initial": [
+        65535,
+        65535,
+        65535,
+        65535,
+        0,
+        65535,
+        65535,
+        65535
+      ],
+      "firstPostTick": [
+        65535,
+        65535,
+        65535,
+        65535,
+        0,
+        65535,
+        65535,
+        65535
+      ],
+      "final": [
+        65535,
+        65535,
+        65535,
+        65535,
+        65535,
+        65535,
+        65535,
+        65535
+      ]
+    },
+    {
+      "song": 2,
+      "slots": [
+        0,
+        8,
+        1,
+        9,
+        2,
+        10,
+        3,
+        11
+      ],
+      "initial": [
+        65535,
+        65535,
+        65535,
+        65535,
+        65535,
+        65535,
+        65535,
+        65535
+      ],
+      "firstPostTick": [
+        0,
+        0,
+        65535,
+        65535,
+        65535,
+        65535,
+        5720,
+        65535
+      ],
+      "final": [
+        450,
+        450,
+        450,
+        450,
+        0,
+        100,
+        4114,
+        5764
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "song": 0,
+      "tick": 0,
+      "channels": [
+        {
+          "physicalChannel": 0,
+          "mixedVolume": 2,
+          "commandPosition": 0,
+          "sampleEnd": 18148,
+          "sampleLoop": 0,
+          "speed": 14691,
+          "sampleBase": 947,
+          "dirty": true,
+          "resetPositionCache": true
+        },
+        {
+          "physicalChannel": 1,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 2,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 3,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 4,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 5,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 6,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 7,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 8,
+          "mixedVolume": 2,
+          "commandPosition": 0,
+          "sampleEnd": 5945,
+          "sampleLoop": 100,
+          "speed": 14691,
+          "sampleBase": 3654,
+          "dirty": true,
+          "resetPositionCache": true
+        },
+        {
+          "physicalChannel": 9,
+          "mixedVolume": 3,
+          "commandPosition": 0,
+          "sampleEnd": 19585,
+          "sampleLoop": 65535,
+          "speed": 6793,
+          "sampleBase": 1517,
+          "dirty": true,
+          "resetPositionCache": true
+        },
+        {
+          "physicalChannel": 10,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 11,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 12,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 13,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 14,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 15,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        }
+      ]
+    },
+    {
+      "song": 0,
+      "tick": 1,
+      "channels": [
+        {
+          "physicalChannel": 0,
+          "mixedVolume": 3,
+          "commandPosition": 0,
+          "sampleEnd": 18148,
+          "sampleLoop": 0,
+          "speed": 14691,
+          "sampleBase": 947,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 1,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 2,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 3,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 4,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 5,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 6,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 7,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 8,
+          "mixedVolume": 3,
+          "commandPosition": 0,
+          "sampleEnd": 5945,
+          "sampleLoop": 100,
+          "speed": 14691,
+          "sampleBase": 3654,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 9,
+          "mixedVolume": 5,
+          "commandPosition": 0,
+          "sampleEnd": 19585,
+          "sampleLoop": 65535,
+          "speed": 6793,
+          "sampleBase": 1517,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 10,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 11,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 12,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 13,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 14,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 15,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        }
+      ]
+    },
+    {
+      "song": 0,
+      "tick": 2,
+      "channels": [
+        {
+          "physicalChannel": 0,
+          "mixedVolume": 4,
+          "commandPosition": 0,
+          "sampleEnd": 18148,
+          "sampleLoop": 0,
+          "speed": 14691,
+          "sampleBase": 947,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 1,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 2,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 3,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 4,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 5,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 6,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 7,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 8,
+          "mixedVolume": 4,
+          "commandPosition": 0,
+          "sampleEnd": 5945,
+          "sampleLoop": 100,
+          "speed": 14691,
+          "sampleBase": 3654,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 9,
+          "mixedVolume": 7,
+          "commandPosition": 0,
+          "sampleEnd": 19585,
+          "sampleLoop": 65535,
+          "speed": 6793,
+          "sampleBase": 1517,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 10,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 11,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 12,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 13,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 14,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 15,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        }
+      ]
+    },
+    {
+      "song": 1,
+      "tick": 0,
+      "channels": [
+        {
+          "physicalChannel": 0,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 1,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 2,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 3,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 4,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 5,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 6,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 7,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 8,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 9,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 10,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 11,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 12,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 13,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 14,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 15,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        }
+      ]
+    },
+    {
+      "song": 1,
+      "tick": 1,
+      "channels": [
+        {
+          "physicalChannel": 0,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 1,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 2,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 3,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 4,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 5,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 6,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 7,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 8,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 9,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 10,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 11,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 12,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 13,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 14,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 15,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        }
+      ]
+    },
+    {
+      "song": 1,
+      "tick": 6189,
+      "channels": [
+        {
+          "physicalChannel": 0,
+          "mixedVolume": 16,
+          "commandPosition": 0,
+          "sampleEnd": 20627,
+          "sampleLoop": 16776,
+          "speed": 18689,
+          "sampleBase": 7839,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 1,
+          "mixedVolume": 29,
+          "commandPosition": 4096,
+          "sampleEnd": 20627,
+          "sampleLoop": 16776,
+          "speed": 8570,
+          "sampleBase": 7839,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 2,
+          "mixedVolume": 0,
+          "commandPosition": 65535,
+          "sampleEnd": 0,
+          "sampleLoop": 53456,
+          "speed": 14276,
+          "sampleBase": 1752,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 3,
+          "mixedVolume": 63,
+          "commandPosition": 4608,
+          "sampleEnd": 18120,
+          "sampleLoop": 65535,
+          "speed": 18689,
+          "sampleBase": 12733,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 4,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 5,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 6,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 7,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 8,
+          "mixedVolume": 16,
+          "commandPosition": 0,
+          "sampleEnd": 20627,
+          "sampleLoop": 16776,
+          "speed": 18689,
+          "sampleBase": 8490,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 9,
+          "mixedVolume": 4,
+          "commandPosition": 4096,
+          "sampleEnd": 20627,
+          "sampleLoop": 16776,
+          "speed": 9421,
+          "sampleBase": 7839,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 10,
+          "mixedVolume": 63,
+          "commandPosition": 0,
+          "sampleEnd": 11092,
+          "sampleLoop": 65535,
+          "speed": 7100,
+          "sampleBase": 9355,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 11,
+          "mixedVolume": 20,
+          "commandPosition": 4608,
+          "sampleEnd": 18120,
+          "sampleLoop": 65535,
+          "speed": 18689,
+          "sampleBase": 12733,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 12,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 13,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 14,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 15,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        }
+      ]
+    },
+    {
+      "song": 1,
+      "tick": 6204,
+      "channels": [
+        {
+          "physicalChannel": 0,
+          "mixedVolume": 1,
+          "commandPosition": 0,
+          "sampleEnd": 20627,
+          "sampleLoop": 16776,
+          "speed": 18689,
+          "sampleBase": 7839,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 1,
+          "mixedVolume": 21,
+          "commandPosition": 4096,
+          "sampleEnd": 20627,
+          "sampleLoop": 16776,
+          "speed": 7860,
+          "sampleBase": 7839,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 2,
+          "mixedVolume": 0,
+          "commandPosition": 65535,
+          "sampleEnd": 0,
+          "sampleLoop": 53456,
+          "speed": 12411,
+          "sampleBase": 1752,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 3,
+          "mixedVolume": 63,
+          "commandPosition": 4608,
+          "sampleEnd": 18120,
+          "sampleLoop": 65535,
+          "speed": 18689,
+          "sampleBase": 12733,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 4,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 5,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 6,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 7,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 8,
+          "mixedVolume": 1,
+          "commandPosition": 0,
+          "sampleEnd": 20627,
+          "sampleLoop": 16776,
+          "speed": 18689,
+          "sampleBase": 8490,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 9,
+          "mixedVolume": 0,
+          "commandPosition": 65535,
+          "sampleEnd": 0,
+          "sampleLoop": 16776,
+          "speed": 8570,
+          "sampleBase": 7839,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 10,
+          "mixedVolume": 63,
+          "commandPosition": 0,
+          "sampleEnd": 11092,
+          "sampleLoop": 65535,
+          "speed": 7100,
+          "sampleBase": 9355,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 11,
+          "mixedVolume": 20,
+          "commandPosition": 4608,
+          "sampleEnd": 18120,
+          "sampleLoop": 65535,
+          "speed": 18689,
+          "sampleBase": 12733,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 12,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 13,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 14,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 15,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        }
+      ]
+    },
+    {
+      "song": 2,
+      "tick": 0,
+      "channels": [
+        {
+          "physicalChannel": 0,
+          "mixedVolume": 2,
+          "commandPosition": 0,
+          "sampleEnd": 18148,
+          "sampleLoop": 0,
+          "speed": 17468,
+          "sampleBase": 947,
+          "dirty": true,
+          "resetPositionCache": true
+        },
+        {
+          "physicalChannel": 1,
+          "mixedVolume": 7,
+          "commandPosition": 0,
+          "sampleEnd": 11558,
+          "sampleLoop": 65535,
+          "speed": 12743,
+          "sampleBase": 3842,
+          "dirty": true,
+          "resetPositionCache": true
+        },
+        {
+          "physicalChannel": 2,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 3,
+          "mixedVolume": 2,
+          "commandPosition": 0,
+          "sampleEnd": 30014,
+          "sampleLoop": 5720,
+          "speed": 112055,
+          "sampleBase": 1,
+          "dirty": true,
+          "resetPositionCache": true
+        },
+        {
+          "physicalChannel": 4,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 5,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 6,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 7,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 8,
+          "mixedVolume": 2,
+          "commandPosition": 0,
+          "sampleEnd": 18148,
+          "sampleLoop": 0,
+          "speed": 34936,
+          "sampleBase": 947,
+          "dirty": true,
+          "resetPositionCache": true
+        },
+        {
+          "physicalChannel": 9,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 10,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 11,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 12,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 13,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 14,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 15,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        }
+      ]
+    },
+    {
+      "song": 2,
+      "tick": 1,
+      "channels": [
+        {
+          "physicalChannel": 0,
+          "mixedVolume": 2,
+          "commandPosition": 0,
+          "sampleEnd": 18148,
+          "sampleLoop": 0,
+          "speed": 17468,
+          "sampleBase": 947,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 1,
+          "mixedVolume": 13,
+          "commandPosition": 0,
+          "sampleEnd": 11558,
+          "sampleLoop": 65535,
+          "speed": 12743,
+          "sampleBase": 3842,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 2,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 3,
+          "mixedVolume": 2,
+          "commandPosition": 0,
+          "sampleEnd": 30014,
+          "sampleLoop": 5720,
+          "speed": 112055,
+          "sampleBase": 1,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 4,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 5,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 6,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 7,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 8,
+          "mixedVolume": 2,
+          "commandPosition": 0,
+          "sampleEnd": 18148,
+          "sampleLoop": 0,
+          "speed": 34936,
+          "sampleBase": 947,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 9,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 10,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 11,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 65535,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 12,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 13,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 14,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 15,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        }
+      ]
+    },
+    {
+      "song": 2,
+      "tick": 3888,
+      "channels": [
+        {
+          "physicalChannel": 0,
+          "mixedVolume": 62,
+          "commandPosition": 0,
+          "sampleEnd": 18666,
+          "sampleLoop": 450,
+          "speed": 24888,
+          "sampleBase": 2396,
+          "dirty": true,
+          "resetPositionCache": true
+        },
+        {
+          "physicalChannel": 1,
+          "mixedVolume": 63,
+          "commandPosition": 0,
+          "sampleEnd": 18148,
+          "sampleLoop": 0,
+          "speed": 29402,
+          "sampleBase": 947,
+          "dirty": true,
+          "resetPositionCache": true
+        },
+        {
+          "physicalChannel": 2,
+          "mixedVolume": 63,
+          "commandPosition": 0,
+          "sampleEnd": 11558,
+          "sampleLoop": 65535,
+          "speed": 25487,
+          "sampleBase": 3842,
+          "dirty": true,
+          "resetPositionCache": true
+        },
+        {
+          "physicalChannel": 3,
+          "mixedVolume": 0,
+          "commandPosition": 65535,
+          "sampleEnd": 0,
+          "sampleLoop": 5764,
+          "speed": 21328,
+          "sampleBase": 2131,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 4,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 5,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 6,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 7,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 8,
+          "mixedVolume": 6,
+          "commandPosition": 0,
+          "sampleEnd": 18666,
+          "sampleLoop": 450,
+          "speed": 27981,
+          "sampleBase": 2396,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 9,
+          "mixedVolume": 63,
+          "commandPosition": 0,
+          "sampleEnd": 5945,
+          "sampleLoop": 100,
+          "speed": 14691,
+          "sampleBase": 3654,
+          "dirty": true,
+          "resetPositionCache": true
+        },
+        {
+          "physicalChannel": 10,
+          "mixedVolume": 63,
+          "commandPosition": 0,
+          "sampleEnd": 19030,
+          "sampleLoop": 10038,
+          "speed": 25144,
+          "sampleBase": 4384,
+          "dirty": true,
+          "resetPositionCache": true
+        },
+        {
+          "physicalChannel": 11,
+          "mixedVolume": 13,
+          "commandPosition": 0,
+          "sampleEnd": 30014,
+          "sampleLoop": 5720,
+          "speed": 94247,
+          "sampleBase": 1,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 12,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 13,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 14,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 15,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        }
+      ]
+    },
+    {
+      "song": 2,
+      "tick": 24219,
+      "channels": [
+        {
+          "physicalChannel": 0,
+          "mixedVolume": 39,
+          "commandPosition": 0,
+          "sampleEnd": 18666,
+          "sampleLoop": 450,
+          "speed": 41996,
+          "sampleBase": 2396,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 1,
+          "mixedVolume": 22,
+          "commandPosition": 0,
+          "sampleEnd": 18666,
+          "sampleLoop": 450,
+          "speed": 29580,
+          "sampleBase": 2396,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 2,
+          "mixedVolume": 61,
+          "commandPosition": 0,
+          "sampleEnd": 18148,
+          "sampleLoop": 0,
+          "speed": 29402,
+          "sampleBase": 947,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 3,
+          "mixedVolume": 19,
+          "commandPosition": 0,
+          "sampleEnd": 9771,
+          "sampleLoop": 4114,
+          "speed": 15000,
+          "sampleBase": 4981,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 4,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 5,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 6,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 7,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 8,
+          "mixedVolume": 39,
+          "commandPosition": 0,
+          "sampleEnd": 18666,
+          "sampleLoop": 450,
+          "speed": 49827,
+          "sampleBase": 2396,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 9,
+          "mixedVolume": 22,
+          "commandPosition": 0,
+          "sampleEnd": 18666,
+          "sampleLoop": 450,
+          "speed": 37408,
+          "sampleBase": 2396,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 10,
+          "mixedVolume": 61,
+          "commandPosition": 0,
+          "sampleEnd": 5945,
+          "sampleLoop": 100,
+          "speed": 14691,
+          "sampleBase": 3654,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 11,
+          "mixedVolume": 57,
+          "commandPosition": 0,
+          "sampleEnd": 8382,
+          "sampleLoop": 5764,
+          "speed": 14201,
+          "sampleBase": 2131,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 12,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 13,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 14,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 15,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        }
+      ]
+    },
+    {
+      "song": 2,
+      "tick": 24223,
+      "channels": [
+        {
+          "physicalChannel": 0,
+          "mixedVolume": 32,
+          "commandPosition": 0,
+          "sampleEnd": 18666,
+          "sampleLoop": 450,
+          "speed": 41996,
+          "sampleBase": 2396,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 1,
+          "mixedVolume": 24,
+          "commandPosition": 0,
+          "sampleEnd": 18666,
+          "sampleLoop": 450,
+          "speed": 29580,
+          "sampleBase": 2396,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 2,
+          "mixedVolume": 56,
+          "commandPosition": 0,
+          "sampleEnd": 18148,
+          "sampleLoop": 0,
+          "speed": 29402,
+          "sampleBase": 947,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 3,
+          "mixedVolume": 35,
+          "commandPosition": 0,
+          "sampleEnd": 9771,
+          "sampleLoop": 4114,
+          "speed": 14169,
+          "sampleBase": 4981,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 4,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 5,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 6,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 7,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 8,
+          "mixedVolume": 32,
+          "commandPosition": 0,
+          "sampleEnd": 18666,
+          "sampleLoop": 450,
+          "speed": 49827,
+          "sampleBase": 2396,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 9,
+          "mixedVolume": 24,
+          "commandPosition": 0,
+          "sampleEnd": 18666,
+          "sampleLoop": 450,
+          "speed": 37408,
+          "sampleBase": 2396,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 10,
+          "mixedVolume": 56,
+          "commandPosition": 0,
+          "sampleEnd": 5945,
+          "sampleLoop": 100,
+          "speed": 14691,
+          "sampleBase": 3654,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 11,
+          "mixedVolume": 9,
+          "commandPosition": 0,
+          "sampleEnd": 8382,
+          "sampleLoop": 5764,
+          "speed": 21328,
+          "sampleBase": 2131,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 12,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 13,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 14,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 15,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        }
+      ]
+    },
+    {
+      "song": 2,
+      "tick": 24261,
+      "channels": [
+        {
+          "physicalChannel": 0,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 18666,
+          "sampleLoop": 450,
+          "speed": 41996,
+          "sampleBase": 2396,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 1,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 18666,
+          "sampleLoop": 450,
+          "speed": 29580,
+          "sampleBase": 2396,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 2,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 18148,
+          "sampleLoop": 0,
+          "speed": 29402,
+          "sampleBase": 947,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 3,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 9771,
+          "sampleLoop": 4114,
+          "speed": 12610,
+          "sampleBase": 4981,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 4,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 5,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 6,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 7,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 8,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 18666,
+          "sampleLoop": 450,
+          "speed": 49827,
+          "sampleBase": 2396,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 9,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 18666,
+          "sampleLoop": 450,
+          "speed": 37408,
+          "sampleBase": 2396,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 10,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 5945,
+          "sampleLoop": 100,
+          "speed": 14691,
+          "sampleBase": 3654,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 11,
+          "mixedVolume": 3,
+          "commandPosition": 0,
+          "sampleEnd": 8382,
+          "sampleLoop": 5764,
+          "speed": 14201,
+          "sampleBase": 2131,
+          "dirty": true,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 12,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 13,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 14,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        },
+        {
+          "physicalChannel": 15,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "dirty": false,
+          "resetPositionCache": false
+        }
+      ]
+    }
+  ]
+}

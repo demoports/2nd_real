@@ -39,6 +39,56 @@ function positiveRationalTerm( value, label ) {
 function IBXMReplay( module, samplingRate, options ) {
 	options = options || {};
 	var instance = this;
+	var stmikGusSamples = null, stmikPhysicalChannels = null;
+	var stmikRefreshBound = 1, stmikPCMUsed = false, stmikSequencerOnly = false;
+	if( options.stmikGusSamples != null ) {
+		if( options.stmikCompatibility !== true || !module.isS3M ||
+			!Array.isArray( module.s3mPhysicalChannels ) ||
+			module.s3mPhysicalChannels.length != module.numChannels ||
+			new Set( module.s3mPhysicalChannels ).size != module.numChannels ||
+			module.s3mPhysicalChannels.some( value => !Number.isInteger( value ) || value < 0 || value > 15 ) ||
+			!Array.isArray( options.stmikGusSamples.instruments ) ||
+			options.stmikGusSamples.instruments.length != module.numInstruments + 1 ) {
+			throw new RangeError( "Native driver inputs require STMIK S3M physical channels and prepared sample metadata!" );
+		}
+		stmikPhysicalChannels = module.s3mPhysicalChannels.slice();
+		stmikGusSamples = options.stmikGusSamples.instruments.map( function( instrument, index ) {
+			if( index == 0 || !instrument || instrument.type != 1 ) return null;
+			var result = {};
+			for( var field of [ "sampleBase", "sampleEnd", "sampleLoop" ] ) {
+				var value = instrument[ field ];
+				if( !Number.isInteger( value ) || value < 0 || value > 0xFFFF ) {
+					throw new RangeError( "Missing or invalid prepared STMIK sample " + field + "!" );
+				}
+				result[ field ] = value;
+			}
+			return Object.freeze( result );
+		} );
+		Object.freeze( stmikGusSamples );
+	}
+	Object.defineProperty( this, "stmikGusSamples", { value: stmikGusSamples } );
+	this.getStmikDriverInputs = function() {
+		if( !stmikGusSamples ) throw new Error( "STMIK driver inputs require prepared stmikGusSamples metadata!" );
+		var result = Array.from( { length: 16 }, function( _, physicalChannel ) {
+			return { physicalChannel: physicalChannel, dirty: false, resetPositionCache: false,
+				mixedVolume: 0, commandPosition: 0, sampleEnd: 0, sampleLoop: 0, sampleBase: 0, speed: 0 };
+		} );
+		channels.forEach( function( channel, index ) {
+			var physical = stmikPhysicalChannels[ index ];
+			result[ physical ] = { physicalChannel: physical, ...channel.getStmikDriverInputs() };
+		} );
+		return result;
+	}
+	this.advanceStmikTick = function() {
+		if( !stmikGusSamples ) throw new Error( "Sequencer-only stepping requires prepared stmikGusSamples metadata!" );
+		if( stmikPCMUsed ) throw new Error( "Reset before switching from mixed PCM to sequencer-only stepping!" );
+		if( tickSchedule && tickSchedulePosition + 1 >= tickSchedule.length )
+			throw new RangeError( "Cannot advance past the final scheduled STMIK tick!" );
+		stmikSequencerOnly = true;
+		var length = nextTickLen();
+		seqTick();
+		return length;
+	}
 	var stmikInitialChannels = null;
 	if( options.stmikInitialChannels != null ) {
 		if( options.stmikCompatibility !== true || !Array.isArray( options.stmikInitialChannels ) ||
@@ -52,12 +102,14 @@ function IBXMReplay( module, samplingRate, options ) {
 			}
 			var sourceFrequencyHz = state.sourceFrequencyHz ?? 0;
 			var c2Rate = state.c2Rate ?? 0;
+			var sampleLoop = state.sampleLoop ?? 0;
 			if( !Number.isInteger( sourceFrequencyHz ) || sourceFrequencyHz < 0 || sourceFrequencyHz > 0xFFFFFFFF ||
-				!Number.isInteger( c2Rate ) || c2Rate < 0 || c2Rate > 0xFFFF ) {
+				!Number.isInteger( c2Rate ) || c2Rate < 0 || c2Rate > 0xFFFF ||
+				!Number.isInteger( sampleLoop ) || sampleLoop < 0 || sampleLoop > 0xFFFF ) {
 				throw new RangeError( "Invalid native retained frequency or C2 rate!" );
 			}
 			return { volume: state.volume, silentRows: state.silentRows,
-				sourceFrequencyHz: sourceFrequencyHz, c2Rate: c2Rate };
+				sourceFrequencyHz: sourceFrequencyHz, c2Rate: c2Rate, sampleLoop: sampleLoop };
 		} );
 	}
 	/* STMIK's song initializer preserves these fields while resetting voices. */
@@ -128,6 +180,8 @@ function IBXMReplay( module, samplingRate, options ) {
 	/* Set the pattern in the sequence to play.
 	   The tempo is reset to the default. */
 	this.setSequencePos = function( pos ) {
+		stmikRefreshBound = 1;
+		stmikPCMUsed = stmikSequencerOnly = false;
 		if( pos >= module.sequenceLength ) {
 			pos = 0;
 		}
@@ -278,6 +332,8 @@ function IBXMReplay( module, samplingRate, options ) {
 		}
 	}
 	var mixAudio = function() {
+		if( stmikSequencerOnly ) throw new Error( "Reset before switching from sequencer-only stepping to mixed PCM!" );
+		stmikPCMUsed = true;
 		/* Generate audio. The number of samples produced is returned.*/
 		var tickLen = nextTickLen();
 		for( var idx = 0, end = ( tickLen + 65 ) * 4; idx < end; idx++ ) {
@@ -333,11 +389,18 @@ function IBXMReplay( module, samplingRate, options ) {
 		}
 	}
 	var seqTick = function() {
+		if( stmikGusSamples ) channels.forEach( function( channel ) { channel.beginStmikTick(); } );
 		// Observed schedules are indexed by sequencer state, not by calls to
 		// nextTickLen: seek peeks at tick lengths before mixing the landing tick.
 		tickSchedulePosition++;
 		if( tickGlobalVolumes && tickSchedulePosition < tickGlobalVolumes.length ) {
+			var previousGlobalVolume = instance.globalVol;
 			instance.globalVol = tickGlobalVolumes[ tickSchedulePosition ];
+			if( stmikGusSamples && instance.globalVol != previousGlobalVolume ) {
+				channels.forEach( function( channel, index ) {
+					if( stmikPhysicalChannels[ index ] < stmikRefreshBound ) channel.refreshStmikMasterVolume();
+				} );
+			}
 		}
 		if( --tick <= 0 ) {
 			tick = speed;
@@ -398,6 +461,11 @@ function IBXMReplay( module, samplingRate, options ) {
 			nextRow = -1;
 		}
 		var noteIdx = row * module.numChannels;
+		if( stmikGusSamples ) {
+			for( var physical of pattern.s3mPhysicalTokenOrder[ row ] ) {
+				if( physical > stmikRefreshBound ) stmikRefreshBound = physical + 1;
+			}
+		}
 		for( var chanIdx = 0; chanIdx < module.numChannels; chanIdx++ ) {
 			var channel = channels[ chanIdx ];
 			pattern.getNote( noteIdx + chanIdx, note );
@@ -557,8 +625,31 @@ function IBXMChannel( replay, id, initialStmikState ) {
 	var stmikLastKey = 0, stmikTickInRow = 0;
 	var stmikInstrumentSelected = false, stmikSampleAvailable = false;
 	var stmikChannelActive = false, stmikSilentRows = initialStmikState ? initialStmikState.silentRows : 0;
+	var stmikDirty = false, stmikResetPositionCache = false, stmikMixedVolume = 0;
+	var stmikCommandPosition = 0, stmikSampleEnd = 0, stmikSampleBase = 0;
+	var stmikSampleOffset = 0;
+	var stmikSampleLoop = initialStmikState ? initialStmikState.sampleLoop : 0;
+	this.beginStmikTick = function() { stmikDirty = stmikResetPositionCache = false; }
+	this.getStmikDriverInputs = function() {
+		return { dirty: stmikDirty, resetPositionCache: stmikResetPositionCache,
+			mixedVolume: stmikMixedVolume, commandPosition: stmikCommandPosition,
+			sampleEnd: stmikSampleEnd, sampleLoop: stmikSampleLoop, sampleBase: stmikSampleBase, speed: stmikSpeed };
+	}
+	var stmikRefreshVolume = function() {
+		if( replay.stmikGusSamples ) {
+			stmikDirty = true;
+			stmikMixedVolume = ( volume * replay.globalVol * 4 >> 8 ) & 255;
+		}
+	}
+	this.refreshStmikMasterVolume = function() {
+		if( stmikChannelActive ) {
+			stmikDirty = true;
+			stmikRefreshVolume();
+		}
+	}
 	this.getStmikRetainedState = function() {
-		return { volume: volume, silentRows: stmikSilentRows, sourceFrequencyHz: stmikSourceFrequency, c2Rate: stmikC2Rate };
+		return { volume: volume, silentRows: stmikSilentRows, sourceFrequencyHz: stmikSourceFrequency, c2Rate: stmikC2Rate,
+			sampleLoop: stmikSampleLoop };
 	}
 	var finePortaUpParam = 0, finePortaDownParam = 0, extraFinePortaParam = 0;
 	var arpeggioParam = 0, vslideParam = 0, globalVslideParam = 0, panningSlideParam = 0;
@@ -618,6 +709,7 @@ function IBXMChannel( replay, id, initialStmikState ) {
 		}
 	}
 	var stmikSetCurrentPeriod = function( value ) {
+		if( replay.stmikGusSamples ) stmikDirty = true;
 		// 582B clamps the frequency divisor, not these stored 16-bit words.
 		stmikCurrentPeriod = value & 0xFFFF;
 		if( stmikCurrentPeriod == 0 ) stmikSpeed = 0;
@@ -664,6 +756,11 @@ function IBXMChannel( replay, id, initialStmikState ) {
 			stmikSilentRows = ( stmikSilentRows - 1 ) & 0xFF;
 			if( stmikSilentRows == 0 ) {
 				stmikChannelActive = stmikSampleAvailable = false;
+				if( replay.stmikGusSamples ) {
+					stmikDirty = false;
+					stmikSampleEnd = 0;
+					stmikCommandPosition = ( stmikCommandPosition & 0xFFFF0000 ) | 0xFFFF;
+				}
 				// Do not stop or reset the oscillator: the original driver only
 				// notices the cleared sample end on a later dirty update.
 				return true;
@@ -676,6 +773,7 @@ function IBXMChannel( replay, id, initialStmikState ) {
 		if( replay.stmikCompatibility && ( note.s3mTokenPresent ??
 			Boolean( note.key || note.instrument || note.volume || note.effect || note.param ) ) ) {
 			stmikChannelActive = true;
+			if( replay.stmikGusSamples ) stmikDirty = false; // Packed-token used=1.
 		}
 		noteKey = note.key;
 		noteIns = note.instrument;
@@ -689,6 +787,7 @@ function IBXMChannel( replay, id, initialStmikState ) {
 			trigger();
 		}
 		if( replay.stmikCompatibility && stmikSkipRow() ) return;
+		if( replay.stmikGusSamples && noteEffect != 0 ) stmikDirty = true;
 		var effectParam = noteParam;
 		if( replay.stmikCompatibility ) {
 			/* Released STMIK 3CB3 stores every nonzero effect parameter at
@@ -839,6 +938,7 @@ function IBXMChannel( replay, id, initialStmikState ) {
 		if( replay.stmikCompatibility && ( !stmikChannelActive ||
 			( firstTick && stmikSkipRow() ) ) ) return;
 		if( replay.stmikCompatibility && firstTick ) stmikRowPitch();
+		if( replay.stmikGusSamples && noteEffect != 0 ) stmikDirty = true;
 		vibratoAdd = 0;
 		if( firstTick ) {
 			fxCount = 0;
@@ -936,7 +1036,10 @@ function IBXMChannel( replay, id, initialStmikState ) {
 				if( noteParam == fxCount ) volume = 0;
 				break;
 			case 0x7D: case 0xFD: /* Note Delay. */
-				if( noteParam == fxCount ) trigger();
+				if( noteParam == fxCount ) {
+					if( replay.stmikGusSamples ) stmikDirty = true; // 475E: used=81h.
+					trigger();
+				}
 				break;
 			case 0x8A: /* Arpeggio. */
 				if( replay.stmikCompatibility ) { stmikArpeggio(); break; }
@@ -999,6 +1102,8 @@ function IBXMChannel( replay, id, initialStmikState ) {
 			volume += up - down;
 		if( volume > volumeLimit ) volume = volumeLimit;
 		if( volume < 0 ) volume = 0;
+		if( replay.stmikGusSamples && ( fxCount == 0 ||
+			!( ( down == 0xF && up > 0 ) || ( up == 0xF && down > 0 ) ) ) ) stmikRefreshVolume();
 	}
 	var portamentoUp = function( param ) {
 		if( replay.stmikCompatibility ) {
@@ -1112,6 +1217,7 @@ function IBXMChannel( replay, id, initialStmikState ) {
 	}
 	var retrigVolSlide = function() {
 		if( retrigCount >= retrigTicks ) {
+			if( replay.stmikGusSamples ) { stmikResetPositionCache = true; stmikCommandPosition = 0; }
 			retrigCount = sampleIdx = 0;
 			switch( retrigVolume ) {
 				case 0x1: volume = volume -  1; break;
@@ -1132,6 +1238,7 @@ function IBXMChannel( replay, id, initialStmikState ) {
 			}
 			if( volume <  0 ) volume = 0;
 			if( volume > volumeLimit ) volume = volumeLimit;
+			stmikRefreshVolume();
 		}
 	}
 	var calculateFrequency = function() {
@@ -1185,8 +1292,18 @@ function IBXMChannel( replay, id, initialStmikState ) {
 				stmikInstrumentSelected = true;
 				stmikSampleAvailable = sam.loopStart + sam.loopLength > 0;
 				stmikC2Rate = sam.stmikC2Rate;
+				stmikSampleLoop = sam.stmikSampleLoop;
 			}
 			volume = sam.volume >= volumeLimit ? volumeLimit : sam.volume & 0x3F;
+			if( replay.stmikGusSamples ) {
+				var nativeSample = replay.stmikGusSamples[ noteIns ];
+				if( !nativeSample ) throw new RangeError( "Selected instrument has no prepared STMIK PCM metadata!" );
+				stmikSampleOffset = 0;
+				stmikSampleEnd = nativeSample.sampleEnd;
+				stmikSampleLoop = nativeSample.sampleLoop;
+				stmikSampleBase = nativeSample.sampleBase;
+				stmikRefreshVolume();
+			}
 			if( sam.panning >= 0 ) panning = sam.panning & 0xFF;
 			if( period > 0 && sam.loopLength > 1 ) sample = sam; /* Amiga trigger.*/
 			sampleOffset = volEnvTick = panEnvTick = 0;
@@ -1194,12 +1311,16 @@ function IBXMChannel( replay, id, initialStmikState ) {
 			keyOn = true;
 		}
 		if( noteEffect == 0x09 || noteEffect == 0x8F ) { /* Set Sample Offset. */
+			if( replay.stmikGusSamples && stmikInstrumentSelected ) stmikSampleOffset = noteParam << 8;
 			if( noteParam > 0 ) offsetParam = noteParam;
 			sampleOffset = offsetParam << 8;
 		}
 		if( noteVol >= 0x10 && noteVol < 0x60 &&
 			( !replay.stmikCompatibility || stmikInstrumentSelected ) )
+		{
 			volume = noteVol < 0x50 ? noteVol - 0x10 : volumeLimit;
+			stmikRefreshVolume();
+		}
 		switch( noteVol & 0xF0 ) {
 			case 0x80: /* Fine Vol Down.*/
 				volume -= noteVol & 0xF;
@@ -1233,6 +1354,13 @@ function IBXMChannel( replay, id, initialStmikState ) {
 					volume = noteVol >= 0x10 && noteVol < 0x60
 						? Math.min( noteVol - 0x10, volumeLimit ) : 0;
 					stmikSampleAvailable = false;
+					stmikSampleLoop = 0xFFFF;
+					if( replay.stmikGusSamples ) {
+						stmikSampleEnd = 0;
+						stmikSampleLoop = 0xFFFF;
+						stmikCommandPosition = 1;
+						stmikRefreshVolume();
+					}
 					period = portaPeriod = 0xFFFF;
 				}
 			} else {
@@ -1265,6 +1393,10 @@ function IBXMChannel( replay, id, initialStmikState ) {
 					portaPeriod = 29021 * Math.pow( 2, -per / 768 );
 				}
 				if( !isPorta ) {
+					if( replay.stmikGusSamples && stmikInstrumentSelected ) {
+						stmikResetPositionCache = true;
+						stmikCommandPosition = stmikSampleOffset;
+					}
 					period = portaPeriod;
 					if( replay.stmikCompatibility ) stmikSetCurrentPeriod( period );
 					sampleIdx = sampleOffset;
@@ -1376,6 +1508,7 @@ function IBXMSample() {
 	this.panning = -1;
 	this.relNote = 0;
 	this.fineTune = 0;
+	this.stmikSampleLoop = 0;
 	this.loopStart = 0;
 	this.loopLength = 0;
 	this.sampleData = new Int16Array( 1 );
@@ -1665,11 +1798,14 @@ function IBXMModule( moduleData ) {
 		var stereoMode = ( ibxmData.uByte( 51 ) & 0x80 ) == 0x80;
 		var defaultPan = ibxmData.uByte( 53 ) == 0xFC;
 		var channelMap = new Int32Array( 32 );
+		this.s3mPhysicalChannels = [];
 		this.numChannels = 0;
 		for( var chanIdx = 0; chanIdx < 32; chanIdx++ ) {
 			channelMap[ chanIdx ] = -1;
-			if( ibxmData.uByte( 64 + chanIdx ) < 16 )
+			if( ibxmData.uByte( 64 + chanIdx ) < 16 ) {
 				channelMap[ chanIdx ] = this.numChannels++;
+				this.s3mPhysicalChannels.push( ibxmData.uByte( 64 + chanIdx ) );
+			}
 		}
 		var moduleDataIdx = 96 + this.sequenceLength;
 		this.sequence = new Int32Array( this.sequenceLength );
@@ -1696,6 +1832,10 @@ function IBXMModule( moduleData ) {
 			sample.panning = -1;
 			var packed = ibxmData.uByte( instOffset + 30 ) != 0;
 			var loopOn = ( ibxmData.uByte( instOffset + 31 ) & 0x1 ) == 0x1;
+			// STARTEMS checkins clamps length/start before STMIK 48AB reads
+			// the loop word. Keep it apart from IBXM's adjusted PCM loop.
+			sample.stmikSampleLoop = sampleLength > 0 && loopOn && loopLength > 0
+				? Math.min( loopStart, sampleLength, 64000 ) & 0xFFFF : 0xFFFF;
 			if( loopStart + loopLength > sampleLength )
 				loopLength = sampleLength - loopStart;
 			if( loopLength < 1 || !loopOn ) {
@@ -1729,6 +1869,7 @@ function IBXMModule( moduleData ) {
 			var pattern = this.patterns[ patIdx ] = new IBXMPattern( this.numChannels, 64 );
 			pattern.s3mEffectParams = new Uint8Array( this.numChannels * 64 );
 			pattern.s3mTokenPresent = new Uint8Array( this.numChannels * 64 );
+			pattern.s3mPhysicalTokenOrder = Array.from( { length: 64 }, function() { return []; } );
 			var inOffset = ( ibxmData.uleShort( moduleDataIdx ) << 4 ) + 2;
 			var rowIdx = 0;
 			while( rowIdx < 64 ) {
@@ -1763,6 +1904,7 @@ function IBXMModule( moduleData ) {
 				}
 				var chanIdx = channelMap[ token & 0x1F ];
 				if( chanIdx >= 0 ) {
+					pattern.s3mPhysicalTokenOrder[ rowIdx ].push( this.s3mPhysicalChannels[ chanIdx ] );
 					var noteOffset = ( rowIdx * this.numChannels + chanIdx ) * 5;
 					pattern.data[ noteOffset     ] = noteKey;
 					pattern.data[ noteOffset + 1 ] = noteIns;
