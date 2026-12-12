@@ -34,7 +34,7 @@ All layers must belong to one atomic provider frontier. Reference immutable asse
 | --- | --- | --- |
 | Lifecycle | Route/profile, song/module, lifecycle phase, canonical position, endpoint, next lifecycle action; mute remains an output policy | Current `state` is a UI summary, not a restore record |
 | Sequencer | Order/row, next row/order break, tick/speed/tempo, schedule index, global volume, exclusive refresh bound, pattern loop/delay and play counts; every mutable channel selection, pending note/delay, effect memory, pitch/phase, retirement and driver-shadow field | IBXM has no full snapshot/restore; five retained handoff fields are insufficient |
-| Driver | Cursor, busy flags, all 16 voice/ramp/cache records; pending deferred starts if inside a commit; observable statistics | `getState()` omits pending starts and provides no restore |
+| Driver | Cursor, busy flags, all 16 voice/ramp/cache records; pending deferred starts if inside a commit; observable statistics | Version-1 `saveState()/restoreState()` supports completed calls; scheduler must retain returned command queue |
 | Pending writes | Generated commands not yet applied, command cursor, deadline/order, source instruction/program continuation | `commit()` returns a complete batch and advances driver state before hardware applies it |
 | GF1 | All 32 voice records, active count, selected-voice latch, reset control, service epoch/counter, `clockTicks`, last mixed output where observable | Version-1 detached core snapshots exist; absolute service epoch belongs to scheduler |
 | RAM | Exact 1 MiB contents or immutable version/page references and upload progress | Module identity alone does not identify RAM history |
@@ -61,6 +61,8 @@ An end-of-`readFrame()` boundary does not imply that the source CPU is between t
 Alternatively, expose a proven quiescent barrier with no suspended routine, pending batch or partial hardware service, provided barriers are dense enough for the seek bound. `StmikGusDriver.commit()` returning is not such a barrier: its writes may still be scheduled in the future. Keep the driver's generated state separate from already-applied GF1 state.
 
 The current synchronous driver has no pending starts after `commit()` or `shutdown()` returns. A restore API restricted to those points can require that invariant instead of serializing its private queue. Scheduler-owned returned commands/cursor still need saving. If generation becomes resumable, expand/version the state before accepting old checkpoints.
+
+`StmikGusDriver.saveState()` implements this completed-call restriction, with sixteen explicitly empty pending-start entries. Restoration validates and copies allocator, channel and statistics fields before mutation. A failed call cannot be checkpointed or continued until reset or restoration. `getState()` retains its original inspection shape for source comparisons. Restoring after each of the 48,799 generated ticks and three shutdowns reproduces the uninterrupted commands and state. A fresh original-source comparison, `verification/native-stmik-gus-sequencer-checkpoints.json`, confirms all 924,290 writes remain exact after this API addition.
 
 ## Look-ahead and source lifecycle
 
