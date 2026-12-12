@@ -1,0 +1,75 @@
+{
+  "alignment": "Original video PIC time minus independently observed TECHNO dispatch; no image fit or audio correlation",
+  "dispatchPicMs": 173285.2897079624,
+  "captures": [
+    {
+      "file": "second_004.avi",
+      "sha256": "f2db4ab1e505a4288b1a28026540af2b46196362fec90e290a0aa839c6fc6c33",
+      "first": 3623,
+      "count": 3401,
+      "width": 320,
+      "height": 200
+    },
+    {
+      "file": "second_005.avi",
+      "sha256": "4c0ddda31e94a8bea5eefda4dee41a6d8923016f75ced3c78eec068d0f1dac0d",
+      "first": 0,
+      "count": 574,
+      "width": 640,
+      "height": 400
+    }
+  ],
+  "total": 3975,
+  "exact": 3975,
+  "allExact": true,
+  "totalPixels": 364608000,
+  "changedPixels": 0,
+  "phases": {
+    "inherited": {
+      "frames": 8,
+      "exact": 8,
+      "changedPixels": 0
+    },
+    "black": {
+      "frames": 7,
+      "exact": 7,
+      "changedPixels": 0
+    },
+    "koeb": {
+      "frames": 261,
+      "exact": 261,
+      "changedPixels": 0
+    },
+    "koea": {
+      "frames": 978,
+      "exact": 978,
+      "changedPixels": 0
+    },
+    "flash": {
+      "frames": 191,
+      "exact": 191,
+      "changedPixels": 0
+    },
+    "boxes1": {
+      "frames": 421,
+      "exact": 421,
+      "changedPixels": 0
+    },
+    "boxes2": {
+      "frames": 841,
+      "exact": 841,
+      "changedPixels": 0
+    },
+    "boxes3": {
+      "frames": 694,
+      "exact": 694,
+      "changedPixels": 0
+    },
+    "troll": {
+      "frames": 574,
+      "exact": 574,
+      "changedPixels": 0
+    }
+  },
+  "failures": []
+}

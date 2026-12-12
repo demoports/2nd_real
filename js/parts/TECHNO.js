@@ -2,7 +2,8 @@
 // KOEB.ASM. The renderer stays indexed: Canvas2D only sees the framebuffer
 // after VGA.js expands the palette.
 
-import { expandPalette6 } from '../runtime/VGA.js';
+import { expandPalette6, IndexedFramebuffer } from '../runtime/VGA.js';
+import { technoNormal486StateAt, technoNormal486StateAtFrame, TECHNO_NORMAL_486_PROVENANCE } from '../runtime/TECHNO_PACING.js';
 import { clamp, truncDiv } from '../runtime/MATH.js';
 import { TUNNEL_FIXED_WAIT_RETRACES, TunnelEffect } from './TUNNEL.js';
 import { technoBoxAgeAt, technoMachineTiming } from '../runtime/EFFECT_PACING.js';
@@ -881,7 +882,7 @@ function xorPolygon(screen, points, count, mask) {
 
 const BOX_POLYGON = new Int32Array(4 * 2);
 
-function drawBoxPlane(screen, stage, frame, mask, shift) {
+function drawBoxPlane(screen, stage, frame, mask) {
   const state = boxParameters(stage, frame);
   const rot = state.rot & 1023;
   const hx = truncDiv(sin1024(rot) * 16 * 6, 5);
@@ -907,7 +908,7 @@ function drawBoxPlane(screen, stage, frame, mask, shift) {
       wy = truncDiv(sin1024(state.rot2 + 256), 4) + 100;
     }
   }
-  wx += shift;
+  // CRTC scrolling follows rasterization; clipping uses the original page coordinates.
   for (let c = -10; c < 11; c += 2) {
     const cx = vx * c * 2;
     const cy = vy * c * 2;
@@ -940,10 +941,10 @@ function fillBoxEdgePlanes(screen) {
   }
 }
 
-function renderBoxes(screen, stage, age, frame) {
+function renderBoxes(screen, stage, age, frame, scrollShift = null) {
   screen.clear(0);
   const current = boxParameters(stage, age);
-  const shift = stage === 3 ? 320 - current.xpos : 0;
+  const shift = scrollShift ?? (stage === 3 ? 320 - current.xpos : 0);
   if (stage === 2) {
     // doit2 resets plv/pl but neither clears VGA nor resets the global vram
     // pointer. doit1 leaves that pointer on page 4: stage-2 age 0 writes page
@@ -960,13 +961,13 @@ function renderBoxes(screen, stage, age, frame) {
       }
       if (page === 4 && plane === 0 && age >= 0) stage2Age = Math.max(stage2Age, 0);
       if (stage2Age >= 0) {
-        drawBoxPlane(screen, 2, stage2Age, 1 << plane, 0);
+        drawBoxPlane(screen, 2, stage2Age, 1 << plane);
         continue;
       }
       const maximumCycle = floorDiv(stage1LastAge - page, 8);
       const stage1Cycle = maximumCycle - positiveModulo(maximumCycle - plane, 4);
       if (stage1Cycle >= 0) {
-        drawBoxPlane(screen, 1, page + stage1Cycle * 8, 1 << plane, 0);
+        drawBoxPlane(screen, 1, page + stage1Cycle * 8, 1 << plane);
       }
     }
   } else {
@@ -980,10 +981,20 @@ function renderBoxes(screen, stage, age, frame) {
     const trail = cycle * 4;
     for (let history = age; history >= 0 && history > age - trail; history -= cycle) {
       const plane = floorDiv(history, cycle) & 3;
-      drawBoxPlane(screen, stage, history, 1 << plane, shift);
+      drawBoxPlane(screen, stage, history, 1 << plane);
     }
   }
   fillBoxEdgePlanes(screen);
+  // asmdoit2 writes the clipped 320-pixel page into the right half of a
+  // 640-pixel VGA row. Moving the display origin exposes the black left half;
+  // translating vertices before clipping would change the edge parity.
+  if (shift > 0) {
+    for (let y = 0; y < HEIGHT; y += 1) {
+      const row = y * WIDTH;
+      screen.pixels.copyWithin(row + shift, row, row + WIDTH - shift);
+      screen.pixels.fill(0, row, row + shift);
+    }
+  }
   screen.setPalette(BOX_PALETTES[latestBoxPaletteBank(frame)]);
 }
 
@@ -1217,6 +1228,7 @@ function buildPhaseLadder(timing) {
 export class TechnoEffect {
   constructor({
     circle, circle2, troll, inherited = null, successor = null, pacing = 'ideal',
+    normal486Scanout = false,
   } = {}) {
     if (!circle || !circle2 || !troll) {
       throw new Error('TechnoEffect requires circle, circle2 and troll assets');
@@ -1226,6 +1238,7 @@ export class TechnoEffect {
     this.inherited = inherited ?? new TunnelEffect();
     this.successor = successor;
     this.pacing = getPacingProfile(pacing);
+    this.normal486Scanout = normal486Scanout && this.pacing.id === '486dx33';
     this.timing = technoTiming(this.pacing);
     this.ladder = technoPhaseLadder(this.pacing);
     // Cache KOE.C:616,623-636's base palette and sixteen palfade banks.
@@ -1286,7 +1299,25 @@ export class TechnoEffect {
     technoPhaseEntry(this.ladder, frame).draw(this, screen, frame, this.timing);
   }
 
-  presentationFrame(localTime) {
+  presentationFrame(localTime, state = {}) {
+    if (this.normal486Scanout) {
+      const timing = state.processLocalMs === undefined
+        ? technoNormal486StateAtFrame(technoLocalFrame(localTime))
+        : technoNormal486StateAt(state.processLocalMs);
+      this.normalScreen ??= new IndexedFramebuffer();
+      const physical = renderNormalScanout(this, this.normalScreen, timing);
+      const pixels = physical ?? this.normalScreen.pixels;
+      if (this.normalRgb6?.length !== pixels.length * 3) {
+        this.normalRgb6 = new Uint8Array(pixels.length * 3);
+      }
+      for (let i = 0; i < pixels.length; i += 1) {
+        for (let channel = 0; channel < 3; channel += 1) {
+          this.normalRgb6[i * 3 + channel] = this.normalScreen.palette[pixels[i] * 3 + channel] >> 2;
+        }
+      }
+      return { pixels, width: WIDTH, height: physical ? VIRTUAL_HEIGHT : HEIGHT,
+        resolvedRgb6: this.normalRgb6 };
+    }
     const time = Number(localTime) || 0;
     if (this.successorLeadRetrace(time) >= 0) return null;
     const frame = technoLocalFrame(time);
@@ -1297,5 +1328,112 @@ export class TechnoEffect {
       width: WIDTH,
       height: VIRTUAL_HEIGHT,
     });
+  }
+}
+
+// Normal-route guest waits and VGA latches determine these states. Completed
+// render() output remains independent of the physical presentation raster.
+function renderNormalScanout(effect, screen, state) {
+  switch (state.kind) {
+    case 'inherited': effect.renderInherited(screen); break;
+    case 'black': screen.clear(0); screen.setPalette(BLACK_PALETTE); break;
+    case 'koeb': renderKOEB(screen, effect.circles, state.age); break;
+    case 'koea':
+      renderKOEA(screen, effect.circles, KOEA_START_FRAME + state.age);
+      // patdir starts at zero and waits for the first observed row 0/4.
+      screen.setPalette(koeaPalette(KOEA_START_FRAME + state.palette));
+      break;
+    case 'flash': {
+      const step = state.age;
+      if (step <= 3) {
+        renderFinalKoeaScanout(effect, screen, state);
+        screen.setPalette(paletteTowardWhite(
+          koeaPalette(KOEA_START_FRAME + state.palette), INTERFERENCE_FLASH_LEVELS[step - 1],
+        ));
+      } else if (step === 4) {
+        renderPanelMode(screen);
+      } else {
+        const panel = Math.min(3, Math.floor((step - 5) / 25));
+        const age = (step - 5) % 25;
+        const cue = TECHNO_PANEL_CUES[panel];
+        renderPanels(screen, age <= 20 ? cue.startFrame + age : cue.fadeFrame + age - 21);
+        if (age < 20) {
+          // The next triangular clear precedes flash()'s wait; its palette
+          // upload follows that wait, leaving drawing one iteration ahead.
+          const palette = screen.palette.slice();
+          renderPanels(screen, cue.startFrame + age + 1);
+          screen.setPalette(palette);
+        }
+      }
+      break;
+    }
+    case 'boxes1': case 'boxes2': case 'boxes3': {
+      let stage = Number(state.kind.slice(-1));
+      let age = state.cut ? 0 : state.age;
+      if (age < 0) {
+        if (stage === 2) { stage = 1; age = 419; }
+        else { screen.clear(0); screen.setPalette(BOX_PALETTES[state.palette]); break; }
+      }
+      const shift = stage === 3 ? 320 - ((state.start & 255) * 8 + state.latchedPan) : 0;
+      renderBoxes(screen, stage, age, 0, shift);
+      if (state.cut) screen.pixels.fill(0, 0, state.cut * WIDTH);
+      if (state.blankFrom !== undefined) {
+        // INT10 clears VRAM after the first interval. The mode switch then
+        // aborts this DOSBox scanout; its untouched tail is the prior frame.
+        screen.pixels.fill(0, state.blankFrom * WIDTH, state.reuseFrom * WIDTH);
+        effect.previousNormalScreen ??= new IndexedFramebuffer();
+        renderNormalScanout(effect, effect.previousNormalScreen, state.previous);
+        screen.pixels.set(effect.previousNormalScreen.pixels.subarray(state.reuseFrom * WIDTH),
+          state.reuseFrom * WIDTH);
+      }
+      screen.setPalette(BOX_PALETTES[state.palette]);
+      break;
+    }
+    case 'troll': {
+      const palette = state.age < 4 ? BLACK_PALETTE
+        : state.age >= 58 && state.age < 107 ? effect.trollFades[Math.min(15, state.age - 58)]
+          : effect.trollPalette;
+      screen.setPalette(palette);
+      const position = state.start * 4 + state.pan;
+      blitTroll(screen.pixels, HEIGHT, effect.troll, position);
+      blitTroll(effect.physicalPage, VIRTUAL_HEIGHT, effect.troll, position);
+      return effect.physicalPage;
+    }
+    default: throw new Error(`Unknown traced TECHNO phase ${state.kind}`);
+  }
+  return null;
+}
+
+function renderFinalKoeaScanout(effect, screen, state) {
+  if (!effect.finalKoeaPlane) {
+    const overlay = new Uint8Array(VIRTUAL_WIDTH * VIRTUAL_HEIGHT);
+    // The final page latch moves the view once more after the last overlay
+    // copy. Replaying writes preserves the old rows newly exposed by that move.
+    for (let age = 0; age < TECHNO_NORMAL_486_PROVENANCE.counts.koea; age += 1) {
+      const scrnx = age ? 160 + floorDiv(sin1024(age * 5), 4) : 0;
+      const scrny = age ? 100 + floorDiv(sin1024(age * 5 + 256), 4) : 0;
+      const overx = age ? 160 + floorDiv(sin1024(211 + age * 7), 4) : 0;
+      const overy = age ? 100 + floorDiv(sin1024(211 + age * 7 + 256), 4) : 0;
+      const power = age < 366 ? 0 : Math.min(15, floorDiv(age - 350, 16));
+      for (let y = 0; y < HEIGHT; y += 1) {
+        const wave = floorDiv(sin1024((age + 1) * 7 + (y + 1) * 9), 8) & 255;
+        const displacement = powerValue(power, wave);
+        const target = (scrny + y) * VIRTUAL_WIDTH + (scrnx & ~7);
+        const from = (overy + y) * VIRTUAL_WIDTH + overx + displacement - (scrnx & 7) - 7;
+        for (let x = 0; x < 352; x += 1) {
+          // The pre-shifted bitmap's initial seven-bit prefix is zero.
+          overlay[target + x] = from + x < 0 ? 0 : effect.circles.overlay[from + x];
+        }
+      }
+    }
+    effect.finalKoeaPlane = overlay;
+  }
+  const y0 = Math.floor(state.start / 80);
+  const x0 = (state.start % 80) * 8 + state.pan;
+  for (let y = 0; y < HEIGHT; y += 1) {
+    for (let x = 0; x < WIDTH; x += 1) {
+      const offset = (y + y0) * VIRTUAL_WIDTH + x + x0;
+      screen.pixels[y * WIDTH + x] = effect.circles.base[offset] | effect.finalKoeaPlane[offset];
+    }
   }
 }

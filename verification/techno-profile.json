@@ -1,0 +1,68 @@
+{
+  "traceSha256": "df27d47709af5b556a0d2fc40f398f689883137bf0f5309e919199566487cf4f",
+  "dispatchPicMs": 173285.2897079624,
+  "resetPicMs": 173378.80655628588,
+  "counts": {
+    "koeb": 256,
+    "koea": 978,
+    "flash": 104,
+    "boxes1": 421,
+    "boxes2": 841,
+    "boxes3": 694,
+    "troll": 527
+  },
+  "boundaries": [
+    {
+      "label": "techno_blit_row",
+      "frame": 5069,
+      "cut": 63,
+      "previousRow": {
+        "picMs": 193927.0228804393,
+        "verticalMs": 193923.01087725186,
+        "linesDone": 63,
+        "cx": 138
+      },
+      "firstVisibleRow": {
+        "picMs": 193927.03669190448,
+        "verticalMs": 193923.01087725186,
+        "linesDone": 63,
+        "cx": 137
+      }
+    },
+    {
+      "label": "techno_blit2_row",
+      "frame": 6331,
+      "cut": 19,
+      "previousRow": {
+        "picMs": 211930.52558449123,
+        "verticalMs": 211929.30789195336,
+        "linesDone": 19,
+        "cx": 182
+      },
+      "firstVisibleRow": {
+        "picMs": 211930.5393959564,
+        "verticalMs": 211929.30789195336,
+        "linesDone": 19,
+        "cx": 181
+      }
+    }
+  ],
+  "modeSwitch": {
+    "traceSha256": "be36f79033c360b1043d929f419c9e2a3602ae97363d4b3be2a36a19eee41be3",
+    "frame": 7023,
+    "blankFrom": 56,
+    "reuseFrom": 72,
+    "enterPicMs": 221806.3684166736,
+    "returnPicMs": 221806.36949829437,
+    "abortPicMs": 221807.36933189118
+  },
+  "scope": "Normal route, DOSBox-X 2026.12.01, normal core 486/fixed12019, ET4000, native VGA",
+  "method": "Read-only original DIS return counts, source palette gates, page latches, row stores and BIOS mode-call boundaries; no image inputs",
+  "releaseUnpackedSha256": "573d42cd6f8d74e47854f03b550e5116972e5bf9105abd3b3ffa431eb96a6c95",
+  "rowTraceEquivalence": "verification/techno-row-trace-equivalence.json",
+  "modeTraceEquivalence": "verification/techno-mode-trace-equivalence.json",
+  "captureFrames": 3975,
+  "firstLocalFrame": -7,
+  "packedBytes": 51442,
+  "packedSha256": "0a97ce451046145ddfde2907c6e3cf6137230ce41eaa56607d2c351b4658e7d7"
+}

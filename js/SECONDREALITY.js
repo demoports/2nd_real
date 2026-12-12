@@ -394,7 +394,7 @@ export function createSecondRealityEffects(assets, {
       ...assets.effects.techno,
       inherited: tunnel,
       successor: panic,
-      pacing: resolvedPacing,
+      pacing: resolvedPacing, normal486Scanout,
     })),
     panic,
     forest,
