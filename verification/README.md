@@ -44,6 +44,7 @@ Corrections made during the audit:
 | U2E page/palette timing | Replay independently observed normal-route queues, VGA latches and DAC commits; inherit JPLOGO's normal-route row-cache history. | All 3,896 process frames match exactly: 262,400,000 pixels. The schedule is opt-in pending global source-clock integration. |
 | Mini-ball initialization | Start the 486 permutation cursor at the healthy original run's observed value 20. Keep seek checkpoints separate from other profiles. | Two independently traced completed states now match native frames exactly; other frames still expose in-place scanout differences. |
 | Mini-ball scanout | Reproduce every released VGA write, palette commit and the healthy run's observed background-allocation tail. | All 2,586 healthy START3 frames match exactly: 165,504,000 pixels. All 9,805,409 source stores validate independently. See `dots-healthy-486-comparison.json`. |
+| Water scanout | Apply the original scattered source stores and palette uploads at their observed CPU/VGA times. | All 4,267 WATER-owned frames match exactly: 273,088,000 pixels, including all 2,069 visible frames. The healthy mini-balls handoff excludes the corrupted route's inherited particles and long black wait. See `water-comparison.json`. |
 
 The released U2A executable and the source snapshot are different builds. The
 release calls `vid_setpal`, which waits for retrace; the snapshot writes the

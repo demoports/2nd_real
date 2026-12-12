@@ -1,0 +1,42 @@
+{
+  "alignment": "Original video PIC time minus independently observed loader dispatch; no image fit",
+  "dispatchPicMs": 383640.23288127134,
+  "capture": {
+    "file": "second_008.avi",
+    "sha256": "966cf9635e4300fb367e1644323dea97fe375f1ac3899cbadcf0de4e6e64f639",
+    "first": 402,
+    "last": 4668
+  },
+  "scope": "WATER-owned output after BIOS clear. Corrupted-route inherited DOTS frames389\u2013401 excluded; healthy DOTS remains visible until WATER first-visible gate.",
+  "frames": 4267,
+  "exact": 4267,
+  "allExact": true,
+  "totalPixels": 273088000,
+  "changedPixels": 0,
+  "phases": {
+    "setup": {
+      "frames": 2198,
+      "exact": 2198,
+      "changedPixels": 0
+    },
+    "fadeInAndHold": {
+      "frames": 644,
+      "exact": 644,
+      "changedPixels": 0
+    },
+    "scroll": {
+      "frames": 1332,
+      "exact": 1332,
+      "changedPixels": 0
+    },
+    "fadeOut": {
+      "frames": 93,
+      "exact": 93,
+      "changedPixels": 0
+    }
+  },
+  "failures": [],
+  "visibleFrames": 2069,
+  "profilePackedSha256": "80dcf231228744536820bdc462e42d2c91c0c77225994980e06ccae3ec448101",
+  "traceSha256": "42091409116a3995c4b5f749db35e99b633c40a5012c155fb6ae173cafd5adec"
+}

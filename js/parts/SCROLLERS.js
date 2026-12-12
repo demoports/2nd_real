@@ -5,6 +5,7 @@
 
 import { asBytes } from '../runtime/ASSETS.js';
 import { getPacingProfile } from '../runtime/PACING.js';
+import { waterNormal486StateAt } from '../runtime/WATER_PACING.js';
 
 const VGA_FRAME_RATE = 70;
 const SCREEN_WIDTH = 320;
@@ -695,7 +696,7 @@ export class ForestEffect {
 }
 
 export class WaterEffect {
-  constructor(assets, { pacing = 'ideal' } = {}) {
+  constructor(assets, { pacing = 'ideal', normal486Scanout = false } = {}) {
     const source = assets?.scrollers?.water;
     const background = assets?.images?.waterBackground;
     if (!source || !Array.isArray(source.maps) || source.maps.length !== 3) {
@@ -716,6 +717,7 @@ export class WaterEffect {
     // walks fbuf[0..5371]). That extra cell is row 33's staging slot.
     this.windows = [new Uint8Array(WATER_SIZE + 1)];
     this.pacing = getPacingProfile(pacing);
+    this.normal486Scanout = normal486Scanout && this.pacing.id === '486dx33';
   }
 
   windowAt(shiftCount) {
@@ -774,5 +776,64 @@ export class WaterEffect {
       }
     }
     screen.setPalette(pacedWaterPalette(this.palette6, presentation));
+  }
+
+  presentationFrame(_localTime, state = {}) {
+    if (!this.normal486Scanout || state.processLocalMs === undefined) return null;
+    const scanout = waterNormal486StateAt(state.processLocalMs);
+    this.normalPixels ??= new Uint8Array(SCREEN_SIZE);
+    this.normalRgb6 ??= new Uint8Array(SCREEN_SIZE * 3);
+    this.normalPalette ??= new Uint8Array(768);
+    this.normalLimits ??= new Uint16Array(SCREEN_HEIGHT);
+    if (!this.normalPalettes) {
+      const program = waterPaletteProgram(this.palette6);
+      this.normalPalettes = [...program.fadeIn, ...program.fadeOut];
+    }
+    const pixels = this.normalPixels;
+    pixels.set(this.background);
+    if (scanout.age >= 0) {
+      // Restore the fully completed preceding page, then replay only stores
+      // that occurred before their destination row was sampled by VGA.
+      for (const update of phaseUpdates(scanout.age - 1)) {
+        applyWaterMap(pixels, this.background, this.maps[update.phase], this.windowAt(update.cycle));
+      }
+      let firstRow = 0;
+      for (const [endRow, limit] of scanout.limits) {
+        this.normalLimits.fill(limit, firstRow, endRow);
+        firstRow = endRow;
+      }
+      const map = this.maps[scanout.age % 3];
+      const window = this.windowAt(Math.floor(scanout.age / 3));
+      for (let cell = 0; cell < WATER_SIZE; cell += 1) {
+        const value = window[cell];
+        for (let store = map.starts[cell]; store < map.starts[cell + 1]; store += 1) {
+          const destination = map.destinations[store];
+          if (store < this.normalLimits[Math.floor(destination / SCREEN_WIDTH)]) {
+            pixels[destination] = value || this.background[destination];
+          }
+        }
+      }
+    }
+    const palette = this.normalPalette;
+    let firstColor = 0;
+    for (const [endColor, pass] of scanout.palette) {
+      palette.set(this.normalPalettes[pass].subarray(firstColor * 3, endColor * 3), firstColor * 3);
+      firstColor = endColor;
+    }
+    let update = 0;
+    for (let y = 0; y < SCREEN_HEIGHT; y += 1) {
+      while (update < scanout.updates.length && scanout.updates[update][0] <= y) {
+        const [, first, end, pass] = scanout.updates[update++];
+        palette.set(this.normalPalettes[pass].subarray(first * 3, end * 3), first * 3);
+      }
+      for (let x = 0; x < SCREEN_WIDTH; x += 1) {
+        const offset = y * SCREEN_WIDTH + x;
+        const color = pixels[offset] * 3;
+        for (let channel = 0; channel < 3; channel += 1) {
+          this.normalRgb6[offset * 3 + channel] = palette[color + channel] >> 2;
+        }
+      }
+    }
+    return { pixels, width: SCREEN_WIDTH, height: SCREEN_HEIGHT, resolvedRgb6: this.normalRgb6 };
   }
 }
