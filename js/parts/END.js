@@ -9,6 +9,7 @@ import {
 } from '../TIMELINE.js';
 import { secondRealityTrackerEventFrame } from '../audio/SecondRealityClock.js';
 import { u2eEndActiveTick } from '../runtime/PACING.js';
+import { endNormal486StateAt, END_NORMAL_486_PROVENANCE } from '../runtime/END_PACING.js';
 import {
   centeredTallImage,
   pacingProfileId,
@@ -18,6 +19,8 @@ import {
   STILL_FRAME_RATE,
   TALL_PHYSICAL_HEIGHT,
   TallStillEffect,
+  tallFadePalette,
+  paletteAmount,
   VGA_WHITE,
 } from './BASE.js';
 
@@ -81,7 +84,7 @@ const STANDALONE_TALL_CLEAR = Object.freeze({
 });
 
 export class EndLogoEffect extends TallStillEffect {
-  constructor(asset, inherited = null, { standalone = false, pacing = 'ideal' } = {}) {
+  constructor(asset, inherited = null, { standalone = false, pacing = 'ideal', normal486Scanout = false } = {}) {
     const profileId = pacingProfileId(pacing, 'END');
     const timing = END_PACING_SCHEDULES[profileId];
     super(asset, {
@@ -101,6 +104,8 @@ export class EndLogoEffect extends TallStillEffect {
       + u2eEndActiveTick(profileId) * AUDIO_FRAMES_PER_RETRACE;
     this.inherited = inherited;
     this.standalone = Boolean(standalone);
+    this.normal486Scanout = Boolean(normal486Scanout && profileId === '486dx33' && !standalone);
+    this.normalPalettes = new Map();
     if (this.standalone && inherited) {
       throw new TypeError('Standalone END cannot also inherit U2E state');
     }
@@ -158,7 +163,12 @@ export class EndLogoEffect extends TallStillEffect {
     return this.carriedPresentation;
   }
 
-  presentationFrame(localTime) {
+  presentationFrame(localTime, state = {}) {
+    if (this.normal486Scanout && state.processLocalMs !== undefined) {
+      const scan = endNormal486StateAt(state.processLocalMs);
+      if (scan.height === 200) return null;
+      return scan.pass < 0 ? this.carriedPresentationFrame() : super.presentationFrame();
+    }
     const frame = retraceAt(localTime);
     // Retraces 0-1 are still U2E's scan-doubled 200-row raster (U2E.C:305-308).
     if (frame < END_CRTC_TWEAK_RETRACE) return null;
@@ -171,6 +181,24 @@ export class EndLogoEffect extends TallStillEffect {
   }
 
   render(screen, localTime, state = {}) {
+    if (this.normal486Scanout && state.processLocalMs !== undefined) {
+      const scan = endNormal486StateAt(state.processLocalMs);
+      if (scan.pass < 0 && this.inherited) {
+        this.inherited.render(screen, 0, { processLocalMs: END_NORMAL_486_PROVENANCE.inheritedProcessDurationMs });
+      } else centeredTallImage(screen, this.asset);
+      let palette = this.normalPalettes.get(scan.pass);
+      if (!palette) {
+        const source = scan.pass <= 128
+          ? tallFadePalette(this.asset.palette, Math.max(0, scan.pass), 128)
+          : paletteAmount(this.asset.palette, 192 - scan.pass, 64);
+        // END's510 component writes commit170 colors. U2E leaves every
+        // other entry white, including255, throughout this process.
+        palette = partialDacWrite(source, 510, false);
+        this.normalPalettes.set(scan.pass, palette);
+      }
+      screen.setPalette(palette);
+      return;
+    }
     const frame = retraceAt(localTime);
     if (frame < this.timing.decodeCompleteRetrace
         && this.renderCarriedPage(screen, frame)) return;

@@ -434,7 +434,7 @@ export function createSecondRealityEffects(assets, {
     u2e,
     end: use('end', () => new EndLogoEffect(
       assets.images.endLogo, standaloneEnd ? null : u2e,
-      { standalone: standaloneEnd, pacing: resolvedPacing },
+      { standalone: standaloneEnd, pacing: resolvedPacing, normal486Scanout: native486Scanout },
     )),
     credits,
     endscrl: use('endscrl', () => new EndScrollEffect(
