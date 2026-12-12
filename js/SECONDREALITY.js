@@ -427,7 +427,7 @@ export function createSecondRealityEffects(assets, {
     coman: use('coman', () => new HeightFieldEffect(
       assets.images.heightFieldBackground,
       assets.effects.coman,
-      { pacing: resolvedPacing, inherited: water },
+      { pacing: resolvedPacing, inherited: water, normal486Scanout: native486Scanout },
     )),
     jplogo: use('jplogo', () => (
       new JellyEffect(assets.images.jelly, { pacing: resolvedPacing, normal486Scanout: native486Scanout })

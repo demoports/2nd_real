@@ -23,6 +23,7 @@ Corrections made during the audit:
 | --- | --- | --- |
 | VGA colors | Expand six-bit DAC values by bit replication, matching DOSBox-X. The old division darkened 30 levels by one RGB unit. | An aligned landscape frame went from 42,246 different pixels to zero out of 256,000. |
 | COMAN terrain | Hold completed source pages instead of interpolating the camera between them. | Interpolation changed 27,052 of 64,000 indices in the sampled frame. |
+| Terrain process clock | Apply original rise controls and expose completed hidden pages at their native scan times. | All 2,021 process and inherited loader frames match exactly: 129,344,000 pixels. The full AVI008 stream also passes the global clock comparison. See `coman-normal-486-comparison.json`. |
 | Praxis process clock | Use the release's preparation/music wait, completed page latches and independently validated white-wash uploads. | All 365 process frames match exactly: 23,360,000 pixels, zero differences. See `pam-process-comparison.json`. |
 | Title process clock | Preserve all palette waits, the interrupted mode-change scan and the next-song loading hold. | All 280 frames match through the global native music clock: 64,384,000 pixels, zero differences. See `beg-process-comparison.json`. |
 | Closing-picture clock | Preserve the inherited city page, original palette waits, music gate and fade to black. | All 603 frames match through the global native clock: 153,024,000 pixels, zero differences. See `end-process-comparison.json`. |

@@ -6,6 +6,7 @@
 import { expandPalette6 } from '../runtime/VGA.js';
 import { signed16, truncDiv } from '../runtime/MATH.js';
 import { getPacingProfile } from '../runtime/PACING.js';
+import { comanNormal486StateAt, comanNormal486RiseAt } from '../runtime/COMAN_TIMING.js';
 
 const SOURCE_RATE = 70;
 const WIDTH = 320;
@@ -476,18 +477,19 @@ function comanControlForGeometry(geometryFrame, profile) {
   };
 }
 
-function advanceComanPose(state, profile) {
+function advanceComanPose(state, profile, normalRise = undefined) {
   const frame = state.nextFrame;
   const control = comanControlForGeometry(frame, profile);
   // MAIN.C's while(frepeat--) applies the rise controls once for every
   // accumulated retrace, while rotation/raycasting below runs just once.
-  for (let repeat = 0; repeat < control.repeats; repeat += 1) {
+  for (let repeat = 0; normalRise === undefined && repeat < control.repeats; repeat += 1) {
     if (control.trackerTick >= COMAN_CONSTANTS.finalRiseFirstFrame
         && state.startrise < 160) {
       state.startrise += 1;
     }
     if (control.waitTick < 400 && state.startrise > 0) state.startrise -= 1;
   }
+  if (normalRise !== undefined) state.startrise = normalRise;
 
   state.rot2 += 4;
   state.rot += truncDiv(sin1024(state.rot2), 15);
@@ -563,9 +565,9 @@ function exactComanPoseTrig(pose) {
   };
 }
 
-function advanceComanScalarState(state, profile) {
+function advanceComanScalarState(state, profile, normalRise = undefined) {
   const frame = state.nextFrame;
-  const pose = exactComanPoseTrig(advanceComanPose(state, profile));
+  const pose = exactComanPoseTrig(advanceComanPose(state, profile, normalRise));
   // drawComanTerrain's returned camera step is column 80, where x is zero.
   // It depends only on the pose, not on either height field or the vbuf.
   state.xwav += truncDiv(160 * pose.rsin, 256) * 4;
@@ -621,7 +623,7 @@ function copyComanPage(vbuf, output, rise) {
 
 export class ComanEffect {
   constructor(background, retainedWaves = null, {
-    pacing = 'ideal', inherited = null, smoothPresentation = false,
+    pacing = 'ideal', inherited = null, smoothPresentation = false, normal486Scanout = false,
   } = {}) {
     this.background = background;
     this.palette = makePalette(background);
@@ -630,11 +632,12 @@ export class ComanEffect {
     this.wave2 = retainedWaves?.wave2
       ? decodeComanWave(retainedWaves.wave2) : fallbackWaves().wave2;
     this.pacing = getPacingProfile(pacing);
+    this.normal486Scanout = Boolean(normal486Scanout) && this.pacing.id === '486dx33';
     if (inherited !== null && typeof inherited?.render !== 'function') {
       throw new TypeError('COMAN inherited effect must provide render()');
     }
     this.inherited = inherited;
-    this.smoothPresentation = Boolean(smoothPresentation);
+    this.smoothPresentation = Boolean(smoothPresentation) && !this.normal486Scanout;
     this.presentationVbuf = this.smoothPresentation ? new Uint8Array(VBUF_SIZE) : null;
     this.presentationPixels = this.smoothPresentation
       ? new Uint8Array(WIDTH * HEIGHT) : null;
@@ -659,7 +662,8 @@ export class ComanEffect {
   rebuildScalarHistory(targetFrame) {
     this.state = initialState();
     while (this.state.nextFrame < targetFrame) {
-      advanceComanScalarState(this.state, this.pacing);
+      advanceComanScalarState(this.state, this.pacing,
+        this.normal486Scanout ? comanNormal486RiseAt(this.state.nextFrame) : undefined);
     }
     this.vbuf.fill(0);
     this.output.fill(0);
@@ -669,7 +673,8 @@ export class ComanEffect {
 
   advance() {
     const frame = this.state.nextFrame;
-    const pose = exactComanPoseTrig(advanceComanPose(this.state, this.pacing));
+    const pose = exactComanPoseTrig(advanceComanPose(this.state, this.pacing,
+      this.normal486Scanout ? comanNormal486RiseAt(frame) : undefined));
     const { centerXAdd, centerYAdd } = drawComanTerrain(
       this.vbuf, this.wave1, this.wave2, pose,
     );
@@ -687,7 +692,7 @@ export class ComanEffect {
     this.lastRenderTerrainAdvanceCount += 1;
   }
 
-  render(screen, localTime) {
+  render(screen, localTime, state = null) {
     if (screen.width !== WIDTH || screen.height !== HEIGHT) {
       throw new Error(`COMAN requires a ${WIDTH}x${HEIGHT} indexed framebuffer`);
     }
@@ -702,7 +707,9 @@ export class ComanEffect {
     // The ideal mapper preserves the two black physical pages and frame-4
     // palette wait exactly. Calibrated mappers expose only whole pages copied
     // through that same A000/A800 pipeline at their captured completion ticks.
-    const targetFrame = comanPresentationAt(displayFrame, this.pacing).geometryFrame;
+    const targetFrame = this.normal486Scanout
+      ? comanNormal486StateAt(state?.processLocalMs ?? localTime * 1000).geometryFrame
+      : comanPresentationAt(displayFrame, this.pacing).geometryFrame;
     this.lastRenderTerrainAdvanceCount = 0;
     if (targetFrame !== this.renderedFrame) {
       if (targetFrame < 0) {

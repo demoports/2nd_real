@@ -22,17 +22,19 @@ test('normal 486 playback holds the completed COMAN page between flips', async (
   }
   const effects = createSecondRealityEffects(assets, { pacing: '486dx33' });
   const screen = new IndexedFramebuffer();
-  // COMAN geometry page 228 appears at tick 698 and stays visible through 700.
-  effects.coman.render(screen, 698 / 70);
+  const { hold } = JSON.parse(await fs.readFile(new URL('./fixtures/coman-native.json', import.meta.url)));
+  // The original hidden page remains unchanged until the next completed flip.
+  effects.coman.render(screen, 0, { processLocalMs: hold.startProcessMs });
   const completed = screen.pixels.slice();
   assert(completed.some((index) => index !== 0));
-  for (const tick of [698.5, 699, 700, 700.5]) {
-    effects.coman.render(screen, tick / 70);
-    const presentation = effects.coman.presentationFrame(tick / 70, { duration: 30 });
+  for (const fraction of [0.1, 0.3, 0.7, 0.99]) {
+    const processLocalMs = hold.startProcessMs + (hold.nextProcessMs - hold.startProcessMs) * fraction;
+    effects.coman.render(screen, 0, { processLocalMs });
+    const presentation = effects.coman.presentationFrame(0, { processLocalMs, duration: 30 });
     const displayed = presentation?.pixels ?? screen.pixels;
-    assert.deepEqual(displayed, completed, `terrain changed before the next page at tick ${tick}`);
+    assert.deepEqual(displayed, completed, `terrain changed before the next native page at ${processLocalMs} ms`);
   }
-  effects.coman.render(screen, 701 / 70);
+  effects.coman.render(screen, 0, { processLocalMs: hold.nextProcessMs });
   assert.notDeepEqual(screen.pixels, completed, 'the next completed terrain page must become visible');
 });
 
