@@ -1,0 +1,1663 @@
+{
+  "schema": 1,
+  "traceSha256": "91b65f2ba29a676e0d026a459d28f8904752491464ba3480520dab9941e1f529",
+  "sourceSegmentSha256": "294f0bcdd96b9ddc9605178e1d954504f4227a7d27e3efee82e30eb56865d92e",
+  "sourceVolumeTable": [
+    20480,
+    36848,
+    40944,
+    43008,
+    45040,
+    46080,
+    47104,
+    48128,
+    49136,
+    49664,
+    50176,
+    50688,
+    51200,
+    51712,
+    52224,
+    52736,
+    53232,
+    53504,
+    53760,
+    54016,
+    54272,
+    54528,
+    54784,
+    55040,
+    55296,
+    55552,
+    55808,
+    56064,
+    56320,
+    56576,
+    56832,
+    57088,
+    57328,
+    57472,
+    57600,
+    57728,
+    57856,
+    57984,
+    58112,
+    58240,
+    58368,
+    58496,
+    58624,
+    58752,
+    58880,
+    59008,
+    59136,
+    59264,
+    59392,
+    59520,
+    59648,
+    59776,
+    59904,
+    60032,
+    60160,
+    60288,
+    60416,
+    60544,
+    60672,
+    60800,
+    60928,
+    61056,
+    61184,
+    61312,
+    256
+  ],
+  "scope": "Independent original register targets and subsequent RAM state for first2ticks; never imported by Python generator.",
+  "ticks": [
+    {
+      "song": 0,
+      "tick": 0,
+      "logicalInputs": [
+        {
+          "slot": 0,
+          "channelUsed": 129,
+          "physicalChannel": 0,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 2,
+          "commandPosition": 0,
+          "sampleEnd": 18148,
+          "sampleLoop": 0,
+          "speed": 14691,
+          "sampleBase": 420479923,
+          "cachedPosition": 4294967295
+        },
+        {
+          "slot": 1,
+          "channelUsed": 129,
+          "physicalChannel": 1,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 2,
+          "channelUsed": 1,
+          "physicalChannel": 2,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 3,
+          "channelUsed": 1,
+          "physicalChannel": 3,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 4,
+          "channelUsed": 0,
+          "physicalChannel": 4,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 5,
+          "channelUsed": 0,
+          "physicalChannel": 5,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 6,
+          "channelUsed": 0,
+          "physicalChannel": 6,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 7,
+          "channelUsed": 0,
+          "physicalChannel": 7,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 8,
+          "channelUsed": 129,
+          "physicalChannel": 8,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 2,
+          "commandPosition": 0,
+          "sampleEnd": 5945,
+          "sampleLoop": 100,
+          "speed": 14691,
+          "sampleBase": 420482630,
+          "cachedPosition": 4294967295
+        },
+        {
+          "slot": 9,
+          "channelUsed": 129,
+          "physicalChannel": 9,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 3,
+          "commandPosition": 0,
+          "sampleEnd": 19585,
+          "sampleLoop": 65535,
+          "speed": 6793,
+          "sampleBase": 420480493,
+          "cachedPosition": 4294967295
+        },
+        {
+          "slot": 10,
+          "channelUsed": 1,
+          "physicalChannel": 10,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 11,
+          "channelUsed": 1,
+          "physicalChannel": 11,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 12,
+          "channelUsed": 0,
+          "physicalChannel": 12,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 13,
+          "channelUsed": 0,
+          "physicalChannel": 13,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 14,
+          "channelUsed": 0,
+          "physicalChannel": 14,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 15,
+          "channelUsed": 0,
+          "physicalChannel": 15,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        }
+      ],
+      "cacheResetCommands": [
+        0,
+        8,
+        9
+      ],
+      "expectedWrites": [
+        [
+          1,
+          0,
+          512,
+          28727
+        ],
+        [
+          1,
+          9,
+          0,
+          28744
+        ],
+        [
+          1,
+          9,
+          0,
+          28768
+        ],
+        [
+          1,
+          12,
+          512,
+          28792
+        ],
+        [
+          1,
+          0,
+          512,
+          28808
+        ],
+        [
+          1,
+          4,
+          378,
+          28850
+        ],
+        [
+          1,
+          5,
+          34816,
+          28866
+        ],
+        [
+          1,
+          2,
+          236,
+          28906
+        ],
+        [
+          1,
+          3,
+          49152,
+          28922
+        ],
+        [
+          1,
+          10,
+          236,
+          28954
+        ],
+        [
+          1,
+          11,
+          49152,
+          28970
+        ],
+        [
+          1,
+          10,
+          236,
+          29006
+        ],
+        [
+          1,
+          11,
+          49152,
+          29022
+        ],
+        [
+          1,
+          1,
+          229,
+          29046
+        ],
+        [
+          1,
+          7,
+          36608,
+          26394
+        ],
+        [
+          1,
+          8,
+          40704,
+          26412
+        ],
+        [
+          1,
+          6,
+          2304,
+          26428
+        ],
+        [
+          1,
+          9,
+          36848,
+          26444
+        ],
+        [
+          1,
+          9,
+          36848,
+          26467
+        ],
+        [
+          1,
+          13,
+          0,
+          26483
+        ],
+        [
+          1,
+          13,
+          0,
+          26506
+        ],
+        [
+          3,
+          0,
+          512,
+          28727
+        ],
+        [
+          3,
+          9,
+          0,
+          28744
+        ],
+        [
+          3,
+          9,
+          0,
+          28768
+        ],
+        [
+          3,
+          12,
+          3328,
+          28792
+        ],
+        [
+          3,
+          0,
+          512,
+          28808
+        ],
+        [
+          3,
+          4,
+          959,
+          28850
+        ],
+        [
+          3,
+          5,
+          61952,
+          28866
+        ],
+        [
+          3,
+          2,
+          914,
+          28906
+        ],
+        [
+          3,
+          3,
+          18432,
+          28922
+        ],
+        [
+          3,
+          10,
+          913,
+          28954
+        ],
+        [
+          3,
+          11,
+          32768,
+          28970
+        ],
+        [
+          3,
+          10,
+          913,
+          29006
+        ],
+        [
+          3,
+          11,
+          32768,
+          29022
+        ],
+        [
+          3,
+          1,
+          229,
+          29046
+        ],
+        [
+          3,
+          7,
+          36608,
+          26394
+        ],
+        [
+          3,
+          8,
+          40704,
+          26412
+        ],
+        [
+          3,
+          6,
+          2304,
+          26428
+        ],
+        [
+          3,
+          9,
+          36848,
+          26444
+        ],
+        [
+          3,
+          9,
+          36848,
+          26467
+        ],
+        [
+          3,
+          13,
+          0,
+          26483
+        ],
+        [
+          3,
+          13,
+          0,
+          26506
+        ],
+        [
+          4,
+          0,
+          512,
+          28727
+        ],
+        [
+          4,
+          9,
+          0,
+          28744
+        ],
+        [
+          4,
+          9,
+          0,
+          28768
+        ],
+        [
+          4,
+          12,
+          3328,
+          28792
+        ],
+        [
+          4,
+          0,
+          512,
+          28808
+        ],
+        [
+          4,
+          4,
+          532,
+          28850
+        ],
+        [
+          4,
+          5,
+          16896,
+          28866
+        ],
+        [
+          4,
+          2,
+          379,
+          28906
+        ],
+        [
+          4,
+          3,
+          16384,
+          28922
+        ],
+        [
+          4,
+          10,
+          379,
+          28954
+        ],
+        [
+          4,
+          11,
+          16384,
+          28970
+        ],
+        [
+          4,
+          10,
+          379,
+          29006
+        ],
+        [
+          4,
+          11,
+          16384,
+          29022
+        ],
+        [
+          4,
+          1,
+          106,
+          29046
+        ],
+        [
+          4,
+          7,
+          36608,
+          26394
+        ],
+        [
+          4,
+          8,
+          43008,
+          26412
+        ],
+        [
+          4,
+          6,
+          2304,
+          26428
+        ],
+        [
+          4,
+          9,
+          36848,
+          26444
+        ],
+        [
+          4,
+          9,
+          36848,
+          26467
+        ],
+        [
+          4,
+          13,
+          0,
+          26483
+        ],
+        [
+          4,
+          13,
+          0,
+          26506
+        ],
+        [
+          1,
+          0,
+          2048,
+          26758
+        ],
+        [
+          1,
+          0,
+          2048,
+          26781
+        ],
+        [
+          3,
+          0,
+          2048,
+          26878
+        ],
+        [
+          3,
+          0,
+          2048,
+          26901
+        ],
+        [
+          4,
+          0,
+          0,
+          26938
+        ],
+        [
+          4,
+          0,
+          0,
+          26961
+        ]
+      ],
+      "expectedDriverState": [
+        {
+          "hardwareVoice": 1,
+          "rampMode": 2,
+          "cachedPosition": 4294967295
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 3,
+          "rampMode": 2,
+          "cachedPosition": 4294967295
+        },
+        {
+          "hardwareVoice": 4,
+          "rampMode": 3,
+          "cachedPosition": 4294967295
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        }
+      ]
+    },
+    {
+      "song": 0,
+      "tick": 1,
+      "logicalInputs": [
+        {
+          "slot": 0,
+          "channelUsed": 129,
+          "physicalChannel": 0,
+          "hardwareVoice": 1,
+          "rampMode": 2,
+          "mixedVolume": 3,
+          "commandPosition": 0,
+          "sampleEnd": 18148,
+          "sampleLoop": 0,
+          "speed": 14691,
+          "sampleBase": 420479923,
+          "cachedPosition": 4294967295
+        },
+        {
+          "slot": 1,
+          "channelUsed": 129,
+          "physicalChannel": 1,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 2,
+          "channelUsed": 1,
+          "physicalChannel": 2,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 3,
+          "channelUsed": 1,
+          "physicalChannel": 3,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 4,
+          "channelUsed": 0,
+          "physicalChannel": 4,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 5,
+          "channelUsed": 0,
+          "physicalChannel": 5,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 6,
+          "channelUsed": 0,
+          "physicalChannel": 6,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 7,
+          "channelUsed": 0,
+          "physicalChannel": 7,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 8,
+          "channelUsed": 129,
+          "physicalChannel": 8,
+          "hardwareVoice": 3,
+          "rampMode": 2,
+          "mixedVolume": 3,
+          "commandPosition": 0,
+          "sampleEnd": 5945,
+          "sampleLoop": 100,
+          "speed": 14691,
+          "sampleBase": 420482630,
+          "cachedPosition": 4294967295
+        },
+        {
+          "slot": 9,
+          "channelUsed": 129,
+          "physicalChannel": 9,
+          "hardwareVoice": 4,
+          "rampMode": 3,
+          "mixedVolume": 5,
+          "commandPosition": 0,
+          "sampleEnd": 19585,
+          "sampleLoop": 65535,
+          "speed": 6793,
+          "sampleBase": 420480493,
+          "cachedPosition": 4294967295
+        },
+        {
+          "slot": 10,
+          "channelUsed": 1,
+          "physicalChannel": 10,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 11,
+          "channelUsed": 1,
+          "physicalChannel": 11,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 12,
+          "channelUsed": 0,
+          "physicalChannel": 12,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 13,
+          "channelUsed": 0,
+          "physicalChannel": 13,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 14,
+          "channelUsed": 0,
+          "physicalChannel": 14,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        },
+        {
+          "slot": 15,
+          "channelUsed": 0,
+          "physicalChannel": 15,
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "mixedVolume": 0,
+          "commandPosition": 0,
+          "sampleEnd": 0,
+          "sampleLoop": 0,
+          "speed": 0,
+          "sampleBase": 0,
+          "cachedPosition": 0
+        }
+      ],
+      "cacheResetCommands": [],
+      "expectedWrites": [
+        [
+          1,
+          7,
+          256,
+          26263
+        ],
+        [
+          1,
+          8,
+          40704,
+          26281
+        ],
+        [
+          1,
+          6,
+          2304,
+          26297
+        ],
+        [
+          1,
+          9,
+          40944,
+          26313
+        ],
+        [
+          1,
+          9,
+          40944,
+          26336
+        ],
+        [
+          1,
+          13,
+          16384,
+          26352
+        ],
+        [
+          1,
+          13,
+          16384,
+          26375
+        ],
+        [
+          5,
+          0,
+          512,
+          28727
+        ],
+        [
+          5,
+          9,
+          0,
+          28744
+        ],
+        [
+          5,
+          9,
+          0,
+          28768
+        ],
+        [
+          5,
+          12,
+          512,
+          28792
+        ],
+        [
+          5,
+          0,
+          512,
+          28808
+        ],
+        [
+          5,
+          4,
+          378,
+          28850
+        ],
+        [
+          5,
+          5,
+          34816,
+          28866
+        ],
+        [
+          5,
+          2,
+          236,
+          28906
+        ],
+        [
+          5,
+          3,
+          49152,
+          28922
+        ],
+        [
+          5,
+          10,
+          236,
+          28954
+        ],
+        [
+          5,
+          11,
+          49152,
+          28970
+        ],
+        [
+          5,
+          10,
+          236,
+          29006
+        ],
+        [
+          5,
+          11,
+          49152,
+          29022
+        ],
+        [
+          5,
+          1,
+          229,
+          29046
+        ],
+        [
+          5,
+          7,
+          36608,
+          26394
+        ],
+        [
+          5,
+          8,
+          43008,
+          26412
+        ],
+        [
+          5,
+          6,
+          2304,
+          26428
+        ],
+        [
+          5,
+          9,
+          36848,
+          26444
+        ],
+        [
+          5,
+          9,
+          36848,
+          26467
+        ],
+        [
+          5,
+          13,
+          0,
+          26483
+        ],
+        [
+          5,
+          13,
+          0,
+          26506
+        ],
+        [
+          3,
+          7,
+          256,
+          26263
+        ],
+        [
+          3,
+          8,
+          40704,
+          26281
+        ],
+        [
+          3,
+          6,
+          2304,
+          26297
+        ],
+        [
+          3,
+          9,
+          40944,
+          26313
+        ],
+        [
+          3,
+          9,
+          40944,
+          26336
+        ],
+        [
+          3,
+          13,
+          16384,
+          26352
+        ],
+        [
+          3,
+          13,
+          16384,
+          26375
+        ],
+        [
+          7,
+          0,
+          512,
+          28727
+        ],
+        [
+          7,
+          9,
+          0,
+          28744
+        ],
+        [
+          7,
+          9,
+          0,
+          28768
+        ],
+        [
+          7,
+          12,
+          3328,
+          28792
+        ],
+        [
+          7,
+          0,
+          512,
+          28808
+        ],
+        [
+          7,
+          4,
+          959,
+          28850
+        ],
+        [
+          7,
+          5,
+          61952,
+          28866
+        ],
+        [
+          7,
+          2,
+          914,
+          28906
+        ],
+        [
+          7,
+          3,
+          18432,
+          28922
+        ],
+        [
+          7,
+          10,
+          913,
+          28954
+        ],
+        [
+          7,
+          11,
+          32768,
+          28970
+        ],
+        [
+          7,
+          10,
+          913,
+          29006
+        ],
+        [
+          7,
+          11,
+          32768,
+          29022
+        ],
+        [
+          7,
+          1,
+          229,
+          29046
+        ],
+        [
+          7,
+          7,
+          36608,
+          26394
+        ],
+        [
+          7,
+          8,
+          43008,
+          26412
+        ],
+        [
+          7,
+          6,
+          2304,
+          26428
+        ],
+        [
+          7,
+          9,
+          36848,
+          26444
+        ],
+        [
+          7,
+          9,
+          36848,
+          26467
+        ],
+        [
+          7,
+          13,
+          0,
+          26483
+        ],
+        [
+          7,
+          13,
+          0,
+          26506
+        ],
+        [
+          4,
+          7,
+          256,
+          26263
+        ],
+        [
+          4,
+          8,
+          43008,
+          26281
+        ],
+        [
+          4,
+          6,
+          2304,
+          26297
+        ],
+        [
+          4,
+          9,
+          43008,
+          26313
+        ],
+        [
+          4,
+          9,
+          43008,
+          26336
+        ],
+        [
+          4,
+          13,
+          16384,
+          26352
+        ],
+        [
+          4,
+          13,
+          16384,
+          26375
+        ],
+        [
+          8,
+          0,
+          512,
+          28727
+        ],
+        [
+          8,
+          9,
+          0,
+          28744
+        ],
+        [
+          8,
+          9,
+          0,
+          28768
+        ],
+        [
+          8,
+          12,
+          3328,
+          28792
+        ],
+        [
+          8,
+          0,
+          512,
+          28808
+        ],
+        [
+          8,
+          4,
+          532,
+          28850
+        ],
+        [
+          8,
+          5,
+          16896,
+          28866
+        ],
+        [
+          8,
+          2,
+          379,
+          28906
+        ],
+        [
+          8,
+          3,
+          16384,
+          28922
+        ],
+        [
+          8,
+          10,
+          379,
+          28954
+        ],
+        [
+          8,
+          11,
+          16384,
+          28970
+        ],
+        [
+          8,
+          10,
+          379,
+          29006
+        ],
+        [
+          8,
+          11,
+          16384,
+          29022
+        ],
+        [
+          8,
+          1,
+          106,
+          29046
+        ],
+        [
+          8,
+          7,
+          36608,
+          26394
+        ],
+        [
+          8,
+          8,
+          46080,
+          26412
+        ],
+        [
+          8,
+          6,
+          2304,
+          26428
+        ],
+        [
+          8,
+          9,
+          36848,
+          26444
+        ],
+        [
+          8,
+          9,
+          36848,
+          26467
+        ],
+        [
+          8,
+          13,
+          0,
+          26483
+        ],
+        [
+          8,
+          13,
+          0,
+          26506
+        ],
+        [
+          5,
+          0,
+          2048,
+          26998
+        ],
+        [
+          5,
+          0,
+          2048,
+          27021
+        ],
+        [
+          7,
+          0,
+          2048,
+          27118
+        ],
+        [
+          7,
+          0,
+          2048,
+          27141
+        ],
+        [
+          8,
+          0,
+          0,
+          27178
+        ],
+        [
+          8,
+          0,
+          0,
+          27201
+        ]
+      ],
+      "expectedDriverState": [
+        {
+          "hardwareVoice": 5,
+          "rampMode": 3,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 7,
+          "rampMode": 3,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 8,
+          "rampMode": 5,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        }
+      ]
+    }
+  ]
+}

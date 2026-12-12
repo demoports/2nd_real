@@ -25,6 +25,7 @@ static bool dac_enabled = false;
 static bool planes_enabled = false;
 static bool raster_enabled = false;
 static bool gus_enabled = false;
+static bool gus_upload_enabled = false;
 static unsigned user_slice_start = 0, user_slice_end = 0;
 static unsigned plz_copper = 0, plz_data = 0;
 static std::string user_watch_names[16];
@@ -57,6 +58,7 @@ static bool enabled() {
             planes_enabled = getenv("SR_TRACE_PLANES") != nullptr;
             raster_enabled = getenv("SR_TRACE_RASTER") != nullptr;
             gus_enabled = getenv("SR_TRACE_GUS") != nullptr;
+            gus_upload_enabled = getenv("SR_TRACE_GUS_UPLOAD") != nullptr;
             const char *watches = getenv("SR_TRACE_WATCHES");
             if (watches) {
                 char *copy = strdup(watches), *save = nullptr;
@@ -341,7 +343,17 @@ void SRTraceInstruction(unsigned physical) {
         begin("instruction"); fputs(",\"label\":", output); string(user_watch_names[index].c_str());
         fprintf(output, ",\"physical\":%u,\"ax\":%u,\"eax\":%u,\"bx\":%u,\"cx\":%u,\"dx\":%u,\"si\":%u,\"di\":%u,\"bp\":%u,\"es\":%u,\"fs\":%u", physical, reg_ax, (unsigned)reg_eax, reg_bx, reg_cx, reg_dx, reg_si, reg_di, reg_bp, SegValue(es), SegValue(fs));
         state(); memory_range("dsBytes", SegValue(ds), ds_offset, ds_length); memory_range("csBytes", SegValue(cs), cs_offset, cs_length); memory_range("fsBytes", SegValue(fs), fs_offset, fs_length);
-        memory_range("bpBytes", SegValue(ss), (reg_bp + bp_offset) & 0xffff, bp_length); finish(); return;
+        memory_range("bpBytes", SegValue(ss), (reg_bp + bp_offset) & 0xffff, bp_length);
+        // Released STMIK upload call: DS:SI input, CX length, EBX GUS address.
+        // No guest writes, mixer advance, or generic memory-range expansion.
+        if (gus_upload_enabled && SegValue(cs) == 0xb4f && reg_eip == 0x7234
+                && match(SegValue(cs), 0x7234, {0xe8, 0x05, 0x00})) {
+            if (reg_si != 0 || reg_cx > 64064) E_Exit("Unexpected STMIK sample upload range");
+            fprintf(output, ",\"gusUploadAddress\":%u,\"gusUploadLength\":%u", (unsigned)reg_ebx, (unsigned)reg_cx);
+            memory_range("sampleBytes", SegValue(ds), reg_si, reg_cx);
+            memory_range("instrumentBytes", SegValue(es), 0, 80);
+        }
+        finish(); return;
     }
     if (!plz_copper) return;
     begin(physical == SRTraceWatchLine ? "plz_line" : "plz_parameters");

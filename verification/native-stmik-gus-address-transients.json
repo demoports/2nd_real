@@ -1,0 +1,306 @@
+{
+  "schema": 1,
+  "prototypeSha256": "edc73e62d0b8e431b7ecdf95f466eb25c9411cb96b0403b12d6d5c3a0c4de329",
+  "traceSha256": "91b65f2ba29a676e0d026a459d28f8904752491464ba3480520dab9941e1f529",
+  "sampleReportSha256": "a8f450d43b717fa995e85c0158649010d59b6357d1632cdd7e73b1c44dbfb4a2",
+  "counts": {
+    "currentAddressWrites": 61208,
+    "statesOutsideKnownUploadedBytes": 1029,
+    "nonzeroObservedGains": 0,
+    "knownUninitializedHeapIntervals": 7
+  },
+  "knownHeapIntervalsMuted": true,
+  "observedStates": [
+    {
+      "rampVolume": 0,
+      "rampControl": 3,
+      "leftGain": 0,
+      "rightGain": 0,
+      "count": 192
+    },
+    {
+      "rampVolume": 0,
+      "rampControl": 64,
+      "leftGain": 0,
+      "rightGain": 0,
+      "count": 2186
+    },
+    {
+      "rampVolume": 0,
+      "rampControl": 65,
+      "leftGain": 0,
+      "rightGain": 0,
+      "count": 58024
+    },
+    {
+      "rampVolume": 16384,
+      "rampControl": 65,
+      "leftGain": 0,
+      "rightGain": 0,
+      "count": 806
+    }
+  ],
+  "knownHeapIntervals": [
+    {
+      "song": 1,
+      "startPicMs": 122014.46850819535,
+      "sourceIp": 28954,
+      "voice": 12,
+      "address": 299331,
+      "phase": 153257700,
+      "oldAddress": 265155,
+      "waveControl": 2,
+      "rampVolume": 0,
+      "rampControl": 65,
+      "gains": [
+        0,
+        0
+      ],
+      "endPicMs": 122014.4701722273,
+      "durationMs": 0.0016640319518046454,
+      "nextPreRampVolume": 0,
+      "nextPreRampControl": 65,
+      "nextPreGains": [
+        0,
+        0
+      ]
+    },
+    {
+      "song": 1,
+      "startPicMs": 187932.33438722024,
+      "sourceIp": 28954,
+      "voice": 15,
+      "address": 299328,
+      "phase": 153255936,
+      "oldAddress": 294464,
+      "waveControl": 2,
+      "rampVolume": 0,
+      "rampControl": 65,
+      "gains": [
+        0,
+        0
+      ],
+      "endPicMs": 187932.33605125218,
+      "durationMs": 0.0016640319372527301,
+      "nextPreRampVolume": 0,
+      "nextPreRampControl": 65,
+      "nextPreGains": [
+        0,
+        0
+      ]
+    },
+    {
+      "song": 1,
+      "startPicMs": 236329.85090273732,
+      "sourceIp": 28954,
+      "voice": 12,
+      "address": 299331,
+      "phase": 153257508,
+      "oldAddress": 110787,
+      "waveControl": 2,
+      "rampVolume": 0,
+      "rampControl": 65,
+      "gains": [
+        0,
+        0
+      ],
+      "endPicMs": 236329.8525667693,
+      "durationMs": 0.0016640319663565606,
+      "nextPreRampVolume": 0,
+      "nextPreRampControl": 65,
+      "nextPreGains": [
+        0,
+        0
+      ]
+    },
+    {
+      "song": 1,
+      "startPicMs": 237720.74756635327,
+      "sourceIp": 28954,
+      "voice": 9,
+      "address": 299328,
+      "phase": 153255936,
+      "oldAddress": 217664,
+      "waveControl": 2,
+      "rampVolume": 0,
+      "rampControl": 65,
+      "gains": [
+        0,
+        0
+      ],
+      "endPicMs": 237720.74923038523,
+      "durationMs": 0.0016640319663565606,
+      "nextPreRampVolume": 0,
+      "nextPreRampControl": 65,
+      "nextPreGains": [
+        0,
+        0
+      ]
+    },
+    {
+      "song": 1,
+      "startPicMs": 239982.1383642566,
+      "sourceIp": 28954,
+      "voice": 14,
+      "address": 299328,
+      "phase": 153255936,
+      "oldAddress": 217664,
+      "waveControl": 2,
+      "rampVolume": 0,
+      "rampControl": 65,
+      "gains": [
+        0,
+        0
+      ],
+      "endPicMs": 239982.14002828853,
+      "durationMs": 0.0016640319372527301,
+      "nextPreRampVolume": 0,
+      "nextPreRampControl": 65,
+      "nextPreGains": [
+        0,
+        0
+      ]
+    },
+    {
+      "song": 1,
+      "startPicMs": 242108.16191030867,
+      "sourceIp": 28954,
+      "voice": 6,
+      "address": 299330,
+      "phase": 153257420,
+      "oldAddress": 195650,
+      "waveControl": 2,
+      "rampVolume": 0,
+      "rampControl": 65,
+      "gains": [
+        0,
+        0
+      ],
+      "endPicMs": 242108.16357434064,
+      "durationMs": 0.0016640319663565606,
+      "nextPreRampVolume": 0,
+      "nextPreRampControl": 65,
+      "nextPreGains": [
+        0,
+        0
+      ]
+    },
+    {
+      "song": 1,
+      "startPicMs": 474164.22947000584,
+      "sourceIp": 28954,
+      "voice": 7,
+      "address": 299328,
+      "phase": 153255936,
+      "oldAddress": 294464,
+      "waveControl": 2,
+      "rampVolume": 0,
+      "rampControl": 65,
+      "gains": [
+        0,
+        0
+      ],
+      "endPicMs": 474164.2311340378,
+      "durationMs": 0.0016640319372527301,
+      "nextPreRampVolume": 0,
+      "nextPreRampControl": 65,
+      "nextPreGains": [
+        0,
+        0
+      ]
+    }
+  ],
+  "otherUnreconstructedRamExamples": [
+    {
+      "song": 0,
+      "picMs": 51872.317497295946,
+      "sourceIp": 28954,
+      "voice": 10,
+      "address": 95421
+    },
+    {
+      "song": 0,
+      "picMs": 52371.661619103084,
+      "sourceIp": 28954,
+      "voice": 14,
+      "address": 68160
+    },
+    {
+      "song": 0,
+      "picMs": 57365.28188701223,
+      "sourceIp": 28954,
+      "voice": 8,
+      "address": 122937
+    },
+    {
+      "song": 0,
+      "picMs": 61602.891172310505,
+      "sourceIp": 28954,
+      "voice": 0,
+      "address": 95423
+    },
+    {
+      "song": 0,
+      "picMs": 69207.73541892004,
+      "sourceIp": 28954,
+      "voice": 15,
+      "address": 48541
+    },
+    {
+      "song": 0,
+      "picMs": 79809.1150678093,
+      "sourceIp": 28954,
+      "voice": 0,
+      "address": 95417
+    },
+    {
+      "song": 0,
+      "picMs": 84793.47649554872,
+      "sourceIp": 28954,
+      "voice": 9,
+      "address": 68169
+    },
+    {
+      "song": 0,
+      "picMs": 85052.13237374158,
+      "sourceIp": 28954,
+      "voice": 13,
+      "address": 68179
+    },
+    {
+      "song": 0,
+      "picMs": 89040.57242699059,
+      "sourceIp": 28954,
+      "voice": 13,
+      "address": 68179
+    },
+    {
+      "song": 1,
+      "picMs": 118318.82278059739,
+      "sourceIp": 28954,
+      "voice": 1,
+      "address": 299353
+    },
+    {
+      "song": 1,
+      "picMs": 118432.5725933938,
+      "sourceIp": 28954,
+      "voice": 2,
+      "address": 123481
+    },
+    {
+      "song": 1,
+      "picMs": 121885.46825859057,
+      "sourceIp": 28954,
+      "voice": 5,
+      "address": 299353
+    }
+  ],
+  "interpretation": [
+    "Seven partial high/low address states expose the twelve uninitialized heap bytes; they are not unreachable.",
+    "Each such interval has stopped address and volume controls, volume0 and zero observed gains before both endpoint writes. Stopped state remains fixed through the intervening FillUp.",
+    "Register-state reachability is not proof that a native sample clock serviced that transient address.",
+    "These intervals have zero output contribution under the vendor zero-volume contract and the observed DOSBox zero gains. Unknown bytes are retained, not normalized.",
+    "Other transient positions also leave reconstructed upload ranges; all observed current-address-write gains are zero, but unrecorded RAM values are not claimed reconstructed."
+  ]
+}
