@@ -345,6 +345,7 @@ export function createSecondRealityEffects(assets, {
     normalReplacements.add('coman');
     normalReplacements.add('u2e');
     normalReplacements.add('end');
+    normalReplacements.add('endscrl');
   }
   if (reuse && !normalReplacements) {
     throw new Error('Effect reuse is only valid when a partial start joins the normal route');
@@ -443,7 +444,7 @@ export function createSecondRealityEffects(assets, {
     )),
     credits,
     endscrl: use('endscrl', () => new EndScrollEffect(
-      assets.endScroll, assets.endScrollFont, credits, { pacing: resolvedPacing },
+      assets.endScroll, assets.endScrollFont, credits, { pacing: resolvedPacing, normal486Scanout: native486Scanout },
     )),
   });
 }

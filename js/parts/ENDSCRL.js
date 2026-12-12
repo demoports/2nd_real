@@ -3,6 +3,7 @@
 // ENDSCROL.TXT through a 401-row circular buffer until the '%' row exits.
 
 import { IndexedFramebuffer } from '../runtime/VGA.js';
+import { endScrollNormal486StateAt, ENDSCRL_NORMAL_486_PROVENANCE } from '../runtime/ENDSCRL_PACING.js';
 import {
   makeGlyphAtlas,
   pacingProfileId,
@@ -184,9 +185,10 @@ function endScrollPalette() {
 }
 
 export class EndScrollEffect {
-  constructor(text, fontAsset = null, inherited = null, { pacing = 'ideal' } = {}) {
+  constructor(text, fontAsset = null, inherited = null, { pacing = 'ideal', normal486Scanout = false } = {}) {
     const parsed = parseEndScroll(text);
     this.pacingId = pacingProfileId(pacing, 'ENDSCRL');
+    this.normal486Scanout = normal486Scanout && this.pacingId === '486dx33';
     this.timing = ENDSCROLL_PACING_SCHEDULES[this.pacingId];
     this.lines = parsed.entries;
     this.contentHeight = parsed.height;
@@ -228,7 +230,30 @@ export class EndScrollEffect {
     }
   }
 
-  presentationFrame(localTime) {
+  presentationFrame(localTime, state = {}) {
+    if (this.normal486Scanout && state.processLocalMs !== undefined) {
+      const {phase, completedScrolls} = endScrollNormal486StateAt(state.processLocalMs);
+      if (phase === 0) return null;
+      const key = phase === 2 ? -1 : phase === 3 ? -2 : completedScrolls;
+      if (this.presentationScroll !== key) {
+        this.presentationPage.clear(0);
+        if (phase === 2 && this.lines[0]?.y === 0) {
+          drawEndScrollText(this.presentationPage, this.font, this.lines[0].text, 0, 1, 1);
+        } else if (phase === 3) {
+          // INT10 mode 3 clears B800 with text words 0720h before the old
+          // planar renderer finishes. The two bytes land in planes 0/1.
+          const word=ENDSCRL_NORMAL_486_PROVENANCE.biosClearWord;
+          for(let y=0;y<ENDSCRL_NORMAL_486_PROVENANCE.finalGraphicsRows;y+=1) {
+            for(let x=0;x<ENDSCROLL_DISPLAY_WIDTH;x+=1) {
+              const shift=7-(x&7);
+              this.presentationPage.pixels[y*ENDSCROLL_DISPLAY_WIDTH+x]=((word>>>shift)&1)|(((word>>>(8+shift))&1)<<1);
+            }
+          }
+        } else this.drawScroll(this.presentationPage,completedScrolls,1);
+        this.presentationScroll=key;
+      }
+      return this.presentation;
+    }
     const tick = retraceAt(localTime);
     const presentation = endScrollPresentationAt(tick, this.pacingId);
     // CRED still owns the display until the EGA mode switch completes.
@@ -253,7 +278,21 @@ export class EndScrollEffect {
     return this.presentation;
   }
 
-  render(screen, localTime) {
+  render(screen, localTime, state = {}) {
+    if (this.normal486Scanout && state.processLocalMs !== undefined) {
+      const {phase, completedScrolls} = endScrollNormal486StateAt(state.processLocalMs);
+      if (phase === 0) { this.inherited.renderFinalHandoff(screen); return; }
+      screen.clear(0);
+      if (phase === 3) {
+        this.exitPalette ??= new Uint8Array(PALETTE_BYTES);
+        ENDSCRL_NORMAL_486_PROVENANCE.biosPalette6.forEach((rgb,index)=>rgb.forEach((value,c)=>{this.exitPalette[index*3+c]=value*4;}));
+        screen.setPalette(this.exitPalette);
+      } else {
+        screen.setPalette(this.palette);
+        this.drawScroll(screen,completedScrolls,2);
+      }
+      return;
+    }
     const frame = retraceAt(localTime);
     const presentation = endScrollPresentationAt(frame, this.pacingId);
     if (presentation.phase === 'inherited') {

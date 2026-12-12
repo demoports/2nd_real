@@ -1,0 +1,144 @@
+{
+  "scope": "Final graphics frame only; normal route, DOSBox-X 2026.12.01, normal 486/fixed12019, ET4000, native VGA",
+  "traceSha256": "ce155c9601968d22918b064319d25103f074bb596bb8c70d77258f20c2a7c370",
+  "captureSha256": "469590d9642b80bc6faf80acdbfa453296cc2de48a749cc490600c37e0780bf6",
+  "emulatorSourceRevision": "9a9f97e98453ffc8fa5f270ad6a30b57c6f0a4fc",
+  "frame": 23035,
+  "framePicMs": 990110.4228305183,
+  "width": 640,
+  "height": 400,
+  "displayStart": 20480,
+  "requestedStart": 0,
+  "verticalMs": 990109.529113681,
+  "linesDone": 28,
+  "derivedCompletedLines": 28,
+  "horizontalTotalMs": 0.031777425825,
+  "singlelineDelayMs": 0.031777556986,
+  "lineCountFormula": "floor(1 + (picMs - verticalMs - horizontalTotalMs/4) / singlelineDelayMs)",
+  "modePalettePicMs": 990109.4227473168,
+  "sourceWord": "0x0720",
+  "derivedIndices": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    2,
+    2,
+    2
+  ],
+  "colors6": {
+    "0": [
+      0,
+      0,
+      0
+    ],
+    "1": [
+      0,
+      0,
+      42
+    ],
+    "2": [
+      0,
+      42,
+      0
+    ]
+  },
+  "previousFramesBlack": [
+    true,
+    true
+  ],
+  "totalPixels": 256000,
+  "changedPixels": 0,
+  "allExact": true,
+  "referenceRgbSha256": "f4937de0d23944ae74fc38d9aedba1889e70931e525eca6de2bfee43bc459dd5",
+  "derivedRgbSha256": "f4937de0d23944ae74fc38d9aedba1889e70931e525eca6de2bfee43bc459dd5",
+  "sourceFileSha256": {
+    "src/ints/int10_modes.cpp": "42044a6d731b4b75cd02e78bd4ba1b66a4cc60743193e15c76e417b974d34060",
+    "src/ints/int10_memory.cpp": "aefb117deafef68a4998db972ca9f44c8f7d2bc47fd1bc3d40938465879eff0e",
+    "src/hardware/vga_memory.cpp": "48c9b0720b5378bb12ff4c8b1e7d6b08989a459594ba6c009fbfc16228772f7a",
+    "src/hardware/vga_draw.cpp": "9612b725c877400021f262c1abbe4635812f5bef2f1b12eeeeeaa7617a9b36d6",
+    "src/hardware/vga_dac.cpp": "978096a5f18f93e26589762c8bca3978d3c8277e89ecda7e18742b72731d0f9d",
+    "src/hardware/vga_crtc.cpp": "5318ee32824bf89621217b5d4af1b06a4e7e9f5784d950ef08d8283542e73d1a",
+    "src/hardware/vga.cpp": "0e7554c5bf3fd6c8b63d33bbad6919c5f90cd02083c8aeadcd1c68b17dcdbd0d",
+    "src/gui/render.cpp": "b19ec580689d32c17e76b0cbbb1ccb2f1887236e089a6a0c57fd07952a2e0e73"
+  },
+  "sourceReferences": [
+    {
+      "file": "src/ints/int10_modes.cpp",
+      "lines": "927\u2013934",
+      "purpose": "M_TEXT BIOS clear writes 0x0720 at B800:ct*2"
+    },
+    {
+      "file": "src/ints/int10_modes.cpp",
+      "lines": "1682\u20131687",
+      "purpose": "Text mode enables planes 0/1 and odd/even addressing"
+    },
+    {
+      "file": "src/ints/int10_modes.cpp",
+      "lines": "2010\u20132030",
+      "purpose": "Mode-control value 0xa3 enables word addressing"
+    },
+    {
+      "file": "src/ints/int10_memory.cpp",
+      "lines": "59\u201396",
+      "purpose": "BIOS font loading temporarily selects plane 2, then restores text addressing"
+    },
+    {
+      "file": "src/hardware/vga_memory.cpp",
+      "lines": "330\u2013382",
+      "purpose": "Odd/even byte address selects plane 0 or 1 and updates planar memory"
+    },
+    {
+      "file": "src/hardware/vga_memory.cpp",
+      "lines": "602\u2013608",
+      "purpose": "A word write splits into low then high byte writes"
+    },
+    {
+      "file": "src/hardware/vga_crtc.cpp",
+      "lines": "47\u201354",
+      "purpose": "Word addressing selects address shift 1"
+    },
+    {
+      "file": "src/hardware/vga_draw.cpp",
+      "lines": "1171\u20131190",
+      "purpose": "Planar bit weights reconstruct color indices"
+    },
+    {
+      "file": "src/hardware/vga_draw.cpp",
+      "lines": "1244\u20131249",
+      "purpose": "Old planar scanout advances using current address shift"
+    },
+    {
+      "file": "src/hardware/vga.cpp",
+      "lines": "1577\u20131590",
+      "purpose": "Expand16Table emits high pixel bits first"
+    },
+    {
+      "file": "src/hardware/vga_dac.cpp",
+      "lines": "65\u201382",
+      "purpose": "VGA6 expands using (v << 2) | (v >> 4)"
+    },
+    {
+      "file": "src/hardware/vga.cpp",
+      "lines": "300\u2013304,376\u2013385",
+      "purpose": "Memory mode changes immediately; renderer setup is deferred by 1 ms"
+    },
+    {
+      "file": "src/hardware/vga_draw.cpp",
+      "lines": "4246\u20134249,7013\u20137021",
+      "purpose": "First scanline starts at htotal/4; subsequent samples use singleline_delay"
+    },
+    {
+      "file": "src/hardware/vga_draw.cpp",
+      "lines": "8321\u20138328",
+      "purpose": "Resize ends current rendering before resetting lines_done"
+    },
+    {
+      "file": "src/gui/render.cpp",
+      "lines": "491\u2013507",
+      "purpose": "Capture submits the full source cache, including its retained suffix"
+    }
+  ],
+  "limits": "This is a calibrated emulator mode-transition frame, not an authored ENDSCRL image or a claim of identical physical VGA timing."
+}

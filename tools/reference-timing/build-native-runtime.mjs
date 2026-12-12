@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 
-const [input = '.verification/reference/native-clock-calibration.json', output = 'js/audio/SecondRealityNativeClock.js'] = process.argv.slice(2);
+const [input = '.verification/reference/native-clock-calibration.json', output = 'js/audio/SecondRealityNativeClock.js', exitInput = 'verification/endscroll-profile.json'] = process.argv.slice(2);
 const source = JSON.parse(fs.readFileSync(input));
+const visualExit = JSON.parse(fs.readFileSync(exitInput));
 const origin = source.provenance.referenceEpochPicMs;
 const at = picMs => Math.round((picMs - origin) * 44.1);
 const fades = source.fades.filter(event => ['fade_step', 'fade_afterstep'].includes(event.event));
@@ -13,6 +14,10 @@ const finalSoundoff = source.soundoff.filter(event => event.process === 23);
 const voicesOff = finalSoundoff.find(event => event.event === 'soundoff_voices');
 const returned = finalSoundoff.find(event => event.event === 'soundoff_return');
 assert.ok(voicesOff && returned, 'Exact final soundoff boundaries required');
+assert.ok(visualExit.finalGraphicsPicMs > returned.picMs, 'Final graphics completion follows sound shutdown');
+// Round the visual tail upward so transport cannot end before the final scan.
+// Musical tick starts and the actual voice shutdown retain nearest rounding.
+const finalTransportFrame = Math.ceil((visualExit.finalGraphicsPicMs - origin) * 44.1);
 const bytes = [];
 function integer(value) {
   assert.ok(Number.isSafeInteger(value) && value >= 0);
@@ -20,7 +25,7 @@ function integer(value) {
 }
 const songs = source.songs.map((song, index) => {
   const startFrame = at(song.start.picMs);
-  const endFrame = index < 2 ? at(source.songs[index + 1].start.picMs) : at(returned.picMs);
+  const endFrame = index < 2 ? at(source.songs[index + 1].start.picMs) : finalTransportFrame;
   const activeEndFrame = at(index < 2 ? song.shutup.picMs : voicesOff.picMs);
   let prior = 0;
   for (const tick of song.ticks) {
@@ -42,7 +47,9 @@ const packed = Buffer.from(bytes);
 const provenance = {
   ...source.provenance,
   scope: 'Normal486 route with looping disabled. Canonical sample time is native elapsed time at 1:1.',
-  durationFrames: songs.at(-1).endFrame, endPicMs: returned.picMs,
+  durationFrames: songs.at(-1).endFrame, endPicMs: visualExit.finalGraphicsPicMs,
+  soundoffVoicesPicMs: voicesOff.picMs, soundoffReturnPicMs: returned.picMs,
+  finalGraphicsTraceSha256: visualExit.exitTraceSha256,
   tickCount: songs.reduce((sum, song) => sum + song.tickCount, 0),
   packedBytes: packed.length, packedSha256: createHash('sha256').update(packed).digest('hex'),
 };

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "passed": true,
+  "prefixAllowed": false,
+  "scope": "Compressed lossless video packets only; audio is not checked.",
+  "control": ".verification/reference/capture",
+  "trace": ".verification/reference/trace-dos-exit",
+  "comparedFrames": 23036,
+  "files": [
+    {
+      "file": "second_013.avi",
+      "controlFrames": 23036,
+      "traceFrames": 23036,
+      "comparedFrames": 23036,
+      "commonPrefixIdentical": true,
+      "completeStreamsIdentical": true,
+      "controlComparedPacketSha256": "2b834ea26cc3d649075234613f3e575b279ddc9ddfbe77e2c58456632b53cc96",
+      "traceComparedPacketSha256": "2b834ea26cc3d649075234613f3e575b279ddc9ddfbe77e2c58456632b53cc96"
+    }
+  ]
+}

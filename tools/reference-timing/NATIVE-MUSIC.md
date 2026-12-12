@@ -25,6 +25,15 @@ The final MAIN fade writes module volume 63 through 0; each subsequent
 sequencer call consumes the current value. Volume zero is written after the
 last call, before the final voice shutdown.
 
+Voice shutdown occurs at PIC 990085.5264997088 ms and returns at
+990085.6889924287 ms. The last graphics scan completes later, at
+990110.4228305183 ms, while BIOS returns to text mode. The finite transport
+therefore lasts 43,488,678 samples: the first sample boundary at or after that
+scan. This adds a silent visual tail; tick starts, lengths, volumes and actual
+voice shutdown are unchanged. The independently verified exit trace and
+source derivation are recorded in `verification/endscroll-profile.json` and
+`tools/verify-endscroll/README.md`.
+
 ## Audio evidence and limits
 
 `native-audio-onsets.json` and the three compressed PCM16 fixtures come directly
