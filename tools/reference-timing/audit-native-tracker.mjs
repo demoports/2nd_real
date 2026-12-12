@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { extractSecondRealityPack } from '../../js/audio/SecondRealitySoundtrack.js';
-import { createSecondRealityModules } from '../../js/audio/SecondRealityReplay.js';
+import { createSecondRealityModules, SECOND_REALITY_TRACKER_OPTIONS } from '../../js/audio/SecondRealityReplay.js';
 import { IBXMReplay } from '../../js/audio/IBXM.js';
 
 const [input = '.verification/reference/native-clock-calibration.json', output = 'verification/native-tracker-sequence.json'] = process.argv.slice(2);
@@ -11,7 +11,7 @@ const source = JSON.parse(fs.readFileSync(input));
 const modules = createSecondRealityModules(extractSecondRealityPack(fs.readFileSync('data/MAIN/DATA/REALITY.FC')));
 const songs = source.songs.map((song, index) => {
   const module = modules[index === 1 ? 1 : 0];
-  const replay = new IBXMReplay(module, 44100);
+  const replay = new IBXMReplay(module, 44100, SECOND_REALITY_TRACKER_OPTIONS);
   let tick = 0, retainedBootstrapCursors = 0;
   const hash = createHash('sha256');
   replay.calculateDurationUntil(song.startOrder, (order, row) => {

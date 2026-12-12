@@ -39,10 +39,15 @@ export { SECOND_REALITY_LOOPING } from '../runtime/LOADER_TIMING.js';
 export const MAX_TRANSPORT_FRAMES = 2 ** 49 - 1;
 export const VGA_FRAME_RATE = 70;
 
+// The released demo uses STMIK 3.00's S3M semantics for every CPU profile.
+// Keep these separate from the selected tracker clock and oscillator scale.
+export const SECOND_REALITY_TRACKER_OPTIONS = Object.freeze({ stmikCompatibility: true });
+
 function ibxmOptionsFor(moduleIndex, pacing) {
-  if (getPacingProfile(pacing).id !== '486dx33') return undefined;
+  if (getPacingProfile(pacing).id !== '486dx33') return SECOND_REALITY_TRACKER_OPTIONS;
   const clock = secondReality486AudioClock(moduleIndex);
   return Object.freeze({
+    ...SECOND_REALITY_TRACKER_OPTIONS,
     tickClock: clock.tickClock,
     pitchScale: clock.pitchScale,
   });
@@ -51,7 +56,7 @@ function ibxmOptionsFor(moduleIndex, pacing) {
 function createSegmentReplay(modules, moduleIndex, sampleRate, pacing, nativeSongIndex = null) {
   const options = nativeSongIndex === null
     ? ibxmOptionsFor(moduleIndex, pacing)
-    : { ...native486SongSchedule(nativeSongIndex), pitchScale: { numerator: 1, denominator: 1 } };
+    : { ...SECOND_REALITY_TRACKER_OPTIONS, ...native486SongSchedule(nativeSongIndex), pitchScale: { numerator: 1, denominator: 1 } };
   return new IBXMReplay(
     modules[moduleIndex], sampleRate, options,
   );

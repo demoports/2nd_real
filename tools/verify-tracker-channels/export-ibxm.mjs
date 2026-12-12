@@ -9,8 +9,15 @@ import { parseS3m } from './parse-s3m.mjs';
 import { IBXMReplay } from '../../js/audio/IBXM.js';
 import { extractSecondRealityPack, prepareSecondRealityModule } from '../../js/audio/SecondRealitySoundtrack.js';
 import { native486SongSchedule, NATIVE_486_SONGS, NATIVE_486_CLOCK_PROVENANCE } from '../../js/audio/SecondRealityNativeClock.js';
+import { SECOND_REALITY_TRACKER_OPTIONS } from '../../js/audio/SecondRealityReplay.js';
 
-const [output = '.verification/tracker-channels/ibxm', calibrationPath = '.verification/reference/native-clock-calibration.json'] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const legacy = args.includes('--legacy');
+const positional = args.filter(arg => arg !== '--legacy');
+assert.ok(positional.length <= 2 && positional.every(arg => !arg.startsWith('--')), 'Expected [output] [calibration] [--legacy]');
+const [output = '.verification/tracker-channels-current/ibxm', calibrationPath = '.verification/reference/native-clock-calibration.json'] = positional;
+assert.ok(!fs.existsSync(output) || fs.readdirSync(output).length === 0,
+  `Refusing to overwrite existing audit evidence: ${output}`);
 fs.mkdirSync(output, { recursive: true });
 const native = JSON.parse(fs.readFileSync(calibrationPath));
 assert.equal(native.provenance.traceSha256, NATIVE_486_CLOCK_PROVENANCE.traceSha256);
@@ -41,7 +48,8 @@ const results = [];
 for (const [songIndex, song] of NATIVE_486_SONGS.entries()) {
   const module = modules[song.moduleIndex], original = raw[song.moduleIndex];
   const schedule = native486SongSchedule(songIndex);
-  const options = { ...schedule, pitchScale: { numerator: 1, denominator: 1 } };
+  const options = { ...schedule, pitchScale: { numerator: 1, denominator: 1 },
+    ...(legacy ? {} : SECOND_REALITY_TRACKER_OPTIONS) };
   const fast = new observed.IBXMReplay(module, 44100, options);
   const mixed = new observed.IBXMReplay(module, 44100, options);
   const control = new IBXMReplay(module, 44100, options);
@@ -102,8 +110,9 @@ for (const [songIndex, song] of NATIVE_486_SONGS.entries()) {
     pcmPerTickLeftThenRightSha256: pcmHash.digest('hex') };
   results.push(result); console.log(JSON.stringify(result));
 }
-const summary = { schema: 1, scope: 'All native normal-route active ticks. Post-tick port state and row inputs are separate. Observer PCM and fast-state equivalence are exact; original STMIK channel-state equivalence has not yet been checked.',
+const summary = { schema: 1, scope: 'All native normal-route active ticks. Post-tick port state and row inputs are separate. Observer PCM and fast-state equivalence are exact; this export alone does not assert original STMIK state equality.',
   sourceSha256: observed.sourceSha256, instrumentedSha256: observed.instrumentedSha256,
+  trackerOptions: legacy ? {} : SECOND_REALITY_TRACKER_OPTIONS,
   sourceTraceSha256: native.provenance.traceSha256, sampleRate: 44100,
   units: { key: 'IBXM C0=1; raw S3M note and field presence retained separately', period: 'IBXM floating Amiga-period units; compare source integer period only after independent mapping',
     frequencyHz: 'Rounded sample playback Hz before native 1:1 oscillator scale', volume: 'Channel 0..64 before global volume and mixer gain',

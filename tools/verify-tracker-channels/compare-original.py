@@ -76,6 +76,9 @@ def compare_tick(e):
   if port_q:counts['portQRetriggers']+=port_q
   diff('retainedInstrument',original['lastInstrument'],candidate['instrument'],ch)
   diff('retainedNote',original['lastNote'],last_notes[ch],ch)
+  if 'stmikLastEffectParam' in candidate['effectMemory']:
+   diff('effectMemory.shared',original['lastNonzeroEffectParam'],candidate['effectMemory']['stmikLastEffectParam'],ch)
+   diff('effectMemory.shared.activeSourceChannel' if original['channelUsed'] else 'effectMemory.shared.inactiveSourceChannel',original['lastNonzeroEffectParam'],candidate['effectMemory']['stmikLastEffectParam'],ch)
   diff('period',original['period'],candidate['period'],ch)
   active=original['period']>0 and candidate['period']>0
   diff('frequencyHz.activePeriod' if active else 'frequencyHz.zeroPeriod',original['frequencyHz'],candidate['frequencyHz'],ch)
@@ -123,7 +126,7 @@ with gzip.open(a.out/'original-ticks.jsonl.gz','wt') as out,a.trace.open('rb') a
    out.write(json.dumps(current,separators=(',',':'))+'\n');ticks[song]+=1;current=None
 expected=[s['ticks'] for s in ps['results']];complete=ticks==expected and current is None and not partial
 if not a.allow_prefix:assert complete,(ticks,expected)
-summary=dict(schema=1,traceSha256=digest.hexdigest(),portSourceSha256=ps['sourceSha256'],coverageComplete=complete,comparedTicks=ticks,expectedTicks=expected,counts=dict(counts),maximumClockDifferenceMs=clock_max,differences=differences,limitations=[
+summary=dict(schema=1,traceSha256=digest.hexdigest(),portSourceSha256=ps['sourceSha256'],trackerOptions=ps.get('trackerOptions',{}),coverageComplete=complete,comparedTicks=ticks,expectedTicks=expected,counts=dict(counts),maximumClockDifferenceMs=clock_max,differences=differences,limitations=[
  'Logical STMIK records are compared; rotating GUS hardware voices require independent allocation/register analysis.',
  'Row field presence is retained; absent fields are not interpreted as notes.',
  'Instrument selection, semantic target and actual hardware restart are separate. note_apply is after SDx gating but is not necessarily a hardware restart.',

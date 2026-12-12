@@ -33,7 +33,8 @@ export async function instrumentedIbXm() {
       sampleOffset, samplePosition: sampleIdx, loopStart: sample.loopStart, loopLength: sample.loopLength,
       vibratoAdd, arpeggioAdd, tremoloAdd, vibratoPhase, vibratoSpeed, vibratoDepth,
       effectTick: fxCount, retriggerCount: retrigCount, retriggerTicks: retrigTicks, retriggerVolume: retrigVolume,
-      effectMemory: { portaUpParam, portaDownParam, tonePortaParam, offsetParam, arpeggioParam, vslideParam } };
+      effectMemory: { portaUpParam, portaDownParam, tonePortaParam, offsetParam, arpeggioParam, vslideParam,
+        ...(typeof stmikLastEffectParam === 'undefined' ? {} : { stmikLastEffectParam }) } };
   };
   var auditEvent = function(type, fields) {
     if (typeof replay.auditEvent === 'function') replay.auditEvent({ channel: id, type, ...fields });

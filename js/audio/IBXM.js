@@ -493,6 +493,7 @@ function IBXMReplay( module, samplingRate, options ) {
 	var muted = new Array( module.numChannels );
 	var note = new IBXMNote();
 	this.module = module;
+	this.stmikCompatibility = options.stmikCompatibility === true;
 	this.globalVol = 0;
 	this.setSamplingRate( samplingRate );
 	this.setSequencePos( 0 );
@@ -512,6 +513,7 @@ function IBXMChannel( replay, id ) {
 	var fadeOutVol = 0, volEnvTick = 0, panEnvTick = 0;
 	var period = 0, portaPeriod = 0, retrigCount = 0, fxCount = 0, autoVibratoCount = 0;
 	var portaUpParam = 0, portaDownParam = 0, tonePortaParam = 0, offsetParam = 0;
+	var stmikLastEffectParam = 0;
 	var finePortaUpParam = 0, finePortaDownParam = 0, extraFinePortaParam = 0;
 	var arpeggioParam = 0, vslideParam = 0, globalVslideParam = 0, panningSlideParam = 0;
 	var fineVslideUpParam = 0, fineVslideDownParam = 0;
@@ -581,13 +583,28 @@ function IBXMChannel( replay, id ) {
 			/* Not note delay.*/
 			trigger();
 		}
+		var effectParam = noteParam;
+		if( replay.stmikCompatibility ) {
+			/* Released STMIK 3CB3 stores every nonzero effect parameter at
+			   channel+39. E/F and D/K/L reuse it for zero parameters; G has
+			   separate memory. The store precedes even the effect-zero check;
+			   retain the raw S3M byte independently of normalized commands. */
+			var rawParam = note.s3mEffectParam;
+			if( rawParam == null ) rawParam = noteEffect >= 0xF0
+				? ( ( noteEffect & 0xF ) << 4 ) | noteParam : noteParam;
+			if( rawParam > 0 ) stmikLastEffectParam = rawParam;
+			if( effectParam == 0 && ( noteEffect == 0x84 || noteEffect == 0x85 ||
+				noteEffect == 0x86 || noteEffect == 0x8B || noteEffect == 0x8C ) ) {
+				effectParam = stmikLastEffectParam;
+			}
+		}
 		switch( noteEffect ) {
 			case 0x01: case 0x86: /* Porta Up. */
-				if( noteParam > 0 ) portaUpParam = noteParam;
+				if( effectParam > 0 ) portaUpParam = effectParam;
 				portamentoUp( portaUpParam );
 				break;
 			case 0x02: case 0x85: /* Porta Down. */
-				if( noteParam > 0 ) portaDownParam = noteParam;
+				if( effectParam > 0 ) portaDownParam = effectParam;
 				portamentoDown( portaDownParam );
 				break;
 			case 0x03: case 0x87: /* Tone Porta. */
@@ -599,11 +616,11 @@ function IBXMChannel( replay, id ) {
 				vibrato( false );
 				break;
 			case 0x05: case 0x8C: /* Tone Porta + Vol Slide. */
-				if( noteParam > 0 ) vslideParam = noteParam;
+				if( effectParam > 0 ) vslideParam = effectParam;
 				volumeSlide();
 				break;
 			case 0x06: case 0x8B: /* Vibrato + Vol Slide. */
-				if( noteParam > 0 ) vslideParam = noteParam;
+				if( effectParam > 0 ) vslideParam = effectParam;
 				vibrato( false );
 				volumeSlide();
 				break;
@@ -620,7 +637,7 @@ function IBXMChannel( replay, id ) {
 				volumeSlide();
 				break;
 			case 0x84: /* S3M Vol Slide. */
-				if( noteParam > 0 ) vslideParam = noteParam;
+				if( effectParam > 0 ) vslideParam = effectParam;
 				volumeSlide( true );
 				break;
 			case 0x0C: /* Set Volume. */
@@ -1111,6 +1128,7 @@ function IBXMPattern( numChannels, numRows ) {
 		note.volume = this.data[ offset + 2 ] & 0xFF;
 		note.effect = this.data[ offset + 3 ] & 0xFF;
 		note.param = this.data[ offset + 4 ] & 0xFF;
+		note.s3mEffectParam = this.s3mEffectParams ? this.s3mEffectParams[ index ] : null;
 		return note;
 	}
 }
@@ -1518,6 +1536,7 @@ function IBXMModule( moduleData ) {
 		this.patterns = new Array( this.numPatterns );
 		for( var patIdx = 0; patIdx < this.numPatterns; patIdx++ ) {
 			var pattern = this.patterns[ patIdx ] = new IBXMPattern( this.numChannels, 64 );
+			pattern.s3mEffectParams = new Uint8Array( this.numChannels * 64 );
 			var inOffset = ( ibxmData.uleShort( moduleDataIdx ) << 4 ) + 2;
 			var rowIdx = 0;
 			while( rowIdx < 64 ) {
@@ -1542,9 +1561,10 @@ function IBXMModule( moduleData ) {
 				}
 				var noteEffect = 0;
 				var noteParam = 0;
+				var rawEffectParam = 0;
 				if( ( token & 0x80 ) == 0x80 ) { /* Effect + Param.*/
 					noteEffect = ibxmData.uByte( inOffset++ );
-					noteParam = ibxmData.uByte( inOffset++ );
+					rawEffectParam = noteParam = ibxmData.uByte( inOffset++ );
 					if( noteEffect < 1 || noteEffect >= 0x40 )
 						noteEffect = noteParam = 0;
 					if( noteEffect > 0 ) noteEffect += 0x80;
@@ -1557,6 +1577,7 @@ function IBXMModule( moduleData ) {
 					pattern.data[ noteOffset + 2 ] = noteVol;
 					pattern.data[ noteOffset + 3 ] = noteEffect;
 					pattern.data[ noteOffset + 4 ] = noteParam;
+					pattern.s3mEffectParams[ rowIdx * this.numChannels + chanIdx ] = rawEffectParam;
 				}
 			}
 			moduleDataIdx += 2;

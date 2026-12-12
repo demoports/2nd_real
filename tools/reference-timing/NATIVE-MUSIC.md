@@ -125,7 +125,8 @@ no correlation-derived correction enters runtime.
 ## Channel and hardware audit
 
 The original order/row check above does not establish channel-state equality.
-The later audit in `../verify-tracker-channels/` observes every active call:
+The baseline audit in `../verify-tracker-channels/`, frozen at revision
+`9efe77a`, observes every active call:
 48,799 ticks, 390,392 channel states and all 35,840 packed row tokens. Row
 inputs, semantic note targets and delayed-note ticks agree. Playback-state
 equality fails: STMIK and IBXM differ in effect memory, volume limits and
@@ -142,4 +143,14 @@ voices can output held sample values, so a start-control write cannot by
 itself define audible onset. The full new trace/control pair has identical
 graphics and PCM; the comparison against the prior build retains its small
 execution-time differences and short PCM discrepancy explicitly. Runtime
-clock data and production playback remain unchanged by this audit.
+clock data and production playback were unchanged by that baseline audit.
+
+The subsequent shared-memory fix is recorded separately in
+`verification/native-effect-memory-fix.json`. Production now selects STMIK
+compatibility through `SECOND_REALITY_TRACKER_OPTIONS`, independently of its
+clock/profile. It preserves raw S3M parameter bytes, including effect-zero
+rows, and resolves E/F and D/K/L zero parameters from their shared memory.
+The full comparison retains 60 memory-state differences caused by missing
+source silence retirement, including 48 after reactivation. It does not claim
+all active channel state is identical. Pitch rounding, volume limits and GUS rendering
+remain separate work; this correction does not claim waveform identity.

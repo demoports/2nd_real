@@ -1,6 +1,6 @@
 # Tracker channel-state audit
 
-The complete original/port comparison covers 48,799 active ticks and 390,392 channel states. All 35,840 packed row tokens, 18,403 semantic note targets, 128 key-offs and 15,015 checked sample-start offsets agree at the corresponding song and tick. This establishes the symbolic note sequence and scheduling; it does **not** establish identical sounding output. The audit found a concrete shared-effect-memory incompatibility that changes audible pitch slides, alongside volume, tuning and GUS rendering differences. The durable result is [`verification/native-tracker-channels.json`](../../verification/native-tracker-channels.json).
+The frozen pre-fix original/port comparison covers 48,799 active ticks and 390,392 channel states. All 35,840 packed row tokens, 18,403 semantic note targets, 128 key-offs and 15,015 checked sample-start offsets agree at the corresponding song and tick. This establishes the symbolic note sequence and scheduling; it does **not** establish identical sounding output. The audit found a concrete shared-effect-memory incompatibility that changes audible pitch slides, alongside volume, tuning and GUS rendering differences. The durable result is [`verification/native-tracker-channels.json`](../../verification/native-tracker-channels.json).
 
 `export-ibxm.mjs` exports the normal 486 route at each independently traced sequencer call. It separates raw S3M row inputs, note/sample trigger events and resulting per-channel state. A row containing a note with portamento is a pitch target and does not necessarily restart a sample. A delayed note can restart a sample on a later tick. Those distinctions remain explicit in the output.
 
@@ -17,6 +17,8 @@ python3 tools/verify-tracker-channels/compare-original.py \
   --out .verification/tracker-channels/compare-original
 
 python3 tools/verify-tracker-channels/analyze-differences.py
+
+python3 tools/verify-tracker-channels/summarize.py
 ```
 
 The tool reads production `IBXM.js`, adds observation methods to an in-memory copy, and imports that copy through a data URL. It never writes production code. Every injection requires a unique source site, and both source hashes are retained. Original clocks and module bytes are inputs; no PCM alignment or fitted correction is applied.
@@ -40,6 +42,28 @@ Periods and sample positions use IBXM's units, not an assumed original-player re
 
 The original comparison retains strict numeric differences before classifying their causes. Pending `SDx` note/instrument values and inactive channels are separated from sounding state. The GUS hardware voice number is dynamically allocated and is not the tracker channel number; its advancing oscillator position is not STMIK's restart-command position.
 
-The released player shares generic effect memory between pitch-down `E` and pitch-up `F`. For the captured `E02`, `E00`, `F00` sequence at PM order 88, row 2, logical channel 6, it slides by eight period units per later tick. The port's independent up/down memories reuse an older `F25`, producing 148 units per tick. The native GUS voice is running at this point, so this is an audible compatibility bug, not just a different internal representation. `G` tone-portamento memory is separately scoped; [the source evidence](STMIK.md) explains the asymmetric sharing and the related D/K/L volume-slide memory. This audit makes no production change.
+The released player shares generic effect memory between pitch-down `E` and pitch-up `F`. For the captured `E02`, `E00`, `F00` sequence at PM order 88, row 2, logical channel 6, it slides by eight period units per later tick. The pre-fix port's independent up/down memories reuse an older `F25`, producing 148 units per tick. The native GUS voice is running at this point, so this is an audible compatibility bug, not just a different internal representation. `G` tone-portamento memory is separately scoped; [the source evidence](STMIK.md) explains the asymmetric sharing and the related D/K/L volume-slide memory. This audit makes no production change.
 
 Even where notes and effects agree, source volume clamping, integer period calculations, GUS frequency quantization, stereo gain, volume ramps and sample interpolation can change the waveform. See [GUS observations](../../verification/gus-waveform-observations.json) and [waveform source evidence](../../verification/waveform-source-audit.json). Instruction/register timestamps, output sample indices and audible device time are kept distinct. Matching the sequencer schedule must not be reported as sample-identical music or identical acoustic note onset.
+
+## Effect-memory compatibility follow-up
+
+The pre-fix report and fixtures above remain unchanged. The production replay now opts into released STMIK generic effect memory through `SECOND_REALITY_TRACKER_OPTIONS`; the general IBXM default retains its previous behavior. The exporter imports that same production configuration, records it, and refuses to overwrite a nonempty evidence folder. `--legacy` disables the option for an explicit control run.
+
+```sh
+node --test tools/verify-tracker-channels/effect-memory.test.mjs
+node tools/verify-tracker-channels/export-ibxm.mjs \
+  .verification/tracker-channels-effect-memory-final/ibxm \
+  .verification/reference/native-clock-calibration.json
+python3 tools/verify-tracker-channels/compare-original.py \
+  --trace .verification/reference/trace-music-channels/events.jsonl \
+  --port .verification/tracker-channels-effect-memory-final/ibxm \
+  --out .verification/tracker-channels-effect-memory-final/compare-original
+python3 tools/verify-tracker-channels/analyze-differences.py \
+  --original .verification/tracker-channels-effect-memory-final/compare-original \
+  --port .verification/tracker-channels-effect-memory-final/ibxm \
+  --out .verification/tracker-channels-effect-memory-final/classification.json
+python3 tools/verify-tracker-channels/summarize-fix.py
+```
+
+The regression tests replay the complete preceding song history, then compare each observed source pitch and volume change across the two captured episodes. They isolate effect memory from the separate integer-tuning and volume-ceiling differences. The follow-up report is [`verification/native-effect-memory-fix.json`](../../verification/native-effect-memory-fix.json). Its generation requires complete coverage, unchanged source capture, zero raw-command/semantic-event mismatches, and all targeted source-observed memory behaviors. It retains the sixty retirement-origin state differences, including those retained after source processing resumes; it never rewrites the frozen pre-fix result.

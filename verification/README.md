@@ -137,7 +137,7 @@ waveform-derived correction enters the calibrated route.
 All 69,091 visual samples now pass through this shared clock. End-of-playback
 waits for the audible device timestamp, including the final silent graphics
 tail. The 43,488,678-sample duration reaches the last graphics scan while
-preserving the original active PCM, tick lengths and voice-shutdown boundary.
+preserving observed tick lengths and the voice-shutdown boundary.
 
 The original threshold-detected first attacks follow the replay's first
 nonzero samples by **0.255–0.278 ms**, **0.402–0.425 ms** and
@@ -156,7 +156,8 @@ two methods remain in the report, including ambiguous correlation outliers;
 none adjusts playback. Browser device-clock projection is tested, but physical
 audio/display latency has not been measured.
 
-The subsequent [channel audit](native-tracker-channels.json) checks all 48,799
+The [baseline channel audit](native-tracker-channels.json), frozen at revision
+`9efe77a` before compatibility fixes, checks all 48,799
 ticks and 390,392 channel states. Every packed row token, field-presence flag,
 note target and delayed-note tick agrees. **Playback-state equality fails.**
 For example, STMIK reuses a shared last-nonzero effect parameter for E/F pitch
@@ -174,7 +175,21 @@ follow sequencer return; an oscillator start-control write is not an acoustic
 onset because a stopped GUS voice can output its held sample. Integer phase,
 gain quantization, rate conversion, DOSBox DC correction and IBXM's filtering
 also differ; the [source audit](waveform-source-audit.json) identifies each
-processing stage. No production audio changes are included in this audit.
+processing stage. No production audio changes are included in that baseline audit.
+
+The [shared effect-memory correction](native-effect-memory-fix.json) adds an
+explicit STMIK compatibility mode to this demo's replay. E/F and D/K/L zero
+parameters now reuse the source's shared last-nonzero parameter. Raw S3M
+parameters also survive normalization when their effect command is zero:
+the original remembers those bytes even though the row performs no effect.
+Generic IBXM playback keeps its existing semantics. The original pitch and
+volume examples now have the correct per-tick changes; integer tuning and
+the volume ceiling remain separate discrepancies. The full-channel audit
+also retains 60 memory-state differences originating when STMIK retires a
+silent channel, including 48 after reactivation. They do not create another
+audible slide difference in this capture: the relevant slides have zero
+volume, and an explicit parameter replaces the stale memory before its next
+audible use. The retirement behavior still requires its own correction.
 
 The new observer's [full on/off control](music-channel-trace-equivalence.json)
 matches all 69,091 graphics frames and 43,703,011 stereo PCM frames exactly.
