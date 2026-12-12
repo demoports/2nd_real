@@ -1,0 +1,830 @@
+{
+  "provenance": {
+    "kind": "Vendor equations and explicit register rules; no captured PCM.",
+    "generator": "tools/verify-gus/generate-fixtures.py",
+    "sourceAuditSha256": "733346385be61babc33b64e99013b91be53c29ce79f44c85662582b7b5455d08",
+    "sources": {
+      "gus-sdk.pdf": {
+        "url": "https://www.infania.net/misc1/GUS/docs/UltraSound%20Lowlevel%20ToolKit%20v2.22%20%2821%20December%201994%29.pdf",
+        "sha256": "8237954028ec62b51d3d1643aaaa28f4f2824f52939acb29bade7246a3e525de",
+        "bytes": 492608
+      },
+      "interwave-guide.pdf": {
+        "url": "https://github.com/dosbox-staging/dosbox-staging/files/4768207/InterWave.IC.Am78C201.Programmers.Guide.v2.SDK.1996.pdf",
+        "sha256": "7aa334aac352bf18ee9ef999e17a10d338f3930828ce65ad233050d8fe6a617d",
+        "bytes": 6207941
+      }
+    },
+    "locations": [
+      "Gravis SDK 1.2, 2.6.2, 2.22, 3.7",
+      "AMD guide tables 7-5, 7-6, 7-7 and equation 7-7"
+    ],
+    "precision": "Exact equation products; physical multiplier truncation and DAC scaling are not asserted."
+  },
+  "panOffsets": [
+    0,
+    13,
+    26,
+    41,
+    57,
+    75,
+    94,
+    116,
+    141,
+    169,
+    203,
+    244,
+    297,
+    372,
+    500,
+    4095
+  ],
+  "volume": [
+    {
+      "value": 0,
+      "gainQ24": 0
+    },
+    {
+      "value": 1,
+      "gainQ24": 257
+    },
+    {
+      "value": 255,
+      "gainQ24": 511
+    },
+    {
+      "value": 256,
+      "gainQ24": 512
+    },
+    {
+      "value": 1280,
+      "gainQ24": 8192
+    },
+    {
+      "value": 2544,
+      "gainQ24": 253952
+    },
+    {
+      "value": 3136,
+      "gainQ24": 1310720
+    },
+    {
+      "value": 3824,
+      "gainQ24": 8126464
+    },
+    {
+      "value": 4095,
+      "gainQ24": 16744448
+    }
+  ],
+  "pan": [
+    {
+      "volume": 1280,
+      "position": 0,
+      "sample": 64,
+      "leftQ40": 268435456,
+      "rightQ40": 0
+    },
+    {
+      "volume": 1280,
+      "position": 1,
+      "sample": 64,
+      "leftQ40": 261619712,
+      "rightQ40": 70254592
+    },
+    {
+      "volume": 1280,
+      "position": 2,
+      "sample": 64,
+      "leftQ40": 254803968,
+      "rightQ40": 103809024
+    },
+    {
+      "volume": 1280,
+      "position": 3,
+      "sample": 64,
+      "leftQ40": 246939648,
+      "rightQ40": 123469824
+    },
+    {
+      "volume": 1280,
+      "position": 4,
+      "sample": 64,
+      "leftQ40": 238551040,
+      "rightQ40": 140509184
+    },
+    {
+      "volume": 1280,
+      "position": 5,
+      "sample": 64,
+      "leftQ40": 229113856,
+      "rightQ40": 162004992
+    },
+    {
+      "volume": 1280,
+      "position": 6,
+      "sample": 64,
+      "leftQ40": 219152384,
+      "rightQ40": 179830784
+    },
+    {
+      "volume": 1280,
+      "position": 7,
+      "sample": 64,
+      "leftQ40": 207618048,
+      "rightQ40": 194510848
+    },
+    {
+      "volume": 1280,
+      "position": 8,
+      "sample": 64,
+      "leftQ40": 194510848,
+      "rightQ40": 207618048
+    },
+    {
+      "volume": 1280,
+      "position": 9,
+      "sample": 64,
+      "leftQ40": 179830784,
+      "rightQ40": 219152384
+    },
+    {
+      "volume": 1280,
+      "position": 10,
+      "sample": 64,
+      "leftQ40": 162004992,
+      "rightQ40": 229113856
+    },
+    {
+      "volume": 1280,
+      "position": 11,
+      "sample": 64,
+      "leftQ40": 140509184,
+      "rightQ40": 238551040
+    },
+    {
+      "volume": 1280,
+      "position": 12,
+      "sample": 64,
+      "leftQ40": 123469824,
+      "rightQ40": 246939648
+    },
+    {
+      "volume": 1280,
+      "position": 13,
+      "sample": 64,
+      "leftQ40": 103809024,
+      "rightQ40": 254803968
+    },
+    {
+      "volume": 1280,
+      "position": 14,
+      "sample": 64,
+      "leftQ40": 70254592,
+      "rightQ40": 261619712
+    },
+    {
+      "volume": 1280,
+      "position": 15,
+      "sample": 64,
+      "leftQ40": 0,
+      "rightQ40": 268435456
+    },
+    {
+      "volume": 2544,
+      "position": 0,
+      "sample": 64,
+      "leftQ40": 8321499136,
+      "rightQ40": 0
+    },
+    {
+      "volume": 2544,
+      "position": 1,
+      "sample": 64,
+      "leftQ40": 8103395328,
+      "rightQ40": 2130706432
+    },
+    {
+      "volume": 2544,
+      "position": 2,
+      "sample": 64,
+      "leftQ40": 7885291520,
+      "rightQ40": 3187671040
+    },
+    {
+      "volume": 2544,
+      "position": 3,
+      "sample": 64,
+      "leftQ40": 7633633280,
+      "rightQ40": 3816816640
+    },
+    {
+      "volume": 2544,
+      "position": 4,
+      "sample": 64,
+      "leftQ40": 7365197824,
+      "rightQ40": 4261412864
+    },
+    {
+      "volume": 2544,
+      "position": 5,
+      "sample": 64,
+      "leftQ40": 7063207936,
+      "rightQ40": 4915724288
+    },
+    {
+      "volume": 2544,
+      "position": 6,
+      "sample": 64,
+      "leftQ40": 6744440832,
+      "rightQ40": 5486149632
+    },
+    {
+      "volume": 2544,
+      "position": 7,
+      "sample": 64,
+      "leftQ40": 6375342080,
+      "rightQ40": 5955911680
+    },
+    {
+      "volume": 2544,
+      "position": 8,
+      "sample": 64,
+      "leftQ40": 5955911680,
+      "rightQ40": 6375342080
+    },
+    {
+      "volume": 2544,
+      "position": 9,
+      "sample": 64,
+      "leftQ40": 5486149632,
+      "rightQ40": 6744440832
+    },
+    {
+      "volume": 2544,
+      "position": 10,
+      "sample": 64,
+      "leftQ40": 4915724288,
+      "rightQ40": 7063207936
+    },
+    {
+      "volume": 2544,
+      "position": 11,
+      "sample": 64,
+      "leftQ40": 4261412864,
+      "rightQ40": 7365197824
+    },
+    {
+      "volume": 2544,
+      "position": 12,
+      "sample": 64,
+      "leftQ40": 3816816640,
+      "rightQ40": 7633633280
+    },
+    {
+      "volume": 2544,
+      "position": 13,
+      "sample": 64,
+      "leftQ40": 3187671040,
+      "rightQ40": 7885291520
+    },
+    {
+      "volume": 2544,
+      "position": 14,
+      "sample": 64,
+      "leftQ40": 2130706432,
+      "rightQ40": 8103395328
+    },
+    {
+      "volume": 2544,
+      "position": 15,
+      "sample": 64,
+      "leftQ40": 0,
+      "rightQ40": 8321499136
+    },
+    {
+      "volume": 3136,
+      "position": 0,
+      "sample": 64,
+      "leftQ40": 42949672960,
+      "rightQ40": 0
+    },
+    {
+      "volume": 3136,
+      "position": 1,
+      "sample": 64,
+      "leftQ40": 41204842496,
+      "rightQ40": 11140071424
+    },
+    {
+      "volume": 3136,
+      "position": 2,
+      "sample": 64,
+      "leftQ40": 39460012032,
+      "rightQ40": 15435038720
+    },
+    {
+      "volume": 3136,
+      "position": 3,
+      "sample": 64,
+      "leftQ40": 37446746112,
+      "rightQ40": 18723373056
+    },
+    {
+      "volume": 3136,
+      "position": 4,
+      "sample": 64,
+      "leftQ40": 35299262464,
+      "rightQ40": 22280142848
+    },
+    {
+      "volume": 3136,
+      "position": 5,
+      "sample": 64,
+      "leftQ40": 33621540864,
+      "rightQ40": 25031606272
+    },
+    {
+      "volume": 3136,
+      "position": 6,
+      "sample": 64,
+      "leftQ40": 32346472448,
+      "rightQ40": 27313307648
+    },
+    {
+      "volume": 3136,
+      "position": 7,
+      "sample": 64,
+      "leftQ40": 30870077440,
+      "rightQ40": 29192355840
+    },
+    {
+      "volume": 3136,
+      "position": 8,
+      "sample": 64,
+      "leftQ40": 29192355840,
+      "rightQ40": 30870077440
+    },
+    {
+      "volume": 3136,
+      "position": 9,
+      "sample": 64,
+      "leftQ40": 27313307648,
+      "rightQ40": 32346472448
+    },
+    {
+      "volume": 3136,
+      "position": 10,
+      "sample": 64,
+      "leftQ40": 25031606272,
+      "rightQ40": 33621540864
+    },
+    {
+      "volume": 3136,
+      "position": 11,
+      "sample": 64,
+      "leftQ40": 22280142848,
+      "rightQ40": 35299262464
+    },
+    {
+      "volume": 3136,
+      "position": 12,
+      "sample": 64,
+      "leftQ40": 18723373056,
+      "rightQ40": 37446746112
+    },
+    {
+      "volume": 3136,
+      "position": 13,
+      "sample": 64,
+      "leftQ40": 15435038720,
+      "rightQ40": 39460012032
+    },
+    {
+      "volume": 3136,
+      "position": 14,
+      "sample": 64,
+      "leftQ40": 11140071424,
+      "rightQ40": 41204842496
+    },
+    {
+      "volume": 3136,
+      "position": 15,
+      "sample": 64,
+      "leftQ40": 0,
+      "rightQ40": 42949672960
+    },
+    {
+      "volume": 3824,
+      "position": 0,
+      "sample": 64,
+      "leftQ40": 266287972352,
+      "rightQ40": 0
+    },
+    {
+      "volume": 3824,
+      "position": 1,
+      "sample": 64,
+      "leftQ40": 259308650496,
+      "rightQ40": 68182605824
+    },
+    {
+      "volume": 3824,
+      "position": 2,
+      "sample": 64,
+      "leftQ40": 252329328640,
+      "rightQ40": 102005473280
+    },
+    {
+      "volume": 3824,
+      "position": 3,
+      "sample": 64,
+      "leftQ40": 244276264960,
+      "rightQ40": 122138132480
+    },
+    {
+      "volume": 3824,
+      "position": 4,
+      "sample": 64,
+      "leftQ40": 235686330368,
+      "rightQ40": 136365211648
+    },
+    {
+      "volume": 3824,
+      "position": 5,
+      "sample": 64,
+      "leftQ40": 226022653952,
+      "rightQ40": 157303177216
+    },
+    {
+      "volume": 3824,
+      "position": 6,
+      "sample": 64,
+      "leftQ40": 215822106624,
+      "rightQ40": 175556788224
+    },
+    {
+      "volume": 3824,
+      "position": 7,
+      "sample": 64,
+      "leftQ40": 204010946560,
+      "rightQ40": 190589173760
+    },
+    {
+      "volume": 3824,
+      "position": 8,
+      "sample": 64,
+      "leftQ40": 190589173760,
+      "rightQ40": 204010946560
+    },
+    {
+      "volume": 3824,
+      "position": 9,
+      "sample": 64,
+      "leftQ40": 175556788224,
+      "rightQ40": 215822106624
+    },
+    {
+      "volume": 3824,
+      "position": 10,
+      "sample": 64,
+      "leftQ40": 157303177216,
+      "rightQ40": 226022653952
+    },
+    {
+      "volume": 3824,
+      "position": 11,
+      "sample": 64,
+      "leftQ40": 136365211648,
+      "rightQ40": 235686330368
+    },
+    {
+      "volume": 3824,
+      "position": 12,
+      "sample": 64,
+      "leftQ40": 122138132480,
+      "rightQ40": 244276264960
+    },
+    {
+      "volume": 3824,
+      "position": 13,
+      "sample": 64,
+      "leftQ40": 102005473280,
+      "rightQ40": 252329328640
+    },
+    {
+      "volume": 3824,
+      "position": 14,
+      "sample": 64,
+      "leftQ40": 68182605824,
+      "rightQ40": 259308650496
+    },
+    {
+      "volume": 3824,
+      "position": 15,
+      "sample": 64,
+      "leftQ40": 0,
+      "rightQ40": 266287972352
+    },
+    {
+      "volume": 4095,
+      "position": 0,
+      "sample": 64,
+      "leftQ40": 548682072064,
+      "rightQ40": 0
+    },
+    {
+      "volume": 4095,
+      "position": 1,
+      "sample": 64,
+      "leftQ40": 534723428352,
+      "rightQ40": 143344533504
+    },
+    {
+      "volume": 4095,
+      "position": 2,
+      "sample": 64,
+      "leftQ40": 520764784640,
+      "rightQ40": 212064010240
+    },
+    {
+      "volume": 4095,
+      "position": 3,
+      "sample": 64,
+      "leftQ40": 504658657280,
+      "rightQ40": 252329328640
+    },
+    {
+      "volume": 4095,
+      "position": 4,
+      "sample": 64,
+      "leftQ40": 487478788096,
+      "rightQ40": 286689067008
+    },
+    {
+      "volume": 4095,
+      "position": 5,
+      "sample": 64,
+      "leftQ40": 468151435264,
+      "rightQ40": 330712481792
+    },
+    {
+      "volume": 4095,
+      "position": 6,
+      "sample": 64,
+      "leftQ40": 447750340608,
+      "rightQ40": 367219703808
+    },
+    {
+      "volume": 4095,
+      "position": 7,
+      "sample": 64,
+      "leftQ40": 424128020480,
+      "rightQ40": 397284474880
+    },
+    {
+      "volume": 4095,
+      "position": 8,
+      "sample": 64,
+      "leftQ40": 397284474880,
+      "rightQ40": 424128020480
+    },
+    {
+      "volume": 4095,
+      "position": 9,
+      "sample": 64,
+      "leftQ40": 367219703808,
+      "rightQ40": 447750340608
+    },
+    {
+      "volume": 4095,
+      "position": 10,
+      "sample": 64,
+      "leftQ40": 330712481792,
+      "rightQ40": 468151435264
+    },
+    {
+      "volume": 4095,
+      "position": 11,
+      "sample": 64,
+      "leftQ40": 286689067008,
+      "rightQ40": 487478788096
+    },
+    {
+      "volume": 4095,
+      "position": 12,
+      "sample": 64,
+      "leftQ40": 252329328640,
+      "rightQ40": 504658657280
+    },
+    {
+      "volume": 4095,
+      "position": 13,
+      "sample": 64,
+      "leftQ40": 212064010240,
+      "rightQ40": 520764784640
+    },
+    {
+      "volume": 4095,
+      "position": 14,
+      "sample": 64,
+      "leftQ40": 143344533504,
+      "rightQ40": 534723428352
+    },
+    {
+      "volume": 4095,
+      "position": 15,
+      "sample": 64,
+      "leftQ40": 0,
+      "rightQ40": 548682072064
+    }
+  ],
+  "interpolation": [
+    {
+      "bytes": [
+        -128,
+        127
+      ],
+      "fraction": 0,
+      "sampleQ9": -65536,
+      "leftQ40": -1097364144128
+    },
+    {
+      "bytes": [
+        -128,
+        127
+      ],
+      "fraction": 1,
+      "sampleQ9": -65281,
+      "leftQ40": -1093094309888
+    },
+    {
+      "bytes": [
+        -128,
+        127
+      ],
+      "fraction": 128,
+      "sampleQ9": -32896,
+      "leftQ40": -550825361408
+    },
+    {
+      "bytes": [
+        -128,
+        127
+      ],
+      "fraction": 256,
+      "sampleQ9": -256,
+      "leftQ40": -4286578688
+    },
+    {
+      "bytes": [
+        -128,
+        127
+      ],
+      "fraction": 511,
+      "sampleQ9": 64769,
+      "leftQ40": 1084521152512
+    }
+  ],
+  "frequency": [
+    {
+      "register": 0,
+      "increment": 0,
+      "numeratorHz": 0,
+      "denominatorHz": 8192
+    },
+    {
+      "register": 1,
+      "increment": 0,
+      "numeratorHz": 0,
+      "denominatorHz": 8192
+    },
+    {
+      "register": 228,
+      "increment": 114,
+      "numeratorHz": 70383600,
+      "denominatorHz": 8192
+    },
+    {
+      "register": 229,
+      "increment": 114,
+      "numeratorHz": 70383600,
+      "denominatorHz": 8192
+    },
+    {
+      "register": 230,
+      "increment": 115,
+      "numeratorHz": 71001000,
+      "denominatorHz": 8192
+    },
+    {
+      "register": 1024,
+      "increment": 512,
+      "numeratorHz": 316108800,
+      "denominatorHz": 8192
+    },
+    {
+      "register": 1025,
+      "increment": 512,
+      "numeratorHz": 316108800,
+      "denominatorHz": 8192
+    },
+    {
+      "register": 65535,
+      "increment": 32767,
+      "numeratorHz": 20230345800,
+      "denominatorHz": 8192
+    }
+  ],
+  "address": [
+    {
+      "name": "forward loop equality then crossing",
+      "control": 8,
+      "start": 1024,
+      "end": 2560,
+      "position": 2304,
+      "frequency": 512,
+      "positions": [
+        2560,
+        1280
+      ],
+      "finalControl": 8
+    },
+    {
+      "name": "reverse loop equality then crossing",
+      "control": 72,
+      "start": 1024,
+      "end": 2560,
+      "position": 1280,
+      "frequency": 512,
+      "positions": [
+        1024,
+        2304
+      ],
+      "finalControl": 72
+    },
+    {
+      "name": "forward one-shot holds prior address",
+      "control": 0,
+      "start": 1024,
+      "end": 2560,
+      "position": 2304,
+      "frequency": 600,
+      "positions": [
+        2304,
+        2304
+      ],
+      "finalControl": 1
+    },
+    {
+      "name": "reverse one-shot holds prior address",
+      "control": 64,
+      "start": 1024,
+      "end": 2560,
+      "position": 1280,
+      "frequency": 600,
+      "positions": [
+        1280,
+        1280
+      ],
+      "finalControl": 65
+    },
+    {
+      "name": "bidirectional reflection",
+      "control": 24,
+      "start": 1024,
+      "end": 2560,
+      "position": 2304,
+      "frequency": 600,
+      "positions": [
+        2516,
+        2216
+      ],
+      "finalControl": 88
+    }
+  ],
+  "ramps": [
+    {
+      "name": "rate 9 up, crossing holds previous volume",
+      "initial": 2303,
+      "start": 2288,
+      "end": 2544,
+      "rate": 9,
+      "control": 0,
+      "frames": 27,
+      "finalVolume": 2537,
+      "finalControl": 1
+    },
+    {
+      "name": "rate 9 down, crossing holds previous volume",
+      "initial": 2544,
+      "start": 2304,
+      "end": 2560,
+      "rate": 9,
+      "control": 64,
+      "frames": 27,
+      "finalVolume": 2310,
+      "finalControl": 65
+    }
+  ]
+}
