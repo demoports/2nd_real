@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "complete": true,
+  "exactComparedFrames": true,
+  "fullPcmExact": true,
+  "endTick": 990999,
+  "writes": 925149,
+  "groups": {
+    "initialization": 21,
+    "lifecycle": 11,
+    "ram-upload": 3,
+    "active": 48799,
+    "shutdown": 3
+  },
+  "comparedFrames": 43703011,
+  "expectedPcmSha256": "232f7a39af0552f3c7a6d5ad943474cd16b667abbcd753ae341ecfb12010a442",
+  "generatedPcmSha256": "232f7a39af0552f3c7a6d5ad943474cd16b667abbcd753ae341ecfb12010a442",
+  "differences": {
+    "samples": 0,
+    "frames": 0,
+    "sumSquared": 0,
+    "maxAbsolute": 0,
+    "firstWaveFrame": null,
+    "lastWaveFrame": null,
+    "examples": [],
+    "perSecond": {},
+    "rmse": 0
+  },
+  "failure": null,
+  "uploads": [
+    {
+      "song": 0,
+      "afterWriteCount": 247,
+      "cycle": 36955461,
+      "uploads": 22,
+      "knownBytes": 330594,
+      "unknownBytes": 0,
+      "all32VoicesMutedAndStopped": true,
+      "timing": "aggregate immediately after source module clear",
+      "unknownBytePolicy": {
+        "id": "uninitialized-heap-signed-zero",
+        "unsignedFill": 128,
+        "signedFill": 0,
+        "evidence": "verification/native-stmik-gus-address-transients.json"
+      }
+    },
+    {
+      "song": 1,
+      "afterWriteCount": 47651,
+      "cycle": 1358117233,
+      "uploads": 41,
+      "knownBytes": 523008,
+      "unknownBytes": 12,
+      "all32VoicesMutedAndStopped": true,
+      "timing": "aggregate immediately after source module clear",
+      "unknownBytePolicy": {
+        "id": "uninitialized-heap-signed-zero",
+        "unsignedFill": 128,
+        "signedFill": 0,
+        "evidence": "verification/native-stmik-gus-address-transients.json"
+      }
+    },
+    {
+      "song": 2,
+      "afterWriteCount": 511528,
+      "cycle": 5829317930,
+      "uploads": 22,
+      "knownBytes": 330594,
+      "unknownBytes": 0,
+      "all32VoicesMutedAndStopped": true,
+      "timing": "aggregate immediately after source module clear",
+      "unknownBytePolicy": {
+        "id": "uninitialized-heap-signed-zero",
+        "unsignedFill": 128,
+        "signedFill": 0,
+        "evidence": "verification/native-stmik-gus-address-transients.json"
+      }
+    }
+  ],
+  "readSafety": {
+    "audibleVoiceFrames": 278425286,
+    "unknownAudibleReads": 0,
+    "examples": []
+  },
+  "finalScheduler": {
+    "tick": 990999,
+    "whole": 44,
+    "fraction": 900,
+    "rendered": 0,
+    "renderN": 0,
+    "renderD": 0,
+    "lastSampleWrite": -44,
+    "output": 43703055,
+    "native": 38262430,
+    "callbacks": 1069818,
+    "causes": {
+      "timer": 986409,
+      "register": 83409
+    },
+    "mixer": {
+      "rate": 44100,
+      "phase": 56260,
+      "slewPhase": 56260,
+      "loaded": true,
+      "last": [
+        0,
+        0
+      ],
+      "current": [
+        0,
+        0
+      ],
+      "delta": [
+        0,
+        0
+      ],
+      "bufferQ13": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bufferRead": 0,
+      "dc": [
+        1492725,
+        4263909
+      ],
+      "nativeFrames": 38262430,
+      "outputFrames": 43703055
+    }
+  },
+  "provenance": {
+    "assertionCacheSha256": "cb34bc77d0607919307cd4d74e5016539e9827a8cb96ab1fdf3dc5a35dd495f6",
+    "assertionMetadataSha256": "b0b1adf9aefc44a6ad1d6996656d4267badb5f1d21a2570e7f032cb1aee80569",
+    "traceSha256": "bec18b0ff0df8bcf713154a6226dd389abb1298d83e3cdb4d9d3fad58d03e26a",
+    "sourceSegmentSha256": "294f0bcdd96b9ddc9605178e1d954504f4227a7d27e3efee82e30eb56865d92e",
+    "packSha256": "cffb5839d0660f646c2474ff46452543997c3fc9469fa64401556c2d271aa63b",
+    "codeSha256": {
+      "js/audio/SecondRealityGusProgram.js": "fcae12c41471b7b36ab6a154770f7121ced41dd087f9fbe4a6c0726f0e7d7634",
+      "js/audio/IBXM.js": "383eb90d9d4d5661fd03094658cdbe48f11c30294303331051bc619837d85d4c",
+      "js/audio/StmikGusDriver.js": "855732c97d13ec70baa8d572669b3207fea45e5e6309f6aac4bda89edb9cb7f2",
+      "js/audio/StmikGusSamples.js": "4bcf4773012d5496a6a5d315a2230a6542b589d2b7b03a3d0318656d42ef465e",
+      "js/audio/StmikGusInitialization.js": "9684da0a4c74410a2232f65c3c262241af1fd5f2b764b8cfd7f7e7d5aeb00a70",
+      "js/audio/SecondRealitySoundtrack.js": "af69755bb6ee26c31f1c11f1c787dfcc9eabbc83b7295ddc37db5dee31f0d4eb",
+      "js/audio/SecondRealityNativeClock.js": "84ec8b2d6011d5127c975b7bb606304cb3f4b61f870a9c0ffdc8e458abb017ba",
+      "tools/verify-gus/DosboxXGf1.mjs": "a777ae3bc7ac403b3221e9cdff57a2f7c6d5352199027d1bb7c71fbeb41c26e6",
+      "tools/verify-gus/DosboxXCaptureMixer.mjs": "93803fda51ed7179ff977a31e4dd1155e062d520181a3c0964990fce3bd64115",
+      "tools/verify-gus/DosboxXProgramScheduler.mjs": "af700931436e892122891b08e2f3d42d9bf72e081182ad1bfcfc97421af029df",
+      "js/audio/StmikGusTiming.js": "23e5809f48725c32d1860a2de2c55c9269489dd6f0f5356f07d1768f3f74caff",
+      "js/audio/StmikGusTimingMicrocode.js": "6a68219d1666c41784447c098cae4d72807de35878a29bcf4ac445a7fbf6caaf",
+      "js/audio/StmikGusTiming486.js": "2df26dac626d000657881208a6b94150d3b3ffbfcb799ca27d5a8528b96573de",
+      "js/audio/StmikGusTiming486Profile.js": "8ff299c3f547caf4cd61da42e9338298fcff294a020e7490f3cc293b4b797e4c",
+      "js/audio/StmikGusTimingProfileCodec.js": "2c8a355cbc9e6daabff94385e646eea4bdc958d2d241d7ebab17aab6a733ccd1",
+      "js/audio/StmikGusInitializationTiming.js": "3dfabe0991c9687c16b251329a759acf0858ac8cfeb845db53b8e52ab1931984",
+      "js/audio/SecondRealityTimedGusProgram.js": "776e4a6499555adafff747d9695afa3d90ea9c68200e64acdeef73e563d7afe2",
+      "js/audio/StmikGusInitializationTiming486.js": "3bdd49d700b7334e42313f41d2a83573e7ef758fe7450332667c7832bd39b689",
+      "js/audio/StmikGusInitializationTimingMicrocode.js": "fede6e9e8f8137475c767d5fc7d8b673eb32b43165727cf20fb817bb6b4425f4",
+      "js/audio/StmikGusInitializationTiming486Profile.js": "99f4fbd16a4d2448123cba09b668561c5d6ac73fbef8b04298994bbbf2c358c4",
+      "tools/verify-gus/render-source-timed-dosbox-program.mjs": "c6d6464c5557b7b05f32d51b6dc2769b89ff68c61443c6974d0ee9fd95d3e1e2"
+    }
+  },
+  "scope": "Offline pinned DOSBox-X diagnostic. Source-generated commands, RAM and instruction-relative write times, dispatcher-entry/initialization-anchor/slice execution profile, independent tuple and absolute-cycle assertions, source mixer schedule and native/DSP arithmetic, source capture crop [44,43703055).",
+  "limitations": [
+    "Absolute dispatcher entries, initialization first-write anchors and CPU slice placement remain measured execution-environment inputs; per-write timestamps are assertion targets only.",
+    "Aggregate source RAM uploads move inside an asserted fully muted, stopped interval; byte-upload timing is not generated.",
+    "Twelve unknown heap bytes use source preparation signed-zero placeholders; all audible RAM reads are checked against known bytes.",
+    "Initial DRAM probe scratch writes are omitted; their inaudibility requires the reported all-frame RAM read-safety check.",
+    "This models the pinned emulator and does not alter browser playback or establish physical GF1 PCM equality."
+  ]
+}
