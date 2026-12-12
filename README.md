@@ -100,13 +100,14 @@ conversion, prepared seeks and audible-clock projection are covered by the
 
 The [fidelity audit](verification/README.md) records release/source checks,
 the 486DX-33 emulator reference, known differences, and reproducible commands.
-The frozen normal, non-looping 486 comparison records **69,091/69,091 graphical
+The normal, non-looping 486 comparison of the integrated browser build records **69,091/69,091 graphical
 frame times with zero differing RGB pixels**, using the selected healthy
 mini-balls run in place of the original's memory corruption. All **2,586**
 healthy mini-balls frames also pass at their own capture times. See the
-[frozen comparison report](verification/native-final-001.json).
-That report retains its original production fingerprint; the full visual
-rerun following the browser audio integration is pending.
+[current comparison report](verification/native-gus-browser-frames.json) and
+[integration validation](verification/native-gus-integration-validation.json).
+The earlier [frozen comparison](verification/native-final-001.json) remains
+unchanged with its original production fingerprint.
 
 This verifies the pinned DOSBox-X 486 reference. Other machines, partial starts,
 physical monitor latency and exact GUS audio waveforms are outside that claim.

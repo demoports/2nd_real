@@ -1,6 +1,6 @@
 # Fidelity verification — 2026-12-12
 
-**The complete normal, non-looping 486 route passes the frozen comparison:**
+**The integrated normal, non-looping 486 route passes the full comparison:**
 69,091 of 69,091 graphical frame times match, with zero differing RGB pixels
 across 11,365,696,000 pixels. The additional healthy mini-balls sweep also passes
 all 2,586 frames and 165,504,000 pixels.
@@ -8,14 +8,14 @@ all 2,586 frames and 165,504,000 pixels.
 This result uses the user-selected healthy original mini-balls execution in
 place of the released normal route's memory corruption. It is a match to the
 pinned emulator reference, with the scope and audio limitations below.
-The report retains its original production fingerprint. A fresh full visual
-rerun after the vendor-audio browser integration is pending; the historical
-report has not been relabeled as a result for the new integration.
+The fresh comparison follows the vendor-audio browser integration at
+`a8ab98def53f475de872c17b5f029cce64f84f86`. Its complete evidence is recorded in
+[integration validation](native-gus-integration-validation.json).
 
-## Frozen frame comparison
+## Current frame comparison
 
-The [complete report](native-final-001.json) records production commit
-`67b07694e3271684f6c323b847d0d983a4567e50`, a clean production tree, unchanged
+The [complete report](native-gus-browser-frames.json) records production commit
+`a8ab98def53f475de872c17b5f029cce64f84f86`, a clean production tree, unchanged
 comparison/aggregation code, complete per-stream coverage, and zero dimension
 mismatches. Every original completed graphics frame is sampled through the
 production global timeline at its independently recorded PIC time.
@@ -61,7 +61,9 @@ frame dimensions/counts/timestamps and the explicit healthy-reference policy.
 Every stream must have its expected identity, complete coverage and matching
 production/harness fingerprints. Duplicate or stale reports cannot pass by
 adding up to the expected headline count. Per-frame metrics are retained under
-`.verification/native/final-001/`.
+`.verification/native/gus-browser-001/`. The earlier
+[frozen report](native-final-001.json) and its `final-001` metrics retain their
+original production fingerprint and have not been overwritten.
 
 ## Reference and healthy mini-balls policy
 
@@ -166,7 +168,7 @@ source-generated commands and timing, but is not the browser synthesizer or a
 physical-card oracle. [Reproduction and scope](../tools/verify-gus/WAVEFORM.md)
 preserve the distinction and the earlier per-write-calibrated baseline.
 
-The frozen comparison samples all 69,091 visual frames through this shared clock. End-of-playback
+The current comparison samples all 69,091 visual frames through this shared clock. End-of-playback
 waits for the audible device timestamp, including the final silent graphics
 tail. The 43,488,678-sample duration reaches the last graphics scan while
 preserving observed tick lengths and the voice-shutdown boundary.
@@ -325,7 +327,7 @@ on every display refresh; a 60 Hz monitor cannot display every native VGA scan.
 The [initial fixed-alignment result](frame-comparison-native.json) and
 [first native-clock diagnostic](native-diagnostic-001.json) remain historical
 evidence. Their failed counts and fitted alignments are superseded by the
-frozen result above. Individual nearest-state searches never contributed to
+exact results above. Individual nearest-state searches never contributed to
 its pass count.
 
 ## Validation and reproduction
@@ -336,6 +338,9 @@ self-test additionally checks Canvas color conversion, 19 scene seek points,
 eight synthetic lossless frames and deliberate malformed-input failures.
 The current vendor worker/worklet browser checks are recorded separately in
 [native-gus-browser-transport.json](native-gus-browser-transport.json).
+The [integration validation](native-gus-integration-validation.json) binds the
+fresh frame comparison, current audio proof fingerprints and browser checks to
+the integrated production revision.
 
 With the preserved captures/traces under `.verification/reference/`:
 
