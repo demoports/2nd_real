@@ -143,6 +143,63 @@ function sine1024(index) {
   return JP_SINE_1024[index & 1023];
 }
 
+function jellyBounceGeometry(frame) {
+  const bounceFrame = Math.min(511, frame - (JPLOGO_FIRST_BOUNCE_RETRACE - 1));
+  const y1 = Math.trunc(JELLY_BOUNDS.interpolate(JELLY_BOUNDS.y1Frames, bounceFrame) / 16);
+  const y2 = Math.trunc(JELLY_BOUNDS.interpolate(JELLY_BOUNDS.y2Frames, bounceFrame) / 16);
+  const height = Math.max(1, y2 - y1);
+  return { y1, y2, height, xScale: Math.trunc((400 - height) / 8) };
+}
+
+function jellyRowWidth(sourceY, xScale) {
+  return (184 + Math.trunc((sine1024(Math.trunc(sourceY * 32 / 25)) * xScale + 32) / 64)) & ~1;
+}
+
+const JELLY_CLEARED_ROWS = new Map();
+
+function clearedJellyRows(effect) {
+  if (JELLY_CLEARED_ROWS.has(effect.pacingId)) return JELLY_CLEARED_ROWS.get(effect.pacingId);
+  const frames = effect.timing
+    ? Array.from(
+      { length: effect.timing.finalSettledRetrace - effect.timing.bounceFirstRetrace + 1 },
+      (_, age) => effect.sourceFrameAt((effect.timing.bounceFirstRetrace + age) / 70),
+    )
+    : Array.from({ length: 511 }, (_, age) => JPLOGO_FIRST_BOUNCE_RETRACE + age);
+  const lastSourceY = new Int16Array(TALL_PHYSICAL_HEIGHT).fill(-1);
+  const lastWidth = new Int16Array(TALL_PHYSICAL_HEIGHT).fill(-1);
+  const cleared = new Uint8Array(TALL_PHYSICAL_HEIGHT);
+  const rowsByFrame = new Map();
+  let previousFrame = -1;
+  for (const frame of frames) {
+    if (frame === previousFrame) continue;
+    previousFrame = frame;
+    const { y1, y2, height, xScale } = jellyBounceGeometry(frame);
+    const rows = new Uint8Array(TALL_PHYSICAL_HEIGHT);
+    let hasClearedRow = false;
+    for (let y = 0; y < TALL_PHYSICAL_HEIGHT; y += 1) {
+      if (y < y1 || y >= y2) {
+        // JP.C:85-103 clears this row without invalidating lasty/lasts.
+        // When the same source row/width returns, the cache skips its redraw.
+        cleared[y] = 1;
+        continue;
+      }
+      const sourceY = Math.trunc((y - y1) * 400 / height);
+      const width = jellyRowWidth(sourceY, xScale);
+      if (lastSourceY[y] !== sourceY || lastWidth[y] !== width) {
+        cleared[y] = 0;
+        lastSourceY[y] = sourceY;
+        lastWidth[y] = width;
+      } else if (cleared[y]) {
+        rows[y] = 1;
+        hasClearedRow = true;
+      }
+    }
+    if (hasClearedRow) rowsByFrame.set(frame, rows);
+  }
+  JELLY_CLEARED_ROWS.set(effect.pacingId, rowsByFrame);
+  return rowsByFrame;
+}
+
 function drawJellyRow(target, asset, targetY, sourceY, width) {
   const requestedWidth = width & ~1;
   if (requestedWidth <= 0) return;
@@ -162,7 +219,7 @@ function drawJellyRow(target, asset, targetY, sourceY, width) {
 
 // JP.C:85-103 and :207-210 always write all 400 physical rows. `rowStep` is 1
 // for 320x400 presentation and 2 for the even-scanline 320x200 inheritance page.
-function drawJellyPage(target, asset, frame) {
+function drawJellyPage(target, asset, frame, clearedRows = null) {
   const rowStep = Math.max(1, Math.round(TALL_PHYSICAL_HEIGHT / target.height));
   // JPLOGO's mode setup clears the full VGA page to index 0. Only zeroes
   // copied from inside the 184-pixel artwork crop are remapped to index 64;
@@ -191,17 +248,13 @@ function drawJellyPage(target, asset, frame) {
   }
   if (frame < JPLOGO_FIRST_BOUNCE_RETRACE) return;
   // doit() (JP.C:72-104) holds y1/y2 at frame 511 once `frame>511`.
-  const bounceFrame = Math.min(511, frame - (JPLOGO_FIRST_BOUNCE_RETRACE - 1));
-  const y1 = Math.trunc(JELLY_BOUNDS.interpolate(JELLY_BOUNDS.y1Frames, bounceFrame) / 16);
-  const y2 = Math.trunc(JELLY_BOUNDS.interpolate(JELLY_BOUNDS.y2Frames, bounceFrame) / 16);
-  const height = Math.max(1, y2 - y1);
-  const xScale = Math.trunc((400 - height) / 8);
+  const { y1, y2, height, xScale } = jellyBounceGeometry(frame);
   for (let y = 0; y < target.height; y += 1) {
     // JP.C:93 evaluates `b=(y-y1)*400/(y2-y1)` per physical row.
     const physicalY = y * rowStep;
-    if (physicalY < y1 || physicalY >= y2) continue;
+    if (physicalY < y1 || physicalY >= y2 || clearedRows?.[physicalY]) continue;
     const sourceY = Math.trunc((physicalY - y1) * 400 / height);
-    const width = (184 + Math.trunc((sine1024(Math.trunc(sourceY * 32 / 25)) * xScale + 32) / 64)) & ~1;
+    const width = jellyRowWidth(sourceY, xScale);
     drawJellyRow(target, asset, y, sourceY, width);
   }
 }
@@ -219,6 +272,9 @@ export class JellyEffect {
       height: this.presentationPage.height,
     });
     this.presentationSourceFrame = null;
+    // Sparse row masks reconstruct the release's cache history during seeks.
+    // Build once per profile, accounting for source frames skipped by waitb.
+    this.clearedRowsByFrame = clearedJellyRows(this);
   }
 
   /** JP.C's source retrace index, or -1 while the part is not yet visible. */
@@ -262,14 +318,15 @@ export class JellyEffect {
   presentationFrame(localTime) {
     const frame = this.sourceFrameAt(localTime);
     if (this.presentationSourceFrame !== frame) {
-      drawJellyPage(this.presentationPage, this.asset, frame);
+      drawJellyPage(this.presentationPage, this.asset, frame, this.clearedRowsByFrame.get(frame));
       this.presentationSourceFrame = frame;
     }
     return this.presentation;
   }
 
   render(screen, localTime) {
-    drawJellyPage(screen, this.asset, this.sourceFrameAt(localTime));
+    const frame = this.sourceFrameAt(localTime);
+    drawJellyPage(screen, this.asset, frame, this.clearedRowsByFrame.get(frame));
     screen.setPalette(this.palette);
   }
 }
