@@ -510,6 +510,8 @@ function IBXMChannel( replay, id ) {
 	var noteKey = 0, noteIns = 0, noteVol = 0, noteEffect = 0, noteParam = 0;
 	var sampleOffset = 0, sampleIdx = 0, freq = 0, ampl = 0, pann = 0;
 	var volume = 0, panning = replay.module.defaultPanning[ id ];
+	// STMIK clamps instrument, explicit and sliding channel volume to 63.
+	var volumeLimit = replay.stmikCompatibility ? 63 : 64;
 	var fadeOutVol = 0, volEnvTick = 0, panEnvTick = 0;
 	var period = 0, portaPeriod = 0, retrigCount = 0, fxCount = 0, autoVibratoCount = 0;
 	var portaUpParam = 0, portaDownParam = 0, tonePortaParam = 0, offsetParam = 0;
@@ -641,7 +643,7 @@ function IBXMChannel( replay, id ) {
 				volumeSlide( true );
 				break;
 			case 0x0C: /* Set Volume. */
-				volume = noteParam >= 64 ? 64 : noteParam & 0x3F;
+				volume = noteParam >= volumeLimit ? volumeLimit : noteParam & 0x3F;
 				break;
 			case 0x10: case 0x96: /* Set Global Volume. */
 				replay.globalVol = noteParam >= 64 ? 64 : noteParam & 0x3F;
@@ -696,7 +698,7 @@ function IBXMChannel( replay, id ) {
 			case 0x7A: /* Fine Vol Slide Up. */
 				if( noteParam > 0 ) fineVslideUpParam = noteParam;
 				volume += fineVslideUpParam;
-				if( volume > 64 ) volume = 64;
+				if( volume > volumeLimit ) volume = volumeLimit;
 				break;
 			case 0x7B: /* Fine Vol Slide Down. */
 				if( noteParam > 0 ) fineVslideDownParam = noteParam;
@@ -739,7 +741,7 @@ function IBXMChannel( replay, id ) {
 					break;
 				case 0x70: /* Vol Slide Up.*/
 					volume += noteVol & 0xF;
-					if( volume > 64 ) volume = 64;
+					if( volume > volumeLimit ) volume = volumeLimit;
 					break;
 				case 0xB0: /* Vibrato.*/
 					vibratoPhase += vibratoSpeed;
@@ -879,7 +881,7 @@ function IBXMChannel( replay, id ) {
 		} else if( fxCount > 0 || replay.module.fastVolSlides ||
 			( s3mStandalone && ( ( up == 0 && down == 0xF ) || ( up == 0xF && down == 0 ) ) ) ) /* Normal.*/
 			volume += up - down;
-		if( volume > 64 ) volume = 64;
+		if( volume > volumeLimit ) volume = volumeLimit;
 		if( volume < 0 ) volume = 0;
 	}
 	var portamentoUp = function( param ) {
@@ -978,7 +980,7 @@ function IBXMChannel( replay, id ) {
 				case 0xF: volume = volume << 1; break;
 			}
 			if( volume <  0 ) volume = 0;
-			if( volume > 64 ) volume = 64;
+			if( volume > volumeLimit ) volume = volumeLimit;
 		}
 	}
 	var calculateFrequency = function() {
@@ -1006,7 +1008,7 @@ function IBXMChannel( replay, id ) {
 		if( instrument.volumeEnvelope.enabled )
 			envVol = instrument.volumeEnvelope.calculateAmpl( volEnvTick );
 		var vol = volume + tremoloAdd;
-		if( vol > 64 ) vol = 64;
+		if( vol > volumeLimit ) vol = volumeLimit;
 		if( vol < 0 ) vol = 0;
 		vol = vol * fadeOutVol / 0x8000;
 		ampl = vol * envVol * replay.globalVol * replay.module.gain / 0x2000000;
@@ -1020,7 +1022,7 @@ function IBXMChannel( replay, id ) {
 		if( noteIns > 0 && noteIns <= replay.module.numInstruments ) {
 			instrument = replay.module.instruments[ noteIns ];
 			var sam = instrument.samples[ instrument.keyToSample[ noteKey < 97 ? noteKey : 0 ] ];
-			volume = sam.volume >= 64 ? 64 : sam.volume & 0x3F;
+			volume = sam.volume >= volumeLimit ? volumeLimit : sam.volume & 0x3F;
 			if( sam.panning >= 0 ) panning = sam.panning & 0xFF;
 			if( period > 0 && sam.loopLength > 1 ) sample = sam; /* Amiga trigger.*/
 			sampleOffset = volEnvTick = panEnvTick = 0;
@@ -1032,7 +1034,7 @@ function IBXMChannel( replay, id ) {
 			sampleOffset = offsetParam << 8;
 		}
 		if( noteVol >= 0x10 && noteVol < 0x60 )
-			volume = noteVol < 0x50 ? noteVol - 0x10 : 64;
+			volume = noteVol < 0x50 ? noteVol - 0x10 : volumeLimit;
 		switch( noteVol & 0xF0 ) {
 			case 0x80: /* Fine Vol Down.*/
 				volume -= noteVol & 0xF;
@@ -1040,7 +1042,7 @@ function IBXMChannel( replay, id ) {
 				break;
 			case 0x90: /* Fine Vol Up.*/
 				volume += noteVol & 0xF;
-				if( volume > 64 ) volume = 64;
+				if( volume > volumeLimit ) volume = volumeLimit;
 				break;
 			case 0xA0: /* Set Vibrato Speed.*/
 				if( ( noteVol & 0xF ) > 0 ) vibratoSpeed = noteVol & 0xF;

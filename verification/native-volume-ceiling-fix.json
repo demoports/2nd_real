@@ -1,0 +1,683 @@
+{
+  "schemaVersion": 1,
+  "scope": "Second Reality logical channel-volume ceiling. Assignment and slide saturation now follow the source 0..63 range. Full tracker-state and waveform identity remain unproven.",
+  "beforeSourceSha256": "0d49ef10c904e61d9cfdf83e5fab903cd4aec68d98f2b42ca3860af00b8e69e3",
+  "afterSourceSha256": "7f75eb322182f6a70ca530a95e3169f828cb212861eba629a56b2f6a25c8be60",
+  "traceSha256": "91b65f2ba29a676e0d026a459d28f8904752491464ba3480520dab9941e1f529",
+  "trackerOptions": {
+    "stmikCompatibility": true
+  },
+  "beforeAudit": "verification/native-effect-memory-fix.json",
+  "fixture": "verification/fixtures/music-volume-ceiling.json",
+  "fixtureSha256": "758237d2fe8fda7563a70aec51e7d2d77d2827aeed68adfc495765ee8d54c482",
+  "coverage": {
+    "ticksBySong": [
+      5243,
+      19294,
+      24262
+    ],
+    "totalTicks": 48799,
+    "channelTicks": 390392,
+    "portPcmFramesValidated": 43381003,
+    "observerPcmIdentical": true,
+    "uninterruptedStateIdentical": true
+  },
+  "strictChecks": {
+    "rowTokenCount": {
+      "compared": 390392,
+      "mismatches": 0,
+      "examples": []
+    },
+    "rowFieldPresence": {
+      "compared": 35840,
+      "mismatches": 0,
+      "examples": []
+    },
+    "row.note": {
+      "compared": 19365,
+      "mismatches": 0,
+      "examples": []
+    },
+    "row.instrument": {
+      "compared": 19365,
+      "mismatches": 0,
+      "examples": []
+    },
+    "row.volume": {
+      "compared": 14428,
+      "mismatches": 0,
+      "examples": []
+    },
+    "row.effect": {
+      "compared": 22124,
+      "mismatches": 0,
+      "examples": []
+    },
+    "row.parameter": {
+      "compared": 22124,
+      "mismatches": 0,
+      "examples": []
+    },
+    "semanticNoteTargets": {
+      "compared": 390392,
+      "mismatches": 0,
+      "examples": []
+    },
+    "semanticKeyOffs": {
+      "compared": 390392,
+      "mismatches": 0,
+      "examples": []
+    },
+    "commandOffsetOnPortSampleStart": {
+      "compared": 15015,
+      "mismatches": 0,
+      "examples": []
+    },
+    "sourceQResetHasPortZeroStart": {
+      "compared": 165,
+      "mismatches": 0,
+      "examples": []
+    }
+  },
+  "assignmentAndSaturationCases": [
+    {
+      "kind": "upwardSlideSaturation",
+      "song": 0,
+      "tick": 776,
+      "order": 2,
+      "row": 1,
+      "channel": 6,
+      "sourceChannel": 3,
+      "sourceCallPicMs": 20125.419918462434,
+      "rawRow": null,
+      "nativeBeforeVolume": 58,
+      "nativeVolume": 63,
+      "nativeEffect": 4,
+      "nativeEffectiveParameter": 96,
+      "priorPortVolume": 64,
+      "portVolume": 63
+    },
+    {
+      "kind": "instrumentDefault64",
+      "song": 0,
+      "tick": 1920,
+      "order": 5,
+      "row": 0,
+      "channel": 0,
+      "sourceChannel": 0,
+      "sourceCallPicMs": 43896.015558698724,
+      "rawRow": {
+        "note": 48,
+        "instrument": 2,
+        "volume": null,
+        "effect": 1,
+        "parameter": 6
+      },
+      "nativeBeforeVolume": 63,
+      "nativeVolume": 63,
+      "nativeEffect": 1,
+      "nativeEffectiveParameter": 6,
+      "priorPortVolume": 64,
+      "portVolume": 63
+    },
+    {
+      "kind": "explicitVolume64",
+      "song": 0,
+      "tick": 2304,
+      "order": 6,
+      "row": 0,
+      "channel": 3,
+      "sourceChannel": 9,
+      "sourceCallPicMs": 51871.86329977535,
+      "rawRow": {
+        "note": 71,
+        "instrument": 4,
+        "volume": 64,
+        "effect": 5,
+        "parameter": 2
+      },
+      "nativeBeforeVolume": 13,
+      "nativeVolume": 63,
+      "nativeEffect": 5,
+      "nativeEffectiveParameter": 2,
+      "priorPortVolume": 64,
+      "portVolume": 63
+    }
+  ],
+  "exactSourceVolumeSequence": [
+    {
+      "tick": 10125,
+      "native": 63,
+      "port": 63
+    },
+    {
+      "tick": 10126,
+      "native": 63,
+      "port": 63
+    },
+    {
+      "tick": 10127,
+      "native": 63,
+      "port": 63
+    },
+    {
+      "tick": 10128,
+      "native": 63,
+      "port": 63
+    },
+    {
+      "tick": 10129,
+      "native": 63,
+      "port": 63
+    },
+    {
+      "tick": 10130,
+      "native": 63,
+      "port": 63
+    },
+    {
+      "tick": 10131,
+      "native": 62,
+      "port": 62
+    },
+    {
+      "tick": 10132,
+      "native": 61,
+      "port": 61
+    },
+    {
+      "tick": 10133,
+      "native": 60,
+      "port": 60
+    },
+    {
+      "tick": 10134,
+      "native": 60,
+      "port": 60
+    },
+    {
+      "tick": 10135,
+      "native": 60,
+      "port": 60
+    },
+    {
+      "tick": 10136,
+      "native": 60,
+      "port": 60
+    },
+    {
+      "tick": 10137,
+      "native": 59,
+      "port": 59
+    },
+    {
+      "tick": 10138,
+      "native": 58,
+      "port": 58
+    },
+    {
+      "tick": 10139,
+      "native": 57,
+      "port": 57
+    }
+  ],
+  "allPortLogicalVolumesInSourceRange": true,
+  "observedExplicitVolumeFields": {
+    "count": 14428,
+    "minimum": 0,
+    "maximum": 64,
+    "above64": 0
+  },
+  "remainingNumericVolumeExamples": {
+    "oneStepDifference": [
+      {
+        "song": 1,
+        "tick": 11712,
+        "order": 65,
+        "row": 46,
+        "channel": 5,
+        "rowInput": {
+          "note": null,
+          "instrument": null,
+          "volume": null,
+          "effect": 11,
+          "parameter": 1
+        },
+        "nativeVolume": 63,
+        "portVolume": 62,
+        "keyOn": true,
+        "nativePeriod": 933,
+        "portPeriod": 922.5921425726859,
+        "nativeHz": 15345,
+        "portHz": 15270,
+        "nativeEffectiveParam": 1,
+        "nativeEffectMemory": 1,
+        "portEffectMemory": {
+          "portaUpParam": 1,
+          "portaDownParam": 32,
+          "tonePortaParam": 240,
+          "offsetParam": 32,
+          "arpeggioParam": 0,
+          "vslideParam": 1,
+          "stmikLastEffectParam": 1
+        },
+        "callStartMs": 339359.0877776853,
+        "portSamplePosition": 6708.2888888888865,
+        "portLoopStart": 450,
+        "portLoopLength": 18216
+      },
+      {
+        "song": 1,
+        "tick": 11713,
+        "order": 65,
+        "row": 46,
+        "channel": 5,
+        "rowInput": {
+          "note": null,
+          "instrument": null,
+          "volume": null,
+          "effect": 11,
+          "parameter": 1
+        },
+        "nativeVolume": 62,
+        "portVolume": 61,
+        "keyOn": true,
+        "nativePeriod": 937,
+        "portPeriod": 922.5921425726859,
+        "nativeHz": 15279,
+        "portHz": 15336,
+        "nativeEffectiveParam": 1,
+        "nativeEffectMemory": 1,
+        "portEffectMemory": {
+          "portaUpParam": 1,
+          "portaDownParam": 32,
+          "tonePortaParam": 240,
+          "offsetParam": 32,
+          "arpeggioParam": 0,
+          "vslideParam": 1,
+          "stmikLastEffectParam": 1
+        },
+        "callStartMs": 339373.35577003076,
+        "portSamplePosition": 6926.085487528342,
+        "portLoopStart": 450,
+        "portLoopLength": 18216
+      },
+      {
+        "song": 1,
+        "tick": 11714,
+        "order": 65,
+        "row": 46,
+        "channel": 5,
+        "rowInput": {
+          "note": null,
+          "instrument": null,
+          "volume": null,
+          "effect": 11,
+          "parameter": 1
+        },
+        "nativeVolume": 61,
+        "portVolume": 60,
+        "keyOn": true,
+        "nativePeriod": 933,
+        "portPeriod": 922.5921425726859,
+        "nativeHz": 15345,
+        "portHz": 15519,
+        "nativeEffectiveParam": 1,
+        "nativeEffectMemory": 1,
+        "portEffectMemory": {
+          "portaUpParam": 1,
+          "portaDownParam": 32,
+          "tonePortaParam": 240,
+          "offsetParam": 32,
+          "arpeggioParam": 0,
+          "vslideParam": 1,
+          "stmikLastEffectParam": 1
+        },
+        "callStartMs": 339387.62492719863,
+        "portSamplePosition": 7144.8234467120155,
+        "portLoopStart": 450,
+        "portLoopLength": 18216
+      }
+    ],
+    "largerDifference": [
+      {
+        "song": 1,
+        "tick": 11718,
+        "order": 65,
+        "row": 47,
+        "channel": 5,
+        "rowInput": {
+          "note": null,
+          "instrument": null,
+          "volume": null,
+          "effect": 11,
+          "parameter": 0
+        },
+        "nativeVolume": 58,
+        "portVolume": 56,
+        "keyOn": true,
+        "nativePeriod": 906,
+        "portPeriod": 922.5921425726859,
+        "nativeHz": 15802,
+        "portHz": 15723,
+        "nativeEffectiveParam": 0,
+        "nativeEffectMemory": 1,
+        "portEffectMemory": {
+          "portaUpParam": 1,
+          "portaDownParam": 32,
+          "tonePortaParam": 240,
+          "offsetParam": 32,
+          "arpeggioParam": 0,
+          "vslideParam": 1,
+          "stmikLastEffectParam": 1
+        },
+        "callStartMs": 339473.2327980697,
+        "portSamplePosition": 8486.257505668931,
+        "portLoopStart": 450,
+        "portLoopLength": 18216
+      },
+      {
+        "song": 1,
+        "tick": 11719,
+        "order": 65,
+        "row": 47,
+        "channel": 5,
+        "rowInput": {
+          "note": null,
+          "instrument": null,
+          "volume": null,
+          "effect": 11,
+          "parameter": 0
+        },
+        "nativeVolume": 57,
+        "portVolume": 55,
+        "keyOn": true,
+        "nativePeriod": 910,
+        "portPeriod": 922.5921425726859,
+        "nativeHz": 15733,
+        "portHz": 15519,
+        "nativeEffectiveParam": 1,
+        "nativeEffectMemory": 1,
+        "portEffectMemory": {
+          "portaUpParam": 1,
+          "portaDownParam": 32,
+          "tonePortaParam": 240,
+          "offsetParam": 32,
+          "arpeggioParam": 0,
+          "vslideParam": 1,
+          "stmikLastEffectParam": 1
+        },
+        "callStartMs": 339487.50079041516,
+        "portSamplePosition": 8710.515260770972,
+        "portLoopStart": 450,
+        "portLoopLength": 18216
+      },
+      {
+        "song": 1,
+        "tick": 11720,
+        "order": 65,
+        "row": 47,
+        "channel": 5,
+        "rowInput": {
+          "note": null,
+          "instrument": null,
+          "volume": null,
+          "effect": 11,
+          "parameter": 0
+        },
+        "nativeVolume": 56,
+        "portVolume": 54,
+        "keyOn": true,
+        "nativePeriod": 922,
+        "portPeriod": 922.5921425726859,
+        "nativeHz": 15528,
+        "portHz": 15336,
+        "nativeEffectiveParam": 1,
+        "nativeEffectMemory": 1,
+        "portEffectMemory": {
+          "portaUpParam": 1,
+          "portaDownParam": 32,
+          "tonePortaParam": 240,
+          "offsetParam": 32,
+          "arpeggioParam": 0,
+          "vslideParam": 1,
+          "stmikLastEffectParam": 1
+        },
+        "callStartMs": 339501.76869955903,
+        "portSamplePosition": 8931.863356009068,
+        "portLoopStart": 450,
+        "portLoopLength": 18216
+      }
+    ]
+  },
+  "volumeClassification": {
+    "before": {
+      "ceiling63vs64": 147125,
+      "oneStepDifference": 44932,
+      "keyOffStateConvention": 8848,
+      "dormantNoPeriod": 1050,
+      "largerDifference": 491
+    },
+    "after": {
+      "keyOffStateConvention": 8848,
+      "dormantNoPeriod": 1050,
+      "oneStepDifference": 86,
+      "largerDifference": 539
+    },
+    "beforeActivity": {
+      "ceiling63vs64.portActive": 128941,
+      "ceiling63vs64.portInactive": 18184,
+      "oneStepDifference.portInactive": 322,
+      "keyOffStateConvention.portInactive": 8848,
+      "oneStepDifference.portActive": 44610,
+      "dormantNoPeriod.portInactive": 1050,
+      "largerDifference.portActive": 429,
+      "largerDifference.portInactive": 62
+    },
+    "afterActivity": {
+      "keyOffStateConvention.portInactive": 8848,
+      "dormantNoPeriod.portInactive": 1050,
+      "oneStepDifference.portActive": 78,
+      "largerDifference.portActive": 473,
+      "largerDifference.portInactive": 66,
+      "oneStepDifference.portInactive": 8
+    }
+  },
+  "rawVolumeMismatches": {
+    "before": 202446,
+    "after": 10523
+  },
+  "retainedMemoryDifferences": {
+    "compared": 390392,
+    "mismatches": 60,
+    "examples": [
+      {
+        "song": 1,
+        "tick": 6189,
+        "order": 39,
+        "row": 43,
+        "channel": 4,
+        "original": 1,
+        "port": 16
+      },
+      {
+        "song": 1,
+        "tick": 6190,
+        "order": 39,
+        "row": 43,
+        "channel": 4,
+        "original": 1,
+        "port": 16
+      },
+      {
+        "song": 1,
+        "tick": 6191,
+        "order": 39,
+        "row": 43,
+        "channel": 4,
+        "original": 1,
+        "port": 16
+      },
+      {
+        "song": 1,
+        "tick": 6204,
+        "order": 39,
+        "row": 48,
+        "channel": 3,
+        "original": 1,
+        "port": 16
+      },
+      {
+        "song": 1,
+        "tick": 6205,
+        "order": 39,
+        "row": 48,
+        "channel": 3,
+        "original": 1,
+        "port": 16
+      },
+      {
+        "song": 1,
+        "tick": 6206,
+        "order": 39,
+        "row": 48,
+        "channel": 3,
+        "original": 1,
+        "port": 16
+      },
+      {
+        "song": 2,
+        "tick": 3888,
+        "order": 30,
+        "row": 0,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3889,
+        "order": 30,
+        "row": 0,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3890,
+        "order": 30,
+        "row": 0,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3891,
+        "order": 30,
+        "row": 0,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3892,
+        "order": 30,
+        "row": 0,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3893,
+        "order": 30,
+        "row": 0,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3894,
+        "order": 30,
+        "row": 1,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3895,
+        "order": 30,
+        "row": 1,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3896,
+        "order": 30,
+        "row": 1,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3897,
+        "order": 30,
+        "row": 1,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3898,
+        "order": 30,
+        "row": 1,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3899,
+        "order": 30,
+        "row": 1,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3900,
+        "order": 30,
+        "row": 2,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3901,
+        "order": 30,
+        "row": 2,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      }
+    ],
+    "maximumAbsoluteDifference": 15
+  },
+  "remainingScope": [
+    "Remaining raw volume differences include pending note state, key-off conventions and other effect semantics; the classification retains them explicitly.",
+    "Port sample activity alone does not establish whether the original hardware voice is audible.",
+    "Integer pitch, vibrato, channel retirement and GUS rendering remain independent compatibility work.",
+    "Observer PCM equality compares instrumented versus uninstrumented port playback, not port versus DOSBox audio."
+  ]
+}

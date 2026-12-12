@@ -154,3 +154,10 @@ The full comparison retains 60 memory-state differences caused by missing
 source silence retirement, including 48 after reactivation. It does not claim
 all active channel state is identical. Pitch rounding, volume limits and GUS rendering
 remain separate work; this correction does not claim waveform identity.
+
+The volume-limit follow-up in `verification/native-volume-ceiling-fix.json`
+now clamps STMIK channel volume to 63 at assignment and after arithmetic.
+Its full-song check eliminates every direct ceiling mismatch and leaves
+key-off/dormant state conventions plus K-command timing differences. Generic
+IBXM retains its volume limit of 64. Source-derived fixtures verify explicit
+volume, instrument defaults and saturation before later slide operations.

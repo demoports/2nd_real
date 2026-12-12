@@ -58,10 +58,12 @@ test('captured E01 → D00 changes volume using the source shared parameter', ()
   const { channel, rows } = fixture.volume;
   const firstNative = rows[0].native.volume;
   const firstPort = compatible.get(rows[0].tick).channels[channel].volume;
-  // Isolate memory from the separately audited 63-versus-64 volume ceiling.
+  // With the independent 63-volume ceiling correction, absolute source values
+  // now agree as well as each per-tick effect-memory change.
   for (const row of rows) {
     const state = compatible.get(row.tick);
     assert.equal(state.order, row.order); assert.equal(state.row, row.row);
+    assert.equal(state.channels[channel].volume, row.native.volume, `Absolute source volume at ${row.tick}`);
     assert.equal(state.channels[channel].volume - firstPort, row.native.volume - firstNative,
       `Source volume step differs at tick ${row.tick}`);
   }

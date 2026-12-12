@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "traceSha256": "91b65f2ba29a676e0d026a459d28f8904752491464ba3480520dab9941e1f529",
+  "sourceEvidence": "verification/native-stmik-channel-source.json",
+  "cases": [
+    {
+      "kind": "upwardSlideSaturation",
+      "song": 0,
+      "tick": 776,
+      "order": 2,
+      "row": 1,
+      "channel": 6,
+      "sourceChannel": 3,
+      "sourceCallPicMs": 20125.419918462434,
+      "rawRow": null,
+      "nativeBeforeVolume": 58,
+      "nativeVolume": 63,
+      "nativeEffect": 4,
+      "nativeEffectiveParameter": 96,
+      "priorPortVolume": 64
+    },
+    {
+      "kind": "instrumentDefault64",
+      "song": 0,
+      "tick": 1920,
+      "order": 5,
+      "row": 0,
+      "channel": 0,
+      "sourceChannel": 0,
+      "sourceCallPicMs": 43896.015558698724,
+      "rawRow": {
+        "note": 48,
+        "instrument": 2,
+        "volume": null,
+        "effect": 1,
+        "parameter": 6
+      },
+      "nativeBeforeVolume": 63,
+      "nativeVolume": 63,
+      "nativeEffect": 1,
+      "nativeEffectiveParameter": 6,
+      "priorPortVolume": 64
+    },
+    {
+      "kind": "explicitVolume64",
+      "song": 0,
+      "tick": 2304,
+      "order": 6,
+      "row": 0,
+      "channel": 3,
+      "sourceChannel": 9,
+      "sourceCallPicMs": 51871.86329977535,
+      "rawRow": {
+        "note": 71,
+        "instrument": 4,
+        "volume": 64,
+        "effect": 5,
+        "parameter": 2
+      },
+      "nativeBeforeVolume": 13,
+      "nativeVolume": 63,
+      "nativeEffect": 5,
+      "nativeEffectiveParameter": 2,
+      "priorPortVolume": 64
+    }
+  ]
+}

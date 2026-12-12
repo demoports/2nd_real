@@ -67,3 +67,14 @@ python3 tools/verify-tracker-channels/summarize-fix.py
 ```
 
 The regression tests replay the complete preceding song history, then compare each observed source pitch and volume change across the two captured episodes. They isolate effect memory from the separate integer-tuning and volume-ceiling differences. The follow-up report is [`verification/native-effect-memory-fix.json`](../../verification/native-effect-memory-fix.json). Its generation requires complete coverage, unchanged source capture, zero raw-command/semantic-event mismatches, and all targeted source-observed memory behaviors. It retains the sixty retirement-origin state differences, including those retained after source processing resumes; it never rewrites the frozen pre-fix result.
+
+## Volume-ceiling follow-up
+
+The next isolated correction uses the original logical channel range 0–63 for Second Reality. General IBXM playback retains its existing range. `build-volume-ceiling-fixture.py` extracts three original cases: explicit volume 64, an instrument default of 64, and an upward slide that saturates at 63. The existing fifteen-step effect-memory volume fixture now checks absolute source values as well as changes.
+
+```sh
+python3 tools/verify-tracker-channels/build-volume-ceiling-fixture.py
+node --test tools/verify-tracker-channels/volume-ceiling.test.mjs tools/verify-tracker-channels/effect-memory.test.mjs
+```
+
+Use the same export, original comparison and classification commands with `.verification/tracker-channels-volume-ceiling/` as their output root. Then run `python3 tools/verify-tracker-channels/summarize-volume-fix.py`. It compares against the preserved effect-memory audit and writes [`verification/native-volume-ceiling-fix.json`](../../verification/native-volume-ceiling-fix.json). Full raw differences remain reported; correcting the ceiling does not establish complete waveform identity.

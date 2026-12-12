@@ -191,6 +191,15 @@ audible slide difference in this capture: the relevant slides have zero
 volume, and an explicit parameter replaces the stale memory before its next
 audible use. The retirement behavior still requires its own correction.
 
+The next [volume-limit correction](native-volume-ceiling-fix.json) applies
+STMIK's limit of 63 at instrument/explicit-volume assignment and after slides
+and retriggers, before subsequent effects use the value. This removes all
+147,125 direct ceiling differences. Across the full soundtrack, logical
+volume differences fall from 202,446 to 10,523: 8,848 retained key-off values,
+1,050 dormant-channel values, and 625 numerical differences on K commands or
+their subsequent carry. K-command timing and silent-channel behavior remain
+separate work; this is not a waveform-identity claim.
+
 The new observer's [full on/off control](music-channel-trace-equivalence.json)
 matches all 69,091 graphics frames and 43,703,011 stereo PCM frames exactly.
 Against the [earlier emulator build](music-channel-previous-build-comparison.json),
