@@ -24,14 +24,46 @@ export function assertSecondRealityOutputSampleRate(outputSampleRate) {
   return outputSampleRate;
 }
 
+// Shared by asynchronous preparation and the output adapter. Keeping this
+// conversion in one place preserves fractional device positions across pause
+// and seek, while exact canonical frame ratios retain zero phase.
+export function secondRealityOutputCoordinateAt(time, phaseDenominator, maximumFrame = MAX_TRANSPORT_FRAMES) {
+  if (!Number.isSafeInteger(phaseDenominator) || phaseDenominator <= 0
+    || !Number.isSafeInteger(maximumFrame) || maximumFrame < 0 || maximumFrame > MAX_TRANSPORT_FRAMES) {
+    throw new RangeError('Invalid output coordinate bounds');
+  }
+  const numericTarget = Number(time);
+  const seconds = numericTarget === Infinity
+    ? MAX_TRANSPORT_FRAMES / SECOND_REALITY_SAMPLE_RATE
+    : (Number.isFinite(numericTarget)
+      ? clamp(numericTarget, 0, MAX_TRANSPORT_FRAMES / SECOND_REALITY_SAMPLE_RATE)
+      : 0);
+  const exactSourcePosition = seconds * SECOND_REALITY_SAMPLE_RATE;
+  const candidateFrame = secondRealityFrameAt(seconds, maximumFrame);
+  const exactFrameRatio = candidateFrame / SECOND_REALITY_SAMPLE_RATE === seconds;
+  let sourceFrame = exactFrameRatio ? candidateFrame : Math.floor(exactSourcePosition);
+  let phase = exactFrameRatio ? 0 : Math.round((exactSourcePosition - sourceFrame) * phaseDenominator);
+  // Normalize a rounded fraction once, before a worker chooses its checkpoint.
+  if (phase >= phaseDenominator) { sourceFrame++; phase -= phaseDenominator; }
+  if (sourceFrame >= maximumFrame) { sourceFrame = maximumFrame; phase = 0; }
+  return { sourceFrame, phase };
+}
+
 // AudioContext may ignore a requested rate. IBXM remains at 44.1 kHz and only
 // finished PCM is converted. Integer phase makes output block-size independent
 // and returns to zero every 160 frames at 48 kHz.
 export class SecondRealityOutput {
-  constructor(moduleSources, outputSampleRate, program = SECOND_REALITY_PROGRAMS.normal) {
+  constructor(moduleSources, outputSampleRate, program = SECOND_REALITY_PROGRAMS.normal, preparedReplay = null) {
     this.sampleRate = assertSecondRealityOutputSampleRate(outputSampleRate);
     this.sourceSampleRate = SECOND_REALITY_SAMPLE_RATE;
-    this.replay = new SecondRealityReplay(
+    if (preparedReplay !== null && (typeof preparedReplay !== 'object'
+      || preparedReplay.sampleRate !== SECOND_REALITY_SAMPLE_RATE
+      || preparedReplay.positionFrames !== 0
+      || !['render', 'seekFrames', 'reset', 'exitHidden'].every(key => typeof preparedReplay[key] === 'function')
+      || !Array.isArray(preparedReplay.segments) || !preparedReplay.segments.length)) {
+      throw new TypeError('A prepared canonical replay is required');
+    }
+    this.replay = preparedReplay ?? new SecondRealityReplay(
       moduleSources,
       SECOND_REALITY_SAMPLE_RATE,
       program,
@@ -59,6 +91,14 @@ export class SecondRealityOutput {
     this.cacheLength = 0;
     this.cacheLeft = new Float32Array(256);
     this.cacheRight = new Float32Array(256);
+  }
+
+  // The provider is already authenticated and prepared at frame zero outside
+  // the worklet. Later positions use explicit prepared-state installation.
+  // Its seekFrames() must reject positions that need unprepared catch-up.
+  static fromReplay(replay, outputSampleRate) {
+    if (replay === null || replay === undefined) throw new TypeError('A prepared canonical replay is required');
+    return new SecondRealityOutput(null, outputSampleRate, undefined, replay);
   }
 
   clearCache() {
@@ -231,9 +271,11 @@ export class SecondRealityOutput {
       frame = maximumFrame;
       normalizedPhase = 0;
     }
+    // A prepared provider may reject an unprepared seek. Preserve the existing
+    // output/cache frontier until the provider has accepted the coordinate.
+    this.replay.seekFrames(frame);
     this.sourceFrame = frame;
     this.phase = normalizedPhase;
-    this.replay.seekFrames(frame);
     this.ended = !this.openEnded && frame >= this.durationFrames;
     this.clearCache();
     return this.state.position;
@@ -253,26 +295,10 @@ export class SecondRealityOutput {
   }
 
   seek(time) {
-    const numericTarget = Number(time);
-    const seconds = numericTarget === Infinity
-      ? MAX_TRANSPORT_FRAMES / this.sourceSampleRate
-      : (Number.isFinite(numericTarget)
-        ? clamp(numericTarget, 0, MAX_TRANSPORT_FRAMES / this.sourceSampleRate)
-        : 0);
-    const exactSourcePosition = seconds * this.sourceSampleRate;
-    const candidateFrame = secondRealityFrameAt(
-      seconds,
+    const { sourceFrame, phase } = secondRealityOutputCoordinateAt(
+      time, this.sourceStepDenominator,
       this.openEnded ? MAX_TRANSPORT_FRAMES : this.durationFrames,
     );
-    // Preserve rational pause/device subframes, but snap exact canonical frame
-    // ratios to zero phase. Their multiply-back residue can reach +/-0.0625 near
-    // the transport ceiling even though division preserves the original ratio.
-    const exactFrameRatio = candidateFrame / this.sourceSampleRate === seconds;
-    const sourceFrame = exactFrameRatio ? candidateFrame : Math.floor(exactSourcePosition);
-    const phase = exactFrameRatio
-      ? 0 : Math.round(
-        (exactSourcePosition - sourceFrame) * this.sourceStepDenominator,
-      );
     return this.setSourcePosition(sourceFrame, phase);
   }
 
