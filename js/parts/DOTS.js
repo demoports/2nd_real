@@ -29,8 +29,14 @@ const VISIBLE_BYTES = WIDTH * HEIGHT;
 const VGA_BYTES = 65_536;
 const DOT_COUNT = 512;
 
-// Complete state anchors are profile-independent; pacing only selects the
-// visible authored frame. The immutable shared index bounds replay below 64
+// The released program leaves its permutation cursor uninitialized. The
+// healthy 486 START 3 trace begins at 20 and completes all 2,450 steps; the
+// normal DOS run instead corrupts its own code. Use the healthy reference for
+// the 486 port, preserving the working effect. Other profiles retain zero.
+export const DOTS_HEALTHY_486_INITIAL_SEQUENCE = 20;
+
+// Immutable anchors are shared by initial cursor, keeping the healthy 486
+// state separate from the other profiles. Each family bounds replay below 64
 // iterations of the 512-dot draw loop.
 export const DOTS_SEEK_ANCHOR_COUNT = Math.floor(DOTS_RUN_FRAMES / DOTS_SNAPSHOT_INTERVAL) + 1;
 export const DOTS_SEEK_ANCHOR_STATE_BYTES = VGA_BYTES + DOT_COUNT * 6 * 2;
@@ -38,7 +44,7 @@ export const DOTS_SEEK_ANCHOR_MEMORY_BYTES =
   DOTS_SEEK_ANCHOR_COUNT * DOTS_SEEK_ANCHOR_STATE_BYTES;
 export const DOTS_MAX_ADVANCES_PER_RENDER = DOTS_SNAPSHOT_INTERVAL - 1;
 
-let sharedSeekAnchors = null;
+const sharedSeekAnchors = new Map();
 
 function i16(value) {
   return (value << 16) >> 16;
@@ -250,14 +256,15 @@ export class DotsEffect {
   constructor({ pacing = 'ideal' } = {}) {
     this.permutation = Int16Array.from(INITIAL.permutation);
     this.pacing = getPacingProfile(pacing);
-    this.snapshots = sharedSeekAnchors ? new Map(sharedSeekAnchors) : new Map();
+    this.initialSequence = this.pacing.id === '486dx33' ? DOTS_HEALTHY_486_INITIAL_SEQUENCE : 0;
+    this.snapshots = new Map(sharedSeekAnchors.get(this.initialSequence));
     this.reset();
-    if (!sharedSeekAnchors) {
+    if (!sharedSeekAnchors.has(this.initialSequence)) {
       // Snapshot arrays are immutable; restoreState copies into live buffers.
       while (this.frame < DOTS_RUN_FRAMES) this.advanceOne();
-      sharedSeekAnchors = new Map(this.snapshots);
+      sharedSeekAnchors.set(this.initialSequence, new Map(this.snapshots));
     }
-    this.snapshots = new Map(sharedSeekAnchors);
+    this.snapshots = new Map(sharedSeekAnchors.get(this.initialSequence));
     this.reset();
   }
 
@@ -279,13 +286,14 @@ export class DotsEffect {
     this.rots = 0;
     this.rotCos = 0;
     this.rotSin = 0;
-    this.sequence = 0;
+    this.sequence = this.initialSequence;
     this.shapeIndex = 0;
     this.lastRestoreFrame = 0;
     this.lastReplayFrames = 0;
     this.snapshots.clear();
-    if (sharedSeekAnchors) {
-      for (const [frame, snapshot] of sharedSeekAnchors) {
+    const anchors = sharedSeekAnchors.get(this.initialSequence);
+    if (anchors) {
+      for (const [frame, snapshot] of anchors) {
         this.snapshots.set(frame, snapshot);
       }
     } else {

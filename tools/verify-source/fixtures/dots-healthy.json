@@ -1,0 +1,34 @@
+{
+  "source": "Healthy original release START 3 run in the native 486 reference",
+  "referenceChoice": "User explicitly chose the working effect over reproducing the corrupted normal-run blackout.",
+  "capture": {
+    "file": "second_003.avi",
+    "sha256": "25a13a68d466373b91c08e555bd59505c87afc144b37b4257acfec697a8af1a7",
+    "width": 320,
+    "height": 200,
+    "extraction": "ffmpeg select=eq(n,FRAME), passthrough rgb24; no scaling/cropping/filtering"
+  },
+  "traceSha256": "e7c6a265492fe11c8f3e6803893a7c650039cd93e6934a41c6159b74e81fbada",
+  "initialCursor": 20,
+  "alignment": {
+    "source": "SS:BP-8 read at each released main-loop instruction, before each captured frame",
+    "formula": "drawFrame = captureFrame - 131",
+    "scope": "Completed-state regression; no per-image time search. Partial in-place updates remain in other captured frames."
+  },
+  "frames": [
+    {
+      "captureFrame": 1300,
+      "drawFrame": 1169,
+      "localRetrace": 1278,
+      "file": "dots-healthy-1300.rgb.gz",
+      "rgbSha256": "bc5a58a5949211474732e7cd5305be6ae9e6ed6a14709298e97ebb328b82ed7a"
+    },
+    {
+      "captureFrame": 2000,
+      "drawFrame": 1869,
+      "localRetrace": 1978,
+      "file": "dots-healthy-2000.rgb.gz",
+      "rgbSha256": "0abb9b96d1d7ad3e45d202a383a2c66de6c91f4d5af66caa2c13111897e282fe"
+    }
+  ]
+}

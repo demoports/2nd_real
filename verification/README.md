@@ -33,6 +33,7 @@ Corrections made during the audit:
 | Plasma pan | Latch the preceding copper callback's pan while applying the current line compare. | Three consecutive captured frames establish the pan phase independently; the same midpoint drops from 34,838 to 20,392 differing pixels. |
 | GLENZ | Preserve the original swapped Y/Z stores around nonuniform jello scaling. | Three native completed-page samples match exactly, eliminating 10,124 / 6,315 / 7,619 differing pixels. |
 | VISU shading | Skip the first color increment when entering the generated Gouraud fill code. | Three native city frames match exactly, eliminating 637 / 660 / 714 differing pixels. |
+| Mini-ball initialization | Start the 486 permutation cursor at the healthy original run's observed value 20. Keep seek checkpoints separate from other profiles. | Two independently traced completed states now match native frames exactly; other frames still expose in-place scanout differences. |
 
 The released U2A executable and the source snapshot are different builds. The
 release calls `vid_setpal`, which waits for retrace; the snapshot writes the
@@ -154,7 +155,9 @@ test checks that the port itself no longer imposes a 60 Hz software limit.
   of 512. Its four stores overwrite executable music-query code, with every
   changed byte verified against the recorded before/after memory. The healthy
   START 3 run begins with `j=20`, leaves that code intact, and completes all
-  2,450 animation steps. The port has not been changed to imitate this blackout.
+  2,450 animation steps. The user selected this healthy run as the reference
+  for the effect. The 486 port now uses its observed initial cursor of 20;
+  it preserves the working effect instead of reproducing the blackout.
   See [direct corruption evidence](dots-original-corruption.json) and its
   [reproducer](../tools/reference-timing/dots-corruption.py).
   The earlier fixed-alignment START 3 comparison found 230 of
