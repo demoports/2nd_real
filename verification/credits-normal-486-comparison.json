@@ -1,0 +1,532 @@
+{
+  "schema": 1,
+  "scope": "Normal route, fixed DOSBox-X 486 normal core at 12019 cycles/ms, ET4000, native VGA clock. Every RGB pixel, zero tolerance.",
+  "referenceRanges": [
+    {
+      "file": "second_011.avi",
+      "first": 596,
+      "last": 616,
+      "width": 640,
+      "height": 400
+    },
+    {
+      "file": "second_012.avi",
+      "first": 0,
+      "last": 7772,
+      "width": 320,
+      "height": 200
+    }
+  ],
+  "provenance": {
+    "traceSha256": "3f394a0cb7c35b8b63e884ad86df4f52a020b776d432f24728ec451fca5c0633",
+    "clockTraceSha256": "258e14f5910a9eeb20ba81e1f783ca6ec78323752e3b19316a9107b535a488fc",
+    "route": "normal",
+    "process": 22,
+    "cyclesPerMs": 12019,
+    "dispatchPicMs": 550148.0284549464,
+    "method": "Released per-card waits and DAC uploads; actual VGA scanout-start addresses and split callbacks; canonical frame clock. No image input.",
+    "maximumClockDifferenceCycles": 0,
+    "frames": 7794,
+    "inheritedTallFrames": 21,
+    "sourceDacWrites": 16128,
+    "biosDacWrites": 744,
+    "palettes": 21,
+    "replacedStarts": 0,
+    "multipleSplitFrames": [
+      {
+        "capture": "second_012.avi",
+        "frame": 715,
+        "card": 1,
+        "rows": [
+          1,
+          129
+        ],
+        "lineCompares": [
+          258,
+          258
+        ]
+      },
+      {
+        "capture": "second_012.avi",
+        "frame": 1087,
+        "card": 2,
+        "rows": [
+          1,
+          129
+        ],
+        "lineCompares": [
+          258,
+          258
+        ]
+      },
+      {
+        "capture": "second_012.avi",
+        "frame": 2564,
+        "card": 6,
+        "rows": [
+          1,
+          129
+        ],
+        "lineCompares": [
+          258,
+          258
+        ]
+      },
+      {
+        "capture": "second_012.avi",
+        "frame": 3303,
+        "card": 8,
+        "rows": [
+          1,
+          129
+        ],
+        "lineCompares": [
+          258,
+          258
+        ]
+      },
+      {
+        "capture": "second_012.avi",
+        "frame": 4047,
+        "card": 10,
+        "rows": [
+          1,
+          129
+        ],
+        "lineCompares": [
+          258,
+          258
+        ]
+      },
+      {
+        "capture": "second_012.avi",
+        "frame": 5526,
+        "card": 14,
+        "rows": [
+          1,
+          129
+        ],
+        "lineCompares": [
+          258,
+          258
+        ]
+      },
+      {
+        "capture": "second_012.avi",
+        "frame": 6638,
+        "card": 17,
+        "rows": [
+          1,
+          129
+        ],
+        "lineCompares": [
+          258,
+          258
+        ]
+      },
+      {
+        "capture": "second_012.avi",
+        "frame": 7008,
+        "card": 18,
+        "rows": [
+          1,
+          129
+        ],
+        "lineCompares": [
+          258,
+          258
+        ]
+      },
+      {
+        "capture": "second_012.avi",
+        "frame": 7747,
+        "card": 20,
+        "rows": [
+          1,
+          129
+        ],
+        "lineCompares": [
+          258,
+          258
+        ]
+      }
+    ],
+    "firstFrameCycle": 50008,
+    "lastFrameCycle": 1336454936,
+    "packedBytes": 94124,
+    "packedSha256": "139a416c8b81fc33743216ae674b4dcf37e725796b5fcb84a21ced1944e86bfd"
+  },
+  "comparedFrames": 7794,
+  "exactFrames": 7794,
+  "nativePixelsCompared": 502848000,
+  "changedPixels": 0,
+  "exact": true,
+  "productionUnchanged": true,
+  "harnessUnchanged": true,
+  "paletteAudit": {
+    "method": "Every palette component referenced by independently reconstructed source VRAM must match the released DAC upload. Unreferenced components are reported separately; no RGB pixel is ignored.",
+    "cards": [
+      {
+        "card": 0,
+        "usedColors": 121,
+        "verifiedComponents": 363,
+        "differingUnusedComponents": 285
+      },
+      {
+        "card": 1,
+        "usedColors": 230,
+        "verifiedComponents": 690,
+        "differingUnusedComponents": 0
+      },
+      {
+        "card": 2,
+        "usedColors": 167,
+        "verifiedComponents": 501,
+        "differingUnusedComponents": 171
+      },
+      {
+        "card": 3,
+        "usedColors": 176,
+        "verifiedComponents": 528,
+        "differingUnusedComponents": 178
+      },
+      {
+        "card": 4,
+        "usedColors": 250,
+        "verifiedComponents": 750,
+        "differingUnusedComponents": 0
+      },
+      {
+        "card": 5,
+        "usedColors": 24,
+        "verifiedComponents": 72,
+        "differingUnusedComponents": 0
+      },
+      {
+        "card": 6,
+        "usedColors": 122,
+        "verifiedComponents": 366,
+        "differingUnusedComponents": 370
+      },
+      {
+        "card": 7,
+        "usedColors": 192,
+        "verifiedComponents": 576,
+        "differingUnusedComponents": 158
+      },
+      {
+        "card": 8,
+        "usedColors": 250,
+        "verifiedComponents": 750,
+        "differingUnusedComponents": 0
+      },
+      {
+        "card": 9,
+        "usedColors": 250,
+        "verifiedComponents": 750,
+        "differingUnusedComponents": 0
+      },
+      {
+        "card": 10,
+        "usedColors": 247,
+        "verifiedComponents": 741,
+        "differingUnusedComponents": 0
+      },
+      {
+        "card": 11,
+        "usedColors": 250,
+        "verifiedComponents": 750,
+        "differingUnusedComponents": 0
+      },
+      {
+        "card": 12,
+        "usedColors": 223,
+        "verifiedComponents": 669,
+        "differingUnusedComponents": 59
+      },
+      {
+        "card": 13,
+        "usedColors": 246,
+        "verifiedComponents": 738,
+        "differingUnusedComponents": 0
+      },
+      {
+        "card": 14,
+        "usedColors": 169,
+        "verifiedComponents": 507,
+        "differingUnusedComponents": 182
+      },
+      {
+        "card": 15,
+        "usedColors": 248,
+        "verifiedComponents": 744,
+        "differingUnusedComponents": 0
+      },
+      {
+        "card": 16,
+        "usedColors": 167,
+        "verifiedComponents": 501,
+        "differingUnusedComponents": 0
+      },
+      {
+        "card": 17,
+        "usedColors": 250,
+        "verifiedComponents": 750,
+        "differingUnusedComponents": 0
+      },
+      {
+        "card": 18,
+        "usedColors": 238,
+        "verifiedComponents": 714,
+        "differingUnusedComponents": 0
+      },
+      {
+        "card": 19,
+        "usedColors": 250,
+        "verifiedComponents": 750,
+        "differingUnusedComponents": 0
+      },
+      {
+        "card": 20,
+        "usedColors": 42,
+        "verifiedComponents": 126,
+        "differingUnusedComponents": 0
+      }
+    ]
+  },
+  "traceEquivalence": {
+    "schema": 1,
+    "passed": true,
+    "prefixAllowed": true,
+    "scope": "Compressed lossless video packets only; audio is not checked.",
+    "control": ".verification/reference/capture",
+    "trace": ".verification/reference/trace-credits-raster",
+    "comparedFrames": 8505,
+    "files": [
+      {
+        "file": "second_011.avi",
+        "controlFrames": 617,
+        "traceFrames": 617,
+        "comparedFrames": 617,
+        "commonPrefixIdentical": true,
+        "completeStreamsIdentical": true,
+        "controlComparedPacketSha256": "46fe198b3e70d46814b8747a64927c50a38deae066ad403130b5e5ed6a18e4ea",
+        "traceComparedPacketSha256": "46fe198b3e70d46814b8747a64927c50a38deae066ad403130b5e5ed6a18e4ea"
+      },
+      {
+        "file": "second_012.avi",
+        "controlFrames": 7779,
+        "traceFrames": 7779,
+        "comparedFrames": 7779,
+        "commonPrefixIdentical": true,
+        "completeStreamsIdentical": true,
+        "controlComparedPacketSha256": "3dcd1d7db20468c4507f5100fbae81f743cae157d3281192044afeaad347fb75",
+        "traceComparedPacketSha256": "3dcd1d7db20468c4507f5100fbae81f743cae157d3281192044afeaad347fb75"
+      },
+      {
+        "file": "second_013.avi",
+        "controlFrames": 23036,
+        "traceFrames": 109,
+        "comparedFrames": 109,
+        "commonPrefixIdentical": true,
+        "completeStreamsIdentical": false,
+        "controlComparedPacketSha256": "8668ee16e326dc2b82f0c087afa4782aae3b82c4e2c6e1f061a2cd1e30862990",
+        "traceComparedPacketSha256": "8668ee16e326dc2b82f0c087afa4782aae3b82c4e2c6e1f061a2cd1e30862990"
+      }
+    ]
+  },
+  "globalComparisons": [
+    {
+      "job": "second_011.avi",
+      "total": {
+        "frames": 617,
+        "exactFrames": 617,
+        "dimensionMismatches": 0,
+        "changedPixels": 0,
+        "comparablePixels": 157952000,
+        "referencePixels": 157952000,
+        "changedChannels": 0,
+        "squaredError": 0,
+        "maxChannelError": 0,
+        "failedFrames": 0,
+        "rmse": 0,
+        "exact": true
+      },
+      "scenes": {
+        "endpictureflash": {
+          "frames": 596,
+          "exactFrames": 596,
+          "dimensionMismatches": 0,
+          "changedPixels": 0,
+          "comparablePixels": 152576000,
+          "referencePixels": 152576000,
+          "changedChannels": 0,
+          "squaredError": 0,
+          "maxChannelError": 0,
+          "firstPicMs": 541648.4226641152,
+          "lastPicMs": 550137.9207088776,
+          "failedFrames": 0,
+          "rmse": 0,
+          "exact": true
+        },
+        "credits-greetings": {
+          "frames": 21,
+          "exactFrames": 21,
+          "dimensionMismatches": 0,
+          "changedPixels": 0,
+          "comparablePixels": 5376000,
+          "referencePixels": 5376000,
+          "changedChannels": 0,
+          "squaredError": 0,
+          "maxChannelError": 0,
+          "firstPicMs": 550152.1892004326,
+          "lastPicMs": 550433.7308428321,
+          "failedFrames": 0,
+          "rmse": 0,
+          "exact": true
+        }
+      },
+      "code": {
+        "revision": "e960baea684edc8c187679c68cb4691bb283c21a",
+        "productionDiffSha256": "69cc05ce46a116597f719ba9ee2fd4e918e1356a7f2190a79c294b47c10eb1ec",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/CREDITS_TIMING.js",
+            "sha256": "9003f56271425e9e14c9401019a2561cecd752f314992bc08d7ace6b88ce4291"
+          },
+          {
+            "path": "js/runtime/U2A_PACING.js",
+            "sha256": "a463b4a28022445fc46e55fafdc7a44042b0b6d86856a0603790bcbcee76c1d5"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "e960baea684edc8c187679c68cb4691bb283c21a",
+        "productionDiffSha256": "69cc05ce46a116597f719ba9ee2fd4e918e1356a7f2190a79c294b47c10eb1ec",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/CREDITS_TIMING.js",
+            "sha256": "9003f56271425e9e14c9401019a2561cecd752f314992bc08d7ace6b88ce4291"
+          },
+          {
+            "path": "js/runtime/U2A_PACING.js",
+            "sha256": "a463b4a28022445fc46e55fafdc7a44042b0b6d86856a0603790bcbcee76c1d5"
+          }
+        ],
+        "productionModified": true
+      },
+      "productionUnchanged": true,
+      "harness": {
+        "native-compare.mjs": "6187475f20a58ae5c2d5552270d4e76f64aea80528f265f2d0b6a3e2d3f44a5c",
+        "native-reference.mjs": "3031cb4237ff31a5aa4a1db7bcd2cad8c00529c458ffd6e6f669b36b1f0530b0",
+        "common.mjs": "eeefa97e1d05ba4c2f0d2631a85223d45eee83fde22f2e62612663ac83aa9b3c"
+      },
+      "harnessUnchanged": true,
+      "exact": true
+    },
+    {
+      "job": "second_012.avi",
+      "total": {
+        "frames": 7779,
+        "exactFrames": 7779,
+        "dimensionMismatches": 0,
+        "changedPixels": 0,
+        "comparablePixels": 497856000,
+        "referencePixels": 497856000,
+        "changedChannels": 0,
+        "squaredError": 0,
+        "maxChannelError": 0,
+        "failedFrames": 0,
+        "rmse": 0,
+        "exact": true
+      },
+      "scenes": {
+        "credits-greetings": {
+          "frames": 7773,
+          "exactFrames": 7773,
+          "dimensionMismatches": 0,
+          "changedPixels": 0,
+          "comparablePixels": 497472000,
+          "referencePixels": 497472000,
+          "changedChannels": 0,
+          "squaredError": 0,
+          "maxChannelError": 0,
+          "firstPicMs": 550451.7871703136,
+          "lastPicMs": 661343.2140777103,
+          "failedFrames": 0,
+          "rmse": 0,
+          "exact": true
+        },
+        "end-scrolling": {
+          "frames": 6,
+          "exactFrames": 6,
+          "dimensionMismatches": 0,
+          "changedPixels": 0,
+          "comparablePixels": 384000,
+          "referencePixels": 384000,
+          "changedChannels": 0,
+          "squaredError": 0,
+          "maxChannelError": 0,
+          "firstPicMs": 661357.4811548382,
+          "lastPicMs": 661428.8218653798,
+          "failedFrames": 0,
+          "rmse": 0,
+          "exact": true
+        }
+      },
+      "code": {
+        "revision": "e960baea684edc8c187679c68cb4691bb283c21a",
+        "productionDiffSha256": "69cc05ce46a116597f719ba9ee2fd4e918e1356a7f2190a79c294b47c10eb1ec",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/CREDITS_TIMING.js",
+            "sha256": "9003f56271425e9e14c9401019a2561cecd752f314992bc08d7ace6b88ce4291"
+          },
+          {
+            "path": "js/runtime/U2A_PACING.js",
+            "sha256": "a463b4a28022445fc46e55fafdc7a44042b0b6d86856a0603790bcbcee76c1d5"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "e960baea684edc8c187679c68cb4691bb283c21a",
+        "productionDiffSha256": "69cc05ce46a116597f719ba9ee2fd4e918e1356a7f2190a79c294b47c10eb1ec",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/CREDITS_TIMING.js",
+            "sha256": "9003f56271425e9e14c9401019a2561cecd752f314992bc08d7ace6b88ce4291"
+          },
+          {
+            "path": "js/runtime/U2A_PACING.js",
+            "sha256": "a463b4a28022445fc46e55fafdc7a44042b0b6d86856a0603790bcbcee76c1d5"
+          }
+        ],
+        "productionModified": true
+      },
+      "productionUnchanged": true,
+      "harness": {
+        "native-compare.mjs": "6187475f20a58ae5c2d5552270d4e76f64aea80528f265f2d0b6a3e2d3f44a5c",
+        "native-reference.mjs": "3031cb4237ff31a5aa4a1db7bcd2cad8c00529c458ffd6e6f669b36b1f0530b0",
+        "common.mjs": "eeefa97e1d05ba4c2f0d2631a85223d45eee83fde22f2e62612663ac83aa9b3c"
+      },
+      "harnessUnchanged": true,
+      "exact": true
+    }
+  ],
+  "fixtures": {
+    "frames": 35,
+    "doubleSplitFrames": 9,
+    "bothNeighbors": true,
+    "directions": [
+      "forward",
+      "reverse"
+    ],
+    "tests": [
+      "credits-native.test.mjs",
+      "endscroll-native.test.mjs"
+    ]
+  },
+  "initialLocalRun": "All 7794 frames matched, but unrelated simultaneous source edits invalidated that run’s whole-repository fingerprint. The subsequent two global runs cover every credits frame with unchanged production and harness fingerprints."
+}

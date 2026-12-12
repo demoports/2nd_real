@@ -166,6 +166,15 @@ CPU/VGA timing state, after the source OUT instruction's modeled I/O delay and
 before the register mutation. Process and physical-word filters also apply.
 The existing PLZ-specific plane-mask event remains available independently.
 
+`SR_TRACE_RASTER=1` records `vga_scanout` before the first sampled row and
+`vga_split` immediately before each actual VGA split-screen address reset.
+The observations include `drawAddress`, `drawPanning`, `splitLine`,
+`addressAdd`, `addressLine`, and `attributeMode`, plus the usual native clock
+and already-sampled row count. Process and physical-word filters apply. This
+distinguishes the active scanout state from later register values, including
+temporary split positions while software updates a multi-register line
+compare. These hooks only read emulator state and do not change guest memory.
+
 Extended state records include `normalInstructions` (the normal core's
 `cycle_count`), `cpuCycles`, `cpuCycleLeft`, `cpuCycleMax`, and
 `cpuIoDelayRemoved`. A watched instruction has not yet incremented the normal

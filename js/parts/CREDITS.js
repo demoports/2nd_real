@@ -14,6 +14,8 @@ import {
   retraceAt,
   vgaPalette,
 } from './BASE.js';
+import { IndexedFramebuffer } from '../runtime/VGA.js';
+import { creditsNormal486StateAt, CREDITS_NORMAL_486_PROVENANCE } from '../runtime/CREDITS_TIMING.js';
 
 // CREDITS/MAIN.C:32. ALKU uses a different order for the same FONA atlas.
 export const CREDITS_FONT_ORDER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/?!:,."()+-';
@@ -217,14 +219,68 @@ function drawCreditCard(screen, card, x) {
 }
 
 export class CreditsEffect {
-  constructor(credits, fontSource = null, { pacing = 'ideal' } = {}) {
+  constructor(credits, fontSource = null, { pacing = 'ideal', normal486Scanout = false } = {}) {
     this.cards = Object.values(credits);
     this.font = makeGlyphAtlas(parseCreditsFont(fontSource), CREDITS_FONT_ORDER, 8);
     if (!this.font) throw new Error('CREDITS requires the released FONA.INC font atlas');
     this.pacingId = pacingProfileId(pacing, 'CREDITS');
+    this.normal486Scanout = Boolean(normal486Scanout) && this.pacingId === '486dx33';
     this.timing = CREDIT_PACING_SCHEDULES[this.pacingId];
     // The palette is pure in the card; cache all 21.
     this.cardPalettes = Object.freeze(this.cards.map((card) => creditPalette(card)));
+    if (this.normal486Scanout) {
+      this.normalMemory = new Uint8Array(262144);
+      this.normalPixels = new Uint8Array(320 * 200);
+      this.normalTall = { pixels: new Uint8Array(320 * 400), width: 320, height: 400 };
+      this.normalBlackPalette = new Uint8ClampedArray(PALETTE_BYTES);
+      this.normalMemoryCard = -1;
+      this.normalFrame = -1;
+    }
+  }
+
+  prepareNormalCard(index) {
+    if (this.normalMemoryCard === index) return;
+    this.normalMemory.fill(0);
+    const text = new IndexedFramebuffer(320, 200);
+    CREDIT_TEXT[index].forEach((line, row) => {
+      drawAtlasText(text, this.font, line, 160, 16 + 42 * row, {
+        align: 'center', spacing: 2, includeTrailingSpacing: true, integerCenter: true,
+      });
+    });
+    this.normalMemory.set(text.pixels);
+    const card = this.cards[index];
+    // tw_putpixel writes text with a 320-pixel pitch, but the active VGA
+    // scan uses 640. Its card starts at source coordinate (400,400).
+    for (let y = 0; y < 100; y++) for (let x = 0; x < 160; x++) {
+      this.normalMemory[128400 + y * 640 + x] = card.pixels[y * card.width + x] + 16;
+    }
+    this.normalMemoryCard = index;
+  }
+
+  renderNormal486(processLocalMs) {
+    const state = creditsNormal486StateAt(processLocalMs);
+    if (this.normalFrame === state.index) return;
+    this.normalPixels.fill(0);
+    if (state.card >= 0) {
+      this.prepareNormalCard(state.card);
+      let address = state.address, reset = 0;
+      for (let y = 0; y < 200; y++) {
+        // tw_setsplit writes the low byte before overflow bit 8. A scan
+        // can observe both splits; the traced callbacks retain each reset.
+        if (reset < state.resets.length && state.resets[reset] === y) { address = 0; reset++; }
+        this.normalPixels.set(this.normalMemory.subarray(address, address + 320), y * 320);
+        address += state.pitch;
+      }
+      this.normalPalette = this.cardPalettes[state.card];
+    } else this.normalPalette = this.normalBlackPalette;
+    this.normalHeight = state.height;
+    this.normalFrame = state.index;
+  }
+
+  presentationFrame(localTime, state = null) {
+    if (!this.normal486Scanout || !Number.isFinite(state?.processLocalMs)) return null;
+    this.renderNormal486(state.processLocalMs);
+    return this.normalHeight === 400 ? this.normalTall : null;
   }
 
   renderPresentation(screen, presentation) {
@@ -275,12 +331,22 @@ export class CreditsEffect {
   }
 
   renderFinalHandoff(screen) {
+    if (this.normal486Scanout) {
+      this.render(screen, 0, { processLocalMs: CREDITS_NORMAL_486_PROVENANCE.lastFrameCycle / 12019 });
+      return;
+    }
     // CPU setup delays CRED completion on calibrated profiles; ENDSCRL inherits
     // that profile's final completed page.
     this.renderRetrace(screen, this.timing.presentationFrames - 1);
   }
 
-  render(screen, localTime) {
+  render(screen, localTime, state = null) {
+    if (this.normal486Scanout && Number.isFinite(state?.processLocalMs)) {
+      this.renderNormal486(state.processLocalMs);
+      screen.pixels.set(this.normalPixels);
+      screen.setPalette(this.normalPalette);
+      return;
+    }
     this.renderRetrace(screen, retraceAt(localTime));
   }
 }

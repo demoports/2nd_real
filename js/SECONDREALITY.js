@@ -345,6 +345,7 @@ export function createSecondRealityEffects(assets, {
     normalReplacements.add('coman');
     normalReplacements.add('u2e');
     normalReplacements.add('end');
+    normalReplacements.add('credits');
     normalReplacements.add('endscrl');
   }
   if (reuse && !normalReplacements) {
@@ -371,7 +372,7 @@ export function createSecondRealityEffects(assets, {
   ));
   const credits = use('credits', () => new CreditsEffect(
     CREDIT_NAMES.map((name) => assets.credits[name]), assets.creditsFontSource,
-    { pacing: resolvedPacing },
+    { pacing: resolvedPacing, normal486Scanout: native486Scanout },
   ));
   const u2a = use('u2a', () => new U2AEffect(
     assets.scene.u2a, assets.images.introShipBackground, alku, { pacing: resolvedPacing },
