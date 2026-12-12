@@ -1,0 +1,73 @@
+{
+  "source": "Independent native DOSBox-X 486 capture of the released Second Reality executable",
+  "capture": {
+    "file": "second_010.avi",
+    "sha256": "2e10b3cc276948afdce13bd5383ca4564ea75bd94f3542aae40a3685160007bd",
+    "width": 320,
+    "height": 200,
+    "extraction": "ffmpeg select=eq(n,FRAME), passthrough rgb24; no scaling/cropping/filtering"
+  },
+  "executable": {
+    "name": "U2E.EXE",
+    "unpackedSha256": "3dc58f41d2adfd610b1c17edbdd65fce75ce872af3fa5581a8ee7c5b0aa0ed5d",
+    "binding": "asset-audit.json establishes byte equality between this file and the unpacked released U2E.EXE",
+    "generatedCodeTailOffsets": [
+      "0x5d83",
+      "0x6fa7",
+      "0x8196"
+    ],
+    "tailBytes": "03 da 2e 88 3e 34 22 8b c3",
+    "meaning": "ADD BX,DX (2 bytes), MOV CS:[2234],BH (5 bytes), MOV AX,BX (2-byte filler). Dispatch to target-count*7 skips the first ADD."
+  },
+  "alignment": {
+    "formula": "activeTick = captureFrame - 208",
+    "scope": "Three completed-page shading regressions at one fixed phase. Does not assert full playback timing; nearby native frames still expose pacing differences."
+  },
+  "frames": [
+    {
+      "captureFrame": 1873,
+      "activeTick": 1665,
+      "snapshot": 830,
+      "file": "visu-1873.rgb.gz",
+      "rgbSha256": "ac53abed87b5886f038268ba07d7ff2932b599954ae921d5958be1aef092f277",
+      "before": {
+        "changedPixels": 637,
+        "rmse": 1.5696453288349357
+      },
+      "after": {
+        "changedPixels": 0,
+        "rmse": 0
+      }
+    },
+    {
+      "captureFrame": 1883,
+      "activeTick": 1675,
+      "snapshot": 835,
+      "file": "visu-1883.rgb.gz",
+      "rgbSha256": "0a8a5b3a88fb09a6c0d2a85d2b4020ad3e890d75ac17405e692d2349a8f3a353",
+      "before": {
+        "changedPixels": 660,
+        "rmse": 1.6371453178220516
+      },
+      "after": {
+        "changedPixels": 0,
+        "rmse": 0
+      }
+    },
+    {
+      "captureFrame": 1893,
+      "activeTick": 1685,
+      "snapshot": 840,
+      "file": "visu-1893.rgb.gz",
+      "rgbSha256": "2db3681b02590635b8d36b8311563108d6c725dc49355aea51eb660deff3e1cd",
+      "before": {
+        "changedPixels": 714,
+        "rmse": 1.628835217775778
+      },
+      "after": {
+        "changedPixels": 0,
+        "rmse": 0
+      }
+    }
+  ]
+}

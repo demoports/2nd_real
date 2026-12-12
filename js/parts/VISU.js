@@ -952,9 +952,14 @@ const gouraudBuffer = new Uint8Array(640);
 function generatedColors(count, initialColor, step, indexOf) {
   const buffer = gouraudBuffer;
   let color = unsigned16(initialColor);
+  // Each generated pair is ADD (2 bytes), MOV (5 bytes), followed by the
+  // two-byte `mov ax,bx` filler before the dispatch target. target-count*7
+  // therefore enters the first MOV, skipping its ADD. The first stored
+  // sample is the unadvanced right-hand color (AVIDFILL.ASM:333-481;
+  // released U2E load-image tails 0x5d83, 0x6fa7, 0x8196).
   for (let index = count - 1; index >= 0; index -= 1) {
-    color = unsigned16(color + step);
     buffer[indexOf(index)] = color >>> 8;
+    color = unsigned16(color + step);
   }
   return buffer;
 }
