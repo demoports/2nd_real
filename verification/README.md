@@ -219,6 +219,16 @@ The port PCM is unchanged across all 43,381,003 audited sample frames, since
 its existing mixer already muted these cuts. Native period sentinels,
 silent-channel retirement and GUS ramp tails remain separate work.
 
+The [silent-channel retirement correction](native-retirement-fix.json)
+preserves packed-token presence and the original unsigned row counter.
+Retirement skips effect processing before the memory update; an explicit
+empty token can reactivate processing and wrap the counter to 255. All 60
+remaining shared-memory differences disappear, and sample availability
+matches all 390,392 channel states. Remaining volume, active-state and
+counter differences occur before the first instrument selection and require
+the original carry between songs. Retirement preserves oscillator phase;
+the hardware driver handles later allocation cleanup separately.
+
 The [independent hardware cross-check](gus-hardware-crosscheck.json) records
 disagreements between the vendor rules and three emulator implementations.
 The [standalone GF1 core](../tools/verify-gus/README.md) implements those

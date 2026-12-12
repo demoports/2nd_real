@@ -517,6 +517,7 @@ function IBXMChannel( replay, id ) {
 	var portaUpParam = 0, portaDownParam = 0, tonePortaParam = 0, offsetParam = 0;
 	var stmikLastEffectParam = 0;
 	var stmikInstrumentSelected = false, stmikSampleAvailable = false;
+	var stmikChannelActive = false, stmikSilentRows = 0;
 	var finePortaUpParam = 0, finePortaDownParam = 0, extraFinePortaParam = 0;
 	var arpeggioParam = 0, vslideParam = 0, globalVslideParam = 0, panningSlideParam = 0;
 	var fineVslideUpParam = 0, fineVslideDownParam = 0;
@@ -574,7 +575,27 @@ function IBXMChannel( replay, id ) {
 			}
 		}
 	}
+	var stmikSkipRow = function() {
+		if( !stmikChannelActive ) return true;
+		/* Released STMIK 3C77 counts eligible row starts, including SEx
+		   repeats. Packed tokens reactivate processing before this gate.
+		   The byte counter deliberately wraps from zero to 255. */
+		if( volume == 0 && noteKey == 0 && noteIns == 0 && noteVol == 0 ) {
+			stmikSilentRows = ( stmikSilentRows - 1 ) & 0xFF;
+			if( stmikSilentRows == 0 ) {
+				stmikChannelActive = stmikSampleAvailable = false;
+				// Do not stop or reset the oscillator: the original driver only
+				// notices the cleared sample end on a later dirty update.
+				return true;
+			}
+		} else stmikSilentRows = 3;
+		return false;
+	}
 	this.row = function( note ) {
+		if( replay.stmikCompatibility && ( note.s3mTokenPresent ??
+			Boolean( note.key || note.instrument || note.volume || note.effect || note.param ) ) ) {
+			stmikChannelActive = true;
+		}
 		noteKey = note.key;
 		noteIns = note.instrument;
 		noteVol = note.volume;
@@ -586,6 +607,7 @@ function IBXMChannel( replay, id ) {
 			/* Not note delay.*/
 			trigger();
 		}
+		if( replay.stmikCompatibility && stmikSkipRow() ) return;
 		var effectParam = noteParam;
 		if( replay.stmikCompatibility ) {
 			/* Released STMIK 3CB3 stores every nonzero effect parameter at
@@ -729,6 +751,8 @@ function IBXMChannel( replay, id ) {
 		updateEnvelopes();
 	}
 	this.tick = function( firstTick ) {
+		if( replay.stmikCompatibility && ( !stmikChannelActive ||
+			( firstTick && stmikSkipRow() ) ) ) return;
 		vibratoAdd = 0;
 		if( firstTick ) {
 			fxCount = 0;
@@ -1148,6 +1172,7 @@ function IBXMPattern( numChannels, numRows ) {
 		note.effect = this.data[ offset + 3 ] & 0xFF;
 		note.param = this.data[ offset + 4 ] & 0xFF;
 		note.s3mEffectParam = this.s3mEffectParams ? this.s3mEffectParams[ index ] : null;
+		note.s3mTokenPresent = this.s3mTokenPresent ? this.s3mTokenPresent[ index ] != 0 : null;
 		return note;
 	}
 }
@@ -1556,6 +1581,7 @@ function IBXMModule( moduleData ) {
 		for( var patIdx = 0; patIdx < this.numPatterns; patIdx++ ) {
 			var pattern = this.patterns[ patIdx ] = new IBXMPattern( this.numChannels, 64 );
 			pattern.s3mEffectParams = new Uint8Array( this.numChannels * 64 );
+			pattern.s3mTokenPresent = new Uint8Array( this.numChannels * 64 );
 			var inOffset = ( ibxmData.uleShort( moduleDataIdx ) << 4 ) + 2;
 			var rowIdx = 0;
 			while( rowIdx < 64 ) {
@@ -1597,6 +1623,7 @@ function IBXMModule( moduleData ) {
 					pattern.data[ noteOffset + 3 ] = noteEffect;
 					pattern.data[ noteOffset + 4 ] = noteParam;
 					pattern.s3mEffectParams[ rowIdx * this.numChannels + chanIdx ] = rawEffectParam;
+					pattern.s3mTokenPresent[ rowIdx * this.numChannels + chanIdx ] = 1;
 				}
 			}
 			moduleDataIdx += 2;

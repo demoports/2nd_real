@@ -79,6 +79,11 @@ def compare_tick(e):
   if 'stmikLastEffectParam' in candidate['effectMemory']:
    diff('effectMemory.shared',original['lastNonzeroEffectParam'],candidate['effectMemory']['stmikLastEffectParam'],ch)
    diff('effectMemory.shared.activeSourceChannel' if original['channelUsed'] else 'effectMemory.shared.inactiveSourceChannel',original['lastNonzeroEffectParam'],candidate['effectMemory']['stmikLastEffectParam'],ch)
+  if 'stmikSampleAvailable' in candidate:
+   diff('sampleAvailable',original['sampleEnd']!=0,candidate['stmikSampleAvailable'],ch)
+  if 'stmikChannelActive' in candidate:
+   diff('channelActive',bool(original['channelUsed']),candidate['stmikChannelActive'],ch)
+   diff('silentRowCounter',bytes.fromhex(original['bytes'])[0x31],candidate['stmikSilentRows'],ch)
   diff('period',original['period'],candidate['period'],ch)
   active=original['period']>0 and candidate['period']>0
   diff('frequencyHz.activePeriod' if active else 'frequencyHz.zeroPeriod',original['frequencyHz'],candidate['frequencyHz'],ch)

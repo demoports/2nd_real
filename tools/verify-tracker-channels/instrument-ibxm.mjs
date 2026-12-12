@@ -29,6 +29,7 @@ export async function instrumentedIbXm() {
       sampleInstrument: sample.auditInstrument ?? 0, sampleIndex: sample.auditIndex ?? 0,
       keyOn, rowInput: { key: noteKey, instrument: noteIns, volume: noteVol, effect: noteEffect, parameter: noteParam },
       ...(typeof stmikInstrumentSelected === 'undefined' ? {} : { stmikInstrumentSelected, stmikSampleAvailable }),
+      ...(typeof stmikChannelActive === 'undefined' ? {} : { stmikChannelActive, stmikSilentRows }),
       period, portamentoTargetPeriod: portaPeriod, frequencyHz: freq,
       volume, panning, mixedAmplitude: ampl, mixedPan: pann,
       sampleOffset, samplePosition: sampleIdx, loopStart: sample.loopStart, loopLength: sample.loopLength,
