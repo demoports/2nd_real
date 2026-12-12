@@ -34,11 +34,12 @@ test('ENDSCRL uses released text-mode CR removal while preserving CP437 and dire
   assert.equal(endScrollPresentationAt(ENDSCROLL_EXIT_RETRACE).completedScrolls, 11483);
 });
 
-test('ENDSCRL matches five independent native emulator snapshots with one fixed time alignment', () => {
+test('ENDSCRL matches startup and late native snapshots with one fixed time alignment', () => {
   const manifest = JSON.parse(fs.readFileSync(new URL('./fixtures/endscroll.json', import.meta.url)));
   const scroller = effect();
   const screen = new IndexedFramebuffer();
-  for (const snapshot of manifest.frames) {
+  // Revisiting startup after a late seek must invalidate the pending-line cache.
+  for (const snapshot of [...manifest.frames, ...manifest.frames.slice(0, 3).toReversed()]) {
     const expected = gunzipSync(fs.readFileSync(new URL(`./fixtures/${snapshot.file}`, import.meta.url)));
     assert.equal(createHash('sha256').update(expected).digest('hex'), snapshot.rgbSha256);
     const time = snapshot.localRetrace / 70;

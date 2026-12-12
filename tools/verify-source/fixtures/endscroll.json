@@ -12,9 +12,33 @@
   },
   "alignment": {
     "formula": "localRetrace = captureFrame - 3",
-    "scope": "One fixed phase for all five samples, chosen before correcting horizontal alignment."
+    "scope": "One fixed source-state phase for startup and late text; no individually optimized frame times."
   },
   "frames": [
+    {
+      "captureFrame": 4,
+      "localRetrace": 1,
+      "file": "endscroll-4.rgb.gz",
+      "width": 640,
+      "height": 400,
+      "rgbSha256": "351a8054b23144894668c6a51d5dbba82f56523ef43cc45b6f4d7060a969c31a"
+    },
+    {
+      "captureFrame": 5,
+      "localRetrace": 2,
+      "file": "endscroll-5.rgb.gz",
+      "width": 640,
+      "height": 400,
+      "rgbSha256": "e6fa5c2c4505066bd2a6222d1e38e41ec246afc0fd25e75cf6e32b5a011eb3a8"
+    },
+    {
+      "captureFrame": 6,
+      "localRetrace": 3,
+      "file": "endscroll-6.rgb.gz",
+      "width": 640,
+      "height": 400,
+      "rgbSha256": "428b5738a698d20fba601ef4aaaa09dcc433dbbd6422a2981b2f512ed02c8368"
+    },
     {
       "captureFrame": 1000,
       "localRetrace": 997,
@@ -55,5 +79,14 @@
       "height": 400,
       "rgbSha256": "75d864cd7347d35b134f091a947d3181ecd5a488f3199290ff91d888eaca8ef9"
     }
-  ]
+  ],
+  "startupLatch": {
+    "captureFrame": 5,
+    "picMs": 661514.830102338,
+    "displayStart": 0,
+    "requestedStart": 160,
+    "latchPicMs": 661515.2359597305,
+    "meaning": "The first font scanline has been written at VRAM row0; its new display start applies to the next scanout.",
+    "traceSha256": "258e14f5910a9eeb20ba81e1f783ca6ec78323752e3b19316a9107b535a488fc"
+  }
 }

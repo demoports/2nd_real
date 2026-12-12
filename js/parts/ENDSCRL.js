@@ -143,7 +143,7 @@ function parseEndScroll(text) {
 // do_scroll() composes each scanline in ENDSCRL's 640-pixel source space
 // (MAIN.C:77-92 walks x across four 80-byte planes). `divisor` is 1 when
 // filling 640x400 presentation and 2 for the even-scanline 320x200 inheritance page.
-function drawEndScrollText(target, atlas, text, sourceY, divisor) {
+function drawEndScrollText(target, atlas, text, sourceY, divisor, rows = ENDSCROLL_FONT_HEIGHT) {
   // Unmapped bytes have static width 0 (MAIN.C:14-15) but still advance two
   // pixels at :71/:77. The released text contains tab and quote bytes that
   // rely on this rule; treating them as spaces would recenter their lines.
@@ -157,7 +157,7 @@ function drawEndScrollText(target, atlas, text, sourceY, divisor) {
     const glyphWidth = glyph?.[1] ?? 0;
     if (glyph) {
       const [glyphX] = glyph;
-      for (let gy = 0; gy < ENDSCROLL_FONT_HEIGHT; gy += 1) {
+      for (let gy = 0; gy < rows; gy += 1) {
         const top = Math.floor((sourceY + gy) / divisor);
         const bottom = Math.max(top + 1, Math.ceil((sourceY + gy + 1) / divisor));
         for (let gx = 0; gx < glyphWidth; gx += 1) {
@@ -229,14 +229,26 @@ export class EndScrollEffect {
   }
 
   presentationFrame(localTime) {
-    const presentation = endScrollPresentationAt(retraceAt(localTime), this.pacingId);
+    const tick = retraceAt(localTime);
+    const presentation = endScrollPresentationAt(tick, this.pacingId);
     // CRED still owns the display until the EGA mode switch completes.
     if (presentation.phase === 'inherited') return null;
     const scroll = Math.min(presentation.completedScrolls, this.contentHeight);
-    if (this.presentationScroll !== scroll) {
+    // The first do_scroll writes VRAM row zero before setstart(160) latches.
+    // Native 486 frame 5 still scans start=0 with requestedStart=160; the
+    // latch follows submission by 0.406 ms. Only that initial font scanline
+    // is visible at the top until the following retrace moves it below.
+    const pendingFirstLine = this.pacingId === '486dx33'
+      && tick === ENDSCROLL_FIRST_SCROLL_RETRACE - 1;
+    const cacheKey = pendingFirstLine ? -1 : scroll;
+    if (this.presentationScroll !== cacheKey) {
       this.presentationPage.clear(0);
-      this.drawScroll(this.presentationPage, scroll, 1);
-      this.presentationScroll = scroll;
+      if (pendingFirstLine && this.lines[0]?.y === 0) {
+        drawEndScrollText(this.presentationPage, this.font, this.lines[0].text, 0, 1, 1);
+      } else {
+        this.drawScroll(this.presentationPage, scroll, 1);
+      }
+      this.presentationScroll = cacheKey;
     }
     return this.presentation;
   }
