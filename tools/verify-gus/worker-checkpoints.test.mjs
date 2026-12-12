@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildSecondRealityGusCheckpointIndex } from '../../js/audio/SecondRealityGusCheckpoints.js';
+import { buildSecondRealityGusCheckpointIndex, restoreSecondRealityGusCheckpointIndex } from '../../js/audio/SecondRealityGusCheckpoints.js';
 import { packGusSourcePlan } from '../../js/audio/SecondRealityGusPlan.js';
 import { SecondRealityGusProvider } from '../../js/audio/SecondRealityGusProvider.js';
 
@@ -67,4 +67,51 @@ test('index only retains complete snapshots and no rendered PCM history', async 
   const result = await index.seek(44100);
   assert.equal(result.state.core.ram, null, 'immutable RAM is referenced through the plan version');
   assert.deepEqual(Object.keys(result).sort(), ['catchUpFrames', 'checkpointFrame', 'frame', 'planId', 'state']);
+});
+
+async function checkpointRecord(source) {
+  const eager = await buildSecondRealityGusCheckpointIndex(source, { Provider: SecondRealityGusProvider, yieldControl });
+  const checkpoints = [];
+  for (let frame = 0; ; frame = Math.min(source.durationFrames, frame + 44100)) {
+    checkpoints.push({ frame, state: (await eager.seek(frame)).state });
+    if (frame === source.durationFrames) break;
+  }
+  eager.dispose();
+  return { schema: 1, planId: source.id, durationFrames: source.durationFrames, checkpointIntervalFrames: 44100, checkpoints };
+}
+
+test('authenticated index import constructs no synth, owns its states and preserves full continuations', async () => {
+  const source = await plan(), record = await checkpointRecord(source);
+  let constructions = 0, rendered = 0;
+  class CountingProvider extends SecondRealityGusProvider {
+    constructor(...args) { super(...args); constructions++; }
+    renderFrames(count, ...args) { rendered += count; return super.renderFrames(count, ...args); }
+  }
+  const index = await restoreSecondRealityGusCheckpointIndex(source, record, { Provider: CountingProvider, yieldControl });
+  assert.equal(constructions, 0); assert.equal(rendered, 0);
+  record.checkpoints[1].state.core.voices[0].volume = 0;
+  for (const target of [0, 44099, 44100, 44101, 99999, 100003]) {
+    const actual = await index.seek(target), expected = new SecondRealityGusProvider(source);
+    expected.prepare(); render(expected, target);
+    assert.deepEqual(actual.state, expected.saveState());
+    const restored = new SecondRealityGusProvider(source); restored.restoreState(actual.state);
+    assert.deepEqual(render(restored, 257), render(expected, 257));
+  }
+  assert.equal(constructions, 6); assert.equal(rendered, 44099 + 1 + 11799);
+  index.dispose(); await assert.rejects(index.seek(0), /disposed/);
+});
+
+test('index import rejects incomplete or malformed envelopes and cooperatively cancels', async () => {
+  const source = await plan(), record = await checkpointRecord(source);
+  for (const corrupt of [r => r.schema++, r => r.planId = 'wrong', r => r.durationFrames++,
+    r => r.checkpointIntervalFrames++, r => r.checkpoints.pop(), r => r.checkpoints[1].frame++,
+    r => r.checkpoints[1].state.positionFrames++, r => r.checkpoints[1].state.core.ram = [],
+    r => r.checkpoints[1].state.core.voices.pop(), r => r.checkpoints[1].state.right = null,
+    r => r.checkpoints[1].state.nextServiceTime = NaN]) {
+    const broken = structuredClone(record); corrupt(broken);
+    await assert.rejects(restoreSecondRealityGusCheckpointIndex(source, broken, { Provider: SecondRealityGusProvider, yieldControl }), /checkpoint asset/);
+  }
+  const controller = new AbortController();
+  await assert.rejects(restoreSecondRealityGusCheckpointIndex(source, record, { Provider: SecondRealityGusProvider,
+    signal: controller.signal, yieldControl, onProgress() { controller.abort(); } }), { name: 'AbortError' });
 });

@@ -336,8 +336,10 @@ The frozen visual regression run and its earlier browser smoke check are recorde
 [native-final-validation.json](native-final-validation.json). The harness
 self-test additionally checks Canvas color conversion, 19 scene seek points,
 eight synthetic lossless frames and deliberate malformed-input failures.
-The current vendor worker/worklet browser checks are recorded separately in
-[native-gus-browser-transport.json](native-gus-browser-transport.json).
+The [original worker/worklet browser run](native-gus-browser-transport.json)
+provides the baseline for the [packaged audio startup measurement](native-gus-fast-browser-startup.json).
+The [startup cache audit](native-gus-startup-cache.json) compares the packaged
+seek states and their full audio output with a fresh synthesis pass.
 The [integration validation](native-gus-integration-validation.json) binds the
 fresh frame comparison, current audio proof fingerprints and browser checks to
 the integrated production revision.
@@ -349,6 +351,7 @@ node --test tools/verify-source/*.test.mjs tools/verify-alku/process.test.mjs to
 node --test tools/verify-tracker-channels/*.test.mjs tools/verify-gus/*.test.mjs
 node tools/verify-gus/audit-vendor-provider.mjs
 node tools/verify-gus/audit-worker-preparation.mjs
+node tools/verify-gus/audit-startup-cache.mjs
 node tools/verify/self-test.mjs
 node tools/verify/native-manifest.mjs
 node tools/verify/native-run.mjs --out .verification/native/new-run --workers 2

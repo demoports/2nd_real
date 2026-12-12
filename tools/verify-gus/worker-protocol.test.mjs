@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { SecondRealityGusWorkerClient } from '../../js/audio/SecondRealityGusWorkerClient.js';
-import { createSecondRealityGusWorkerController } from '../../js/audio/SecondRealityGusWorker.js';
+import { createSecondRealityGusWorkerController, secondRealityGusPreparationBackend } from '../../js/audio/SecondRealityGusWorker.js';
 import { secondRealityGusTransferables } from '../../js/audio/SecondRealityGusWorkerProtocol.js';
 
 const turn = () => new Promise(resolve => setTimeout(resolve, 0));
@@ -233,4 +234,28 @@ test('transfer collection handles aliases and cycles without transferring shared
   record.self = record;
   if (typeof SharedArrayBuffer === 'function') record.shared = new Uint8Array(new SharedArrayBuffer(4));
   assert.deepEqual(secondRealityGusTransferables(record), [buffer]);
+});
+
+test('cached backend rejects asset failures without silently synthesizing a replacement', async t => {
+  const pack = fs.readFileSync(new URL('../../data/MAIN/DATA/REALITY.FC', import.meta.url));
+  const failure = new Error('asset network failure'); let requests = 0;
+  t.mock.method(globalThis, 'fetch', async () => { requests++; throw failure; });
+  const context = { signal: new AbortController().signal, yieldControl: async () => {}, onProgress() {} };
+  await assert.rejects(secondRealityGusPreparationBackend.prepare(pack, context), error => error === failure);
+  assert.equal(requests, 1);
+  t.mock.restoreAll();
+  t.mock.method(globalThis, 'fetch', async () => new Response(new Uint8Array([1, 2, 3])));
+  await assert.rejects(secondRealityGusPreparationBackend.prepare(pack, context), /fingerprint|size|asset/);
+});
+
+test('missing decompression capability selects eager source authentication before any fetch', async t => {
+  const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'DecompressionStream');
+  Object.defineProperty(globalThis, 'DecompressionStream', { configurable: true, value: undefined });
+  t.after(() => Object.defineProperty(globalThis, 'DecompressionStream', descriptor));
+  let requests = 0;
+  t.mock.method(globalThis, 'fetch', async () => { requests++; throw new Error('must not fetch'); });
+  await assert.rejects(secondRealityGusPreparationBackend.prepare(new Uint8Array([1, 2, 3]), {
+    signal: new AbortController().signal, yieldControl: async () => {}, onProgress() {},
+  }), /SHA-256 mismatch/);
+  assert.equal(requests, 0);
 });

@@ -1,8 +1,8 @@
 # Asynchronous GUS preparation and seek protocol
 
-The worker builds the authenticated normal486 source plan, source
-display metadata, and the complete canonical one-second checkpoint index. It
-retains that index across seeks. The main-thread client sends preparation and
+The worker loads an authenticated copy of the normal 486 source plan and
+its seek checkpoints, and prepares the tracker display metadata. It
+retains the index across seeks. The main-thread client sends preparation and
 seek requests; it does not render PCM, construct checkpoints or catch up an audio
 engine. `SecondRealityMusic` uses it for `normal` / `486dx33` / `looping=0`,
 then installs the prepared vendor replay in `SecondRealityWorklet` through
@@ -18,8 +18,8 @@ client.dispose();
 ```
 
 `prepare` snapshots the caller's score before transferring its own copy. A
-separate explicit preparation replaces the previous session and builds a new
-index. Ordinary seek, pause rewind and resume preparation reuse the existing
+separate explicit preparation replaces the previous session. Ordinary seek,
+pause rewind and resume preparation reuse the existing
 index; they never regenerate the complete soundtrack. `seekFrames` accepts an
 integer canonical 44.1 kHz frame in the finite route. Device-rate fractional
 position remains an outer transport concern and must not be rounded away when
@@ -52,8 +52,8 @@ gesture-driven resume.
 
 The launcher displays preparation progress before enabling START. Native
 preparation has a 120-second timeout; legacy loading retains 20 seconds and
-transport commands retain a five-second guard. Measured preparation took about
-30 seconds in the recorded browser run; machine/browser speed can vary.
+transport commands retain a five-second guard. The earlier browser run took
+about 30 seconds because each session synthesized the entire route before START.
 
 ## Messages and ownership
 
@@ -95,7 +95,7 @@ in an audio render callback.
 
 ## Index and consumed frontier
 
-`SecondRealityGusCheckpoints.js` saves the complete provider snapshot at frame
+During asset generation, `SecondRealityGusCheckpoints.js` saves the complete provider snapshot at frame
 0, every 44,100 canonical frames, and the final frame. The normal route has
 43,488,678 canonical frames and 988 checkpoints. It renders in reusable
 8,192-frame stereo discard buffers and yields at every checkpoint boundary.
@@ -118,6 +118,30 @@ only validates and installs a completed state at a safe boundary.
 
 ## Verification and limits
 
+The release assets live under `data/audio/`. The [compiled command asset](COMPILED-PLAN.md) contains the
+register writes and their CPU-cycle timing. The worker reconstructs sample RAM
+from `REALITY.FC` and verifies the full plan fingerprint. The checkpoint asset
+contains the GF1 state at each seek point, including voice positions, ramps and
+the interpolation samples needed to continue exactly from that point. Together
+the compressed assets occupy 784,346 bytes.
+
+The [browser startup measurement](../../verification/native-gus-fast-browser-startup.json)
+on localhost fell from 29.75 seconds to 0.35 seconds at 48 kHz, with all six
+playback and seek checks passing. This measures audio readiness. Network
+transfer and visual asset loading also affect when the launcher enables START.
+The [full audio comparison](STARTUP-CACHE.md) checks every seek state and all
+43,488,678 stereo frames against an uninterrupted source render.
+
+To regenerate the assets after changing the score processing or GF1 model,
+run these commands without `--check`. With `--check`, they verify that the
+committed files match fresh source generation.
+
+```sh
+node tools/verify-gus/build-compiled-plan.mjs --check
+node tools/verify-gus/build-checkpoint-asset.mjs --check
+node tools/verify-gus/audit-startup-cache.mjs
+```
+
 ```sh
 node --test tools/verify-gus/worker-protocol.test.mjs \
   tools/verify-gus/worker-checkpoints.test.mjs \
@@ -136,20 +160,20 @@ starts, EOF recovery, mono advancement and legacy controls. Transport tests use
 controlled browser endpoints to exercise initialization/control races and
 fail-closed behavior without substituting those mocks for synthesis tests.
 
-The [full-route backend audit](../../verification/native-gus-worker-preparation.json)
+The earlier [full-route backend audit](../../verification/native-gus-worker-preparation.json)
 builds all 988 checkpoints and restores ten real-route targets from transferred
 assets. It verifies the catch-up bound, provider structural restoration and
 unchanged code throughout the run. Transferable plan/RAM assets occupy
 21,340,736 bytes. The recorded Node run takes about 25 seconds including cooperative
 yields; this is not a browser audio deadline measurement.
 
-Plan generation currently includes a synchronous phase (roughly four seconds
-on the development host). A client cancellation rejects immediately, but that
-worker phase observes cancellation at its next yield; `dispose()` can terminate
-it immediately. The longer checkpoint pass is cooperative.
+Browsers without gzip stream support can still generate the plan and
+checkpoints locally using the original preparation path. Corrupt assets
+produce an error. An asset from another release cannot silently supply
+commands or seek states.
 
-The [real browser report](../../verification/native-gus-browser-transport.json)
-records six passing checks using the production worker, transport and worklet
+The [baseline browser report](../../verification/native-gus-browser-transport.json)
+records six passing checks using the original preparation path, transport and worklet
 at a 48 kHz device rate: running clock, pause/resume, fractional cross-song seeks,
 seek/pause cancellation, reset reuse, and single EOF completion followed by
 restart/disposal. The audio graph renders with the destination muted; this is

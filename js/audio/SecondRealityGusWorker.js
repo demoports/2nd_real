@@ -1,4 +1,6 @@
 import { prepareNormal486GusPlan, exportGusSourcePlan } from './SecondRealityGusPlan.js';
+import { loadCompiledNormal486GusPlan } from './SecondRealityGusCompiledPlan.js';
+import { loadSecondRealityGusCheckpointIndex } from './SecondRealityGusCheckpointAsset.js';
 import { SecondRealityGusProvider } from './SecondRealityGusProvider.js';
 import { createSecondRealityGusReplayMetadata } from './SecondRealityGusReplayMetadata.js';
 import { buildSecondRealityGusCheckpointIndex, yieldSecondRealityGusPreparation } from './SecondRealityGusCheckpoints.js';
@@ -9,7 +11,7 @@ import {
 
 const assertActive = signal => { if (signal.aborted) throw gusWorkerAbortError(); };
 
-export const secondRealityGusPreparationBackend = Object.freeze({
+export const secondRealityGusEagerPreparationBackend = Object.freeze({
   async prepare(pack, context) {
     context.onProgress({ phase: 'plan', fraction: 0 });
     await context.yieldControl(); assertActive(context.signal);
@@ -25,6 +27,28 @@ export const secondRealityGusPreparationBackend = Object.freeze({
   assets: session => exportGusSourcePlan(session.plan),
   seek: (session, frame, context) => session.index.seek(frame, context),
   dispose: session => session?.index.dispose(),
+});
+
+/** Select the compatibility path before attempting any cached asset. A
+ * missing decompression capability may use eager source generation; failed
+ * authentication, decoding or network requests must never fall back.
+ */
+export const secondRealityGusPreparationBackend = Object.freeze({
+  ...secondRealityGusEagerPreparationBackend,
+  async prepare(pack, context) {
+    if (typeof DecompressionStream !== 'function') {
+      return secondRealityGusEagerPreparationBackend.prepare(pack, context);
+    }
+    context.onProgress({ phase: 'plan', fraction: 0 });
+    await context.yieldControl(); assertActive(context.signal);
+    const plan = await loadCompiledNormal486GusPlan(pack, { signal: context.signal });
+    await context.yieldControl(); assertActive(context.signal);
+    const replayMetadata = await createSecondRealityGusReplayMetadata(pack);
+    await context.yieldControl(); assertActive(context.signal);
+    context.onProgress({ phase: 'plan', fraction: 1 });
+    const index = await loadSecondRealityGusCheckpointIndex(plan, { ...context, Provider: SecondRealityGusProvider });
+    return { plan, index, replayMetadata };
+  },
 });
 
 /** Each request owns a cancellation token; only the latest may publish state.

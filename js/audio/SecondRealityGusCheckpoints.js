@@ -30,7 +30,6 @@ export async function buildSecondRealityGusCheckpointIndex(plan, {
   await provider.prepare();
   cancelled(signal);
   validateProvider(provider, 0);
-  let retainedPlan = plan, disposed = false;
   const checkpoints = [{ frame: 0, state: provider.saveState() }];
   const scratch = new Float64Array(SCRATCH_FRAMES * 2);
   const durationFrames = plan.durationFrames;
@@ -53,6 +52,55 @@ export async function buildSecondRealityGusCheckpointIndex(plan, {
     await yieldControl();
   }
   cancelled(signal);
+  return indexFromCheckpoints(plan, checkpoints, { Provider, yieldControl });
+}
+
+/** Restore a separately authenticated, complete source-generated index. The
+ * digest is checked by the asset loader before this structural validation.
+ * Validate the envelope/shape without constructing 988 synths or copying RAM.
+ * Full provider validation remains mandatory on each actual seek.
+ */
+export async function restoreSecondRealityGusCheckpointIndex(plan, record, {
+  Provider, signal, onProgress = () => {}, yieldControl = yieldSecondRealityGusPreparation,
+} = {}) {
+  if (typeof Provider !== 'function' || typeof yieldControl !== 'function' || typeof onProgress !== 'function') {
+    throw new TypeError('A GUS provider and preparation callbacks are required');
+  }
+  cancelled(signal);
+  const duration = plan.durationFrames, expected = Math.ceil(duration / SECOND_REALITY_GUS_CHECKPOINT_FRAMES) + 1;
+  if (!record || record.schema !== 1 || record.planId !== plan.id || record.durationFrames !== duration
+    || record.checkpointIntervalFrames !== SECOND_REALITY_GUS_CHECKPOINT_FRAMES
+    || !Array.isArray(record.checkpoints) || record.checkpoints.length !== expected) {
+    throw new Error('GUS checkpoint asset identity or coverage mismatch');
+  }
+  const checkpoints = structuredClone(record.checkpoints);
+  for (let i = 0; i < checkpoints.length; i++) {
+    cancelled(signal);
+    const checkpoint = checkpoints[i], frame = Math.min(duration, i * SECOND_REALITY_GUS_CHECKPOINT_FRAMES);
+    if (checkpoint?.frame !== frame || checkpoint.state?.positionFrames !== frame
+      || checkpoint.state.planId !== plan.id || !checkpoint.state.left || !checkpoint.state.right
+      || checkpoint.state.version !== 1 || checkpoint.state.core?.ram !== null
+      || !Array.isArray(checkpoint.state.core.voices) || checkpoint.state.core.voices.length !== 32
+      || !checkpoint.state.core.voices.every(voice => voice && typeof voice === 'object')
+      || !['eventCursor', 'ramVersion', 'nextServiceTime', 'audibleVoiceFrames', 'aggregateUploadsApplied']
+        .every(key => Number.isSafeInteger(checkpoint.state[key]) && checkpoint.state[key] >= 0)
+      || ![checkpoint.state.left, checkpoint.state.right].every(pair => pair &&
+        ['time', 'left', 'right', 'ordinal', 'activeVoices'].every(key => Number.isSafeInteger(pair[key])))) {
+      throw new Error('Invalid GUS checkpoint asset frontier');
+    }
+    if (i % 32 === 0 || i === checkpoints.length - 1) {
+      onProgress({ phase: 'checkpoints', frame, totalFrames: duration, checkpoints: i + 1,
+        fraction: (i + 1) / checkpoints.length });
+      await yieldControl();
+    }
+  }
+  cancelled(signal);
+  return indexFromCheckpoints(plan, checkpoints, { Provider, yieldControl });
+}
+
+function indexFromCheckpoints(plan, checkpoints, { Provider, yieldControl }) {
+  const durationFrames = plan.durationFrames;
+  let retainedPlan = plan, disposed = false;
   const metadata = Object.freeze({ planId: plan.id, durationFrames,
     checkpointIntervalFrames: SECOND_REALITY_GUS_CHECKPOINT_FRAMES, checkpointCount: checkpoints.length });
   return Object.freeze({

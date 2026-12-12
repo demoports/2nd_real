@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { performance } from 'node:perf_hooks';
-import { secondRealityGusPreparationBackend as backend } from '../../js/audio/SecondRealityGusWorker.js';
+import { secondRealityGusEagerPreparationBackend as backend } from '../../js/audio/SecondRealityGusWorker.js';
 import { secondRealityGusTransferables } from '../../js/audio/SecondRealityGusWorkerProtocol.js';
 import { importTrustedGusSourcePlan } from '../../js/audio/SecondRealityGusPlan.js';
 import { SecondRealityGusProvider } from '../../js/audio/SecondRealityGusProvider.js';
@@ -68,7 +68,7 @@ const result = { schemaVersion: 1, complete: true,
   limits: ['Timing measurements use Node on this host, not browser audio deadlines.',
     'Plan generation currently has a synchronous phase; cancellation is observed at its next cooperative boundary.',
     'Checkpoints retain state and immutable RAM versions, not rendered PCM history.'] };
-const output = process.argv[2] || path.join(root, 'verification/native-gus-worker-preparation.json');
+const output = process.argv[2] || path.join(root, '.verification/native-gus-worker-preparation-current.json');
 fs.writeFileSync(output, JSON.stringify(result, null, 2) + '\n');
 console.log(JSON.stringify({ complete: true, preparationMs, checkpoints, transferredAssetBytes: transferredBytes,
   maximumCatchUpFrames: Math.max(...seekResults.map(item => item.catchUpFrames)), output }));

@@ -58,8 +58,10 @@ nominal 617,400-Hz voice clock and canonical 44.1 kHz output. Linear reconstruct
 uses the native frames surrounding each output timestamp. This convention is
 explicit and unfitted; actual physical service/latch phase remains unmeasured.
 
-The [preparation worker](../verify-gus/WORKER.md) builds the authenticated plan,
-display cues and all 988 one-second/final checkpoints before enabling playback.
+The [preparation worker](../verify-gus/WORKER.md) loads the source-generated
+command plan and all 988 one-second/final checkpoints as authenticated assets.
+The release generator performs the full synthesis pass once. The browser can
+start from frame zero or seek to any checkpoint after loading.
 Seek catch-up is less than one canonical second and preserves the complete
 already-consumed interpolation pair. The worklet installs prepared state with
 the exact device-rate fraction; it does not rebuild the source route. The

@@ -20,9 +20,11 @@ Browsers use the first `Esc` press to leave fullscreen; press it again to stop
 the demo. Hiding the page pauses audio and visuals. Return to the page and
 press `Space` to resume; playback never restarts without a user gesture.
 
-The default route prepares its audio and seek checkpoints in a module worker
-before enabling START. Progress appears in the launcher. Preparation is done
-once; pauses, seeks and returning to the launcher reuse the prepared state.
+The default route loads a compact copy of the sound-card commands and seek
+checkpoints generated from the released score by this port. A worker verifies
+them against the release fingerprints. START and seeking anywhere in the demo
+are available as soon as those data and the visual assets are ready. The GF1
+synthesizer generates audio during playback.
 
 ## Programs and options
 
@@ -71,7 +73,7 @@ scan as one complete browser frame.
 The player authenticates `MAIN/DATA/REALITY.FC`, extracts its embedded S3M
 modules, applies the released Skaven tempo patch, and follows the distinct song
 routes used by complete, partial, and hidden starts. The normal `486dx33` route
-with `looping=0` generates all 925,149 released STMIK voice/reset writes with
+with `looping=0` loads all 925,149 source-generated STMIK voice/reset writes with
 independently verified CPU-cycle timing, then renders them through the vendor
 GF1 core. It retains one native second per playback second, including loading
 silences and the final fade. Other routes, machines and looping modes retain
@@ -84,7 +86,7 @@ remain unmeasured. The existing application gain is unchanged. A separate
 sample of the reference WAV, including emulator-specific arithmetic and output
 processing. That diagnostic is not the browser synthesizer. Device-rate
 conversion, prepared seeks and audible-clock projection are covered by the
-[browser transport checks](verification/native-gus-browser-transport.json).
+[browser transport checks](verification/native-gus-fast-browser-startup.json).
 
 ## Repository layout
 
