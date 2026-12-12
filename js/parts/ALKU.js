@@ -396,6 +396,9 @@ class PanoramaMachine {
   }
 
   doScroll(mode) {
+    // Released ALKU:1415 rejects only a > 320. The surviving C source's
+    // outer a < 320 bound omits the final even page used by the executable.
+    if (this.a > 320) return false;
     if (mode === 0 && this.frameCount < SCROLL_RETRACES) return false;
     if (this.frameCount < SCROLL_RETRACES) {
       this.advanceTime(SCROLL_RETRACES - this.frameCount);
@@ -507,7 +510,7 @@ class PanoramaMachine {
     let f = 60;
     let caption = 0;
     let fadeEnd = PICTURE_FADE_RETRACES;
-    while (this.a < 320) {
+    while (this.a <= 320) {
       if (f === 0) {
         this.paletteEvents.push(Object.freeze({ start: this.time, palettes: textIn }));
         fadeEnd = this.time + TEXT_FADE_RETRACES;
@@ -533,7 +536,9 @@ class PanoramaMachine {
         caption += 1;
         this.waitForCaption(4 + caption);
         const insertion = this.a;
-        if (insertion < 320 - 12) this.insertText(insertion + 16);
+        // Released ALKU:044f compares against 0x130 (304), keeping the
+        // insertion's final wait within do_scroll's inclusive 320 bound.
+        if (insertion < 304) this.insertText(insertion + 16);
         f = 0;
       } else {
         f += 1;

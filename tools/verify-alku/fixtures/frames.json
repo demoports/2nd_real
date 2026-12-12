@@ -1,0 +1,63 @@
+{
+  "scope": "Native card hold and terminal page geometry; no clock alignment claim.",
+  "releaseSha256": "21b7531174763b3cf1c057e8fc4492252bc6b425d3d1dacaac0263a18abaa9a7",
+  "evidence": "Released MAIN CS:0480/1415 use inclusive scroll position320; native last Mode-X frame records displayStart80, pelPanning0. The first Mode13 frames retain that final page.",
+  "extraction": "Unscaled native RGB24, lossless source. No shifts or filtering.",
+  "frames": [
+    {
+      "capture": "second_001.avi",
+      "captureFrame": 1200,
+      "card": 0,
+      "phase": "card",
+      "width": 640,
+      "height": 400,
+      "file": "alku-001-1200.rgb.gz",
+      "rgbSha256": "ac3e2c43629e9c3abf32ce77386756d3d8ebf1dbf1585530da28eec5282a91f8",
+      "captureSha256": "8e7862815fa909aa65512f8fb547ee48864b78a8803b6e09c94bdf6795655195"
+    },
+    {
+      "capture": "second_001.avi",
+      "captureFrame": 1800,
+      "card": 1,
+      "phase": "card",
+      "width": 640,
+      "height": 400,
+      "file": "alku-001-1800.rgb.gz",
+      "rgbSha256": "6dffe8205222faf65f136359750e034aa9e08a70cabdd27f0ecf515a73042c3e",
+      "captureSha256": "8e7862815fa909aa65512f8fb547ee48864b78a8803b6e09c94bdf6795655195"
+    },
+    {
+      "capture": "second_001.avi",
+      "captureFrame": 2300,
+      "card": 2,
+      "phase": "card",
+      "width": 640,
+      "height": 400,
+      "file": "alku-001-2300.rgb.gz",
+      "rgbSha256": "2d9bb955e163c683f6b077877052580e6339db4f8affb9deb4198f364b1f6c76",
+      "captureSha256": "8e7862815fa909aa65512f8fb547ee48864b78a8803b6e09c94bdf6795655195"
+    },
+    {
+      "capture": "second_001.avi",
+      "captureFrame": 5598,
+      "card": null,
+      "phase": "terminal",
+      "width": 640,
+      "height": 400,
+      "file": "alku-001-5598.rgb.gz",
+      "rgbSha256": "3a6920abd270094b6198810c2f1c94746ad231d507555dbe691065fdc61ac2fe",
+      "captureSha256": "8e7862815fa909aa65512f8fb547ee48864b78a8803b6e09c94bdf6795655195"
+    },
+    {
+      "capture": "second_002.avi",
+      "captureFrame": 9,
+      "card": null,
+      "phase": "inherited",
+      "width": 320,
+      "height": 200,
+      "file": "alku-002-9.rgb.gz",
+      "rgbSha256": "9ae7c1fcd2153820888a2415e7165c9aed103d03055fa6c85f2daa817261dd77",
+      "captureSha256": "a5d0baaa0ff28bb7d3eaf87572f6404fc9f9c69bec11829aa4c376af38765714"
+    }
+  ]
+}
