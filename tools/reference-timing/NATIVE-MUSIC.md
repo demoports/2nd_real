@@ -161,3 +161,9 @@ Its full-song check eliminates every direct ceiling mismatch and leaves
 key-off/dormant state conventions plus K-command timing differences. Generic
 IBXM retains its volume limit of 64. Source-derived fixtures verify explicit
 volume, instrument defaults and saturation before later slide operations.
+
+`verification/native-k-timing-fix.json` records the separate K/L correction:
+the native tick-zero dispatch is a return, so combined volume slides begin
+on later ticks even when standalone D slides are fast. All 625 numerical
+volume differences remaining after the ceiling fix are resolved; retained
+key-off/dormant values and GUS output remain separate checks.

@@ -1,0 +1,738 @@
+{
+  "schemaVersion": 1,
+  "scope": "Second Reality K/L combined effects skip volume sliding at tick zero, following the released dispatch table. Later ticks retain the volume effect. Generic replay behavior is unchanged.",
+  "beforeSourceSha256": "7f75eb322182f6a70ca530a95e3169f828cb212861eba629a56b2f6a25c8be60",
+  "afterSourceSha256": "ec69702a9a8b9ed6cfb40da4ebd44049e5c988a5595ba5b5c27095324d893460",
+  "traceSha256": "91b65f2ba29a676e0d026a459d28f8904752491464ba3480520dab9941e1f529",
+  "beforeAudit": "verification/native-volume-ceiling-fix.json",
+  "trackerOptions": {
+    "stmikCompatibility": true
+  },
+  "fixture": "verification/fixtures/music-k-timing.json",
+  "fixtureSha256": "c090e6f8bb543dfafd73462c2c9d93fae5167453494e7d0f2613fdf864322472",
+  "coverage": {
+    "ticksBySong": [
+      5243,
+      19294,
+      24262
+    ],
+    "totalTicks": 48799,
+    "channelTicks": 390392,
+    "portPcmFramesValidated": 43381003,
+    "observerPcmIdentical": true,
+    "uninterruptedStateIdentical": true
+  },
+  "strictChecks": {
+    "rowTokenCount": {
+      "compared": 390392,
+      "mismatches": 0,
+      "examples": []
+    },
+    "rowFieldPresence": {
+      "compared": 35840,
+      "mismatches": 0,
+      "examples": []
+    },
+    "row.note": {
+      "compared": 19365,
+      "mismatches": 0,
+      "examples": []
+    },
+    "row.instrument": {
+      "compared": 19365,
+      "mismatches": 0,
+      "examples": []
+    },
+    "row.volume": {
+      "compared": 14428,
+      "mismatches": 0,
+      "examples": []
+    },
+    "row.effect": {
+      "compared": 22124,
+      "mismatches": 0,
+      "examples": []
+    },
+    "row.parameter": {
+      "compared": 22124,
+      "mismatches": 0,
+      "examples": []
+    },
+    "semanticNoteTargets": {
+      "compared": 390392,
+      "mismatches": 0,
+      "examples": []
+    },
+    "semanticKeyOffs": {
+      "compared": 390392,
+      "mismatches": 0,
+      "examples": []
+    },
+    "commandOffsetOnPortSampleStart": {
+      "compared": 15015,
+      "mismatches": 0,
+      "examples": []
+    },
+    "sourceQResetHasPortZeroStart": {
+      "compared": 165,
+      "mismatches": 0,
+      "examples": []
+    }
+  },
+  "sourceVolumeChecks": [
+    {
+      "kind": "K01",
+      "song": 1,
+      "channel": 5,
+      "tick": 11712,
+      "native": 63,
+      "before": 62,
+      "after": 63
+    },
+    {
+      "kind": "K01",
+      "song": 1,
+      "channel": 5,
+      "tick": 11713,
+      "native": 62,
+      "before": 61,
+      "after": 62
+    },
+    {
+      "kind": "K01",
+      "song": 1,
+      "channel": 5,
+      "tick": 11714,
+      "native": 61,
+      "before": 60,
+      "after": 61
+    },
+    {
+      "kind": "K01",
+      "song": 1,
+      "channel": 5,
+      "tick": 11715,
+      "native": 60,
+      "before": 59,
+      "after": 60
+    },
+    {
+      "kind": "K01",
+      "song": 1,
+      "channel": 5,
+      "tick": 11716,
+      "native": 59,
+      "before": 58,
+      "after": 59
+    },
+    {
+      "kind": "K01",
+      "song": 1,
+      "channel": 5,
+      "tick": 11717,
+      "native": 58,
+      "before": 57,
+      "after": 58
+    },
+    {
+      "kind": "K01",
+      "song": 1,
+      "channel": 5,
+      "tick": 11718,
+      "native": 58,
+      "before": 56,
+      "after": 58
+    },
+    {
+      "kind": "K00",
+      "song": 1,
+      "channel": 5,
+      "tick": 11718,
+      "native": 58,
+      "before": 56,
+      "after": 58
+    },
+    {
+      "kind": "K01",
+      "song": 1,
+      "channel": 5,
+      "tick": 11719,
+      "native": 57,
+      "before": 55,
+      "after": 57
+    },
+    {
+      "kind": "K00",
+      "song": 1,
+      "channel": 5,
+      "tick": 11719,
+      "native": 57,
+      "before": 55,
+      "after": 57
+    },
+    {
+      "kind": "K01",
+      "song": 1,
+      "channel": 5,
+      "tick": 11720,
+      "native": 56,
+      "before": 54,
+      "after": 56
+    },
+    {
+      "kind": "K00",
+      "song": 1,
+      "channel": 5,
+      "tick": 11720,
+      "native": 56,
+      "before": 54,
+      "after": 56
+    },
+    {
+      "kind": "K01",
+      "song": 1,
+      "channel": 5,
+      "tick": 11721,
+      "native": 55,
+      "before": 53,
+      "after": 55
+    },
+    {
+      "kind": "K00",
+      "song": 1,
+      "channel": 5,
+      "tick": 11721,
+      "native": 55,
+      "before": 53,
+      "after": 55
+    },
+    {
+      "kind": "K01",
+      "song": 1,
+      "channel": 5,
+      "tick": 11722,
+      "native": 54,
+      "before": 52,
+      "after": 54
+    },
+    {
+      "kind": "K00",
+      "song": 1,
+      "channel": 5,
+      "tick": 11722,
+      "native": 54,
+      "before": 52,
+      "after": 54
+    },
+    {
+      "kind": "K01",
+      "song": 1,
+      "channel": 5,
+      "tick": 11723,
+      "native": 53,
+      "before": 51,
+      "after": 53
+    },
+    {
+      "kind": "K00",
+      "song": 1,
+      "channel": 5,
+      "tick": 11723,
+      "native": 53,
+      "before": 51,
+      "after": 53
+    },
+    {
+      "kind": "K00",
+      "song": 1,
+      "channel": 5,
+      "tick": 11724,
+      "native": 53,
+      "before": 50,
+      "after": 53
+    },
+    {
+      "kind": "K00",
+      "song": 1,
+      "channel": 5,
+      "tick": 11725,
+      "native": 52,
+      "before": 49,
+      "after": 52
+    },
+    {
+      "kind": "K00",
+      "song": 1,
+      "channel": 5,
+      "tick": 11726,
+      "native": 51,
+      "before": 48,
+      "after": 51
+    },
+    {
+      "kind": "K00",
+      "song": 1,
+      "channel": 5,
+      "tick": 11727,
+      "native": 50,
+      "before": 47,
+      "after": 50
+    },
+    {
+      "kind": "K00",
+      "song": 1,
+      "channel": 5,
+      "tick": 11728,
+      "native": 49,
+      "before": 46,
+      "after": 49
+    },
+    {
+      "kind": "K00",
+      "song": 1,
+      "channel": 5,
+      "tick": 11729,
+      "native": 48,
+      "before": 45,
+      "after": 48
+    },
+    {
+      "kind": "K02",
+      "song": 2,
+      "channel": 5,
+      "tick": 13126,
+      "native": 53,
+      "before": 49,
+      "after": 53
+    },
+    {
+      "kind": "K02",
+      "song": 2,
+      "channel": 5,
+      "tick": 13127,
+      "native": 51,
+      "before": 47,
+      "after": 51
+    },
+    {
+      "kind": "K02",
+      "song": 2,
+      "channel": 5,
+      "tick": 13128,
+      "native": 49,
+      "before": 45,
+      "after": 49
+    },
+    {
+      "kind": "K02",
+      "song": 2,
+      "channel": 5,
+      "tick": 13129,
+      "native": 47,
+      "before": 43,
+      "after": 47
+    },
+    {
+      "kind": "K02",
+      "song": 2,
+      "channel": 5,
+      "tick": 13130,
+      "native": 45,
+      "before": 41,
+      "after": 45
+    },
+    {
+      "kind": "K02",
+      "song": 2,
+      "channel": 5,
+      "tick": 13131,
+      "native": 43,
+      "before": 39,
+      "after": 43
+    },
+    {
+      "kind": "K02",
+      "song": 2,
+      "channel": 5,
+      "tick": 13132,
+      "native": 43,
+      "before": 37,
+      "after": 43
+    },
+    {
+      "kind": "K02",
+      "song": 2,
+      "channel": 5,
+      "tick": 13133,
+      "native": 41,
+      "before": 35,
+      "after": 41
+    },
+    {
+      "kind": "K02",
+      "song": 2,
+      "channel": 5,
+      "tick": 13134,
+      "native": 39,
+      "before": 33,
+      "after": 39
+    },
+    {
+      "kind": "K02",
+      "song": 2,
+      "channel": 5,
+      "tick": 13135,
+      "native": 37,
+      "before": 31,
+      "after": 37
+    },
+    {
+      "kind": "K02",
+      "song": 2,
+      "channel": 5,
+      "tick": 13136,
+      "native": 35,
+      "before": 29,
+      "after": 35
+    },
+    {
+      "kind": "K02",
+      "song": 2,
+      "channel": 5,
+      "tick": 13137,
+      "native": 33,
+      "before": 27,
+      "after": 33
+    },
+    {
+      "kind": "heldVolumeAfterEffect",
+      "song": 2,
+      "channel": 6,
+      "tick": 13144,
+      "native": 22,
+      "before": 20,
+      "after": 22
+    },
+    {
+      "kind": "heldVolumeAfterEffect",
+      "song": 2,
+      "channel": 6,
+      "tick": 13145,
+      "native": 22,
+      "before": 20,
+      "after": 22
+    },
+    {
+      "kind": "heldVolumeAfterEffect",
+      "song": 2,
+      "channel": 6,
+      "tick": 13146,
+      "native": 22,
+      "before": 20,
+      "after": 22
+    },
+    {
+      "kind": "heldVolumeAfterEffect",
+      "song": 2,
+      "channel": 6,
+      "tick": 13147,
+      "native": 22,
+      "before": 20,
+      "after": 22
+    },
+    {
+      "kind": "heldVolumeAfterEffect",
+      "song": 2,
+      "channel": 6,
+      "tick": 13148,
+      "native": 22,
+      "before": 20,
+      "after": 22
+    },
+    {
+      "kind": "heldVolumeAfterEffect",
+      "song": 2,
+      "channel": 6,
+      "tick": 13149,
+      "native": 22,
+      "before": 20,
+      "after": 22
+    },
+    {
+      "kind": "heldVolumeAfterEffect",
+      "song": 2,
+      "channel": 6,
+      "tick": 13150,
+      "native": 22,
+      "before": 20,
+      "after": 22
+    },
+    {
+      "kind": "heldVolumeAfterEffect",
+      "song": 2,
+      "channel": 6,
+      "tick": 13151,
+      "native": 22,
+      "before": 20,
+      "after": 22
+    },
+    {
+      "kind": "heldVolumeAfterEffect",
+      "song": 2,
+      "channel": 6,
+      "tick": 13152,
+      "native": 22,
+      "before": 20,
+      "after": 22
+    },
+    {
+      "kind": "heldVolumeAfterEffect",
+      "song": 2,
+      "channel": 6,
+      "tick": 13153,
+      "native": 22,
+      "before": 20,
+      "after": 22
+    },
+    {
+      "kind": "heldVolumeAfterEffect",
+      "song": 2,
+      "channel": 6,
+      "tick": 13154,
+      "native": 22,
+      "before": 20,
+      "after": 22
+    },
+    {
+      "kind": "heldVolumeAfterEffect",
+      "song": 2,
+      "channel": 6,
+      "tick": 13155,
+      "native": 22,
+      "before": 20,
+      "after": 22
+    }
+  ],
+  "uniqueCapturedChannelTicks": 42,
+  "volumeClassification": {
+    "before": {
+      "keyOffStateConvention": 8848,
+      "dormantNoPeriod": 1050,
+      "oneStepDifference": 86,
+      "largerDifference": 539
+    },
+    "after": {
+      "keyOffStateConvention": 8848,
+      "dormantNoPeriod": 1050
+    },
+    "beforeActivity": {
+      "keyOffStateConvention.portInactive": 8848,
+      "dormantNoPeriod.portInactive": 1050,
+      "oneStepDifference.portActive": 78,
+      "largerDifference.portActive": 473,
+      "largerDifference.portInactive": 66,
+      "oneStepDifference.portInactive": 8
+    },
+    "afterActivity": {
+      "keyOffStateConvention.portInactive": 8848,
+      "dormantNoPeriod.portInactive": 1050
+    }
+  },
+  "rawVolumeMismatches": {
+    "before": 10523,
+    "after": 9898
+  },
+  "retainedMemoryDifferences": {
+    "compared": 390392,
+    "mismatches": 60,
+    "examples": [
+      {
+        "song": 1,
+        "tick": 6189,
+        "order": 39,
+        "row": 43,
+        "channel": 4,
+        "original": 1,
+        "port": 16
+      },
+      {
+        "song": 1,
+        "tick": 6190,
+        "order": 39,
+        "row": 43,
+        "channel": 4,
+        "original": 1,
+        "port": 16
+      },
+      {
+        "song": 1,
+        "tick": 6191,
+        "order": 39,
+        "row": 43,
+        "channel": 4,
+        "original": 1,
+        "port": 16
+      },
+      {
+        "song": 1,
+        "tick": 6204,
+        "order": 39,
+        "row": 48,
+        "channel": 3,
+        "original": 1,
+        "port": 16
+      },
+      {
+        "song": 1,
+        "tick": 6205,
+        "order": 39,
+        "row": 48,
+        "channel": 3,
+        "original": 1,
+        "port": 16
+      },
+      {
+        "song": 1,
+        "tick": 6206,
+        "order": 39,
+        "row": 48,
+        "channel": 3,
+        "original": 1,
+        "port": 16
+      },
+      {
+        "song": 2,
+        "tick": 3888,
+        "order": 30,
+        "row": 0,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3889,
+        "order": 30,
+        "row": 0,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3890,
+        "order": 30,
+        "row": 0,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3891,
+        "order": 30,
+        "row": 0,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3892,
+        "order": 30,
+        "row": 0,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3893,
+        "order": 30,
+        "row": 0,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3894,
+        "order": 30,
+        "row": 1,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3895,
+        "order": 30,
+        "row": 1,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3896,
+        "order": 30,
+        "row": 1,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3897,
+        "order": 30,
+        "row": 1,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3898,
+        "order": 30,
+        "row": 1,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3899,
+        "order": 30,
+        "row": 1,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3900,
+        "order": 30,
+        "row": 2,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      },
+      {
+        "song": 2,
+        "tick": 3901,
+        "order": 30,
+        "row": 2,
+        "channel": 6,
+        "original": 243,
+        "port": 242
+      }
+    ],
+    "maximumAbsoluteDifference": 15
+  },
+  "limitations": [
+    "L is absent from both songs; its common tick-zero RET rule is covered by a synthetic source-based regression, not a captured-song comparison.",
+    "Remaining raw volume differences are separately reported key-off retained state and dormant zero-period records.",
+    "Pitch, vibrato, channel retirement and GUS rendering remain independent compatibility work.",
+    "Observer PCM identity is instrumented versus uninstrumented port playback, not waveform equality with DOSBox."
+  ]
+}

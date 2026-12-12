@@ -78,3 +78,14 @@ node --test tools/verify-tracker-channels/volume-ceiling.test.mjs tools/verify-t
 ```
 
 Use the same export, original comparison and classification commands with `.verification/tracker-channels-volume-ceiling/` as their output root. Then run `python3 tools/verify-tracker-channels/summarize-volume-fix.py`. It compares against the preserved effect-memory audit and writes [`verification/native-volume-ceiling-fix.json`](../../verification/native-volume-ceiling-fix.json). Full raw differences remain reported; correcting the ceiling does not establish complete waveform identity.
+
+## Combined-effect tick timing
+
+The released K/L dispatch entries return immediately at tick zero. `build-k-timing-fixture.py` captures K01, K00, K02 and later held-volume cases from the original trace. `k-timing.test.mjs` replays their preceding histories and compares exact volumes. L is not used by either song, so a separate synthetic row exercises its source-proven dispatch rule and verifies the generic player's behavior remains unchanged.
+
+```sh
+python3 tools/verify-tracker-channels/build-k-timing-fixture.py
+node --test tools/verify-tracker-channels/k-timing.test.mjs
+```
+
+Run the export/comparison/classification workflow under `.verification/tracker-channels-k-timing/`, then `python3 tools/verify-tracker-channels/summarize-k-fix.py`. The resulting [`verification/native-k-timing-fix.json`](../../verification/native-k-timing-fix.json) requires zero remaining numerical volume discrepancies after separating explicitly retained key-off and dormant-state representations. It preserves all raw mismatch counts and the earlier reports.

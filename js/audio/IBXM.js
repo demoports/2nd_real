@@ -619,12 +619,14 @@ function IBXMChannel( replay, id ) {
 				break;
 			case 0x05: case 0x8C: /* Tone Porta + Vol Slide. */
 				if( effectParam > 0 ) vslideParam = effectParam;
-				volumeSlide();
+				/* STMIK's tick-zero L dispatch is RET; its slide starts later. */
+				if( !replay.stmikCompatibility || noteEffect != 0x8C ) volumeSlide();
 				break;
 			case 0x06: case 0x8B: /* Vibrato + Vol Slide. */
 				if( effectParam > 0 ) vslideParam = effectParam;
 				vibrato( false );
-				volumeSlide();
+				/* K shares the tick-zero RET, even with fast standalone D slides. */
+				if( !replay.stmikCompatibility || noteEffect != 0x8B ) volumeSlide();
 				break;
 			case 0x07: case 0x92: /* Tremolo. */
 				if( ( noteParam >> 4 ) > 0 ) tremoloSpeed = noteParam >> 4;

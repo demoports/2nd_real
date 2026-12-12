@@ -200,6 +200,14 @@ volume differences fall from 202,446 to 10,523: 8,848 retained key-off values,
 their subsequent carry. K-command timing and silent-channel behavior remain
 separate work; this is not a waveform-identity claim.
 
+The [K/L timing correction](native-k-timing-fix.json) suppresses their
+tick-zero volume slide in STMIK mode, matching the released dispatch table.
+All 625 remaining numerical volume differences disappear in the full-song
+comparison. The 9,898 residual raw differences are retained key-off or
+dormant state, all port-inactive; this does not establish matching GUS ramp
+tails or hardware output. Captured K01/K00/K02/carry fixtures and a separate
+source-rule L check retain generic IBXM behavior as a control.
+
 The new observer's [full on/off control](music-channel-trace-equivalence.json)
 matches all 69,091 graphics frames and 43,703,011 stereo PCM frames exactly.
 Against the [earlier emulator build](music-channel-previous-build-comparison.json),
