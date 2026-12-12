@@ -44,10 +44,16 @@ edit('src/cpu/cpu.cpp', [
     ('void CPU_CALL(bool use32,Bitu selector,Bitu offset,uint32_t oldeip) {', 'void CPU_CALL(bool use32,Bitu selector,Bitu offset,uint32_t oldeip) {\n    SRTraceFarCall(selector, offset);'),
     ('void CPU_RET(bool use32,Bitu bytes,uint32_t oldeip) {', 'void CPU_RET(bool use32,Bitu bytes,uint32_t oldeip) {\n    SRTraceFarReturn();'),
 ])
+# Upgrade the older PLZ-only caller as well as applying a fresh source tree.
+normal_core = root / 'src/cpu/core_normal.cpp'
+normal_text = normal_core.read_text()
+if 'if (SRTraceWatchLine) SRTraceSlice();' in normal_text:
+    normal_core.write_text(normal_text.replace('if (SRTraceWatchLine) SRTraceSlice();', 'SRTraceSlice();'))
+
 edit('src/cpu/core_normal.cpp', [
     ('Bits CPU_Core_Normal_Run(void) {', '#include "sr_trace.h"\n\nBits CPU_Core_Normal_Run(void) {'),
     ('\t\tLOADIP;\n\t\tlast_prefix=MP_NONE;', '\t\tLOADIP;\n        if ((SRTraceWatchLine && (core.cseip == SRTraceWatchLine || core.cseip == SRTraceWatchParameters)) || SRTraceUserHit(core.cseip)) SRTraceInstruction(core.cseip);\n\t\tlast_prefix=MP_NONE;'),
-    ('\tif (CPU_Cycles <= 0)\n\t\treturn CBRET_NONE;', '\tif (CPU_Cycles <= 0)\n\t\treturn CBRET_NONE;\n    if (SRTraceWatchLine) SRTraceSlice();'),
+    ('\tif (CPU_Cycles <= 0)\n\t\treturn CBRET_NONE;', '\tif (CPU_Cycles <= 0)\n\t\treturn CBRET_NONE;\n    SRTraceSlice();'),
 ])
 edit('src/hardware/vga_seq.cpp', [
     ('#include "vga.h"', '#include "vga.h"\n#include "sr_trace.h"'),

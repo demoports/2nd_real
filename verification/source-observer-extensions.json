@@ -1,0 +1,100 @@
+{
+  "scope": "Read-only EAX/FS memory, CPU slice-entry and VGA plane-mask observer extensions. Exact lossless video packet equivalence; audio is not checked here.",
+  "guestWrites": false,
+  "emulatorRevision": "9a9f97e98453ffc8fa5f270ad6a30b57c6f0a4fc",
+  "observerSha256": {
+    "tools/reference-timing/sr_trace.inc": "484d44a0ea82424c1acb68b57a50d74894864cf850a2faf437be7ed55341071d",
+    "tools/reference-timing/apply-trace.py": "262c6694f673c217ff56d3232e57a1ed2682e95fdbd6bc24d1eecee8fa7f31d7"
+  },
+  "validatedRecords": {
+    "waterCoreSliceEntries": 428777,
+    "jplogoCoreSliceEntries": 61331,
+    "jplogoPlaneMasks": 347482
+  },
+  "checks": {
+    "eax_fs_memory": {
+      "schema": 1,
+      "passed": true,
+      "prefixAllowed": true,
+      "scope": "Compressed lossless video packets only; audio is not checked.",
+      "control": ".verification/reference/control-dots-start3",
+      "trace": ".verification/reference/trace-dots-memory",
+      "comparedFrames": 2969,
+      "files": [
+        {
+          "file": "second_003.avi",
+          "controlFrames": 5070,
+          "traceFrames": 2969,
+          "comparedFrames": 2969,
+          "commonPrefixIdentical": true,
+          "completeStreamsIdentical": false,
+          "controlComparedPacketSha256": "2fb90490ed35072c1cd2ecace114697f18c00081bba13088807b3d960225583d",
+          "traceComparedPacketSha256": "2fb90490ed35072c1cd2ecace114697f18c00081bba13088807b3d960225583d"
+        }
+      ]
+    },
+    "eax_fs_full_particles": {
+      "schema": 1,
+      "passed": true,
+      "prefixAllowed": true,
+      "scope": "Compressed lossless video packets only; audio is not checked.",
+      "control": ".verification/reference/control-dots-start3",
+      "trace": ".verification/reference/trace-dots-full3",
+      "comparedFrames": 3670,
+      "files": [
+        {
+          "file": "second_003.avi",
+          "controlFrames": 5070,
+          "traceFrames": 3670,
+          "comparedFrames": 3670,
+          "commonPrefixIdentical": true,
+          "completeStreamsIdentical": false,
+          "controlComparedPacketSha256": "e62de0f9784b047afbb79f2910ea9f03fd198c761e2007bdc1b94f260924a0aa",
+          "traceComparedPacketSha256": "e62de0f9784b047afbb79f2910ea9f03fd198c761e2007bdc1b94f260924a0aa"
+        }
+      ]
+    },
+    "generic_core_slices": {
+      "schema": 1,
+      "passed": true,
+      "prefixAllowed": true,
+      "scope": "Compressed lossless video packets only; audio is not checked.",
+      "control": ".verification/reference/trace-enabled",
+      "trace": ".verification/reference/trace-water-slices2",
+      "comparedFrames": 4758,
+      "files": [
+        {
+          "file": "second_008.avi",
+          "controlFrames": 6690,
+          "traceFrames": 4758,
+          "comparedFrames": 4758,
+          "commonPrefixIdentical": true,
+          "completeStreamsIdentical": false,
+          "controlComparedPacketSha256": "151a5e3e4f2d27c798483d9f773e363f21bba1f7c648d72179fe9ebc7074d7f2",
+          "traceComparedPacketSha256": "151a5e3e4f2d27c798483d9f773e363f21bba1f7c648d72179fe9ebc7074d7f2"
+        }
+      ]
+    },
+    "generic_plane_masks": {
+      "schema": 1,
+      "passed": true,
+      "prefixAllowed": true,
+      "scope": "Compressed lossless video packets only; audio is not checked.",
+      "control": ".verification/reference/trace-enabled",
+      "trace": ".verification/reference/trace-jplogo-full",
+      "comparedFrames": 871,
+      "files": [
+        {
+          "file": "second_009.avi",
+          "controlFrames": 935,
+          "traceFrames": 871,
+          "comparedFrames": 871,
+          "commonPrefixIdentical": true,
+          "completeStreamsIdentical": false,
+          "controlComparedPacketSha256": "6adf2559970472fc2335bed39a6e009ec723ebc825cc0d07dddf7129755dcb2e",
+          "traceComparedPacketSha256": "6adf2559970472fc2335bed39a6e009ec723ebc825cc0d07dddf7129755dcb2e"
+        }
+      ]
+    }
+  }
+}

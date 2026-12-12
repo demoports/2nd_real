@@ -22,9 +22,11 @@ static bool discovered = false;
 static bool plz_enabled = false;
 static bool irq_enabled = false;
 static bool dac_enabled = false;
+static bool planes_enabled = false;
+static unsigned user_slice_start = 0, user_slice_end = 0;
 static unsigned plz_copper = 0, plz_data = 0;
 static std::string user_watch_names[16];
-static unsigned user_process = 0, ds_offset = 0, ds_length = 0, cs_offset = 0, cs_length = 0;
+static unsigned user_process = 0, ds_offset = 0, ds_length = 0, cs_offset = 0, cs_length = 0, fs_offset = 0, fs_length = 0;
 static int bp_offset = 0;
 static unsigned bp_length = 0;
 static unsigned ds_filter_offset = 0;
@@ -50,6 +52,7 @@ static bool enabled() {
             plz_enabled = getenv("SR_TRACE_PLZ") != nullptr;
             irq_enabled = getenv("SR_TRACE_IRQ") != nullptr;
             dac_enabled = getenv("SR_TRACE_DAC") != nullptr;
+            planes_enabled = getenv("SR_TRACE_PLANES") != nullptr;
             const char *watches = getenv("SR_TRACE_WATCHES");
             if (watches) {
                 char *copy = strdup(watches), *save = nullptr;
@@ -61,15 +64,24 @@ static bool enabled() {
                 }
                 free(copy);
             }
+            const char *slice_range = getenv("SR_TRACE_SLICE_RANGE");
+            if (slice_range) {
+                char *end; user_slice_start = (unsigned)strtoul(slice_range, &end, 0);
+                if (*end != ':') E_Exit("Invalid SR_TRACE_SLICE_RANGE");
+                user_slice_end = (unsigned)strtoul(end + 1, nullptr, 0);
+                if (user_slice_start >= user_slice_end || user_slice_end > 0xa0000) E_Exit("Invalid SR_TRACE_SLICE_RANGE");
+            }
             const char *process = getenv("SR_TRACE_PROCESS");
             if (process) user_process = (unsigned)strtoul(process, nullptr, 0);
             const char *range = getenv("SR_TRACE_DS_RANGE");
             if (range) { char *end; ds_offset = (unsigned)strtoul(range, &end, 0); if (*end != ':') E_Exit("Invalid SR_TRACE_DS_RANGE"); ds_length = (unsigned)strtoul(end + 1, nullptr, 0); }
             range = getenv("SR_TRACE_CS_RANGE");
             if (range) { char *end; cs_offset = (unsigned)strtoul(range, &end, 0); if (*end != ':') E_Exit("Invalid SR_TRACE_CS_RANGE"); cs_length = (unsigned)strtoul(end + 1, nullptr, 0); }
+            range = getenv("SR_TRACE_FS_RANGE");
+            if (range) { char *end; fs_offset = (unsigned)strtoul(range, &end, 0); if (*end != ':') E_Exit("Invalid SR_TRACE_FS_RANGE"); fs_length = (unsigned)strtoul(end + 1, nullptr, 0); }
             range = getenv("SR_TRACE_BP_RANGE");
             if (range) { char *end; bp_offset = (int)strtol(range, &end, 0); if (*end != ':') E_Exit("Invalid SR_TRACE_BP_RANGE"); bp_length = (unsigned)strtoul(end + 1, nullptr, 0); }
-            if (ds_length > 4096 || cs_length > 4096 || ds_offset + ds_length > 65536 || cs_offset + cs_length > 65536) E_Exit("Invalid SR_TRACE memory range");
+            if (ds_length > 4096 || cs_length > 4096 || ds_offset + ds_length > 65536 || cs_offset + cs_length > 65536 || fs_length > 4096 || fs_offset + fs_length > 65536) E_Exit("Invalid SR_TRACE memory range");
             if (bp_length > 4096) E_Exit("Invalid SR_TRACE_BP_RANGE");
             const char *filter = getenv("SR_TRACE_DS_FILTER");
             if (filter) {
@@ -295,8 +307,8 @@ void SRTraceInstruction(unsigned physical) {
         unsigned index = 0; while (index < SRTraceUserWatchCount && SRTraceUserWatches[index] != physical) ++index;
         if (index == SRTraceUserWatchCount) return;
         begin("instruction"); fputs(",\"label\":", output); string(user_watch_names[index].c_str());
-        fprintf(output, ",\"physical\":%u,\"ax\":%u,\"bx\":%u,\"cx\":%u,\"dx\":%u,\"si\":%u,\"di\":%u,\"bp\":%u,\"es\":%u", physical, reg_ax, reg_bx, reg_cx, reg_dx, reg_si, reg_di, reg_bp, SegValue(es));
-        state(); memory_range("dsBytes", SegValue(ds), ds_offset, ds_length); memory_range("csBytes", SegValue(cs), cs_offset, cs_length);
+        fprintf(output, ",\"physical\":%u,\"ax\":%u,\"eax\":%u,\"bx\":%u,\"cx\":%u,\"dx\":%u,\"si\":%u,\"di\":%u,\"bp\":%u,\"es\":%u,\"fs\":%u", physical, reg_ax, (unsigned)reg_eax, reg_bx, reg_cx, reg_dx, reg_si, reg_di, reg_bp, SegValue(es), SegValue(fs));
+        state(); memory_range("dsBytes", SegValue(ds), ds_offset, ds_length); memory_range("csBytes", SegValue(cs), cs_offset, cs_length); memory_range("fsBytes", SegValue(fs), fs_offset, fs_length);
         memory_range("bpBytes", SegValue(ss), (reg_bp + bp_offset) & 0xffff, bp_length); finish(); return;
     }
     if (!plz_copper) return;
@@ -314,8 +326,13 @@ void SRTraceFarReturn() {
     begin("plz_copper_return"); state(); plz_state(); finish();
 }
 void SRTracePlaneMask(unsigned value) {
-    using namespace srtrace; if (!plz_copper || !enabled()) return;
-    begin("plz_plane_mask"); fprintf(output, ",\"value\":%u", value); state(); plz_state(); finish();
+    using namespace srtrace; if (!enabled()) return;
+    if (plz_copper) {
+        begin("plz_plane_mask"); fprintf(output, ",\"value\":%u", value); state(); plz_state(); finish();
+    }
+    if (planes_enabled && (!user_process || user_process == process_sequence) && physical_filter_passes()) {
+        begin("plane_mask"); fprintf(output, ",\"value\":%u", value); state(); finish();
+    }
 }
 void SRTraceDac(unsigned index, unsigned component, unsigned value, bool full_load) {
     using namespace srtrace; if (!enabled() || !dac_enabled) return;
@@ -327,9 +344,13 @@ void SRTraceDac(unsigned index, unsigned component, unsigned value, bool full_lo
     state(); finish();
 }
 void SRTraceSlice() {
-    using namespace srtrace; if (!plz_copper || !enabled() || CPU_Cycles <= 0) return;
+    using namespace srtrace; if (!enabled() || CPU_Cycles <= 0) return;
     const unsigned physical = (SegValue(cs) << 4) + reg_eip;
-    if (physical < SRTraceWatchLine || physical >= SRTraceWatchParameters) return;
+    if (physical >= user_slice_start && physical < user_slice_end &&
+        (!user_process || user_process == process_sequence) && physical_filter_passes()) {
+        begin("core_slice"); fprintf(output, ",\"physical\":%u", physical); state(); finish();
+    }
+    if (!plz_copper || physical < SRTraceWatchLine || physical >= SRTraceWatchParameters) return;
     begin("plz_slice"); fprintf(output, ",\"physical\":%u", physical);
     state(); plz_state(); finish();
 }

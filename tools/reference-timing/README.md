@@ -140,8 +140,10 @@ SR_TRACE_FILE=/absolute/path/events.jsonl \
 ```
 
 The watch fires before the addressed instruction. Register observations include
-AX/BX/CX/DX/SI/DI/BP/ES plus the usual CS/DS/SS/SP. Optional memory ranges are
-offset:length pairs, limited to 4096 bytes in conventional RAM. For stack locals,
+AX/EAX/BX/CX/DX/SI/DI/BP/ES/FS plus the usual CS/DS/SS/SP. EAX records the full
+32-bit value for dword stores. Optional DS, CS, and FS memory ranges are
+offset:length pairs, limited to 4096 bytes in conventional RAM. For example,
+`SR_TRACE_FS_RANGE=64000:1536` observes the end of a source background segment. For stack locals,
 `SR_TRACE_BP_RANGE='-48:64'` starts 48 bytes below SS:BP. These addresses belong
 to the verified released normal route; do not reuse them blindly with a
 different executable or loader placement.
@@ -151,6 +153,18 @@ different executable or loader placement.
 PLZ is active without requiring this flag. `irqId` pairs entry with the IRET
 that restores CS:IP/SS:SP. This covers the full resident handler, including
 overhead outside the copper callback. Nested interrupts remain separate pairs.
+
+`SR_TRACE_SLICE_RANGE='0x2de1d:0x2de4f'` observes normal-core slice entries
+whose physical CS:IP lies in the half-open range. `core_slice` records are
+emitted before the first instruction decrement, only for positive CPU cycles.
+The optional process and physical-word filters also apply. This exposes CPU
+scheduler boundaries for tight source loops without modifying guest execution.
+
+`SR_TRACE_PLANES=1` records `plane_mask` observations at writes to VGA
+sequencer register 2. The observation includes the requested mask and complete
+CPU/VGA timing state, after the source OUT instruction's modeled I/O delay and
+before the register mutation. Process and physical-word filters also apply.
+The existing PLZ-specific plane-mask event remains available independently.
 
 Extended state records include `normalInstructions` (the normal core's
 `cycle_count`), `cpuCycles`, `cpuCycleLeft`, `cpuCycleMax`, and
