@@ -5,6 +5,7 @@
 
 import { truncDiv } from '../runtime/MATH.js';
 import { getPacingProfile } from '../runtime/PACING.js';
+import { lensNormal486StateAt, lensNormal486Previous } from '../runtime/LENS_PACING.js';
 
 export const LENS_FRAME_RATE = 70;
 export const LENS_REVEAL_FRAMES = 300;
@@ -406,8 +407,9 @@ function revealState(background, frame, output) {
       output[address] = background[address];
       address = (y * WIDTH + (REVEAL_POSITION2[y] >> 6)) & 0xffff;
       output[address] = background[address];
-      REVEAL_POSITION1[y] += REVEAL_ADD1[y];
-      REVEAL_POSITION2[y] += REVEAL_ADD2[y];
+      // The compiled C arrays contain signed 16-bit positions.
+      REVEAL_POSITION1[y] = (REVEAL_POSITION1[y] + REVEAL_ADD1[y]) << 16 >> 16;
+      REVEAL_POSITION2[y] = (REVEAL_POSITION2[y] + REVEAL_ADD2[y]) << 16 >> 16;
     }
   }
 }
@@ -466,6 +468,75 @@ function drawLens(source, vram, centerX, centerY) {
     }
     bottom -= WIDTH;
   }
+}
+
+// Replay ASM.ASM stores in execution order. DOROW jumps into a suffix of
+// reversed word-copy macros; its completed page equals drawLens, but the
+// right-to-left word order matters when VGA samples an unfinished row.
+function lensStores(source, centerX, centerY, write) {
+  const row = (address, y) => {
+    for (let layer = 0; layer < 4; layer += 1) {
+      const data = source.programs[layer].rows[y];
+      const base = (address + data.start) & 65535;
+      const bank = (layer + 1) * 64;
+      if (layer === 0) {
+        if (data.count < 4) continue;
+        const first = base & 1;
+        if (first) write(base, source.background[(base + data.sources[0]) & 65535] | bank);
+        const words = (data.count - first) >> 1;
+        for (let word = words - 1; word >= 0; word -= 1) {
+          for (let byte = 0; byte < 2; byte += 1) {
+            const index = first + word * 2 + byte;
+            write((base + index) & 65535, source.background[(base + data.sources[index]) & 65535] | bank);
+          }
+        }
+        if ((data.count - first) & 1) {
+          const index = data.count - 1;
+          write((base + index) & 65535, source.background[(base + data.sources[index]) & 65535] | bank);
+        }
+      } else {
+        for (let index = 0; index < data.count; index += 1) {
+          const destination = (base + (layer === 3 ? data.sources[index] : data.destinations[index])) & 65535;
+          write(destination, source.background[(base + data.sources[index]) & 65535] | (layer === 3 ? 0 : bank));
+        }
+      }
+    }
+  };
+  let top = centerX - source.halfWidth + (centerY - source.halfHeight) * WIDTH;
+  let bottom = centerX - source.halfWidth + (centerY + source.halfHeight - 1) * WIDTH;
+  for (let y = 0; y < source.halfHeight; y += 1) {
+    if (top >= 0 && top <= VISIBLE_BYTES) row(top, y);
+    if (bottom >= 0 && bottom <= VISIBLE_BYTES) row(bottom, source.height - 1 - y);
+    top += WIDTH;
+    bottom -= WIDTH;
+  }
+}
+
+function normalLensPalettes(source) {
+  const output = [new Uint8Array(PALETTE_BYTES), source.palette6];
+  for (let fade = 0; fade < 32; fade += 1) {
+    const palette = source.palette6.slice();
+    for (let component = 192; component < 768; component += 1) {
+      palette[component] -= Math.trunc(source.palette6[component % 192] * (31 - fade) / 31);
+    }
+    output.push(palette);
+  }
+  for (let frame = 0; frame < 16; frame += 1) {
+    const palette = new Uint8Array(PALETTE_BYTES);
+    for (let component = 0; component < 192; component += 1) {
+      palette[component] = Math.min(63, source.palette6[component] + (15 - frame) * 5);
+    }
+    output.push(palette);
+  }
+  for (let fade = 0; fade < 64; fade += 1) {
+    const palette = new Uint8Array(PALETTE_BYTES);
+    for (let component = 0; component < 192; component += 1) {
+      palette[component] = Math.trunc((source.palette6[component] * (63 - fade) + fade * 63) / 63);
+    }
+    output.push(palette);
+  }
+  output.push(new Uint8Array(PALETTE_BYTES).fill(63));
+  return output;
 }
 
 // `frame` is PART2's own `uframe` (MAIN.C:146-151), not the page index.
@@ -638,11 +709,13 @@ export function lensPresentationAt(tick, pacing = 'ideal', { standalone = false 
 }
 
 export class LensEffect {
-  constructor(assets, { pacing = 'ideal', standalone = false } = {}) {
+  constructor(assets, { pacing = 'ideal', standalone = false, normal486Scanout = false, inherited = null } = {}) {
     this.source = parseLensAssets(assets);
     this.vram = new Uint8Array(VGA_BYTES);
     this.pacing = getPacingProfile(pacing);
     this.standalone = Boolean(standalone);
+    this.normal486Scanout = normal486Scanout && this.pacing.id === '486dx33' && !this.standalone;
+    this.inherited = inherited;
     this.blackPalette = new Uint8Array(PALETTE_BYTES);
     this.revealComplete = null;
   }
@@ -730,5 +803,111 @@ export class LensEffect {
 
   render(screen, localTime) {
     this.renderWallRetrace(screen, sourceFrame(localTime));
+  }
+
+  renderNormalScanout(scan) {
+    this.normalPixels ??= new Uint8Array(VISIBLE_BYTES);
+    this.normalRgb6 ??= new Uint8Array(VISIBLE_BYTES * 3);
+    this.normalLimits ??= new Uint16Array(HEIGHT);
+    this.normalPalette ??= new Uint8Array(PALETTE_BYTES);
+    this.normalPalettes ??= normalLensPalettes(this.source);
+    if (scan.inherited) {
+      if (!this.inherited) throw new Error('Normal LENS requires the inherited FOREST page');
+      if (!this.normalInherited) {
+        const frame = this.inherited.presentationFrame(0, { processLocalMs: Number.MAX_SAFE_INTEGER });
+        this.normalInherited = { pixels: frame.pixels.slice(), rgb: frame.resolvedRgb6.slice() };
+      }
+      this.normalPixels.set(this.normalInherited.pixels);
+      this.normalRgb6.set(this.normalInherited.rgb);
+      if (scan.modeClearRow >= 0) {
+        this.normalPixels.fill(0, scan.modeClearRow * WIDTH, scan.linesDone * WIDTH);
+        this.normalRgb6.fill(0, scan.modeClearRow * WIDTH * 3, scan.linesDone * WIDTH * 3);
+      }
+      return;
+    }
+    let retained;
+    if (scan.linesDone < HEIGHT) {
+      // A mode switch ends the current renderer update early. The uncopied
+      // suffix remains the preceding completed host framebuffer.
+      this.renderNormalScanout(lensNormal486Previous(scan));
+      retained = this.normalRgb6.slice(scan.linesDone * WIDTH * 3);
+    }
+    let first = 0;
+    for (const [end, limit] of scan.limits) {
+      this.normalLimits.fill(limit, first, end);
+      first = end;
+    }
+    const pixels = this.normalPixels, source = this.source;
+    let ordinal = 0;
+    const write = (destination, value) => {
+      if (destination < VISIBLE_BYTES && ordinal < this.normalLimits[Math.floor(destination / WIDTH)]) pixels[destination] = value;
+      ordinal += 1;
+    };
+    if (scan.phase === 0) pixels.fill(0);
+    else if (scan.phase === 1) {
+      if (scan.age > 0) pixels.set(this.revealPage(scan.age - 1).subarray(0, VISIBLE_BYTES));
+      else pixels.fill(0);
+      for (let iteration = 0; iteration < 6; iteration += 1) {
+        for (let y = 0; y < HEIGHT; y += 1) {
+          for (const step of [REVEAL_ADD1[y], REVEAL_ADD2[y]]) {
+            const position = (170 * 64 + (100 - y) * 50 + (scan.age * 6 + iteration) * step) << 16 >> 16;
+            const address = (y * WIDTH + (position >> 6)) & 65535;
+            write(address, source.background[address]);
+          }
+        }
+      }
+    } else if (scan.phase === 2) {
+      this.normalVram ??= new Uint8Array(VGA_BYTES);
+      this.normalVram.set(source.background);
+      if (scan.age > 0) drawLens(source, this.normalVram, source.lensPath[(scan.age - 1) * 2], source.lensPath[(scan.age - 1) * 2 + 1]);
+      pixels.set(this.normalVram.subarray(0, VISIBLE_BYTES));
+      lensStores(source, source.lensPath[scan.age * 2], source.lensPath[scan.age * 2 + 1], write);
+    } else {
+      if (scan.age > 0) renderRotazoom(source, scan.age - 1, pixels);
+      else pixels.fill(0);
+      this.normalNextPixels ??= new Uint8Array(VISIBLE_BYTES);
+      renderRotazoom(source, scan.age, this.normalNextPixels);
+      for (let row = 0; row < 100; row += 1) {
+        for (let plane = 0; plane < 2; plane += 1) {
+          for (let word = 0; word < 40; word += 1) {
+            for (let dy = 0; dy < 2; dy += 1) {
+              const y = row * 2 + dy;
+              if (ordinal >= this.normalLimits[y]) continue;
+              for (let byte = 0; byte < 2; byte += 1) {
+                for (let dx = 0; dx < 2; dx += 1) {
+                  const destination = y * WIDTH + word * 8 + plane * 2 + byte * 4 + dx;
+                  pixels[destination] = this.normalNextPixels[destination];
+                }
+              }
+            }
+            ordinal += 1;
+          }
+        }
+      }
+    }
+    const palette = this.normalPalette;
+    first = 0;
+    for (const [end, pass] of scan.palette) {
+      palette.set(this.normalPalettes[pass].subarray(first * 3, end * 3), first * 3);
+      first = end;
+    }
+    let update = 0;
+    for (let y = 0; y < HEIGHT; y += 1) {
+      while (update < scan.updates.length && scan.updates[update][0] <= y) {
+        const [, start, end, pass] = scan.updates[update++];
+        palette.set(this.normalPalettes[pass].subarray(start * 3, end * 3), start * 3);
+      }
+      for (let x = 0; x < WIDTH; x += 1) {
+        const offset = y * WIDTH + x, color = pixels[offset] * 3;
+        for (let channel = 0; channel < 3; channel += 1) this.normalRgb6[offset * 3 + channel] = palette[color + channel];
+      }
+    }
+    if (retained) this.normalRgb6.set(retained, scan.linesDone * WIDTH * 3);
+  }
+
+  presentationFrame(_localTime, state = {}) {
+    if (!this.normal486Scanout || state.processLocalMs === undefined) return null;
+    this.renderNormalScanout(lensNormal486StateAt(state.processLocalMs));
+    return { pixels: this.normalPixels, width: WIDTH, height: HEIGHT, resolvedRgb6: this.normalRgb6 };
   }
 }

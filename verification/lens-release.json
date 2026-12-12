@@ -1,0 +1,54 @@
+{
+  "releaseBytes": 67226,
+  "releaseSha256": "4e8335593a274643544c06183577d466b28277b08e7c1b05551a4b09194e3997",
+  "sourceBytes": 67222,
+  "sourceSha256": "f456fad967107095c287a50446bcba0eab05908523de123a2b26b494fdf99580",
+  "unpackedBytes": 170912,
+  "unpackedSha256": "7155bf9bc6190ccc7789aba4a6e8a9446980a0a0738b05988858ca0174ead7b2",
+  "sourceUnpackedSha256": "7e6e1b1ab67a4809ee6adefcd8977a3fb0822dc5724063142f3240cdb2d97610",
+  "dearkRevision": "e294a6e8348bd93f9a9305bb5f67d0042db4b791",
+  "originalSourceRevision": "5ac51c69f590535c0b937c77a6d2e18654b453ea",
+  "allLoadImageDifferencesWithinFacePixels": true,
+  "differingFaceIndices": 2058,
+  "releasedFaceMatches": "data/LENS/LENSPIC.BBK",
+  "faceSha256": "70175500011ef854281c7ff89a82b449269ec15081a89ff181da84de60c55509",
+  "faceImageOffset": 31600,
+  "tables": [
+    {
+      "path": "data/LENS/LENS.EX0",
+      "imageOffset": 119424,
+      "bytes": 215,
+      "sha256": "ab4e2ac886fd12bce80d6d5aa897d98b946b9f22485ba823d9ecba4595bcd4c3"
+    },
+    {
+      "path": "data/LENS/LENS.EX1",
+      "imageOffset": 99824,
+      "bytes": 19588,
+      "sha256": "dec0520aa182b7fffc2af9d346af363d63c1a83f740828522a8595dbe7989bbb"
+    },
+    {
+      "path": "data/LENS/LENS.EX2",
+      "imageOffset": 119648,
+      "bytes": 6860,
+      "sha256": "0fedf56cb2884a8856b1dbd711ba7051e7b8a608124776144bd48343837d9996"
+    },
+    {
+      "path": "data/LENS/LENS.EX3",
+      "imageOffset": 126512,
+      "bytes": 1538,
+      "sha256": "fe06ed50dfc9a44f157eb9db116561596336155f01c18f1ba8d4968984ebf9db"
+    },
+    {
+      "path": "data/LENS/LENS.EX4",
+      "imageOffset": 128064,
+      "bytes": 6252,
+      "sha256": "f7a480dc71739f44adf559ef348f976ceb7ab623241d5cd4432902220d7c29f5"
+    },
+    {
+      "path": "data/LENS/LENS.EXP",
+      "imageOffset": 134320,
+      "bytes": 18864,
+      "sha256": "052882cb6f6663782e7cb8c09fadc0f0fdc1cfdb5e8c9ac73762f43dacb7bdc2"
+    }
+  ]
+}

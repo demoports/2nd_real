@@ -337,6 +337,7 @@ export function createSecondRealityEffects(assets, {
     normalReplacements.add('alku');
     normalReplacements.add('u2a');
     normalReplacements.add('forest');
+    normalReplacements.add('lens');
     normalReplacements.add('panic');
     normalReplacements.add('jplogo');
     normalReplacements.add('dots');
@@ -384,6 +385,7 @@ export function createSecondRealityEffects(assets, {
   const lens = use('lens', () => new LensEffect(assets.effects.lens, {
     pacing: resolvedPacing,
     standalone: standaloneForest,
+    normal486Scanout: native486Scanout,
   }));
   const forest = use('forest', () => new ForestEffect(assets, {
     pacing: resolvedPacing,
@@ -392,6 +394,7 @@ export function createSecondRealityEffects(assets, {
     normal486Scanout: native486Scanout,
     successor: lens,
   }));
+  lens.inherited = forest;
   const water = use('water', () => new WaterEffect(assets, {
     pacing: resolvedPacing, normal486Scanout: native486Scanout,
   }));

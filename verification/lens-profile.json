@@ -1,0 +1,29 @@
+{
+  "traceSha256": "7e754aba6751d62a939497d4b9fd92b3b21ec0e5ee334c7e12da0dafcd98894d",
+  "clockTraceSha256": "258e14f5910a9eeb20ba81e1f783ca6ec78323752e3b19316a9107b535a488fc",
+  "dispatchPicMs": 265210.0895249189,
+  "observedDispatchPicMs": 265210.0895249189,
+  "scope": "Normal route, DOSBox-X 2026.12.01, normal core 486/fixed12019, ET4000, native VGA",
+  "method": "Released instruction/store programs, IRQ/slice and VGA plane anchors, source-validated DAC uploads; no image input",
+  "releaseUnpackedSha256": "7155bf9bc6190ccc7789aba4a6e8a9446980a0a0738b05988858ca0174ead7b2",
+  "sourceCalls": {
+    "reveal": 80,
+    "move": 715,
+    "zoom": 2000
+  },
+  "verifiedRowCalls": 285272,
+  "coreSlices": 180685,
+  "maximumExitClockErrorMs": 5.820766091346741e-11,
+  "verifiedPaletteCommits": 28672,
+  "firstFrame": 2438,
+  "lastFrame": 5644,
+  "capturedFrames": 3207,
+  "traceEquivalence": "verification/lens-trace-equivalence.json",
+  "orderedStoreEntries": 24805997,
+  "verifiedRevealByteStores": 192000,
+  "movingLensByteDestinations": 8613997,
+  "rotazoomWordStores": 16000000,
+  "verifiedRotateCalls": 2000,
+  "packedBytes": 343446,
+  "packedSha256": "9c8ba1aacbe720f689fd7e819230154e5704bcf84371051731ffcfa5fc4159b6"
+}
