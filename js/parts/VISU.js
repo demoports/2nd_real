@@ -849,13 +849,19 @@ function clipOneScreenEdge(points, coordinate, boundary, keepGreater) {
   if (!points.length) return points;
   const inside = (point) => keepGreater
     ? point[coordinate] >= boundary : point[coordinate] <= boundary;
+  // The hidden-state loop uses JLE/JGE, so a point exactly on the clip line
+  // stays hidden until the edge reaches the strict interior. The visible
+  // loop uses JGE/JLE and retains boundary points. Treating equality alike
+  // in both states preserves extra boundary vertices with different shades.
+  const strictInside = (point) => keepGreater
+    ? point[coordinate] > boundary : point[coordinate] < boundary;
   const output = [];
   let previous = points[0];
   let previousInside = inside(previous);
   if (previousInside) pushProjected(output, previous);
   for (let step = 1; step <= points.length; step += 1) {
     const current = points[step % points.length];
-    const currentInside = inside(current);
+    const currentInside = previousInside ? inside(current) : strictInside(current);
     if (currentInside !== previousInside) {
       pushProjected(output, screenIntersection(previous, current, coordinate, boundary));
     }

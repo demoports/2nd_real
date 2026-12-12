@@ -1,0 +1,22 @@
+{
+  "capture": ".verification/reference/capture/second_010.avi",
+  "captureSha256": "2e10b3cc276948afdce13bd5383ca4564ea75bd94f3542aae40a3685160007bd",
+  "traceSha256": "0e0d65455738f5c73352e30088cb35aff980da20b9dcf99348d5f21cb2a6d5d3",
+  "alignment": "Exact original process-local normal-core cycles from queue/copper/VGA trace; no image or audio fit.",
+  "frames": [
+    {
+      "captureFrame": 335,
+      "processCycle": 69428027,
+      "snapshot": 63,
+      "file": "u2e-edge-335.rgb.gz",
+      "rgbSha256": "54005c9b7e931993626c9409c9c57fd6789b4aa046cc376034ea90cb19350829"
+    },
+    {
+      "captureFrame": 565,
+      "processCycle": 108870243,
+      "snapshot": 177,
+      "file": "u2e-edge-565.rgb.gz",
+      "rgbSha256": "3cb3a6a662b258d64398c848ea2f0f5843f3492fe5cdd807a0f5a0d3c108f6ba"
+    }
+  ]
+}
