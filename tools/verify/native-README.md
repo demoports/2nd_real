@@ -47,6 +47,7 @@ Build the manifest and lossless healthy RGB cache once:
 ```sh
 node tools/verify/native-manifest.mjs
 node --test tools/verify/native-reference.test.mjs
+node --test tools/verify/native-aggregate.test.mjs
 ```
 
 The manifest validates all frame dimensions, counts, timestamps and source
@@ -83,7 +84,17 @@ The aggregate report requires all thirteen normal streams and the complete
 healthy sweep, identical reference manifests, and one unchanged production
 fingerprint. It includes staged, unstaged and untracked production changes.
 The comparison harness files are also hashed before and after each stream;
-every stream must use the same unchanged comparator code.
+every stream must use the same unchanged comparator, reference decoder, shared
+renderer adapter, aggregator, and runner code. Aggregation also checks these
+fingerprints against the currently executing tools and records `currentHarness`.
+Each summary is bound to its expected stream ID and exact per-stream requested
+and completed frame counts. Duplicate IDs, missing reports, incomplete jobs,
+and any missing or repeated healthy frame index fail coverage even if the
+combined totals happen to match. Every job must also report exact pixels for
+the aggregate to pass. Invalid coverage retains its metrics and lists the
+reasons in `coverage.validationErrors`; a completed pixel mismatch retains
+complete coverage while failing exactness. Regression tests include a duplicate
+report set that preserves both headline frame totals while omitting five streams.
 An in-progress diagnostic run can retain useful mismatch metrics while code is
 being edited, but cannot produce an overall certified pass. A final pass
 requires complete coverage and every RGB pixel equal under one frozen code

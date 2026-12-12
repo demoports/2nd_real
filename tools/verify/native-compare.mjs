@@ -22,7 +22,8 @@ const out = resolve(options.out ?? `.verification/native/comparison/${job.replac
 fs.mkdirSync(out, { recursive: true });
 const expectedFrames = healthyOnly ? manifest.healthy.supplementalFrames : source.frames;
 const harnessState = async () => Object.fromEntries(await Promise.all(
-  ['native-compare.mjs', 'native-reference.mjs', 'common.mjs'].map(async file => [file, await fileSha256(new URL(file, import.meta.url))]),
+  ['native-compare.mjs', 'native-reference.mjs', 'common.mjs', 'native-aggregate.mjs', 'native-run.mjs']
+    .map(async file => [file, await fileSha256(new URL(file, import.meta.url))]),
 ));
 const harness = await harnessState();
 const code = codeState(), renderer = await createRenderer({ program: 'normal', machine: '486dx33' });
