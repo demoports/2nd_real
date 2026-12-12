@@ -4,6 +4,12 @@ These scripts inspect exact asset provenance and locate captured audio on the
 port's timeline. They do not certify pixel perfection. The frame comparison
 tools live in `../verify/`.
 
+The asset audit remains current. The audio-alignment workflow below describes
+the initial fixed-rate diagnostic. Normal non-looping 486 playback now uses
+the [observed native clock](../reference-timing/NATIVE-MUSIC.md), with the
+original mixer sample accumulator for PCM evidence. Its frame verification
+uses [recorded guest times](../verify/native-README.md), without fitted offsets.
+
 The recorded audit used the original source revision
 `5ac51c69f590535c0b937c77a6d2e18654b453ea` from
 <https://github.com/mtuomi/SecondReality>, the two released `2ndreal1.zip` and

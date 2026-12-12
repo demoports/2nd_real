@@ -51,23 +51,26 @@ or repeated browser callbacks therefore cannot change the frame for a given
 audio time, and seeking reconstructs the same indexed state as uninterrupted
 playback.
 
-Machine profiles reproduce the completed pages that a DOS CPU exposes between
-VGA retraces. COMAN holds each completed terrain page until the next source
-page becomes visible. Presentation samples the audio clock on every display
-refresh, preserving authored 70 Hz page changes when the display allows them.
+Normal, non-looping 486 playback follows independently traced CPU, VGA and
+tracker events. It reproduces the completed scans, including partial source
+writes and palette/register changes during scanout. Presentation samples the
+audible device clock on every display refresh; the monitor's refresh rate
+determines which native VGA frames it can show.
 
 Effects stay indexed until presentation. Palette fades, color cycling, VGA
 banks, delta animation, and mapping streams therefore retain their source
 behavior. Each part keeps its native 320×200, 320×400, or 640×400 raster; CSS
-displays the VGA image in a 4:3 stage. Canvas2D presents complete pages, so
-mid-scanline tearing is outside the browser renderer's model.
+displays the VGA image in a 4:3 stage. Canvas2D presents the reconstructed native
+scan as one complete browser frame.
 
 The player authenticates `MAIN/DATA/REALITY.FC`, extracts its embedded S3M
 modules, applies the released Skaven tempo patch, and follows the distinct song
-routes used by complete, partial, and hidden starts. The 486 profile applies the
-exact GUS soundtrack-rate ratio measured from the reference machine, while the
-replay itself retains its canonical 44.1 kHz clock. Output resampling remains
-deterministic at other device rates.
+routes used by complete, partial, and hidden starts. Normal, non-looping 486
+playback uses the original sequencer call times at one native second per
+playback second, including song-loading silences and the final fade. Other
+routes retain their pacing profiles. Output resampling remains deterministic
+at other device rates. GUS and IBXM produce different waveforms; the measured
+timing and its limits are documented in the fidelity audit.
 
 ## Repository layout
 
@@ -83,13 +86,25 @@ deterministic at other device rates.
 
 The [fidelity audit](verification/README.md) records release/source checks,
 the 486DX-33 emulator reference, known differences, and reproducible commands.
-The port is not yet certified pixel-perfect: the full native-rate comparison
-still fails strict RGB equality despite the corrections documented there.
+The complete normal, non-looping 486 run matches **69,091/69,091 graphical
+frame times with zero differing RGB pixels**, using the selected healthy
+mini-balls run in place of the original's memory corruption. All **2,586**
+healthy mini-balls frames also pass at their own capture times. See the
+[frozen comparison report](verification/native-final-001.json).
 
-Run the focused regressions with `node --test tools/verify-source/*.test.mjs`.
-The [frame comparison tools](tools/verify/README.md) compare every captured frame
-with zero pixel tolerance. Large local captures live in the ignored
-`.verification/` directory.
+This verifies the pinned DOSBox-X 486 reference. Other machines, partial starts,
+physical monitor latency and exact GUS audio waveforms are outside that claim.
+Music and visuals share the original sequencer and loader clock.
+
+Run the regressions with:
+
+```sh
+node --test tools/verify-source/*.test.mjs tools/verify-alku/process.test.mjs tools/verify-u2a/process.test.mjs tools/verify/native-*.test.mjs
+```
+
+The [native frame comparison tools](tools/verify/native-README.md) compare every
+captured frame with zero pixel tolerance. Large local captures and per-frame
+metrics live in the ignored `.verification/` directory.
 
 ## Credits, provenance, and licenses
 

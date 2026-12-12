@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-12",
+  "productionRevision": "67b07694e3271684f6c323b847d0d983a4567e50",
+  "productionModified": false,
+  "fullFrameComparison": "verification/native-final-001.json",
+  "tests": {
+    "command": "node --test tools/verify-source/*.test.mjs tools/verify-alku/process.test.mjs tools/verify-u2a/process.test.mjs tools/verify/native-*.test.mjs",
+    "tests": 111,
+    "passed": 111,
+    "failed": 0,
+    "log": ".verification/final-complete-tests.log",
+    "logSha256": "12608875d035c359edad61edf5f7975e8de070c2889f06995c362d0731eb0aa0"
+  },
+  "harnessSelfTest": {
+    "command": "node tools/verify/self-test.mjs",
+    "passed": true,
+    "testedSceneMidpoints": 19,
+    "syntheticVideoFrames": 8,
+    "log": ".verification/final-self-test.log"
+  },
+  "browserSmoke": {
+    "surface": "Codex in-app browser",
+    "checks": [
+      "Launch from the production page",
+      "Visible Canvas rendering",
+      "Forward seeking and pause control",
+      "No console errors or warnings observed"
+    ],
+    "scope": "Interactive smoke check; full frame equality is established separately by the offline production renderer. Physical speaker/display timing was not measured."
+  },
+  "music": {
+    "sequencerCalls": 48799,
+    "validatedPollingTransitions": 68977,
+    "validatedAudioBlocks": 1232153,
+    "sourceTickQuantizationMs": 0.011337868480725623,
+    "onsetEvidence": "verification/native-audio-onsets.json",
+    "waveformIdentity": false
+  },
+  "referenceScope": "Normal non-looping486 proxy, original native graphics epochs, user-selected healthy mini-balls substitution and complete supplemental healthy sweep; no other machine or loader route is certified."
+}

@@ -5,6 +5,19 @@ compare its native presented RGB raster with lossless emulator captures. They
 need Node 22 or newer and `ffmpeg`/`ffprobe` on `PATH`; no npm packages or browser
 are required. Run commands from the repository root.
 
+For the complete normal 486 verification, use the
+[native-clock harness](native-README.md):
+
+```sh
+node tools/verify/native-manifest.mjs
+node tools/verify/native-run.mjs --out .verification/native/final-001 --workers 2
+```
+
+It uses recorded guest times, verifies all graphical frame epochs and the
+explicit healthy mini-balls substitution, and rejects changing code or missing
+streams. The fixed audio-alignment tools below remain historical diagnostics;
+their fitted offsets are not used by normal non-looping 486 playback.
+
 ```sh
 node tools/verify/self-test.mjs
 node tools/verify/render.mjs --time 40 --raw --out /tmp/port-frame
