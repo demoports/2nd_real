@@ -1,0 +1,65 @@
+{
+  "alignment": "Original video PIC time minus original loader dispatch; canonical DIS waits; no image fit",
+  "dispatchPicMs": 230007.50453448706,
+  "traceSha256": "81da1578b43d91ebb80d7808c6ddde0fc2b3677c2bf6e91aae14f44955ed2134",
+  "scope": "Whole PANIC process, including inherited TECHNO, mode transition, word-latch copies, pulse and loader hold.",
+  "captures": [
+    {
+      "file": "second_005.avi",
+      "sha256": "4c0ddda31e94a8bea5eefda4dee41a6d8923016f75ced3c78eec068d0f1dac0d",
+      "first": 574,
+      "last": 600,
+      "width": 640,
+      "height": 400,
+      "portExpansion": {
+        "x": 2,
+        "y": 1
+      }
+    },
+    {
+      "file": "second_006.avi",
+      "sha256": "eac80dd7a1725b44ea56711ca53246f89bad93f2deeff550e70a20e285069362",
+      "first": 0,
+      "last": 426,
+      "width": 320,
+      "height": 200,
+      "portExpansion": {
+        "x": 1,
+        "y": 1
+      }
+    }
+  ],
+  "frames": 454,
+  "exact": 454,
+  "allExact": true,
+  "totalPixels": 34240000,
+  "changedPixels": 0,
+  "phases": {
+    "inherited": {
+      "frames": 27,
+      "exact": 27,
+      "changedPixels": 0
+    },
+    "modeTransition": {
+      "frames": 3,
+      "exact": 3,
+      "changedPixels": 0
+    },
+    "verticalSqueeze": {
+      "frames": 11,
+      "exact": 11,
+      "changedPixels": 0
+    },
+    "horizontalClose": {
+      "frames": 47,
+      "exact": 47,
+      "changedPixels": 0
+    },
+    "pulseAndHold": {
+      "frames": 366,
+      "exact": 366,
+      "changedPixels": 0
+    }
+  },
+  "failures": []
+}

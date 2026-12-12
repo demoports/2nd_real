@@ -335,6 +335,7 @@ export function createSecondRealityEffects(assets, {
     normalReplacements.add('outta');
     normalReplacements.add('beg');
     normalReplacements.add('forest');
+    normalReplacements.add('panic');
     normalReplacements.add('jplogo');
     normalReplacements.add('dots');
     normalReplacements.add('water');
@@ -375,7 +376,7 @@ export function createSecondRealityEffects(assets, {
     assets.pamFli, u2a, { pacing: resolvedPacing, normal486Scanout: native486Scanout },
   ));
   const panic = use('panic', () => (
-    new PanicEffect(assets.images.troll, { pacing: resolvedPacing })
+    new PanicEffect(assets.images.troll, { pacing: resolvedPacing, normal486Scanout: native486Scanout })
   ));
   const standaloneForest = program === SECOND_REALITY_PROGRAMS.start3;
   const lens = use('lens', () => new LensEffect(assets.effects.lens, {

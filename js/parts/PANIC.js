@@ -3,6 +3,8 @@
 // remaining scanline horizontally, and pulses one dot before FOREST.
 
 import { clamp } from '../runtime/MATH.js';
+import { IndexedFramebuffer } from '../runtime/VGA.js';
+import { panicNormal486StateAt } from '../runtime/PANIC_PACING.js';
 import {
   component6,
   pacingProfileId,
@@ -83,12 +85,65 @@ function drawPanicBand(screen, asset, height) {
   }
 }
 
+// ASMYT.ASM copies words in VGA write mode 1. Reading the second byte of a
+// word replaces the latch, then BOTH destination bytes receive that latch.
+// Keep all four planes: the 160-byte copies also overwrite the right-hand
+// TROLL source page, so later copies must read the mutated VGA memory.
+function squeezePages(asset) {
+  const memory = new Uint8Array(65536 * 4);
+  const source = inheritedTrollRaster(asset);
+  for (let y = 0; y < 400; y += 1) {
+    memory.set(source.subarray(y * 320, (y + 1) * 320), y * 640 + 320);
+  }
+  for (let y = 0; y < 100; y += 1) {
+    memory.set(source.subarray(y * 4 * 320, (y * 4 + 1) * 320), (y + 150) * 640);
+  }
+  const latch = new Uint8Array(4);
+  const copyline = (from, to) => {
+    for (let word = 0; word < 80; word += 1) {
+      const read = (from + word * 2 + 1) * 4;
+      latch.set(memory.subarray(read, read + 4));
+      memory.set(latch, (to + word * 2) * 4);
+      memory.set(latch, (to + word * 2 + 1) * 4);
+    }
+  };
+  const page = () => {
+    const pixels = new Uint8Array(320 * 200);
+    for (let y = 0; y < 200; y += 1) {
+      pixels.set(memory.subarray(y * 1280, y * 1280 + 320), y * 320);
+    }
+    return pixels;
+  };
+  const pages = [];
+  for (const size of PANIC_VERTICAL_SIZES) {
+    for (let row = Math.trunc(size / 2); row <= size; row += 1) {
+      copyline(0, 200 * 160 - row * 320);
+      copyline(0, 200 * 160 + row * 320);
+    }
+    for (let row = 0; row < size; row += 1) {
+      copyline(80 + Math.trunc(400 * row / size) * 160,
+        200 * 160 + (row - Math.trunc(size / 2)) * 320);
+    }
+    pages.push(page());
+  }
+  // These two clears follow the final squeeze without an intervening wait.
+  copyline(0, 202 * 160);
+  copyline(0, 198 * 160);
+  pages[pages.length - 1] = page();
+  return pages;
+}
+
 export class PanicEffect {
-  constructor(troll, { pacing = 'ideal' } = {}) {
+  constructor(troll, { pacing = 'ideal', normal486Scanout = false } = {}) {
     this.troll = troll;
     const palette6 = Uint8Array.from(troll.palette, (value) => component6(value));
     this.basePalette = linkedTrollPalette(palette6);
+    // The inherited 512-component upload commits only 170 complete RGB
+    // triplets. getpal reads the committed DAC, excluding the two tail bytes.
+    this.basePalette[510] = 0;
+    this.basePalette[511] = 0;
     this.pacingId = pacingProfileId(pacing, 'PANIC');
+    this.normal486Scanout = normal486Scanout && this.pacingId === '486dx33';
     this.timing = PANIC_PACING_SCHEDULES[this.pacingId];
     this.preHandoffRetraces = Math.max(0, -this.timing.firstAuthoredRetrace);
     this.closingSourceRow = clamp(PANIC_CLOSING_SOURCE_ROW, 0, troll.height - 1);
@@ -132,7 +187,11 @@ export class PanicEffect {
       const index = clamp(authoredRetrace - verticalStart, 0, PANIC_VERTICAL_SIZES.length - 1);
       const height = authoredRetrace < verticalStart
         ? PANIC_LEAD_BANDS[authoredRetrace] : PANIC_VERTICAL_SIZES[index];
-      drawPanicBand(screen, this.troll, height);
+      if (authoredRetrace < verticalStart) drawPanicBand(screen, this.troll, height);
+      else {
+        this.squeezePages ??= squeezePages(this.troll);
+        screen.pixels.set(this.squeezePages[index]);
+      }
       const whitening = authoredRetrace < verticalStart
         ? PANIC_LEAD_WHITENING[authoredRetrace] : 63 - height;
       // SHUTDOWN.C explicitly makes colour zero white only after the first
@@ -143,19 +202,17 @@ export class PanicEffect {
     }
 
     if (authoredRetrace < pulseStart) {
-      // SHUTDOWN.C:116 runs `for(x=20;x<=160;x+=3)`, so the last blanking
-      // iteration is x=158 and `edge` never needs clamping. Each iteration
-      // clears x..x+3 on the left and 317-x..320-x on the right (:119-126),
-      // leaving the inclusive interval [x+4, 316-x] -- odd length, symmetric
-      // about 160.
+      this.squeezePages ??= squeezePages(this.troll);
+      screen.pixels.set(this.squeezePages.at(-1));
       const edge = 20 + (authoredRetrace - horizontalStart) * 3;
-      for (let x = edge + 4; x <= 316 - edge; x += 1) {
-        const sourceX = Math.trunc(x * this.troll.width / screen.width);
-        screen.setPixel(
-          x, 100,
-          this.troll.pixels[this.closingSourceRow * this.troll.width + sourceX],
-        );
+      for (let x = 20; x <= edge; x += 3) {
+        for (const column of [x, 320 - x, x + 1, 319 - x, x + 2, 318 - x, x + 3, 317 - x]) {
+          screen.setPixel(column, 100, 0);
+        }
       }
+      // The dot write precedes the first pulse wait, so it is already present
+      // in the last horizontal-close page with the preceding fade palette.
+      if (authoredRetrace === pulseStart - 1) screen.setPixel(160, 100, 1);
       screen.setPalette(this.panicPaletteFor(60));
       return;
     }
@@ -179,7 +236,23 @@ export class PanicEffect {
     this.renderAuthoredRetrace(screen, frame - this.timing.firstAuthoredRetrace);
   }
 
-  presentationFrame(localTime) {
+  presentationFrame(localTime, state = {}) {
+    if (this.normal486Scanout && state.processLocalMs !== undefined) {
+      const age = panicNormal486StateAt(state.processLocalMs);
+      this.normalScreen ??= new IndexedFramebuffer();
+      if (age < 0) this.renderInherited(this.normalScreen);
+      else this.renderAuthoredRetrace(this.normalScreen, age);
+      const raster = age < 0 ? this.inheritedPresentation : this.normalScreen;
+      this.normalRgb6 ??= new Uint8Array(320 * 400 * 3);
+      for (let pixel = 0; pixel < raster.pixels.length; pixel += 1) {
+        const color = raster.pixels[pixel] * 3;
+        for (let channel = 0; channel < 3; channel += 1) {
+          this.normalRgb6[pixel * 3 + channel] = this.normalScreen.palette[color + channel] >> 2;
+        }
+      }
+      return { pixels: raster.pixels, width: raster.width, height: raster.height,
+        resolvedRgb6: this.normalRgb6.subarray(0, raster.pixels.length * 3) };
+    }
     // CRTC 09 remains TECHNO's 400-row mode through the inherited lead. The
     // first wait writes 0x41, after which the 200-row logical page is physical.
     if (retraceAt(localTime) >= this.timing.firstAuthoredRetrace) return null;

@@ -1,0 +1,176 @@
+{
+  "source": "Released PANICEND.EXE, DOSBox-X 2026.12.01, normal 486/fixed12019, ET4000, native VGA",
+  "captures": [
+    {
+      "file": "second_005.avi",
+      "sha256": "4c0ddda31e94a8bea5eefda4dee41a6d8923016f75ced3c78eec068d0f1dac0d"
+    },
+    {
+      "file": "second_006.avi",
+      "sha256": "eac80dd7a1725b44ea56711ca53246f89bad93f2deeff550e70a20e285069362"
+    }
+  ],
+  "dispatchPicMs": 230007.50453448706,
+  "fixtures": [
+    {
+      "file": "005-574.png",
+      "capture": "second_005.avi",
+      "frame": 574,
+      "width": 640,
+      "height": 400,
+      "age": -1,
+      "processLocalMs": 12.128879274474457,
+      "sha256Rgb": "bcf033ed350096b215821d6921fa3d8c391f41aa3fc7f214a9b2f8a20b0e7ebf"
+    },
+    {
+      "file": "005-600.png",
+      "capture": "second_005.avi",
+      "frame": 600,
+      "width": 640,
+      "height": 400,
+      "age": -1,
+      "processLocalMs": 383.09826108661946,
+      "sha256Rgb": "bcf033ed350096b215821d6921fa3d8c391f41aa3fc7f214a9b2f8a20b0e7ebf"
+    },
+    {
+      "file": "006-0.png",
+      "capture": "second_006.avi",
+      "frame": 0,
+      "width": 320,
+      "height": 200,
+      "age": 0,
+      "processLocalMs": 397.3341376154567,
+      "sha256Rgb": "d18f0570e51905fc9bdcb3d4eb131935a96fcaa17f33f17b72a3b453f57d7009"
+    },
+    {
+      "file": "006-2.png",
+      "capture": "second_006.avi",
+      "frame": 2,
+      "width": 320,
+      "height": 200,
+      "age": 2,
+      "processLocalMs": 426.002246443124,
+      "sha256Rgb": "6e3541d0ef798dffd792ec34539f5ac7e8276f5033e7f089d85195f686bba0aa"
+    },
+    {
+      "file": "006-3.png",
+      "capture": "second_006.avi",
+      "frame": 3,
+      "width": 320,
+      "height": 200,
+      "age": 3,
+      "processLocalMs": 440.37066311674425,
+      "sha256Rgb": "7e67fba5bf9c303a263b3eb598fd70310da4533e1a74ab75a77affa28b0ecd11"
+    },
+    {
+      "file": "006-5.png",
+      "capture": "second_006.avi",
+      "frame": 5,
+      "width": 320,
+      "height": 200,
+      "age": 5,
+      "processLocalMs": 469.106414843176,
+      "sha256Rgb": "f0a3a41834316b5d1cf57bb576416aa72ae9c151301417659252f52f18334ace"
+    },
+    {
+      "file": "006-10.png",
+      "capture": "second_006.avi",
+      "frame": 10,
+      "width": 320,
+      "height": 200,
+      "age": 10,
+      "processLocalMs": 540.9464181712246,
+      "sha256Rgb": "c9bf5114b3e70b841884ae7a075684ee2757983760355a7d8a8aedb914ae9484"
+    },
+    {
+      "file": "006-13.png",
+      "capture": "second_006.avi",
+      "frame": 13,
+      "width": 320,
+      "height": 200,
+      "age": 13,
+      "processLocalMs": 584.0505865712767,
+      "sha256Rgb": "bb38c96bfd2d1da8ae99a5e1569d5c2e99431b3e005a8ca0b5db989a173a3665"
+    },
+    {
+      "file": "006-14.png",
+      "capture": "second_006.avi",
+      "frame": 14,
+      "width": 320,
+      "height": 200,
+      "age": 14,
+      "processLocalMs": 598.4190032448678,
+      "sha256Rgb": "bb38c96bfd2d1da8ae99a5e1569d5c2e99431b3e005a8ca0b5db989a173a3665"
+    },
+    {
+      "file": "006-30.png",
+      "capture": "second_006.avi",
+      "frame": 30,
+      "width": 320,
+      "height": 200,
+      "age": 30,
+      "processLocalMs": 828.3085115234135,
+      "sha256Rgb": "a851f7ddd7f1f27de465b169f2779e34ae5732b7bd0cceea2dd7326635c606bf"
+    },
+    {
+      "file": "006-59.png",
+      "capture": "second_006.avi",
+      "frame": 59,
+      "width": 320,
+      "height": 200,
+      "age": 59,
+      "processLocalMs": 1244.9821116565436,
+      "sha256Rgb": "e5890a216840e4d47cf15971157241c36e38f431bc1f176a65926bb4b405ebbd"
+    },
+    {
+      "file": "006-60.png",
+      "capture": "second_006.avi",
+      "frame": 60,
+      "width": 320,
+      "height": 200,
+      "age": 60,
+      "processLocalMs": 1259.3505283301347,
+      "sha256Rgb": "0e861b162b82045d3cf3bcb196e89b7d8960f5961a9f06687b886cbd42c98a13"
+    },
+    {
+      "file": "006-61.png",
+      "capture": "second_006.avi",
+      "frame": 61,
+      "width": 320,
+      "height": 200,
+      "age": 61,
+      "processLocalMs": 1273.7178633829753,
+      "sha256Rgb": "0e861b162b82045d3cf3bcb196e89b7d8960f5961a9f06687b886cbd42c98a13"
+    },
+    {
+      "file": "006-80.png",
+      "capture": "second_006.avi",
+      "frame": 80,
+      "width": 320,
+      "height": 200,
+      "age": 80,
+      "processLocalMs": 1546.711540061573,
+      "sha256Rgb": "b412a26518f5e0281790d05c16ed0c7644b7382c5debb8f16a9437b7a6aa84e7"
+    },
+    {
+      "file": "006-120.png",
+      "capture": "second_006.avi",
+      "frame": 120,
+      "width": 320,
+      "height": 200,
+      "age": 120,
+      "processLocalMs": 2121.4333971212327,
+      "sha256Rgb": "b412a26518f5e0281790d05c16ed0c7644b7382c5debb8f16a9437b7a6aa84e7"
+    },
+    {
+      "file": "006-426.png",
+      "capture": "second_006.avi",
+      "frame": 426,
+      "width": 320,
+      "height": 200,
+      "age": 120,
+      "processLocalMs": 6489.829852733179,
+      "sha256Rgb": "b412a26518f5e0281790d05c16ed0c7644b7382c5debb8f16a9437b7a6aa84e7"
+    }
+  ]
+}
