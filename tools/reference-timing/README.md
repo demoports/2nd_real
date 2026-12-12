@@ -159,6 +159,22 @@ instruction counter, whereas an IRET observation has executed that instruction.
 Counters aid source-derived instruction timing; they are not physical 486
 instruction latency claims. The reference is the specified DOSBox-X CPU model.
 
+`SR_TRACE_DAC=1` records `dac_write` before each DAC component mutation, after
+the emulator applies its six-bit mask. Fields `index`, `component`, `value`,
+and `fullLoad` distinguish component writes from complete-color commits.
+`linesDone` is the number of output rows already sampled, so a palette write
+can be replayed at the next row without estimating a scanline from an image.
+
+`SR_TRACE_PHYSICAL_FILTER='0x8ee6c=96|97|98'` filters generic instruction,
+DAC, and newly entered IRQ observations using a fixed ordinary-RAM word,
+independently of the currently selected DS segment. It combines with the
+process filter and logs the physical word address/value in state records.
+
+PLZ observations include `plz_slice` at positive normal-core entry when CS:IP
+is inside the released `plzline` code. This is before the first loop decrement;
+it exposes event-slice boundaries that consume a failed loop-test cycle.
+`plzVectorFrame` reads the verified released VECT counter at PLZ DS:2B3A.
+
 ## Limitations that remain explicit
 
 Launch boundaries include loading and initialization. They do not establish the
@@ -170,3 +186,33 @@ in-flight writes need instruction/IRQ timing and source-derived write replay.
 The first equivalence result covers the base hooks. Later optional raster/IRQ
 hooks need their own capture equivalence check before their measurements can
 be used as authoritative timing evidence.
+
+### Additional raster trace checks
+
+`verify-capture-pair.py` checks complete lossless video packet sequences. Use
+`--prefix` explicitly when a diagnostic run ends earlier; its report states
+both lengths and the common coverage. It does not claim audio equivalence.
+
+```sh
+python3 tools/reference-timing/verify-capture-pair.py \
+  --control .verification/reference/capture \
+  --trace .verification/reference/trace-plz-vector \
+  --files second_007.avi --out verification/plasma-trace-equivalence.json
+python3 tools/reference-timing/verify-capture-pair.py \
+  --control .verification/reference/capture \
+  --trace .verification/reference/trace-u2e-dac \
+  --files second_009.avi second_010.avi --prefix \
+  --out verification/u2e-palette-trace-equivalence.json
+python3 tools/reference-timing/verify-capture-pair.py \
+  --control .verification/reference/control-dots-start3 \
+  --trace .verification/reference/trace-dots-start3 \
+  --files second_003.avi --out verification/dots-healthy-trace-equivalence.json
+```
+
+These checks cover 4,636 plasma/cube frames, 1,291 U2E palette-probe frames,
+and 5,070 healthy START 3 DOTS/water frames respectively. The healthy START 3
+trace and control match each other completely. They differ from the older
+Homebrew capture in 110 pixels across 35 of the 2,601 DOTS frames; see
+`verification/dots-healthy-build-variation.json`. That build-associated
+variation is recorded, not counted as trace equivalence with the older run.
+The two mini-ball initialization regression fixtures match both builds.

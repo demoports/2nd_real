@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "passed": true,
+  "prefixAllowed": false,
+  "scope": "Compressed lossless video packets only; audio is not checked.",
+  "control": ".verification/reference/capture",
+  "trace": ".verification/reference/trace-plz-vector",
+  "comparedFrames": 4636,
+  "files": [
+    {
+      "file": "second_007.avi",
+      "controlFrames": 4636,
+      "traceFrames": 4636,
+      "comparedFrames": 4636,
+      "commonPrefixIdentical": true,
+      "completeStreamsIdentical": true,
+      "controlComparedPacketSha256": "c6052b184790345f8f4001e0a13a105c7d7a108c4947ad5bcabd95c6df513243",
+      "traceComparedPacketSha256": "c6052b184790345f8f4001e0a13a105c7d7a108c4947ad5bcabd95c6df513243"
+    }
+  ]
+}

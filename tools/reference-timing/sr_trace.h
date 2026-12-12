@@ -19,4 +19,6 @@ void SRTraceInstruction(unsigned physical);
 void SRTraceFarCall(unsigned selector, unsigned offset);
 void SRTraceFarReturn();
 void SRTracePlaneMask(unsigned value);
+void SRTraceDac(unsigned index, unsigned component, unsigned value, bool full_load);
+void SRTraceSlice();
 #endif

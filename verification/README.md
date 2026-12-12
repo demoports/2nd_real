@@ -162,6 +162,10 @@ test checks that the port itself no longer imposes a 60 Hz software limit.
   2,450 animation steps. The user selected this healthy run as the reference
   for the effect. The 486 port now uses its observed initial cursor of 20;
   it preserves the working effect instead of reproducing the blackout.
+  The locally built emulator's healthy trace and trace-disabled control match
+  all 5,070 captured DOTS/water frames. The older Homebrew run differs by
+  110 pixels across 35 DOTS frames; this [build variation](dots-healthy-build-variation.json)
+  is recorded explicitly and is separate from the original corruption.
   See [direct corruption evidence](dots-original-corruption.json) and its
   [reproducer](../tools/reference-timing/dots-corruption.py).
   The earlier fixed-alignment START 3 comparison found 230 of

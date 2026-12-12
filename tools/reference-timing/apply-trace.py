@@ -47,10 +47,16 @@ edit('src/cpu/cpu.cpp', [
 edit('src/cpu/core_normal.cpp', [
     ('Bits CPU_Core_Normal_Run(void) {', '#include "sr_trace.h"\n\nBits CPU_Core_Normal_Run(void) {'),
     ('\t\tLOADIP;\n\t\tlast_prefix=MP_NONE;', '\t\tLOADIP;\n        if ((SRTraceWatchLine && (core.cseip == SRTraceWatchLine || core.cseip == SRTraceWatchParameters)) || SRTraceUserHit(core.cseip)) SRTraceInstruction(core.cseip);\n\t\tlast_prefix=MP_NONE;'),
+    ('\tif (CPU_Cycles <= 0)\n\t\treturn CBRET_NONE;', '\tif (CPU_Cycles <= 0)\n\t\treturn CBRET_NONE;\n    if (SRTraceWatchLine) SRTraceSlice();'),
 ])
 edit('src/hardware/vga_seq.cpp', [
     ('#include "vga.h"', '#include "vga.h"\n#include "sr_trace.h"'),
     ('void write_p3c5(Bitu /*port*/,Bitu val,Bitu iolen) {', 'void write_p3c5(Bitu /*port*/,Bitu val,Bitu iolen) {\n    if (vga.seq.index == 2) SRTracePlaneMask(val);'),
+])
+edit('src/hardware/vga_dac.cpp', [
+    ('#include "vga.h"', '#include "vga.h"\n#include "sr_trace.h"'),
+    ('    if (vga.dac.pel_index < 3) {\n        tmp_dac[vga.dac.pel_index]=(unsigned char)val;',
+     '    SRTraceDac(vga.dac.write_index, vga.dac.pel_index, val, vga_palette_update_on_full_load);\n    if (vga.dac.pel_index < 3) {\n        tmp_dac[vga.dac.pel_index]=(unsigned char)val;'),
 ])
 edit('src/dos/dos_execute.cpp', [
     ('bool DOS_Execute(const char* name, PhysPt block_pt, uint16_t flags) {', '#include "sr_trace.h"\n\nbool DOS_Execute(const char* name, PhysPt block_pt, uint16_t flags) {'),

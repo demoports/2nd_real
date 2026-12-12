@@ -21,6 +21,7 @@ static unsigned stmik_pointer = 0, order_offset = 0, row_offset = 0, info_offset
 static bool discovered = false;
 static bool plz_enabled = false;
 static bool irq_enabled = false;
+static bool dac_enabled = false;
 static unsigned plz_copper = 0, plz_data = 0;
 static std::string user_watch_names[16];
 static unsigned user_process = 0, ds_offset = 0, ds_length = 0, cs_offset = 0, cs_length = 0;
@@ -28,6 +29,8 @@ static int bp_offset = 0;
 static unsigned bp_length = 0;
 static unsigned ds_filter_offset = 0;
 static std::vector<unsigned> ds_filter_values;
+static unsigned physical_filter_address = 0;
+static std::vector<unsigned> physical_filter_values;
 struct PendingDis { unsigned function, ax, dx, cs, ip; };
 static std::vector<PendingDis> pending;
 struct PendingIrq { unsigned number, cs, ip, ss, sp; unsigned long long id; };
@@ -46,6 +49,7 @@ static bool enabled() {
             setvbuf(output, nullptr, _IOFBF, 1024 * 1024);
             plz_enabled = getenv("SR_TRACE_PLZ") != nullptr;
             irq_enabled = getenv("SR_TRACE_IRQ") != nullptr;
+            dac_enabled = getenv("SR_TRACE_DAC") != nullptr;
             const char *watches = getenv("SR_TRACE_WATCHES");
             if (watches) {
                 char *copy = strdup(watches), *save = nullptr;
@@ -76,6 +80,16 @@ static bool enabled() {
                 for (char *value = strtok_r(equal, "|", &save); value; value = strtok_r(nullptr, "|", &save)) ds_filter_values.push_back((unsigned)strtoul(value, nullptr, 0));
                 free(copy);
             }
+            filter = getenv("SR_TRACE_PHYSICAL_FILTER");
+            if (filter) {
+                char *copy = strdup(filter), *equal = strchr(copy, '=');
+                if (!equal) E_Exit("Invalid SR_TRACE_PHYSICAL_FILTER");
+                *equal++ = 0; physical_filter_address = (unsigned)strtoul(copy, nullptr, 0);
+                if (physical_filter_address + 1 >= 0xa0000) E_Exit("Physical trace filter must read conventional RAM");
+                char *save = nullptr;
+                for (char *value = strtok_r(equal, "|", &save); value; value = strtok_r(nullptr, "|", &save)) physical_filter_values.push_back((unsigned)strtoul(value, nullptr, 0));
+                free(copy);
+            }
             fprintf(output, "{\"event\":\"trace_header\",\"schema\":1,\"clock\":\"emulated PIC milliseconds and mixer-generated stereo PCM sample frames\",\"guestWrites\":false}\n");
         }
     }
@@ -86,6 +100,12 @@ static unsigned byte(unsigned segment, unsigned offset) {
 }
 static unsigned word(unsigned segment, unsigned offset) {
     return byte(segment, offset) | (byte(segment, offset + 1) << 8);
+}
+static bool physical_filter_passes() {
+    if (physical_filter_values.empty()) return true;
+    const unsigned value = mem_readb(physical_filter_address) | (mem_readb(physical_filter_address + 1) << 8);
+    for (unsigned expected : physical_filter_values) if (value == expected) return true;
+    return false;
 }
 static bool match(unsigned segment, unsigned offset, std::initializer_list<unsigned> bytes) {
     for (unsigned b : bytes) if (byte(segment, offset++) != b) return false;
@@ -137,6 +157,10 @@ static void discover() {
     finish();
 }
 static void state() {
+    if (physical_filter_address != 0) {
+        fprintf(output, ",\"physicalFilterAddress\":%u,\"physicalFilterValue\":%u", physical_filter_address,
+            (unsigned)(mem_readb(physical_filter_address) | (mem_readb(physical_filter_address + 1) << 8)));
+    }
     fprintf(output, ",\"normalInstructions\":%llu,\"cpuCycles\":%lld,\"cpuCycleLeft\":%lld,\"cpuCycleMax\":%lld,\"cpuIoDelayRemoved\":%lld,\"irqDepth\":%u",
         (unsigned long long)cycle_count, (long long)CPU_Cycles, (long long)CPU_CycleLeft,
         (long long)CPU_CycleMax, (long long)CPU_IODelayRemoved, (unsigned)pending_irqs.size());
@@ -153,6 +177,7 @@ static void state() {
 }
 static void plz_state() {
     if (!plz_copper) return;
+    fprintf(output, ",\"plzVectorFrame\":%u", word(plz_data, 0x2b3a));
     fprintf(output, ",\"plzCopperSegment\":%u,\"plzDataSegment\":%u,\"plzFrame\":%u,\"plzDrop\":%u,\"plzScroll\":%u,\"plzPompi\":%u,\"planeMask\":%u,\"l\":[",
         plz_copper, plz_data, word(plz_copper, 0xc), word(plz_copper, 0xe), word(plz_copper, 0x18), word(plz_copper, 0xd8), (unsigned)vga.seq.map_mask);
     for (unsigned i = 0; i < 4; ++i) fprintf(output, "%s%u", i ? "," : "", word(plz_data, 0x1aa + i * 2));
@@ -192,7 +217,7 @@ void SRTraceVertical(double scheduled) {
 void SRTraceInterrupt(unsigned number, unsigned type, unsigned old_ip) {
     using namespace srtrace;
     if ((number != 0xfc && type != 0) || !enabled()) return;
-    if (type == 0 && !cpu.pmode && (plz_copper || (irq_enabled && (!user_process || user_process == process_sequence)))) {
+    if (type == 0 && !cpu.pmode && (plz_copper || (irq_enabled && (!user_process || user_process == process_sequence) && physical_filter_passes()))) {
         PendingIrq irq = {number, SegValue(cs), old_ip, SegValue(ss), reg_sp, irq_sequence++};
         pending_irqs.push_back(irq);
         begin("hardware_irq_enter");
@@ -261,6 +286,7 @@ void SRTraceInstruction(unsigned physical) {
     using namespace srtrace; if (!enabled()) return;
     if (physical != SRTraceWatchLine && physical != SRTraceWatchParameters) {
         if (user_process && process_sequence != user_process) return;
+        if (!physical_filter_passes()) return;
         if (!ds_filter_values.empty()) {
             const unsigned value = word(SegValue(ds), ds_filter_offset);
             bool found = false; for (unsigned expected : ds_filter_values) if (value == expected) found = true;
@@ -290,4 +316,20 @@ void SRTraceFarReturn() {
 void SRTracePlaneMask(unsigned value) {
     using namespace srtrace; if (!plz_copper || !enabled()) return;
     begin("plz_plane_mask"); fprintf(output, ",\"value\":%u", value); state(); plz_state(); finish();
+}
+void SRTraceDac(unsigned index, unsigned component, unsigned value, bool full_load) {
+    using namespace srtrace; if (!enabled() || !dac_enabled) return;
+    if (user_process && process_sequence != user_process) return;
+    if (!physical_filter_passes()) return;
+    begin("dac_write");
+    fprintf(output, ",\"index\":%u,\"component\":%u,\"value\":%u,\"fullLoad\":%s",
+        index, component, value, full_load ? "true" : "false");
+    state(); finish();
+}
+void SRTraceSlice() {
+    using namespace srtrace; if (!plz_copper || !enabled() || CPU_Cycles <= 0) return;
+    const unsigned physical = (SegValue(cs) << 4) + reg_eip;
+    if (physical < SRTraceWatchLine || physical >= SRTraceWatchParameters) return;
+    begin("plz_slice"); fprintf(output, ",\"physical\":%u", physical);
+    state(); plz_state(); finish();
 }
