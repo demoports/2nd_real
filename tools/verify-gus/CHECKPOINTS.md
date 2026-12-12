@@ -68,6 +68,8 @@ After 17 adapter outputs at 44.1 kHz, the current state is `sourceFrame=14`, pha
 
 Save provider and adapter after the same completed output call. Restore the provider/scheduler first, then the entire adapter record: cached pair, pair index, consumed inputs, EOF, output count and phase. Preserve final-real-frame-to-zero interpolation and permanent zero extension. Do not fetch an extra input to construct a checkpoint.
 
+`checkpoint-pipeline.test.mjs` checks this contract with a synthetic frame-boundary command scheduler, the GF1 core and a fractional-origin adapter together. Thirty checkpoints across 44.1/48/96 kHz reproduce uninterrupted future PCM and complete state, including the EOF interpolation. This validates the shared consumed-input frontier; the original ISA/PIC scheduler is still a separate integration requirement.
+
 Run the source lifecycle across gaps: `zstopsong` stops sequencing, not hardware; `zshutup` generates its own writes; module uploads replace only declared RAM ranges; source song initialization resets allocation state but preserves established channel handoff fields. `zsoundon` and final `zsoundoff` have the separate writes in [INITIALIZATION.md](INITIALIZATION.md). A UI segment selection restores history instead of constructing a fresh card for that song.
 
 The legacy replay's unconditional zero-fill of inactive tracker spans cannot be copied into GF1 execution. Ramps, held samples, queued writes and uploads can continue there. Skip an interval only after proving equivalent state advancement. Muting must not freeze the provider. The old PCM loop-folding proof also does not establish a repeating GF1/IRQ/RAM state.
