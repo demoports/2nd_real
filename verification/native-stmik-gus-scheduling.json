@@ -1,0 +1,1029 @@
+{
+  "schema": 1,
+  "driverReportSha256": "932ae3ed23004510206ea5cbf2afe2ecc375933c9eb3f8bcd6735f5181fbcfe4",
+  "emulatorSource": {
+    "revision": "9a9f97e98453ffc8fa5f270ad6a30b57c6f0a4fc",
+    "trackedDiffSha256": "6deb533c27038a000b320d5090e964460d48af2dcdde94342be62c47bc9b3ba9",
+    "trackedModified": true,
+    "scope": "Hashes of local patched source files, not pristine upstream files.",
+    "fileSha256": {
+      "src/cpu/core_normal.cpp": "58fd1b51be45270fa510a758ca721db540acde5e053c73831b582276bab1a20d",
+      "src/hardware/iohandler.cpp": "0d023f8a50fdd14dd373ab52057dcef9121aea6e79ae4464197e7facc9a4f6e9",
+      "src/hardware/pic.cpp": "96c0ceda8e72ca9daafc7d8beca0feb6cfa834eded7dec72b00bdee19751f5d0",
+      "src/hardware/gus.cpp": "1027c537eaef3c247118d587d992285f93fe4654f8104fc7442a1b4ee282aa6a",
+      "src/hardware/mixer.cpp": "a89c6ad3db41b5d69ef2ae744c5095a42d14a7e541c949c069660999f4e1de81"
+    }
+  },
+  "traceSha256": "91b65f2ba29a676e0d026a459d28f8904752491464ba3480520dab9941e1f529",
+  "scriptSha256": "1b4c1cdf8a824cb7190b8a19b5449cf196af011916a083de7fc341dedbdd5fe0",
+  "sourceSegmentSha256": "294f0bcdd96b9ddc9605178e1d954504f4227a7d27e3efee82e30eb56865d92e",
+  "maximumAbsoluteRegisterCycleFraction": 9.5367431640625e-07,
+  "counts": {
+    "allObservedRegisterWrites": 925149,
+    "beforeFirstActiveCall": 506,
+    "initialZeroFrequencyWrites": 48,
+    "activeCalls": 48799,
+    "writesGroupedWithActiveCall": 924193,
+    "verifiedShutupWrites": 97,
+    "additionalInitializationResetWrites": 859,
+    "activeCallsWithoutWrites": 5376
+  },
+  "registerCounts": {
+    "0x0": 61416,
+    "0x1": 135368,
+    "0x2": 15302,
+    "0x3": 15302,
+    "0x4": 15302,
+    "0x5": 15302,
+    "0x6": 79920,
+    "0x7": 79920,
+    "0x8": 79920,
+    "0x9": 190588,
+    "0xa": 30604,
+    "0xb": 30604,
+    "0xc": 15542,
+    "0xd": 160048,
+    "0xe": 2,
+    "0x4c": 9
+  },
+  "sourceIpCounts": [
+    {
+      "cs": "0xb4f",
+      "ip": "0x6484",
+      "count": 1
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6497",
+      "count": 2
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x64c1",
+      "count": 2
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x64cf",
+      "count": 2
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x64e8",
+      "count": 64
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x64f4",
+      "count": 64
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x651c",
+      "count": 144
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x652d",
+      "count": 144
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x653d",
+      "count": 144
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x654d",
+      "count": 144
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6697",
+      "count": 54265
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x66a9",
+      "count": 54265
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x66b9",
+      "count": 54265
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x66c9",
+      "count": 54265
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x66e0",
+      "count": 54265
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x66f0",
+      "count": 54265
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6707",
+      "count": 54265
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x671a",
+      "count": 25655
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x672c",
+      "count": 25655
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x673c",
+      "count": 25655
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x674c",
+      "count": 25655
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6763",
+      "count": 25655
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6773",
+      "count": 25655
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x678a",
+      "count": 25655
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x684a",
+      "count": 978
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6861",
+      "count": 978
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6886",
+      "count": 996
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x689d",
+      "count": 996
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x68c2",
+      "count": 962
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x68d9",
+      "count": 962
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x68fe",
+      "count": 906
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6915",
+      "count": 906
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x693a",
+      "count": 939
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6951",
+      "count": 939
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6976",
+      "count": 909
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x698d",
+      "count": 909
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x69b2",
+      "count": 994
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x69c9",
+      "count": 994
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x69ee",
+      "count": 942
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6a05",
+      "count": 942
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6a2a",
+      "count": 957
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6a41",
+      "count": 957
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6a66",
+      "count": 929
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6a7d",
+      "count": 929
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6aa2",
+      "count": 932
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6ab9",
+      "count": 932
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6ade",
+      "count": 969
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6af5",
+      "count": 969
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6b1a",
+      "count": 965
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6b31",
+      "count": 965
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6b56",
+      "count": 989
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6b6d",
+      "count": 989
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6b92",
+      "count": 951
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6ba9",
+      "count": 951
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6bce",
+      "count": 984
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x6be5",
+      "count": 984
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x7037",
+      "count": 15302
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x7048",
+      "count": 15302
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x7060",
+      "count": 15302
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x7078",
+      "count": 15302
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x7088",
+      "count": 15302
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x70b2",
+      "count": 15302
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x70c2",
+      "count": 15302
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x70ea",
+      "count": 15302
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x70fa",
+      "count": 15302
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x711a",
+      "count": 15302
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x712a",
+      "count": 15302
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x714e",
+      "count": 15302
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x715e",
+      "count": 15302
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x7176",
+      "count": 15302
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x71c0",
+      "count": 120066
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x7294",
+      "count": 96
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x72e9",
+      "count": 2
+    },
+    {
+      "cs": "0xb4f",
+      "ip": "0x7313",
+      "count": 2
+    }
+  ],
+  "controlWrites": [
+    {
+      "picMs": 3034.055495465513,
+      "cs": 2895,
+      "ip": 29417,
+      "register": 76,
+      "value": 0,
+      "activeChannels": 14,
+      "baseFrequency": 44100,
+      "fixedRateOutput": 0
+    },
+    {
+      "picMs": 3034.075630252101,
+      "cs": 2895,
+      "ip": 29459,
+      "register": 76,
+      "value": 256,
+      "activeChannels": 14,
+      "baseFrequency": 44100,
+      "fixedRateOutput": 0
+    },
+    {
+      "picMs": 3034.12663283135,
+      "cs": 2895,
+      "ip": 29417,
+      "register": 76,
+      "value": 0,
+      "activeChannels": 14,
+      "baseFrequency": 44100,
+      "fixedRateOutput": 0
+    },
+    {
+      "picMs": 3034.146767617938,
+      "cs": 2895,
+      "ip": 29459,
+      "register": 76,
+      "value": 256,
+      "activeChannels": 14,
+      "baseFrequency": 44100,
+      "fixedRateOutput": 0
+    },
+    {
+      "picMs": 3034.193443714119,
+      "cs": 2895,
+      "ip": 25751,
+      "register": 76,
+      "value": 256,
+      "activeChannels": 14,
+      "baseFrequency": 44100,
+      "fixedRateOutput": 0
+    },
+    {
+      "picMs": 3034.213661702305,
+      "cs": 2895,
+      "ip": 25793,
+      "register": 76,
+      "value": 1792,
+      "activeChannels": 14,
+      "baseFrequency": 44100,
+      "fixedRateOutput": 0
+    },
+    {
+      "picMs": 3034.215741742241,
+      "cs": 2895,
+      "ip": 25807,
+      "register": 14,
+      "value": 52992,
+      "activeChannels": 14,
+      "baseFrequency": 44100,
+      "fixedRateOutput": 0
+    },
+    {
+      "picMs": 3875.426408187037,
+      "cs": 2895,
+      "ip": 25751,
+      "register": 76,
+      "value": 256,
+      "activeChannels": 16,
+      "baseFrequency": 38588,
+      "fixedRateOutput": 0
+    },
+    {
+      "picMs": 3875.446542973625,
+      "cs": 2895,
+      "ip": 25793,
+      "register": 76,
+      "value": 1792,
+      "activeChannels": 16,
+      "baseFrequency": 38588,
+      "fixedRateOutput": 0
+    },
+    {
+      "picMs": 3875.448623013562,
+      "cs": 2895,
+      "ip": 25807,
+      "register": 14,
+      "value": 52992,
+      "activeChannels": 16,
+      "baseFrequency": 38588,
+      "fixedRateOutput": 0
+    },
+    {
+      "picMs": 990085.6865795823,
+      "cs": 2895,
+      "ip": 25732,
+      "register": 76,
+      "value": 0,
+      "activeChannels": 16,
+      "baseFrequency": 38588,
+      "fixedRateOutput": 0
+    }
+  ],
+  "boundaries": [
+    {
+      "event": "stop_done",
+      "song": -1,
+      "picMs": 3034.543389633081
+    },
+    {
+      "event": "shutup_done",
+      "song": -1,
+      "picMs": 3040.731758049755
+    },
+    {
+      "event": "play_enabled",
+      "song": 0,
+      "picMs": 3972.608370080706
+    },
+    {
+      "event": "stop_done",
+      "song": 0,
+      "picMs": 112951.2106664448
+    },
+    {
+      "event": "shutup_done",
+      "song": 0,
+      "picMs": 112957.53556868291
+    },
+    {
+      "event": "play_enabled",
+      "song": 1,
+      "picMs": 114393.40668940844
+    },
+    {
+      "event": "stop_done",
+      "song": 1,
+      "picMs": 484964.526250104
+    },
+    {
+      "event": "shutup_done",
+      "song": 1,
+      "picMs": 484970.84607704467
+    },
+    {
+      "event": "play_enabled",
+      "song": 2,
+      "picMs": 485891.014477078
+    },
+    {
+      "event": "soundoff_enter",
+      "song": 2,
+      "picMs": 990079.8275230884
+    },
+    {
+      "event": "soundoff_return",
+      "song": 2,
+      "picMs": 990085.6889924287
+    }
+  ],
+  "callDurationMs": {
+    "count": 48799,
+    "minimum": 0.006489724590210244,
+    "median": 0.02030118985567242,
+    "p99": 0.21632415341446176,
+    "maximum": 0.2729844413115643
+  },
+  "firstWriteAfterCallStartMs": {
+    "count": 43423,
+    "minimum": 0.03577668697107583,
+    "median": 0.049338547280058265,
+    "p99": 0.24952159081294667,
+    "maximum": 0.3026874116039835
+  },
+  "lastWriteAfterCallStartMs": {
+    "count": 43423,
+    "minimum": 0.03577668697107583,
+    "median": 0.09093934606062248,
+    "p99": 1.0126466428046115,
+    "maximum": 1.315666860784404
+  },
+  "firstWriteAfterCallReturnMs": {
+    "count": 43423,
+    "minimum": 0.026374906301498413,
+    "median": 0.02770613195025362,
+    "p99": 0.03294783260207623,
+    "maximum": 0.03943755722139031
+  },
+  "fixedPathChecks": [
+    {
+      "fromIp": "0x7037",
+      "toIp": "0x7048",
+      "predictedCycles": 20,
+      "instructions": [
+        {
+          "ip": "0x7038",
+          "op": "mov",
+          "operands": "dx,[cs:0x6325]",
+          "cycles": 1
+        },
+        {
+          "ip": "0x703d",
+          "op": "mov",
+          "operands": "al,0x9",
+          "cycles": 1
+        },
+        {
+          "ip": "0x703f",
+          "op": "out",
+          "operands": "dx,al",
+          "cycles": 10
+        },
+        {
+          "ip": "0x7040",
+          "op": "mov",
+          "operands": "dx,[cs:0x6327]",
+          "cycles": 1
+        },
+        {
+          "ip": "0x7045",
+          "op": "mov",
+          "operands": "ax,0x0",
+          "cycles": 1
+        },
+        {
+          "ip": "0x7048",
+          "op": "out",
+          "operands": "dx,ax",
+          "cycles": 6
+        }
+      ],
+      "observations": 15302,
+      "exactWithinOneHundredthCycle": 14235,
+      "residualCycles": {
+        "count": 15302,
+        "minimum": -8.457573130726814e-07,
+        "median": -1.4615943655371666e-07,
+        "p99": 1.000000161351636,
+        "maximum": 1.000000161351636
+      },
+      "nonIntegerCycleIntervals": 0,
+      "roundedResidualHistogram": {
+        "0": 14235,
+        "1": 1067
+      },
+      "examples": [
+        {
+          "picMs": 4516.280139778683,
+          "voice": 14,
+          "observedCycles": 20.999999997383384,
+          "residualCycles": 0.9999999973833837
+        },
+        {
+          "picMs": 19954.420584075215,
+          "voice": 9,
+          "observedCycles": 20.999999986452167,
+          "residualCycles": 0.9999999864521669
+        },
+        {
+          "picMs": 36048.764040269576,
+          "voice": 0,
+          "observedCycles": 21.0000000739019,
+          "residualCycles": 1.0000000739019015
+        },
+        {
+          "picMs": 49631.961976869956,
+          "voice": 14,
+          "observedCycles": 20.999999986452167,
+          "residualCycles": 0.9999999864521669
+        },
+        {
+          "picMs": 55367.69148847658,
+          "voice": 14,
+          "observedCycles": 20.999999986452167,
+          "residualCycles": 0.9999999864521669
+        },
+        {
+          "picMs": 57864.66744321491,
+          "voice": 10,
+          "observedCycles": 20.999999986452167,
+          "residualCycles": 0.9999999864521669
+        },
+        {
+          "picMs": 58363.985689325236,
+          "voice": 14,
+          "observedCycles": 20.999999986452167,
+          "residualCycles": 0.9999999864521669
+        },
+        {
+          "picMs": 61346.04318162909,
+          "voice": 15,
+          "observedCycles": 20.999999986452167,
+          "residualCycles": 0.9999999864521669
+        }
+      ]
+    },
+    {
+      "fromIp": "0x7048",
+      "toIp": "0x7060",
+      "predictedCycles": 117,
+      "instructions": [
+        {
+          "ip": "0x7049",
+          "op": "push",
+          "operands": "ax",
+          "cycles": 1
+        },
+        {
+          "ip": "0x704a",
+          "op": "push",
+          "operands": "dx",
+          "cycles": 1
+        },
+        {
+          "ip": "0x704b",
+          "op": "mov",
+          "operands": "dx,0x300",
+          "cycles": 1
+        },
+        {
+          "ip": "0x704e",
+          "op": "in",
+          "operands": "al,dx",
+          "cycles": 13
+        },
+        {
+          "ip": "0x704f",
+          "op": "in",
+          "operands": "al,dx",
+          "cycles": 13
+        },
+        {
+          "ip": "0x7050",
+          "op": "in",
+          "operands": "al,dx",
+          "cycles": 13
+        },
+        {
+          "ip": "0x7051",
+          "op": "in",
+          "operands": "al,dx",
+          "cycles": 13
+        },
+        {
+          "ip": "0x7052",
+          "op": "in",
+          "operands": "al,dx",
+          "cycles": 13
+        },
+        {
+          "ip": "0x7053",
+          "op": "in",
+          "operands": "al,dx",
+          "cycles": 13
+        },
+        {
+          "ip": "0x7054",
+          "op": "in",
+          "operands": "al,dx",
+          "cycles": 13
+        },
+        {
+          "ip": "0x7055",
+          "op": "in",
+          "operands": "al,dx",
+          "cycles": 13
+        },
+        {
+          "ip": "0x7056",
+          "op": "pop",
+          "operands": "dx",
+          "cycles": 1
+        },
+        {
+          "ip": "0x7057",
+          "op": "pop",
+          "operands": "ax",
+          "cycles": 1
+        },
+        {
+          "ip": "0x7058",
+          "op": "mov",
+          "operands": "dx,[cs:0x6327]",
+          "cycles": 1
+        },
+        {
+          "ip": "0x705d",
+          "op": "mov",
+          "operands": "ax,0x0",
+          "cycles": 1
+        },
+        {
+          "ip": "0x7060",
+          "op": "out",
+          "operands": "dx,ax",
+          "cycles": 6
+        }
+      ],
+      "observations": 15302,
+      "exactWithinOneHundredthCycle": 10407,
+      "residualCycles": {
+        "count": 15302,
+        "minimum": -1.0998919606208801e-06,
+        "median": 2.993037924170494e-07,
+        "p99": 1.000000606814865,
+        "maximum": 2.0000009143259376
+      },
+      "nonIntegerCycleIntervals": 0,
+      "roundedResidualHistogram": {
+        "0": 10407,
+        "1": 4845,
+        "2": 50
+      },
+      "examples": [
+        {
+          "picMs": 4002.826524669274,
+          "voice": 3,
+          "observedCycles": 118.00000000559794,
+          "residualCycles": 1.00000000559794
+        },
+        {
+          "picMs": 4016.868458274399,
+          "voice": 5,
+          "observedCycles": 118.00000000559794,
+          "residualCycles": 1.00000000559794
+        },
+        {
+          "picMs": 4502.082286379899,
+          "voice": 13,
+          "observedCycles": 118.00000000559794,
+          "residualCycles": 1.00000000559794
+        },
+        {
+          "picMs": 11978.517264331475,
+          "voice": 15,
+          "observedCycles": 117.99999999466672,
+          "residualCycles": 0.9999999946667231
+        },
+        {
+          "picMs": 12006.98094683418,
+          "voice": 1,
+          "observedCycles": 117.99999999466672,
+          "residualCycles": 0.9999999946667231
+        },
+        {
+          "picMs": 19455.01381146518,
+          "voice": 8,
+          "observedCycles": 118.00000003839159,
+          "residualCycles": 1.0000000383915904
+        },
+        {
+          "picMs": 21481.007488143772,
+          "voice": 15,
+          "observedCycles": 118.99999999610372,
+          "residualCycles": 1.9999999961037247
+        },
+        {
+          "picMs": 27687.687661203094,
+          "voice": 4,
+          "observedCycles": 117.99999999466672,
+          "residualCycles": 0.9999999946667231
+        }
+      ]
+    },
+    {
+      "fromIp": "0x711a",
+      "toIp": "0x712a",
+      "predictedCycles": 20,
+      "instructions": [
+        {
+          "ip": "0x711b",
+          "op": "mov",
+          "operands": "dx,[cs:0x6325]",
+          "cycles": 1
+        },
+        {
+          "ip": "0x7120",
+          "op": "mov",
+          "operands": "al,0xb",
+          "cycles": 1
+        },
+        {
+          "ip": "0x7122",
+          "op": "out",
+          "operands": "dx,al",
+          "cycles": 10
+        },
+        {
+          "ip": "0x7123",
+          "op": "mov",
+          "operands": "dx,[cs:0x6327]",
+          "cycles": 1
+        },
+        {
+          "ip": "0x7128",
+          "op": "mov",
+          "operands": "ax,bx",
+          "cycles": 1
+        },
+        {
+          "ip": "0x712a",
+          "op": "out",
+          "operands": "dx,ax",
+          "cycles": 6
+        }
+      ],
+      "observations": 15302,
+      "exactWithinOneHundredthCycle": 14490,
+      "residualCycles": {
+        "count": 15302,
+        "minimum": -8.457573130726814e-07,
+        "median": -1.4615943655371666e-07,
+        "p99": 1.000000161351636,
+        "maximum": 1.9999997692648321
+      },
+      "nonIntegerCycleIntervals": 0,
+      "roundedResidualHistogram": {
+        "0": 14490,
+        "1": 811,
+        "2": 1
+      },
+      "examples": [
+        {
+          "picMs": 4002.756468924204,
+          "voice": 1,
+          "observedCycles": 21.00000001378021,
+          "residualCycles": 1.000000013780209
+        },
+        {
+          "picMs": 12477.95523754056,
+          "voice": 2,
+          "observedCycles": 20.999999986452167,
+          "residualCycles": 0.9999999864521669
+        },
+        {
+          "picMs": 27958.80372743157,
+          "voice": 9,
+          "observedCycles": 21.000000030177034,
+          "residualCycles": 1.0000000301770342
+        },
+        {
+          "picMs": 39416.31416923205,
+          "voice": 10,
+          "observedCycles": 20.999999986452167,
+          "residualCycles": 0.9999999864521669
+        },
+        {
+          "picMs": 43397.072801397786,
+          "voice": 15,
+          "observedCycles": 20.999999986452167,
+          "residualCycles": 0.9999999864521669
+        },
+        {
+          "picMs": 43924.70455112738,
+          "voice": 9,
+          "observedCycles": 20.999999986452167,
+          "residualCycles": 0.9999999864521669
+        },
+        {
+          "picMs": 51872.23903818953,
+          "voice": 9,
+          "observedCycles": 20.999999986452167,
+          "residualCycles": 0.9999999864521669
+        },
+        {
+          "picMs": 55867.487311756384,
+          "voice": 2,
+          "observedCycles": 20.999999986452167,
+          "residualCycles": 0.9999999864521669
+        }
+      ]
+    }
+  ],
+  "assumptions": {
+    "cpuCyclesPerMs": 12019,
+    "isaClockHz": "25000000/3",
+    "ioDelayNs": [
+      1020,
+      660,
+      1320
+    ],
+    "outCycles": [
+      9,
+      5,
+      11
+    ],
+    "inCycles": [
+      12,
+      7,
+      15
+    ],
+    "lastCallback": 0
+  },
+  "limitations": [
+    "Fixed-path residuals retain CPU-slice and interrupt effects; no measured residual is fitted back into a scheduler.",
+    "Register observations lack instruction counters/IRQ/slice state and post-FillUp GF1 frame phase.",
+    "Observed PIC times belong to one DOSBox-X normal-core build/config, not physical486 timing or a vendor GF1 epoch.",
+    "Delay statistics cover commits with writes; zero-write commits still execute instructions."
+  ]
+}
