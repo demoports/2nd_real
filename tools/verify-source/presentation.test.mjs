@@ -36,3 +36,32 @@ test('normal 486 playback holds the completed COMAN page between flips', async (
   assert.notDeepEqual(screen.pixels, completed, 'the next completed terrain page must become visible');
 });
 
+test('the actual animation callback exposes every 70 Hz page on a 140 Hz display', async () => {
+  const source = await fs.readFile(path.join(root, 'js/SECONDREALITY.js'), 'utf8');
+  const begin = source.indexOf('function frame(animationTime) {');
+  const end = source.indexOf('\nasync function stopToTitle()', begin);
+  assert(begin >= 0 && end > begin, 'locate the production animation callback');
+  const pages = new Set();
+  const demo = {
+    lastTime: -1,
+    render(time) {
+      this.lastTime = time;
+      pages.add(Math.floor(time * 70 + 1e-7));
+    },
+  };
+  const callback = vm.runInNewContext(`${source.slice(begin, end)}\nframe`, {
+    started: true,
+    demo,
+    music: { positionAtPresentationTime: (timestamp) => timestamp / 1000 },
+    presentationClock: { observe: (timestamp) => timestamp },
+    // Retain the former gate in the harness so reintroducing it fails through
+    // missing source pages, instead of merely failing on an undefined name.
+    renderGate: new AnimationFrameRenderGate(),
+    performance: { now: () => 0 },
+    requestAnimationFrame() {},
+    fail(error) { throw error; },
+    Math,
+  });
+  for (let refresh = 0; refresh < 140; refresh += 1) callback(refresh * 1000 / 140);
+  assert.deepEqual([...pages], Array.from({ length: 70 }, (_, frame) => frame));
+});

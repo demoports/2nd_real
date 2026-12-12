@@ -7,9 +7,7 @@ import {
   HIDDEN_SCENE, sceneAtInScenes, scenesForHiddenExit, scenesForProgram,
 } from './TIMELINE.js';
 import { getPacingProfile } from './runtime/PACING.js';
-import {
-  AnimationFramePresentationClock, AnimationFrameRenderGate,
-} from './runtime/PRESENTATION.js';
+import { AnimationFramePresentationClock } from './runtime/PRESENTATION.js';
 import {
   IndexedFramebuffer, context2d, downloadCanvas, present,
 } from './runtime/VGA.js';
@@ -43,7 +41,6 @@ const runtimeStatus = browserDocument?.querySelector('#runtime-status') ?? null;
 const launcherStarCanvas = browserDocument?.querySelector('#launcher-stars') ?? null;
 const programModeLinks = browserDocument?.querySelectorAll('[data-program]') ?? [];
 const presentationClock = new AnimationFramePresentationClock();
-const renderGate = new AnimationFrameRenderGate();
 
 if (launcherStarCanvas) observeLauncherStars(launcherStarCanvas);
 
@@ -704,8 +701,9 @@ async function updateWakeLock() {
 function frame(animationTime) {
   try {
     const presentationTime = presentationClock.observe(animationTime, performance.now());
-    if (started && demo && music
-        && renderGate.shouldRender(presentationTime ?? animationTime)) {
+    // Sample every display refresh. A separate 60 Hz wall-clock gate drops
+    // authored 70 Hz pages even when the display can show all of them.
+    if (started && demo && music) {
       const time = presentationTime === null
         ? music.currentTime : music.positionAtPresentationTime(presentationTime);
       if (Math.abs(time - demo.lastTime) > 0.0001) demo.render(time);
@@ -805,7 +803,6 @@ if (canvas && display && stage && boot && startButton && loadStatus) {
       });
       if (generation !== startGeneration || !current || failed) return;
       starting = false;
-      renderGate.reset();
       demo.resetToProgramStart();
       demo.render(0);
       hideLauncher();
