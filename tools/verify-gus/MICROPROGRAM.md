@@ -60,7 +60,15 @@ The full production-input replay matches all 924,290 original writes, including 
 
 The independent 115s timing capture checks 47,304 writes and 5,275 complete active dispatcher invocations. Every predicted instruction-count offset and I/O-cycle offset matches. Raw elapsed-cycle residuals range0–33 at writes and0–34 at endpoints. Independently counting logged normal-core slice entries removes every residual: the failed `while(CPU_Cycles-- > 0)` condition charges one extra cycle. No IRQ entered a compared commit. Slice observations are validation data only; they do not become microprogram inputs or a fitted delay.
 
-The separate full-route reducer now checks all 924,193 active register writes and all 48,799 active dispatcher endpoints against the controlled 991s capture (trace SHA-256 `bec18b0ff0df8bcf713154a6226dd389abb1298d83e3cdb4d9d3fad58d03e26a`). Every instruction and I/O offset matches, and every elapsed residual equals the observed slice count; no IRQ enters these commits. The additional 97 shutdown writes have full values/order/state proof, but are deliberately excluded from the timing join until their source caller identity is separately established. The model starts at driver entry, excluding sequencer execution, caller overhead before5781, initialization/upload routines, post57A4 callbacks, and global frame-service epoch. It does not synthesize PIC event slices or IRQ execution. Allocation-pressure polling, disabled-driver initialization, and other unobserved source branches are outside its timing contract. No DAC waveform or physical hardware timing equality is claimed.
+The separate full-route reducer checks all 924,193 active register writes and all 48,799 active dispatcher endpoints against the controlled 991s capture (trace SHA-256 `bec18b0ff0df8bcf713154a6226dd389abb1298d83e3cdb4d9d3fad58d03e26a`). Every instruction and I/O offset matches, and every elapsed residual equals the observed slice count; no IRQ enters these commits. That historical report excludes the additional 97 shutdown writes, which now have a separate source-selected timing proof below. The model starts at driver entry, excluding sequencer execution, caller overhead before5781, initialization/upload routines, post57A4 callbacks, and global frame-service epoch. It does not synthesize PIC event slices or IRQ execution. Allocation-pressure polling, disabled-driver initialization, and other unobserved source branches are outside its timing contract. No DAC waveform or physical hardware timing equality is claimed.
+
+## Independent shutdown selection
+
+`compare-driver-timing-shutdown.py` identifies invocations from instruction watches alone. Source5614 clears all48 records,564D marks each dirty, and5685 advances by96 bytes. The dispatcher5781 then visits channel6FA7 with `DS=CS` and `SI=0DA0+96*slot` for slots0–47. Exactly eight such full scans occur among68,987 dispatcher calls: three before active music, two after intro, two after PM, and one after finale. The first full scan after each final active song tick is the source shutdown; later scans initialize the next module. Register values, write counts, and timestamps are not selection criteria.
+
+The first two shutdowns run inside IRQ8: source5692 executes `STI`, then calls4AA0 before its explicit dispatcher call5696. An interrupt delivers the already-dirty records first. The trace's enclosing IRQ resumes at4A26 for intro and4AAE for PM. Selecting only the foreground5696 caller would miss these shutdowns. The finale executes in the foreground. No additional IRQ enters any selected dispatcher span.
+
+The new `verification/native-stmik-gus-driver-timing-shutdown.json` preserves all eight scans and selects indices3,5,7. All42+40+15 register writes and three endpoints match the unchanged historical predictions, including instruction counts and I/O delays. The endpoint elapsed residuals12,13,8 cycles are exactly the independently logged normal-core slice entries; removing those observed slice costs leaves zero residual at every write and endpoint. The report hashes the full trace, original prediction stream, reconstructed source segment, checked selector opcodes, and comparator. It neither changes the historical active/prefix reports nor supplies observed timing to the generator.
 
 ## Reproduce
 
@@ -69,6 +77,8 @@ python3 tools/verify-gus/build-driver-microcode.py --emulator-source /path/to/pi
 node tools/verify-gus/compare-driver-microprogram.mjs
 python3 tools/verify-gus/compare-driver-timing-prefix.py --fixture tools/verify-gus/driver-timing-fixture.json
 python3 tools/verify-gus/compare-driver-timing-full.py
+python3 tools/verify-gus/compare-driver-timing-shutdown.py
+python3 tools/verify-gus/driver-shutdown-selector.test.py
 node --test tools/verify-gus/driver-timing.test.mjs
 ```
 
