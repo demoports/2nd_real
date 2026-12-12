@@ -1,147 +1,129 @@
-# Second Reality (Canvas2D port)
+# Second Reality
 
-A source-based browser port of Future Crew's *Second Reality* (1993). It uses
-exact runtime data from the public-domain source snapshot and released assets;
-it is neither a video capture nor an emulator wrapper.
+[Play the demo](https://demoports.github.io/2nd_real/)
 
-The port is plain JavaScript with Canvas2D indexed framebuffers and AudioWorklet
-audio. Normal 486 playback uses a source-driven GF1 synthesizer; other routes
-use the S3M replay. It has no build step, WebAssembly, or WebGL dependency.
+A JavaScript port of Future Crew’s 1993 MS-DOS demo. Canvas2D displays the
+original indexed graphics, and an AudioWorklet synthesizes the music as the
+demo runs. The default playback target is a **486DX-33 with a Gravis UltraSound**.
 
-## Controls
+## Running the demo
 
-- `Space` — pause or resume
-- `Esc` — stop and return to the launcher
-- `Left` / `Right` — seek five seconds
-- `F` — enter or leave fullscreen
-- `Print Screen` — save the current frame as a PNG
+Choose **START** for the full demo. The opening begins with music over a black
+screen. The first title appears about 16 seconds in.
 
-Browsers use the first `Esc` press to leave fullscreen; press it again to stop
-the demo. Hiding the page pauses audio and visuals. Return to the page and
-press `Space` to resume; playback never restarts without a user gesture.
-
-The default route loads a compact copy of the sound-card commands and seek
-checkpoints generated from the released score by this port. A worker verifies
-them against the release fingerprints. START and seeking anywhere in the demo
-are available as soon as those data and the visual assets are ready. The GF1
-synthesizer generates audio during playback.
-
-## Programs and options
-
-The launcher represents the release's text setup step. Choosing **START** begins
-the selected route directly, without a separate visual START sequence.
-
-The **PART 1 2 3 4 5 U** links expose the entry points accepted by the
-released loader. They are also available through the `start` query parameter:
-
-| Value | Program |
+| Key | Action |
 | --- | --- |
-| `1` | Complete demo (default) |
-| `2`–`5` | Released partial starts, including their song and VGA resets |
-| `U` | Hidden DDSTARS program |
+| Space | Pause or resume |
+| ← / → | Seek five seconds backward or forward |
+| F | Toggle fullscreen |
+| Esc | Leave fullscreen, then stop and return to the launcher |
+| Print Screen | Save the current frame as a PNG |
 
-Other loader and presentation options are exposed as query parameters:
+Switching to another tab pauses the demo. Press Space to resume when you return.
 
-| Parameter | Values | Meaning |
-| --- | --- | --- |
-| `machine` | `486dx33`, `386dx33`, `ideal` | DOS pacing profile; `486dx33` is the default |
-| `looping` | `0`, `1`, `2` | Finish with ENDSCRL; loop without it; or use the finite `/gravis` mode |
+The **PART** links select the DOS loader’s entry points. The same options work
+in the URL, for example [start at the mountain scroller](https://demoports.github.io/2nd_real/?start=3).
 
-`START U` runs DDSTARS until the demo is stopped. The DOS loader used Escape to
-return from that program; the browser reserves `Esc` for its consistent stop
-action.
+| Parameter | Values |
+| --- | --- |
+| `start` | `1` full demo (default), `2` title, `3` mountain scroller, `4` city, `5` closing picture, `U` hidden starfield |
+| `machine` | `486dx33` (default), `386dx33`, `ideal` |
+| `looping` | `0` full ending (default), `1` repeat without the final scroll, `2` finite Gravis mode |
 
-## Fidelity and timing
+Partial starts reproduce the loader’s song and VGA resets. The hidden starfield
+runs until stopped. Alternate starts, machine profiles and looping modes use
+IBXM for S3M playback.
 
-Visual state is derived from the audible soundtrack position. Delayed, skipped,
-or repeated browser callbacks therefore cannot change the frame for a given
-audio time, and seeking reconstructs the same indexed state as uninterrupted
-playback.
-
-Normal, non-looping 486 playback follows independently traced CPU, VGA and
-tracker events. It reproduces the completed scans, including partial source
-writes and palette/register changes during scanout. Presentation samples the
-audible device clock on every display refresh; the monitor's refresh rate
-determines which native VGA frames it can show.
-
-Effects stay indexed until presentation. Palette fades, color cycling, VGA
-banks, delta animation, and mapping streams therefore retain their source
-behavior. Each part keeps its native 320×200, 320×400, or 640×400 raster; CSS
-displays the VGA image in a 4:3 stage. Canvas2D presents the reconstructed native
-scan as one complete browser frame.
-
-The player authenticates `MAIN/DATA/REALITY.FC`, extracts its embedded S3M
-modules, applies the released Skaven tempo patch, and follows the distinct song
-routes used by complete, partial, and hidden starts. The normal `486dx33` route
-with `looping=0` loads all 925,149 source-generated STMIK voice/reset writes with
-independently verified CPU-cycle timing, then renders them through the vendor
-GF1 core. It retains one native second per playback second, including loading
-silences and the final fade. Other routes, machines and looping modes retain
-IBXM playback and their pacing profiles.
-
-The [vendor provider](tools/verify-gus/VENDOR-PROVIDER.md) declares its service
-epoch and write-latch policy explicitly; physical-card phase and DAC output
-remain unmeasured. The existing application gain is unchanged. A separate
-[offline DOSBox-X diagnostic](tools/verify-gus/WAVEFORM.md) reproduces every
-sample of the reference WAV, including emulator-specific arithmetic and output
-processing. That diagnostic is not the browser synthesizer. Device-rate
-conversion, prepared seeks and audible-clock projection are covered by the
-[browser transport checks](verification/native-gus-fast-browser-startup.json).
-
-## Repository layout
-
-- `index.html` — launcher and browser entry point
-- `js/SECONDREALITY.js` — launcher, controls, and audio-clocked renderer
-- `js/TIMELINE.js` — scene routes, loader starts, and tracker-derived cues
-- `js/audio/` — source tracker/GF1 synthesis, worker preparation, legacy S3M replay, and AudioWorklet transport
-- `js/runtime/` — asset decoders, pacing profiles, and Canvas2D presentation
-- `js/parts/` — deterministic effect implementations
-- `data/` — exact runtime assets used by the port
-
-## Verification
-
-The [fidelity audit](verification/README.md) records release/source checks,
-the 486DX-33 emulator reference, known differences, and reproducible commands.
-The normal, non-looping 486 comparison of the integrated browser build records **69,091/69,091 graphical
-frame times with zero differing RGB pixels**, using the selected healthy
-mini-balls run in place of the original's memory corruption. All **2,586**
-healthy mini-balls frames also pass at their own capture times. See the
-[current comparison report](verification/native-gus-browser-frames.json) and
-[integration validation](verification/native-gus-integration-validation.json).
-The earlier [frozen comparison](verification/native-final-001.json) remains
-unchanged with its original production fingerprint.
-
-This verifies the pinned DOSBox-X 486 reference. Other machines, partial starts,
-physical monitor latency and exact GUS audio waveforms are outside that claim.
-Music and visuals share the original sequencer and loader clock.
-
-Run the regressions with:
+GitHub Pages serves the root of `main` directly. To run locally, start a static
+server from the repository root and open [localhost:8000](http://localhost:8000/).
 
 ```sh
-node --test tools/verify-source/*.test.mjs tools/verify-alku/process.test.mjs tools/verify-u2a/process.test.mjs tools/verify/native-*.test.mjs
-node --test tools/verify-tracker-channels/*.test.mjs tools/verify-gus/*.test.mjs
+python3 -m http.server 8000
 ```
 
-The audio suite includes one-time full-route preparation tests and takes longer
-than the small arithmetic tests. See the [worker guide](tools/verify-gus/WORKER.md)
-for the real-browser transport check and full preparation audit.
+## How the port works
 
-The [native frame comparison tools](tools/verify/native-README.md) compare every
-captured frame with zero pixel tolerance. Large local captures and per-frame
-metrics live in the ignored `.verification/` directory.
+The effects were translated from Future Crew’s C, Pascal and assembly sources.
+They draw into indexed video memory using the original fixed-point arithmetic,
+page flips, palette changes and scanline timing. The player reconstructs each
+completed VGA scan at 320×200, 320×400 or 640×400 and displays it at 4:3.
+Where the surviving artwork differs from the release, the port uses the
+released version, including seven credit cards and the closing scroll font.
 
-## Credits, provenance, and licenses
+The default route uses the two S3M modules in `REALITY.FC`, including the
+loader’s tempo change for Skaven’s music. The port’s STMIK sequencer and
+driver generate timed register writes for the Gravis UltraSound GF1 chip.
+The timing model combines instruction costs with measured loader, interrupt
+and CPU scheduling boundaries.
 
-*Second Reality* was created by Future Crew: code by Psi, Trug, and Wildfire;
-graphics by Marvel and Pixel; music by Purple Motion and Skaven; and additional
+To start quickly, the worker loads about 766 KiB of compressed commands and
+seek checkpoints. It reconstructs the card’s sample memory from the original
+score. A seek restores the nearest checkpoint and synthesizes the remaining
+fraction of a second. Browsers without gzip decompression support generate the
+same commands and checkpoints at startup.
+
+The renderer reads the audible music position on each display refresh. Both
+music and graphics use the first song start as time zero, including the
+original loading gaps and ending fade. A slower display can skip VGA frames
+without changing which scene belongs at a given time.
+
+## Reference and verification
+
+The reference was the released `SECOND.EXE` running in **DOSBox-X 2026.12.01**
+(`5ca87b1`). These settings provide a reproducible approximation of a 486DX-33.
+
+| Component | Reference settings |
+| --- | --- |
+| CPU | 486, normal core, fixed 12,019 cycles/ms |
+| Memory | 16 MiB system RAM |
+| Video | Tseng ET4000, native VGA refresh (about 70.086 Hz), frame skip off |
+| Audio | Gravis UltraSound with 1 MiB RAM, Sound Blaster disabled, 44.1 kHz mixer |
+
+### Graphics
+
+We captured lossless video and logged the emulated timer at the completion
+of each graphics scan. We also traced loader dispatches, page changes and
+palette writes, then checked that enabling the trace preserved the video.
+For each recorded time we rendered the port at the same elapsed music time
+and compared every RGB channel. The only size conversion duplicated each
+column of a 320×400 raster when the capture stored it at 640×400.
+
+The default, non-looping 486 run matched **69,091 of 69,091 graphics frame
+times with zero differing pixels**. The comparison starts after DOS setup and
+includes the last partial graphics scan during the return to text mode.
+
+One part needs a different reference. In the full DOS run, an uninitialized
+index in the mini vector balls effect overwrites its own code and cuts the
+effect short. The original `SECOND 3` run completes it correctly. We used the
+last completed frame from that working run at each of the 2,600 affected
+times, holding the final frame until the water scene appeared. We also
+compared all **2,586** frames at the working run’s own timestamps. Every one
+matched.
+
+### Music and synchronization
+
+Across 48,799 sequencer ticks, the port reproduced all **925,149 GF1 register
+writes** in order, with identical voice, register, value and emulated CPU
+cycle. The browser uses that schedule to synthesize audio. All **43,488,678
+stereo frames** at 44.1 kHz matched an uninterrupted run of the port’s GF1
+synthesizer byte for byte, including playback restored from all 988 checkpoints.
+
+A separate check reproduced the DOSBox-X recording sample for sample using
+its mixer arithmetic and output processing. The browser models the GF1’s
+voice clock and interpolates its output to the device rate. Physical card
+timing, analog output and display latency were outside the comparison.
+
+## Credits and sources
+
+*Second Reality* was created by Future Crew. Code by Psi, Trug and Wildfire,
+graphics by Marvel and Pixel, music by Purple Motion and Skaven, and additional
 design by Abyss and Gore.
 
-The runtime assets come from
-[`mtuomi/SecondReality`](https://github.com/mtuomi/SecondReality), whose
-[public-domain dedication](https://github.com/mtuomi/SecondReality/blob/master/UNLICENSE)
-applies to that source snapshot. The IBXM
-decoder's copyright and license notice is retained in
-[`js/audio/IBXM.LICENSE.txt`](js/audio/IBXM.LICENSE.txt). These notices apply to
-the components they accompany.
+The port draws on the [original source snapshot](https://github.com/mtuomi/SecondReality/tree/5ac51c69f590535c0b937c77a6d2e18654b453ea)
+and the Assembly ’93 release ([disk 1](https://files.scene.org/get/parties/1993/assembly93/demo/2ndreal1.zip),
+[disk 2](https://files.scene.org/get/parties/1993/assembly93/demo/2ndreal2.zip)).
+The [public-domain dedication](https://github.com/mtuomi/SecondReality/blob/5ac51c69f590535c0b937c77a6d2e18654b453ea/UNLICENSE)
+covers the source snapshot. Martin Cameron’s IBXM decoder is distributed under
+[its original license](js/audio/IBXM.LICENSE.txt).
 
 This port was made with Codex 5.6 Sol Ultra.
