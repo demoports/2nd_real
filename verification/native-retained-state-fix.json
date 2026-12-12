@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "scope": "Native normal non-looping playback derives and retains channel volume and silence counters across song boundaries. Both handoffs are prepared during loading and reused by continuous playback and direct seeks. Captured channel values are never production inputs.",
+  "beforeSourceSha256": "91e82b09adcc3800de7db91bd803f35cf13ce6fb44611282bed9f813d5d0ce6d",
+  "afterSourceSha256": "863c06b840dd71f330235e7f19859ebf090235c234fcbbb3ecac20545bb444b3",
+  "retainedStateSourceSha256": "2f564572741eae979d4db9100b10b6b40a716e7da5e796cbfe2b2a5348ed4827",
+  "traceSha256": "91b65f2ba29a676e0d026a459d28f8904752491464ba3480520dab9941e1f529",
+  "beforeAudit": "verification/native-retirement-fix.json",
+  "trackerOptions": {
+    "stmikCompatibility": true
+  },
+  "fixture": "verification/fixtures/music-retained-state.json",
+  "fixtureSha256": "32437d629f55ff4f3f651bebace91978f2ceb2eccb8db9ffd4b3fc2d6bc38d76",
+  "originalHandoffs": {
+    "count": 2,
+    "channelFieldsChecked": 64
+  },
+  "coverage": {
+    "ticksBySong": [
+      5243,
+      19294,
+      24262
+    ],
+    "totalTicks": 48799,
+    "channelTicks": 390392,
+    "portPcmFramesValidated": 43381003,
+    "observerPcmIdentical": true,
+    "uninterruptedStateIdentical": true
+  },
+  "strictChecks": {
+    "rowTokenCount": {
+      "compared": 390392,
+      "mismatches": 0,
+      "examples": []
+    },
+    "rowFieldPresence": {
+      "compared": 35840,
+      "mismatches": 0,
+      "examples": []
+    },
+    "row.note": {
+      "compared": 19365,
+      "mismatches": 0,
+      "examples": []
+    },
+    "row.instrument": {
+      "compared": 19365,
+      "mismatches": 0,
+      "examples": []
+    },
+    "row.volume": {
+      "compared": 14428,
+      "mismatches": 0,
+      "examples": []
+    },
+    "row.effect": {
+      "compared": 22124,
+      "mismatches": 0,
+      "examples": []
+    },
+    "row.parameter": {
+      "compared": 22124,
+      "mismatches": 0,
+      "examples": []
+    },
+    "semanticNoteTargets": {
+      "compared": 390392,
+      "mismatches": 0,
+      "examples": []
+    },
+    "semanticKeyOffs": {
+      "compared": 390392,
+      "mismatches": 0,
+      "examples": []
+    },
+    "commandOffsetOnPortSampleStart": {
+      "compared": 15015,
+      "mismatches": 0,
+      "examples": []
+    },
+    "sourceQResetHasPortZeroStart": {
+      "compared": 165,
+      "mismatches": 0,
+      "examples": []
+    },
+    "effectMemory.shared": {
+      "compared": 390392,
+      "mismatches": 0,
+      "examples": []
+    },
+    "sampleAvailable": {
+      "compared": 390392,
+      "mismatches": 0,
+      "examples": []
+    },
+    "volume": {
+      "compared": 390392,
+      "mismatches": 0,
+      "examples": []
+    },
+    "channelActive": {
+      "compared": 390392,
+      "mismatches": 0,
+      "examples": []
+    },
+    "silentRowCounter": {
+      "compared": 390392,
+      "mismatches": 0,
+      "examples": []
+    }
+  },
+  "eliminatedDifferences": {
+    "volume": {
+      "before": 1050,
+      "after": 0
+    },
+    "channelActive": {
+      "before": 915,
+      "after": 0
+    },
+    "silentRowCounter": {
+      "before": 1005,
+      "after": 0
+    }
+  },
+  "unchangedCapturedPortPcm": true,
+  "limitations": [
+    "These equality checks cover logical channel state, not GUS gain or ramp output.",
+    "Native integer pitch, modulation, driver integration and exact hardware write timing remain separate work.",
+    "Retained-state derivation currently follows only the calibrated complete normal 486 route with looping disabled.",
+    "Observer PCM identity is instrumented versus uninstrumented port playback, not original waveform equality."
+  ]
+}

@@ -229,6 +229,15 @@ counter differences occur before the first instrument selection and require
 the original carry between songs. Retirement preserves oscillator phase;
 the hardware driver handles later allocation cleanup separately.
 
+The [native song-handoff correction](native-retained-state-fix.json) derives
+initial volume and silence counters by executing the preceding song through
+its last observed tick. Both handoffs are prepared during loading and reused
+by continuous playback, direct seeks and rewinds. Captured channel records
+are verification data only. All 390,392 channel states now agree on volume,
+shared effect memory, sample availability, activation and silence counters.
+This removes the 1,050 volume, 915 activation and 1,005 counter discrepancies
+without changing the port PCM. Integer pitch and GUS rendering remain open.
+
 The [independent hardware cross-check](gus-hardware-crosscheck.json) records
 disagreements between the vendor rules and three emulator implementations.
 The [standalone GF1 core](../tools/verify-gus/README.md) implements those

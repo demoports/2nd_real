@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "provenance": {
+    "traceSha256": "91b65f2ba29a676e0d026a459d28f8904752491464ba3480520dab9941e1f529",
+    "sourceSegmentSha256": "294f0bcdd96b9ddc9605178e1d954504f4227a7d27e3efee82e30eb56865d92e",
+    "originalSnapshotsSha256": "ce48f7e5f9b0b97d4286b859e534170bdfdc80f2e92f46eff0174909f6964a87",
+    "sourceEvidence": "verification/native-stmik-channel-source.json"
+  },
+  "scope": "Original-only song-start volume/counter records. Both previous-last-tick to next-start handoffs match exactly for all 16 source slots.",
+  "handoffFieldsChecked": 64,
+  "songs": [
+    {
+      "song": 0,
+      "slots": [
+        0,
+        8,
+        1,
+        9,
+        2,
+        10,
+        3,
+        11
+      ],
+      "firstTick": 4002.506864131791,
+      "previousFinalTick": null,
+      "initial": [
+        {
+          "volume": 0,
+          "silentRows": 0
+        },
+        {
+          "volume": 0,
+          "silentRows": 0
+        },
+        {
+          "volume": 0,
+          "silentRows": 0
+        },
+        {
+          "volume": 0,
+          "silentRows": 0
+        },
+        {
+          "volume": 0,
+          "silentRows": 0
+        },
+        {
+          "volume": 0,
+          "silentRows": 0
+        },
+        {
+          "volume": 0,
+          "silentRows": 0
+        },
+        {
+          "volume": 0,
+          "silentRows": 0
+        }
+      ],
+      "firstPostTick": [
+        {
+          "volume": 2,
+          "silentRows": 3
+        },
+        {
+          "volume": 2,
+          "silentRows": 3
+        },
+        {
+          "volume": 0,
+          "silentRows": 3
+        },
+        {
+          "volume": 3,
+          "silentRows": 3
+        },
+        {
+          "volume": 0,
+          "silentRows": 3
+        },
+        {
+          "volume": 0,
+          "silentRows": 3
+        },
+        {
+          "volume": 0,
+          "silentRows": 3
+        },
+        {
+          "volume": 0,
+          "silentRows": 3
+        }
+      ],
+      "final": [
+        {
+          "volume": 0,
+          "silentRows": 0
+        },
+        {
+          "volume": 0,
+          "silentRows": 0
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 0,
+          "silentRows": 218
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        }
+      ]
+    },
+    {
+      "song": 1,
+      "slots": [
+        0,
+        8,
+        1,
+        9,
+        2,
+        10,
+        3,
+        11
+      ],
+      "firstTick": 114408.78791912805,
+      "previousFinalTick": 112939.17771861219,
+      "initial": [
+        {
+          "volume": 0,
+          "silentRows": 0
+        },
+        {
+          "volume": 0,
+          "silentRows": 0
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 0,
+          "silentRows": 218
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        }
+      ],
+      "firstPostTick": [
+        {
+          "volume": 0,
+          "silentRows": 3
+        },
+        {
+          "volume": 0,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 0,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        }
+      ],
+      "final": [
+        {
+          "volume": 0,
+          "silentRows": 253
+        },
+        {
+          "volume": 53,
+          "silentRows": 3
+        },
+        {
+          "volume": 0,
+          "silentRows": 1
+        },
+        {
+          "volume": 20,
+          "silentRows": 3
+        },
+        {
+          "volume": 20,
+          "silentRows": 3
+        },
+        {
+          "volume": 1,
+          "silentRows": 3
+        },
+        {
+          "volume": 40,
+          "silentRows": 3
+        },
+        {
+          "volume": 0,
+          "silentRows": 0
+        }
+      ]
+    },
+    {
+      "song": 2,
+      "slots": [
+        0,
+        8,
+        1,
+        9,
+        2,
+        10,
+        3,
+        11
+      ],
+      "firstTick": 485906.37565521256,
+      "previousFinalTick": 484936.1474332307,
+      "initial": [
+        {
+          "volume": 0,
+          "silentRows": 253
+        },
+        {
+          "volume": 53,
+          "silentRows": 3
+        },
+        {
+          "volume": 0,
+          "silentRows": 1
+        },
+        {
+          "volume": 20,
+          "silentRows": 3
+        },
+        {
+          "volume": 20,
+          "silentRows": 3
+        },
+        {
+          "volume": 1,
+          "silentRows": 3
+        },
+        {
+          "volume": 40,
+          "silentRows": 3
+        },
+        {
+          "volume": 0,
+          "silentRows": 0
+        }
+      ],
+      "firstPostTick": [
+        {
+          "volume": 2,
+          "silentRows": 3
+        },
+        {
+          "volume": 2,
+          "silentRows": 3
+        },
+        {
+          "volume": 7,
+          "silentRows": 3
+        },
+        {
+          "volume": 20,
+          "silentRows": 3
+        },
+        {
+          "volume": 20,
+          "silentRows": 3
+        },
+        {
+          "volume": 1,
+          "silentRows": 3
+        },
+        {
+          "volume": 2,
+          "silentRows": 3
+        },
+        {
+          "volume": 0,
+          "silentRows": 3
+        }
+      ],
+      "final": [
+        {
+          "volume": 0,
+          "silentRows": 3
+        },
+        {
+          "volume": 0,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 63,
+          "silentRows": 3
+        },
+        {
+          "volume": 10,
+          "silentRows": 3
+        }
+      ]
+    }
+  ]
+}

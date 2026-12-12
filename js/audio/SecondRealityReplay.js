@@ -53,13 +53,34 @@ function ibxmOptionsFor(moduleIndex, pacing) {
   });
 }
 
-function createSegmentReplay(modules, moduleIndex, sampleRate, pacing, nativeSongIndex = null) {
+function createSegmentReplay(modules, moduleIndex, sampleRate, pacing, nativeSongIndex = null, stmikInitialChannels = null) {
   const options = nativeSongIndex === null
     ? ibxmOptionsFor(moduleIndex, pacing)
     : { ...SECOND_REALITY_TRACKER_OPTIONS, ...native486SongSchedule(nativeSongIndex), pitchScale: { numerator: 1, denominator: 1 } };
   return new IBXMReplay(
-    modules[moduleIndex], sampleRate, options,
+    modules[moduleIndex], sampleRate, { ...options, stmikInitialChannels },
   );
+}
+
+// Derive the resident player's retained fields from prior song execution.
+// Captured channel states are verification data, never playback inputs.
+export function native486StmikInitialChannels(modules, songIndex, cache = new Map()) {
+  if (!Number.isInteger(songIndex) || songIndex < 0 || songIndex >= NATIVE_486_SONGS.length) {
+    throw new RangeError('Invalid native song index for retained tracker state');
+  }
+  if (songIndex === 0) return null;
+  if (cache.has(songIndex)) return cache.get(songIndex);
+  const previous = NATIVE_486_SONGS[songIndex - 1];
+  const initial = native486StmikInitialChannels(modules, songIndex - 1, cache);
+  const replay = createSegmentReplay(modules, previous.moduleIndex,
+    SECOND_REALITY_SAMPLE_RATE, '486dx33', songIndex - 1, initial);
+  const activeLength = previous.activeEndFrames - previous.activeStartFrames;
+  // Stop at the final observed tick. Mixing it advances IBXM into another
+  // sequencer tick that the native song never executed.
+  replay.seekFromSequencePos(previous.startOrder, activeLength - 1);
+  const retained = Object.freeze(replay.getStmikRetainedState().map(Object.freeze));
+  cache.set(songIndex, retained);
+  return retained;
 }
 
 function secondRealityFrameRoundTripSlop(framePosition) {
@@ -409,6 +430,12 @@ export class SecondRealityReplay {
     this.segmentPositionFrames = 0;
     this.positionFrames = 0;
     this.replay = null;
+    this.nativeRetainedStateCache = new Map();
+    if (this.nativeClock) {
+      // Build both handoffs while loading, before a live audio callback can
+      // transition into the next song. Later transitions and seeks use cache.
+      native486StmikInitialChannels(this.modules, NATIVE_486_SONGS.length - 1, this.nativeRetainedStateCache);
+    }
     this.discardLeft = new Float32Array(4096);
     this.discardRight = new Float32Array(4096);
     this.openSegment(0);
@@ -417,8 +444,11 @@ export class SecondRealityReplay {
   openSegment(index) {
     this.segmentIndex = clamp(Math.trunc(index), 0, this.segments.length - 1);
     const segment = this.segments[this.segmentIndex];
+    const initial = this.nativeClock
+      ? native486StmikInitialChannels(this.modules, segment.nativeSongIndex, this.nativeRetainedStateCache)
+      : null;
     this.replay = createSegmentReplay(
-      this.modules, segment.moduleIndex, this.sampleRate, this.pacing, segment.nativeSongIndex ?? null,
+      this.modules, segment.moduleIndex, this.sampleRate, this.pacing, segment.nativeSongIndex ?? null, initial,
     );
     this.replay.setInterpolation(true);
     this.replay.setSequencePos(segment.startOrder);

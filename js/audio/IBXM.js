@@ -33,6 +33,26 @@ function positiveRationalTerm( value, label ) {
 function IBXMReplay( module, samplingRate, options ) {
 	options = options || {};
 	var instance = this;
+	var stmikInitialChannels = null;
+	if( options.stmikInitialChannels != null ) {
+		if( options.stmikCompatibility !== true || !Array.isArray( options.stmikInitialChannels ) ||
+			options.stmikInitialChannels.length != module.numChannels ) {
+			throw new RangeError( "Native retained state requires one record per STMIK channel!" );
+		}
+		stmikInitialChannels = Array.from( options.stmikInitialChannels, function( state ) {
+			if( !state || !Number.isInteger( state.volume ) || state.volume < 0 || state.volume > 63 ||
+				!Number.isInteger( state.silentRows ) || state.silentRows < 0 || state.silentRows > 255 ) {
+				throw new RangeError( "Invalid native retained volume or silence counter!" );
+			}
+			return { volume: state.volume, silentRows: state.silentRows };
+		} );
+	}
+	/* STMIK's song initializer preserves these fields while resetting voices. */
+	this.getStmikRetainedState = function() {
+		return this.stmikCompatibility ? channels.map( function( channel ) {
+			return channel.getStmikRetainedState();
+		} ) : null;
+	}
 	/* Return a String representing the version of the replay. */
 	this.getVersion = function() {
 		return "20260303 (c)2026 mumart@gmail.com";
@@ -111,7 +131,7 @@ function IBXMReplay( module, samplingRate, options ) {
 			playCount[ idx ] = new Int8Array( numRows );
 		}
 		for( var idx = 0; idx < module.numChannels; idx++ ) {
-			channels[ idx ] = new IBXMChannel( this, idx );
+			channels[ idx ] = new IBXMChannel( this, idx, stmikInitialChannels && stmikInitialChannels[ idx ] );
 		}
 		for( var idx = 0; idx < 128; idx++ ) {
 			rampBuf[ idx ] = 0;
@@ -499,7 +519,7 @@ function IBXMReplay( module, samplingRate, options ) {
 	this.setSequencePos( 0 );
 }
 
-function IBXMChannel( replay, id ) {
+function IBXMChannel( replay, id, initialStmikState ) {
 	var sineTable = new Int16Array([
 		   0,  24,  49,  74,  97, 120, 141, 161, 180, 197, 212, 224, 235, 244, 250, 253,
 		 255, 253, 250, 244, 235, 224, 212, 197, 180, 161, 141, 120,  97,  74,  49,  24
@@ -509,7 +529,7 @@ function IBXMChannel( replay, id ) {
 	var keyOn = false;
 	var noteKey = 0, noteIns = 0, noteVol = 0, noteEffect = 0, noteParam = 0;
 	var sampleOffset = 0, sampleIdx = 0, freq = 0, ampl = 0, pann = 0;
-	var volume = 0, panning = replay.module.defaultPanning[ id ];
+	var volume = initialStmikState ? initialStmikState.volume : 0, panning = replay.module.defaultPanning[ id ];
 	// STMIK clamps instrument, explicit and sliding channel volume to 63.
 	var volumeLimit = replay.stmikCompatibility ? 63 : 64;
 	var fadeOutVol = 0, volEnvTick = 0, panEnvTick = 0;
@@ -517,7 +537,10 @@ function IBXMChannel( replay, id ) {
 	var portaUpParam = 0, portaDownParam = 0, tonePortaParam = 0, offsetParam = 0;
 	var stmikLastEffectParam = 0;
 	var stmikInstrumentSelected = false, stmikSampleAvailable = false;
-	var stmikChannelActive = false, stmikSilentRows = 0;
+	var stmikChannelActive = false, stmikSilentRows = initialStmikState ? initialStmikState.silentRows : 0;
+	this.getStmikRetainedState = function() {
+		return { volume: volume, silentRows: stmikSilentRows };
+	}
 	var finePortaUpParam = 0, finePortaDownParam = 0, extraFinePortaParam = 0;
 	var arpeggioParam = 0, vslideParam = 0, globalVslideParam = 0, panningSlideParam = 0;
 	var fineVslideUpParam = 0, fineVslideDownParam = 0;

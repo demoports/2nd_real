@@ -9,7 +9,7 @@ import { parseS3m } from './parse-s3m.mjs';
 import { IBXMReplay } from '../../js/audio/IBXM.js';
 import { extractSecondRealityPack, prepareSecondRealityModule } from '../../js/audio/SecondRealitySoundtrack.js';
 import { native486SongSchedule, NATIVE_486_SONGS, NATIVE_486_CLOCK_PROVENANCE } from '../../js/audio/SecondRealityNativeClock.js';
-import { SECOND_REALITY_TRACKER_OPTIONS } from '../../js/audio/SecondRealityReplay.js';
+import { SECOND_REALITY_TRACKER_OPTIONS, native486StmikInitialChannels } from '../../js/audio/SecondRealityReplay.js';
 
 const args = process.argv.slice(2);
 const legacy = args.includes('--legacy');
@@ -45,11 +45,13 @@ function expectedInput(raw) {
 }
 
 const results = [];
+const retainedStateCache = new Map();
 for (const [songIndex, song] of NATIVE_486_SONGS.entries()) {
   const module = modules[song.moduleIndex], original = raw[song.moduleIndex];
   const schedule = native486SongSchedule(songIndex);
   const options = { ...schedule, pitchScale: { numerator: 1, denominator: 1 },
-    ...(legacy ? {} : SECOND_REALITY_TRACKER_OPTIONS) };
+    ...(legacy ? {} : { ...SECOND_REALITY_TRACKER_OPTIONS,
+      stmikInitialChannels: native486StmikInitialChannels(modules, songIndex, retainedStateCache) }) };
   const fast = new observed.IBXMReplay(module, 44100, options);
   const mixed = new observed.IBXMReplay(module, 44100, options);
   const control = new IBXMReplay(module, 44100, options);
@@ -112,6 +114,7 @@ for (const [songIndex, song] of NATIVE_486_SONGS.entries()) {
 }
 const summary = { schema: 1, scope: 'All native normal-route active ticks. Post-tick port state and row inputs are separate. Observer PCM and fast-state equivalence are exact; this export alone does not assert original STMIK state equality.',
   sourceSha256: observed.sourceSha256, instrumentedSha256: observed.instrumentedSha256,
+  retainedStateSourceSha256: createHash('sha256').update(fs.readFileSync(new URL('../../js/audio/SecondRealityReplay.js', import.meta.url))).digest('hex'),
   trackerOptions: legacy ? {} : SECOND_REALITY_TRACKER_OPTIONS,
   sourceTraceSha256: native.provenance.traceSha256, sampleRate: 44100,
   units: { key: 'IBXM C0=1; raw S3M note and field presence retained separately', period: 'IBXM floating Amiga-period units; compare source integer period only after independent mapping',
