@@ -6,6 +6,7 @@
 import { expandPalette6 } from '../runtime/VGA.js';
 import { truncDiv } from '../runtime/MATH.js';
 import { getPacingProfile } from '../runtime/PACING.js';
+import { dotsHealthy486StateAt, dotsHealthy486BackgroundTail, createDotsHealthy486Scanout } from '../runtime/DOTS_TIMING.js';
 
 export const DOTS_FRAME_RATE = 70;
 export const DOTS_FADE_FRAMES = 130;
@@ -35,14 +36,15 @@ const DOT_COUNT = 512;
 // the 486 port, preserving the working effect. Other profiles retain zero.
 export const DOTS_HEALTHY_486_INITIAL_SEQUENCE = 20;
 
-// Immutable anchors are shared by initial cursor, keeping the healthy 486
-// state separate from the other profiles. Each family bounds replay below 64
-// iterations of the 512-dot draw loop.
+// Immutable anchors are shared by initial cursor and source heap state. Each
+// family bounds completed-state replay below 64 iterations; native scanout
+// then performs at most one additional draw into its presentation buffer.
 export const DOTS_SEEK_ANCHOR_COUNT = Math.floor(DOTS_RUN_FRAMES / DOTS_SNAPSHOT_INTERVAL) + 1;
 export const DOTS_SEEK_ANCHOR_STATE_BYTES = VGA_BYTES + DOT_COUNT * 6 * 2;
 export const DOTS_SEEK_ANCHOR_MEMORY_BYTES =
   DOTS_SEEK_ANCHOR_COUNT * DOTS_SEEK_ANCHOR_STATE_BYTES;
 export const DOTS_MAX_ADVANCES_PER_RENDER = DOTS_SNAPSHOT_INTERVAL - 1;
+export const DOTS_MAX_SCANOUT_ADVANCES_PER_RENDER = DOTS_SNAPSHOT_INTERVAL;
 
 const sharedSeekAnchors = new Map();
 
@@ -159,26 +161,28 @@ function makeBackground() {
   return background;
 }
 
-function restoreBytes(vram, background, address, length) {
+function restoreBytes(vram, background, address, length, scanout = null, instruction = 0) {
   for (let index = 0; index < length; index += 1) {
     const target = (address + index) & 0xffff;
     vram[target] = background[target];
+    scanout?.write(target, background[target], instruction);
   }
 }
 
-function restoreBall(vram, background, address) {
-  restoreBytes(vram, background, address, 4);
-  restoreBytes(vram, background, address + WIDTH, 4);
-  restoreBytes(vram, background, address + WIDTH * 2, 4);
+function restoreBall(vram, background, address, scanout = null, instruction = 0) {
+  restoreBytes(vram, background, address, 4, scanout, instruction);
+  restoreBytes(vram, background, address + WIDTH, 4, scanout, instruction + 3);
+  restoreBytes(vram, background, address + WIDTH * 2, 4, scanout, instruction + 6);
 }
 
-function writeByte(vram, address, value) {
+function writeByte(vram, address, value, scanout = null, instruction = 0) {
   vram[address & 0xffff] = value;
+  scanout?.write(address & 0xffff, value, instruction);
 }
 
-function writeWord(vram, address, value) {
-  writeByte(vram, address, value);
-  writeByte(vram, address + 1, value >>> 8);
+function writeWord(vram, address, value, scanout = null, instruction = 0) {
+  writeByte(vram, address, value, scanout, instruction);
+  writeByte(vram, address + 1, value >>> 8, scanout, instruction);
 }
 
 function backgroundWord(background, address) {
@@ -221,6 +225,7 @@ function cloneState(effect) {
     sequence: effect.sequence,
     shapeIndex: effect.shapeIndex,
     randomSeed: effect.random.seed,
+    bpMin: effect.bpMin, bpMax: effect.bpMax,
     x: Int16Array.from(effect.x),
     y: Int16Array.from(effect.y),
     z: Int16Array.from(effect.z),
@@ -243,6 +248,7 @@ function restoreState(effect, snapshot) {
   effect.sequence = snapshot.sequence;
   effect.shapeIndex = snapshot.shapeIndex;
   effect.random.seed = snapshot.randomSeed;
+  effect.bpMin = snapshot.bpMin; effect.bpMax = snapshot.bpMax;
   effect.x.set(snapshot.x);
   effect.y.set(snapshot.y);
   effect.z.set(snapshot.z);
@@ -253,18 +259,27 @@ function restoreState(effect, snapshot) {
 }
 
 export class DotsEffect {
-  constructor({ pacing = 'ideal' } = {}) {
+  constructor({ pacing = 'ideal', healthy486Scanout = false } = {}) {
     this.permutation = Int16Array.from(INITIAL.permutation);
     this.pacing = getPacingProfile(pacing);
+    this.healthy486Scanout = healthy486Scanout && this.pacing.id === '486dx33';
+    this.background = BACKGROUND;
+    if (this.healthy486Scanout) {
+      // The released ASM reads beyond halloc(64000) during offscreen restores.
+      // These are independently observed initial guest RAM bytes, not pixels.
+      this.background = Uint8Array.from(BACKGROUND);
+      this.background.set(dotsHealthy486BackgroundTail(), VISIBLE_BYTES);
+    }
     this.initialSequence = this.pacing.id === '486dx33' ? DOTS_HEALTHY_486_INITIAL_SEQUENCE : 0;
-    this.snapshots = new Map(sharedSeekAnchors.get(this.initialSequence));
+    this.snapshotFamily = `${this.initialSequence}:${this.healthy486Scanout}`;
+    this.snapshots = new Map(sharedSeekAnchors.get(this.snapshotFamily));
     this.reset();
-    if (!sharedSeekAnchors.has(this.initialSequence)) {
+    if (!sharedSeekAnchors.has(this.snapshotFamily)) {
       // Snapshot arrays are immutable; restoreState copies into live buffers.
       while (this.frame < DOTS_RUN_FRAMES) this.advanceOne();
-      sharedSeekAnchors.set(this.initialSequence, new Map(this.snapshots));
+      sharedSeekAnchors.set(this.snapshotFamily, new Map(this.snapshots));
     }
-    this.snapshots = new Map(sharedSeekAnchors.get(this.initialSequence));
+    this.snapshots = new Map(sharedSeekAnchors.get(this.snapshotFamily));
     this.reset();
   }
 
@@ -288,10 +303,15 @@ export class DotsEffect {
     this.rotSin = 0;
     this.sequence = this.initialSequence;
     this.shapeIndex = 0;
+    this.bpMin = 30000; this.bpMax = -30000;
+    this.activeScanout = null;
+    this.lastScanoutFrame = -1;
+    this.scanoutPixels = new Uint8Array(VISIBLE_BYTES);
+    this.scanoutPaletteEvents = [];
     this.lastRestoreFrame = 0;
     this.lastReplayFrames = 0;
     this.snapshots.clear();
-    const anchors = sharedSeekAnchors.get(this.initialSequence);
+    const anchors = sharedSeekAnchors.get(this.snapshotFamily);
     if (anchors) {
       for (const [frame, snapshot] of anchors) {
         this.snapshots.set(frame, snapshot);
@@ -383,6 +403,10 @@ export class DotsEffect {
   }
 
   drawDot(index) {
+    // Normal-core instruction offsets from released ASM image 0x56d8.
+    // Ordered store timing is independently checked by tools/verify-dots.
+    const scanout = this.activeScanout;
+    const instruction = scanout?.instructions ?? 0;
     const x = this.x[index];
     const z = this.z[index];
     const depth = i16(
@@ -399,18 +423,21 @@ export class DotsEffect {
     const screenX = i16(truncDiv(numerator, depth) + 160);
     const shadowY = i16(truncDiv(8 * 65_536, depth) + 100);
     if (u16(screenX) > 319 || u16(shadowY) > 199) {
-      this.restoreInvalidDot(index);
+      const firstStore = instruction + (u16(screenX) > 319 ? 34 : 40);
+      this.restoreInvalidDot(index, scanout, firstStore);
+      if (scanout) scanout.instructions = firstStore + 16 + (index === DOT_COUNT - 1 ? 1 : 0);
       return;
     }
 
     const shadowAddress = u16(shadowY * WIDTH + screenX);
     const previousShadow = this.oldShadow[index];
-    restoreBytes(this.vram, BACKGROUND, previousShadow, 2);
-    writeWord(this.vram, shadowAddress, 87 | (87 << 8));
+    restoreBytes(this.vram, this.background, previousShadow, 2, scanout, instruction + 46);
+    writeWord(this.vram, shadowAddress, 87 | (87 << 8), scanout, instruction + 48);
     this.oldShadow[index] = shadowAddress;
 
     let velocity = i16(this.yadd[index] + this.gravity);
     let position = i16(this.y[index] + velocity);
+    const bounceInstructions = position >= 8105 ? 8 : 0;
     if (position >= 8105) {
       velocity = i16((-velocity * 13) >> 4);
       position = i16(position + velocity);
@@ -420,41 +447,52 @@ export class DotsEffect {
 
     const screenY = i16(truncDiv(position * 64, depth) + 100);
     if (u16(screenY) > 199) {
-      restoreBall(this.vram, BACKGROUND, this.oldBall[index]);
+      restoreBall(this.vram, this.background, this.oldBall[index], scanout, instruction + 66 + bounceInstructions);
+      if (scanout) scanout.instructions = instruction + 78 + bounceInstructions + (index === DOT_COUNT - 1 ? 1 : 0);
       return;
     }
 
     const ballAddress = u16(screenY * WIDTH + screenX);
-    restoreBall(this.vram, BACKGROUND, this.oldBall[index]);
+    restoreBall(this.vram, this.background, this.oldBall[index], scanout, instruction + 71 + bounceInstructions);
+    const depthIndex = (u16(depth) >>> 6) & ~3;
+    let extremaInstructions = 0;
+    if (depthIndex < this.bpMin) { this.bpMin = depthIndex; extremaInstructions++; }
+    if (depthIndex > this.bpMax) { this.bpMax = depthIndex; extremaInstructions++; }
+    const shadeInstruction = instruction + bounceInstructions + extremaInstructions;
     const tableIndex = ((u16(depth) >>> 6) & ~3) >>> 2;
     let color = truncDiv((tableIndex - 31) * 3, 4) + 8;
     color = 15 - Math.max(0, Math.min(15, color));
     const edge = 2 + color * 4;
     const center = 3 + color * 4;
-    writeWord(this.vram, ballAddress + 1, edge | (edge << 8));
-    writeByte(this.vram, ballAddress + WIDTH, edge);
-    writeByte(this.vram, ballAddress + WIDTH + 1, center);
-    writeByte(this.vram, ballAddress + WIDTH + 2, center);
-    writeByte(this.vram, ballAddress + WIDTH + 3, edge);
-    writeWord(this.vram, ballAddress + WIDTH * 2 + 1, edge | (edge << 8));
+    writeWord(this.vram, ballAddress + 1, edge | (edge << 8), scanout, shadeInstruction + 85);
+    writeByte(this.vram, ballAddress + WIDTH, edge, scanout, shadeInstruction + 87);
+    writeByte(this.vram, ballAddress + WIDTH + 1, center, scanout, shadeInstruction + 87);
+    writeByte(this.vram, ballAddress + WIDTH + 2, center, scanout, shadeInstruction + 87);
+    writeByte(this.vram, ballAddress + WIDTH + 3, edge, scanout, shadeInstruction + 87);
+    writeWord(this.vram, ballAddress + WIDTH * 2 + 1, edge | (edge << 8), scanout, shadeInstruction + 89);
     this.oldBall[index] = ballAddress;
+    if (scanout) scanout.instructions = shadeInstruction + 95;
   }
 
-  restoreInvalidDot(index) {
+  restoreInvalidDot(index, scanout = null, instruction = 0) {
     const oldBall = this.oldBall[index];
-    restoreBall(this.vram, BACKGROUND, oldBall);
+    restoreBall(this.vram, this.background, oldBall, scanout, instruction);
     const oldShadow = this.oldShadow[index];
     // @@2 accidentally stores AX (the low word from the third restored bgpic
     // dword) into old1 before restoring the old shadow.
-    this.oldShadow[index] = backgroundWord(BACKGROUND, oldBall + WIDTH * 2);
-    restoreBytes(this.vram, BACKGROUND, oldShadow, 2);
+    this.oldShadow[index] = backgroundWord(this.background, oldBall + WIDTH * 2);
+    restoreBytes(this.vram, this.background, oldShadow, 2, scanout, instruction + 10);
   }
 
-  render(screen, localTime) {
+  render(screen, localTime, state = null) {
     if (screen?.width !== WIDTH || screen?.height !== HEIGHT
         || !(screen.pixels instanceof Uint8Array)
         || typeof screen.setPalette !== 'function') {
       throw new TypeError('DotsEffect requires a 320x200 indexed framebuffer');
+    }
+    if (this.healthy486Scanout) {
+      this.renderHealthy486(screen, state?.processLocalMs ?? localTime * 1000);
+      return;
     }
     const timelineFrame = dotsPresentationFrameAt(sourceFrame(localTime), this.pacing);
     this.lastRestoreFrame = this.frame;
@@ -469,4 +507,29 @@ export class DotsEffect {
     screen.pixels.set(this.vram.subarray(0, VISIBLE_BYTES));
     screen.setPalette(runningPaletteAt(frame));
   }
+
+  renderHealthy486(screen, processLocalMs) {
+    const state = dotsHealthy486StateAt(processLocalMs);
+    if (state.captureFrame !== this.lastScanoutFrame) {
+      if (state.drawFrame === 0) {
+        this.scanoutPixels.set(BACKGROUND.subarray(0, VISIBLE_BYTES));
+      } else {
+        this.advanceTo(state.drawFrame - 1);
+        this.scanoutPixels.set(this.vram.subarray(0, VISIBLE_BYTES));
+        this.activeScanout = createDotsHealthy486Scanout(state, this.scanoutPixels);
+        try { this.advanceOne(); } finally { this.activeScanout = null; }
+        this.lastReplayFrames += 1;
+      }
+      this.lastScanoutFrame = state.captureFrame;
+      this.scanoutPaletteEvents = state.events;
+    }
+    screen.pixels.set(this.scanoutPixels);
+    screen.setPalette(expandPalette6(state.palette6));
+  }
+
+  presentationFrame() {
+    if (!this.healthy486Scanout || this.lastScanoutFrame < 0) return null;
+    return { width: WIDTH, height: HEIGHT, pixels: this.scanoutPixels, paletteEvents: this.scanoutPaletteEvents };
+  }
+
 }

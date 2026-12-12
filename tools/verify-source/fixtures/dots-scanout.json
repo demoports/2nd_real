@@ -1,0 +1,57 @@
+{
+  "schema": 1,
+  "reference": ".verification/reference/control-dots-start3/second_003.avi",
+  "scope": "Healthy START3, native320x200, six-bit VGA bit replication, strict RGB",
+  "profilePackedSha256": "8aa4e15f350d70ec11c39e419bfd2afafbc71f7dbae0bf82e3dc5540ddbe8c46",
+  "frames": [
+    {
+      "captureFrame": 103,
+      "drawFrame": 0,
+      "processLocalMs": 1514.9936766785922,
+      "file": "dots-scanout-103.rgb.gz",
+      "rgbSha256": "d43168f0d0b89855eec0625d7fc114e792b48da2cfa4bb48d897fac55b7d3b29"
+    },
+    {
+      "captureFrame": 192,
+      "drawFrame": 61,
+      "processLocalMs": 2784.8515683501123,
+      "file": "dots-scanout-192.rgb.gz",
+      "rgbSha256": "9822bc2b34b841b47a08800ed7779ebd725a7914df00b334477cb32f8057b44f"
+    },
+    {
+      "captureFrame": 935,
+      "drawFrame": 804,
+      "processLocalMs": 13386.0230468425,
+      "file": "dots-scanout-935.rgb.gz",
+      "rgbSha256": "0f95f1eb828e33b8c0adc55c607d19eee15565f65d98b082d04b1a8308e3adbe"
+    },
+    {
+      "captureFrame": 2130,
+      "drawFrame": 1999,
+      "processLocalMs": 30436.360512521842,
+      "file": "dots-scanout-2130.rgb.gz",
+      "rgbSha256": "91695d7b7d0fcafdd6d6fa468e6f1ee726a1d51aa24e40dcac5686da2d9133ca"
+    },
+    {
+      "captureFrame": 2417,
+      "drawFrame": 2286,
+      "processLocalMs": 34531.29461685664,
+      "file": "dots-scanout-2417.rgb.gz",
+      "rgbSha256": "af5cb5246bc29bcf86743221a53ec49b1cc45d9a5aac3400281de3a5f6062546"
+    },
+    {
+      "captureFrame": 2501,
+      "drawFrame": 2370,
+      "processLocalMs": 35729.81154838173,
+      "file": "dots-scanout-2501.rgb.gz",
+      "rgbSha256": "f2fc3a1902f66d65e96c379f08535a328fc18741b242fe9c53cfd20f500dcef9"
+    },
+    {
+      "captureFrame": 2585,
+      "drawFrame": 2450,
+      "processLocalMs": 36928.32922872119,
+      "file": "dots-scanout-2585.rgb.gz",
+      "rgbSha256": "ea0787f65f73b0013d03b359490e3125211b28ad5c1502ffb1544c0ded4192f5"
+    }
+  ]
+}
