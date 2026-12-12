@@ -1,0 +1,103 @@
+{
+  "scope": "Independent normal486 native scanout snapshots; fixed phase localRetrace=captureFrame+46, no time search.",
+  "capture": ".verification/reference/capture/second_004.avi",
+  "captureSha256": "f2db4ab1e505a4288b1a28026540af2b46196362fec90e290a0aa839c6fc6c33",
+  "frames": [
+    {
+      "captureFrame": 403,
+      "localRetrace": 449,
+      "width": 320,
+      "height": 200,
+      "file": "glenz-scanout-403.rgb.gz",
+      "rgbSha256": "3e1a996d0b4b5aa902b38350c867abfb0022e0445a79adae91775775ee74c886"
+    },
+    {
+      "captureFrame": 500,
+      "localRetrace": 546,
+      "width": 320,
+      "height": 200,
+      "file": "glenz-scanout-500.rgb.gz",
+      "rgbSha256": "c988f2a015e169d0174a53b3fe4ea39ba9dd11d3de84482f086dcc3c508bef52"
+    },
+    {
+      "captureFrame": 841,
+      "localRetrace": 887,
+      "width": 320,
+      "height": 200,
+      "file": "glenz-scanout-841.rgb.gz",
+      "rgbSha256": "f9c37ebc589fea062a54cf0cbb892046030152653f6b65f2322d8904165d2202"
+    },
+    {
+      "captureFrame": 1168,
+      "localRetrace": 1214,
+      "width": 320,
+      "height": 200,
+      "file": "glenz-scanout-1168.rgb.gz",
+      "rgbSha256": "b5a552bacea08731d2176f87cbda7ff99797b01d5c758809197f99355880358d"
+    },
+    {
+      "captureFrame": 1180,
+      "localRetrace": 1226,
+      "width": 320,
+      "height": 200,
+      "file": "glenz-scanout-1180.rgb.gz",
+      "rgbSha256": "2d43bac6713ccf66b42fe1e20000529597138a4c74a671cf427725cdfb330523"
+    },
+    {
+      "captureFrame": 1192,
+      "localRetrace": 1238,
+      "width": 320,
+      "height": 200,
+      "file": "glenz-scanout-1192.rgb.gz",
+      "rgbSha256": "f4877e28a8bb24fb132406f33c838e748f6171c1c10066937319e6bf1d9c992a"
+    },
+    {
+      "captureFrame": 1200,
+      "localRetrace": 1246,
+      "width": 320,
+      "height": 200,
+      "file": "glenz-scanout-1200.rgb.gz",
+      "rgbSha256": "56237847d2c516888c116c9b240b09e510efa2e980c14c8697d08aaf82b5aac0"
+    },
+    {
+      "captureFrame": 1254,
+      "localRetrace": 1300,
+      "width": 320,
+      "height": 200,
+      "file": "glenz-scanout-1254.rgb.gz",
+      "rgbSha256": "af9b5cc0544e09bf61d9f073838fc0d128c7ea4011a338ff3ef22c3ed2fef853"
+    },
+    {
+      "captureFrame": 1500,
+      "localRetrace": 1546,
+      "width": 320,
+      "height": 200,
+      "file": "glenz-scanout-1500.rgb.gz",
+      "rgbSha256": "ed91f599259c9302e147907d6945dd3a711b7610b6bd8d2b0e9c4945ec7222e2"
+    },
+    {
+      "captureFrame": 2000,
+      "localRetrace": 2046,
+      "width": 320,
+      "height": 200,
+      "file": "glenz-scanout-2000.rgb.gz",
+      "rgbSha256": "dfe86770bafbe02b9c551719ca78e90a866691c17de8fa230d10df22008acce5"
+    },
+    {
+      "captureFrame": 2490,
+      "localRetrace": 2536,
+      "width": 320,
+      "height": 200,
+      "file": "glenz-scanout-2490.rgb.gz",
+      "rgbSha256": "8f3fd9f882c0d425acc3ac4886f1af3fcdef1d0b0b028ba8da3c32e812d7ce55"
+    },
+    {
+      "captureFrame": 2553,
+      "localRetrace": 2599,
+      "width": 320,
+      "height": 200,
+      "file": "glenz-scanout-2553.rgb.gz",
+      "rgbSha256": "ea0787f65f73b0013d03b359490e3125211b28ad5c1502ffb1544c0ded4192f5"
+    }
+  ]
+}

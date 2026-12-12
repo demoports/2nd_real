@@ -324,7 +324,8 @@ export function createSecondRealityEffects(assets, {
     : null;
   if (normalReplacements && normal486Scanout) {
     // Scanout timing is calibrated for the normal route. A partial start
-    // joining that route needs fresh tunnel/plasma renderers and TECHNO state.
+    // joining that route needs fresh calibrated renderers and TECHNO state.
+    normalReplacements.add('glenz');
     normalReplacements.add('tunnel');
     normalReplacements.add('techno');
     normalReplacements.add('plz');
@@ -385,7 +386,8 @@ export function createSecondRealityEffects(assets, {
       { pacing: resolvedPacing, settled: standaloneBeg },
     )),
     glenz: use('glenz', () => new GlenzEffect(
-      assets.images.glenzBackground, assets.images.title, { pacing: resolvedPacing },
+      assets.images.glenzBackground, assets.images.title,
+      { pacing: resolvedPacing, normal486Scanout },
     )),
     tunnel,
     techno: use('techno', () => new TechnoEffect({

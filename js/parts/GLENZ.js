@@ -6,6 +6,7 @@
 import { signed16, truncDiv } from '../runtime/MATH.js';
 import { glenzTimelineFrameAt } from '../runtime/EFFECT_PACING.js';
 import { getPacingProfile } from '../runtime/PACING.js';
+import { GlenzNormal486Scanout } from '../runtime/GLENZ_SCANOUT.js';
 
 const SOURCE_RATE = 70;
 const WIDTH = 320;
@@ -821,7 +822,7 @@ function fadeBackPalette(backPalette, numerator) {
 }
 
 export class GlenzEffect {
-  constructor(background, title, { pacing = 'ideal' } = {}) {
+  constructor(background, title, { pacing = 'ideal', normal486Scanout = false } = {}) {
     assertAsset(background, WIDTH, HEIGHT, 'GLENZ/FC.LBM');
     assertAsset(title, WIDTH, 400, 'BEG/SRTITLE.LBM');
     this.background = background;
@@ -835,6 +836,8 @@ export class GlenzEffect {
     this.zoomRaster = new Uint8Array(WIDTH * PHYSICAL_HEIGHT);
     this.vectorBackground = Uint8Array.from(this.bouncePage(BOUNCE_FRAME_COUNT - 1));
     this.pacing = getPacingProfile(pacing);
+    this.normal486Scanout = normal486Scanout && this.pacing.id === '486dx33';
+    this.scanout = null;
     this.reset();
   }
 
@@ -861,6 +864,7 @@ export class GlenzEffect {
   }
 
   reset() {
+    this.scanout?.reset();
     this.historyFrame = 0;
     // Calibrated machines enter the first vector page at tracker-local tick
     // 450. This is an output-page clock, separate from the logical `frame`
@@ -1066,6 +1070,8 @@ export class GlenzEffect {
   // zoomer2 wipes BEGLOGO's inherited 320x400 mode; every later phase is the
   // 320x200 page render() writes.
   presentationFrame(localTime) {
+    const localTick = sourceFrame(localTime);
+    if (this.normal486Scanout && localTick >= 449) return this.normalScanout().render(localTick);
     const timelineFrame = glenzTimelineFrameAt(sourceFrame(localTime), this.pacing);
     if (timelineFrame >= ZOOM_FRAME_COUNT) return null;
     return Object.freeze({
@@ -1075,11 +1081,23 @@ export class GlenzEffect {
     });
   }
 
+  normalScanout() {
+    this.scanout ??= new GlenzNormal486Scanout(new GlenzEffect(this.background, this.title));
+    return this.scanout;
+  }
+
   render(screen, localTime) {
     if (screen.width !== WIDTH || screen.height !== HEIGHT) {
       throw new Error('GLENZ requires a 320x200 indexed framebuffer');
     }
     const localTick = sourceFrame(localTime);
+    if (this.normal486Scanout && localTick >= 449) {
+      const scanout = this.normalScanout();
+      scanout.render(localTick);
+      screen.pixels.set(scanout.completedPixels);
+      screen.setPalette(expandPalette6(scanout.source.history.palette));
+      return;
+    }
     const timelineFrame = glenzTimelineFrameAt(localTick, this.pacing);
     if (timelineFrame < ZOOM_FRAME_COUNT) {
       drawZoom(screen, this.title, this.titlePalette, timelineFrame);
