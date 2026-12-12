@@ -1,7 +1,7 @@
 # Fidelity verification — 2026-12-12
 
 **The port is not yet certified pixel-perfect.** This audit captured the released
-DOS executable, found and corrected six fidelity problems, and established a
+DOS executable, corrected confirmed fidelity problems, and established a
 repeatable, zero-tolerance comparison. Remaining timing and raster differences
 must not be described as a successful whole-demo match.
 
@@ -27,6 +27,11 @@ Corrections made during the audit:
 | JPLOGO | Preserve the released row-cache quirk that leaves some cleared rows blank. | All tested source-state pages match; 77 completed 486-profile pages differed before the fix. |
 | ENDSCRL | Apply DOS text-mode CR removal before centering and parsing spacing directives. Correct the exit to 11,483 scroll calls. | Five independent emulator snapshots, including late text, match exactly with one fixed time alignment. |
 | Plasma | Alternate the original copper dither phase instead of pinning the even phase. | Source CRTC phase regression passes; the sampled residual difference is reduced but not eliminated. |
+| Credits | Use the wording embedded in released CRED.EXE, which differs on six cards from the surviving C source. | All 21 held credit-card pages match independent native captures exactly. |
+| Tunnel | Use the release's last ring 74 and dark-ramp divisor five. | Three native completed-page samples match exactly; later in-place scanout differences remain. |
+| Plasma pan | Latch the preceding copper callback's pan while applying the current line compare. | Three consecutive captured frames establish the pan phase independently; the same midpoint drops from 34,838 to 20,392 differing pixels. |
+| GLENZ | Preserve the original swapped Y/Z stores around nonuniform jello scaling. | Three native completed-page samples match exactly, eliminating 10,124 / 6,315 / 7,619 differing pixels. |
+| VISU shading | Skip the first color increment when entering the generated Gouraud fill code. | Three native city frames match exactly, eliminating 637 / 660 / 714 differing pixels. |
 
 The released U2A executable and the source snapshot are different builds. The
 release calls `vid_setpal`, which waits for retrace; the snapshot writes the
@@ -38,12 +43,14 @@ Detailed evidence: [asset audit](asset-audit.json), [source audit](source-audit.
 
 ## Frame-by-frame comparison
 
-The final fixed-alignment run compared every selected visual frame exactly
+The initial fixed-alignment run at commit `33a2c7f` compared every selected visual frame exactly
 once, with one consistent production-source fingerprint: **36,823 / 69,091
 frames exact (53.296%)**, zero dimension mismatches. The end-scroll AVI matches
 23,033 / 23,036 frames (99.987%); its remaining differences are at capture
 frames 0, 5, and 23,035, involving the inherited bottom row, one entering text
 row, and mode-exit text respectively. This is a failed whole-demo exact match.
+The credits, tunnel, plasma-pan, GLENZ, and VISU fixes above were committed
+after that baseline. Its percentage is historical, not a current pass rate.
 
 [Full compact results](frame-comparison-native.json) link to all per-frame
 metrics and image pairs in `.verification/comparison-native-final/`.
@@ -86,6 +93,17 @@ the port replaces setup with a browser launcher. A separate START 3 DOTS
 diagnostic is described below; the other partial starts and hidden DDSTARS
 do not have independent emulator captures in this audit.
 
+An instrumented DOSBox-X build now records guest tracker state, loader
+dispatches, page latches, VGA timing, and PCM sample counters without modifying
+the released executable. All **69,091 graphics frame packets** match the
+original baseline byte for byte, and tracing on/off produces identical
+graphics video and AVI audio. The entire common WAV prefix (44,694,953 stereo
+sample frames) also matches. Setup text differs between builds, and the
+returned DOS screen has a different capture duration; both are explicitly
+reported rather than included in the graphics result. See
+[trace equivalence](reference-trace-equivalence.json) and its reproducible
+[checker](../tools/reference-timing/verify-captures.py).
+
 Lossless ZMBV/PCM captures, the executable, source checkout, and executed
 configuration are retained under the ignored `.verification/reference/`
 directory. [Capture hashes](captures.json) and [reference provenance](reference.json)
@@ -121,18 +139,23 @@ test checks that the port itself no longer imposes a 60 Hz software limit.
   match exactly at nearby source states but fail at the audio-aligned time.
   These diagnostic matches do not change the strict counts. Loader delays and
   the original's discrete tracker polling need state-level calibration.
-- **Raster differences remain.** Sampled GLENZ, tunnel, plasma, U2E, and credit
-  frames did not become exact within the diagnostic local time search. These
-  need further release-binary and scanout investigation; moving the timestamp
-  is not a sufficient fix. The search is not exhaustive proof of a particular
-  algorithmic cause.
+- **Scanout differences remain.** The confirmed fixes above make independent
+  completed-page samples in GLENZ, tunnel, U2E, and credits exact. Full playback
+  still needs accurate page and palette timing. Tunnel and plasma also draw
+  while VGA is reading the same memory, exposing intermediate writes that a
+  completed-page renderer cannot reproduce.
 - **The normal-route DOTS reference blacks out early.** Starting the same
   executable at part 3 displays the complete particle sequence. Disabling
   DOSBox-X's memory-I/O optimization produces an identical START 3 RGB stream,
-  so that optimization is not the cause. The source uses an uninitialized local
-  `j` before its first particle lookup, a plausible but unproven explanation
-  for route-dependent corruption. The port has not been changed to imitate
-  this blackout. A separate fixed-alignment START 3 comparison finds 230 of
+  so that optimization is not the cause. Instruction and memory traces now
+  prove the cause: uninitialized `j=6351` selects particle 1320 from an array
+  of 512. Its four stores overwrite executable music-query code, with every
+  changed byte verified against the recorded before/after memory. The healthy
+  START 3 run begins with `j=20`, leaves that code intact, and completes all
+  2,450 animation steps. The port has not been changed to imitate this blackout.
+  See [direct corruption evidence](dots-original-corruption.json) and its
+  [reproducer](../tools/reference-timing/dots-corruption.py).
+  The earlier fixed-alignment START 3 comparison found 230 of
   2,601 frames exact; the moving particles differ in 0.8746% of pixels on
   average. This uses a frozen visual anchor, not an independent audio fit.
   See [reference diagnosis](dots-diagnostic.json) and
