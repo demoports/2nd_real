@@ -375,7 +375,7 @@ export function createSecondRealityEffects(assets, {
     { pacing: resolvedPacing, normal486Scanout: native486Scanout },
   ));
   const u2a = use('u2a', () => new U2AEffect(
-    assets.scene.u2a, assets.images.introShipBackground, alku, { pacing: resolvedPacing },
+    assets.scene.u2a, assets.images.introShipBackground, alku, { pacing: resolvedPacing, normal486Scanout: native486Scanout },
   ));
   const praxis = use('outta', () => new PraxisEffect(
     assets.pamFli, u2a, { pacing: resolvedPacing, normal486Scanout: native486Scanout },

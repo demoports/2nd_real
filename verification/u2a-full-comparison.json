@@ -1,0 +1,31 @@
+{
+  "scope": "All normal486 U2A process frames at canonical source time. Unscaled native RGB, no alignment search.",
+  "globalClock": false,
+  "validatedDacComponents": 768,
+  "dac6Sha256": "c1d9f5e432a9999a7a5e0e3a46b53631da36415ecdf7ac23ac1415d5c4494b48",
+  "code": {
+    "revision": "e960baea684edc8c187679c68cb4691bb283c21a",
+    "productionDiffSha256": "69cc05ce46a116597f719ba9ee2fd4e918e1356a7f2190a79c294b47c10eb1ec",
+    "untrackedProduction": [
+      {
+        "path": "js/runtime/CREDITS_TIMING.js",
+        "sha256": "9003f56271425e9e14c9401019a2561cecd752f314992bc08d7ace6b88ce4291"
+      },
+      {
+        "path": "js/runtime/U2A_PACING.js",
+        "sha256": "a463b4a28022445fc46e55fafdc7a44042b0b6d86856a0603790bcbcee76c1d5"
+      }
+    ],
+    "productionModified": true
+  },
+  "capture": {
+    "path": ".verification/reference/capture/second_002.avi",
+    "sha256": "a5d0baaa0ff28bb7d3eaf87572f6404fc9f9c69bec11829aa4c376af38765714",
+    "firstFrame": 10,
+    "lastFrame": 1481
+  },
+  "frames": 1472,
+  "exact": 1472,
+  "passed": true,
+  "mismatches": []
+}

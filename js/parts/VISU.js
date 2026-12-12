@@ -24,6 +24,8 @@ import {
   u2eNormal486StateAt, U2E_NORMAL_486_TERMINAL_PAGES,
 } from '../runtime/U2E_PACING.js';
 import { u2eNormal486PaletteEventsAt } from '../runtime/U2E_PALETTE.js';
+import { ALKU_NORMAL_486_PROVENANCE } from '../runtime/ALKU_PACING.js';
+import { U2A_NORMAL_486_PROVENANCE, u2aNormal486StateAt } from '../runtime/U2A_PACING.js';
 
 const SCREEN_WIDTH = 320;
 const SCREEN_HEIGHT = 200;
@@ -1597,10 +1599,13 @@ function remapToBank3(pixels) {
 }
 
 export class U2AEffect extends VisuEffect {
-  constructor(sceneAssets, introShipBackground, inherited = null, { pacing = 'ideal' } = {}) {
+  constructor(sceneAssets, introShipBackground, inherited = null, {
+    pacing = 'ideal', normal486Scanout = false,
+  } = {}) {
     super(sceneAssets, 'U2A', introShipBackground);
     this.inherited = inherited;
     this.pacing = getPacingProfile(pacing);
+    this.normal486Scanout = normal486Scanout && this.pacing.id === '486dx33';
     this.gateAudioFrame = secondRealityTrackerEventFrame(
       'skaven', U2A_GATE_AUDIO_FRAME, this.pacing,
     );
@@ -1615,6 +1620,9 @@ export class U2AEffect extends VisuEffect {
   }
 
   presentationFrame(localTime, state = {}) {
+    // ALKU has completed its mode switch before the normal U2A dispatch.
+    // The entire normal process therefore scans the ordinary 320x200 page.
+    if (this.normal486Scanout && Number.isFinite(state.processLocalMs)) return null;
     const pacing = u2aPacingAt(visualFrame(localTime, state), this.pacing);
     if (pacing.phase !== 'inherited' || typeof this.inherited?.presentationFrame !== 'function') {
       return null;
@@ -1651,6 +1659,39 @@ export class U2AEffect extends VisuEffect {
   }
 
   render(screen, localTime, state = {}) {
+    if (this.normal486Scanout && Number.isFinite(state.processLocalMs)) {
+      const timing = u2aNormal486StateAt(state.processLocalMs);
+      const key = `u2a:normal486:${timing.phase}:${timing.snapshot}:${timing.scenePalette}`;
+      if (this.restoreCache(screen, key)) return;
+      if (timing.phase === 0) {
+        this.nativeInherited ??= this.inherited.normalFrameAt(
+          ALKU_NORMAL_486_PROVENANCE.processDurationMs,
+        );
+        screen.pixels.set(this.nativeInherited.pixels);
+        screen.setPalette(timing.scenePalette ? this.palette : this.nativeInherited.palette);
+      } else {
+        copyBackground(screen, this.background);
+        if (timing.phase !== 3) {
+          drawSnapshot(screen, this.scene, timing.snapshot, timing.snapshot, this.scratch);
+          if (timing.phase === 2) {
+            // The released cleanup overwrites the visible page in four
+            // background-copy passes. Row watches bracket every store before
+            // or after the actual VGA sample; no row straddles that callback.
+            const rows = U2A_NORMAL_486_PROVENANCE.cleanupPlaneFirstNewRows;
+            for (let plane = 0; plane < 4; plane += 1) {
+              for (let y = rows[plane]; y < SCREEN_HEIGHT; y += 1) {
+                for (let x = plane; x < SCREEN_WIDTH; x += 4) {
+                  screen.pixels[y * SCREEN_WIDTH + x] = this.background.pixels[y * SCREEN_WIDTH + x];
+                }
+              }
+            }
+          }
+        }
+        screen.setPalette(this.palette);
+      }
+      this.saveCache(screen, key);
+      return;
+    }
     const tick = visualFrame(localTime, state);
     const pacing = u2aPacingAt(tick, this.pacing);
     // copperdelay starts at 16.  Until its sixteenth interrupt the CRTC keeps
