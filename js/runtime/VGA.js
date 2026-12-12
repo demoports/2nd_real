@@ -9,7 +9,9 @@ const PALETTE_SIZE = 256 * 3;
 
 // Cache DAC expansion and platform byte order for per-frame palette uploads.
 const VGA6_TO_RGB8 = Uint8Array.from(
-  { length: 64 }, (_, value) => Math.trunc(value * 255 / 63),
+  // Match the reference VGA DAC's bit replication. Truncating v * 255 / 63
+  // makes 30 of the 64 levels one unit darker than DOSBox-X's raw scanout.
+  { length: 64 }, (_, value) => (value << 2) | (value >>> 4),
 );
 const LITTLE_ENDIAN = new Uint8Array(new Uint32Array([0x0a0b0c0d]).buffer)[0] === 0x0d;
 
