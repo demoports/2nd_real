@@ -28,11 +28,11 @@ export const ENDSCROLL_FONT_FNV1A = 'c52e5890';
 
 export const ENDSCROLL_MODE_SWITCH_RETRACE = 1;
 export const ENDSCROLL_FIRST_SCROLL_RETRACE = 3;
-// The released text advances 11,501 scanlines before the `%` row calls
+// The released text advances 11,483 scanlines before the `%` row calls
 // exit(0).  The first completed scroll is presented on retrace 3 and each
 // source loop consumes two retraces, so this is the exact process-return tick
 // MAIN/U2.ASM observes before it starts fademusic.
-export const ENDSCROLL_RELEASED_SCROLL_CALLS = 11_501;
+export const ENDSCROLL_RELEASED_SCROLL_CALLS = 11_483;
 export const ENDSCROLL_EXIT_RETRACE = ENDSCROLL_FIRST_SCROLL_RETRACE
   + (ENDSCROLL_RELEASED_SCROLL_CALLS - 1) * 2;
 
@@ -109,20 +109,20 @@ function exactEndScrollFont(source) {
 }
 
 function parseEndScroll(text) {
-  // Keep DOS bytes (especially CP437 84h) and each CR. MAIN's width loop
-  // includes the CR as a zero-width character plus its two-pixel advance.
-  const rawLines = byteString(text).split('\n');
+  // The linked text-mode read() discards CR before MAIN sees the bytes
+  // (released image offsets 0x0cbf..0x0cce). Preserve CP437 bytes, but a CR
+  // must not add an unmapped character's two-pixel advance to line centering.
+  const rawLines = byteString(text).replace(/\r/g, '').split('\n');
   const entries = [];
   let cursor = 0;
   for (const raw of rawLines) {
-    // MAIN's textline holds the line's bytes followed by the '\n' that ended
-    // it, so under CRLF the CR is the last content byte and '\n' the next one.
+    // MAIN's textline retains the LF that ended the translated content.
     const line = `${raw}\n`;
     if (raw.startsWith('[')) {
       // The released executable reads exactly two bytes after '[' and folds
       // them as digits without validating either: at 0x1662 it loads
       // textline[1], multiplies by ten, adds textline[2] and subtracts '0'
-      // twice. `[8\r` is therefore 8 * 10 + (13 - 48) = 45 rows, not 8. It
+      // twice. `[8\n` is therefore 8 * 10 + (10 - 48) = 42 rows, not 8. It
       // also zeroes `chars` at 0x13ca, so a bracket line draws nothing.
       cursor += (line.charCodeAt(1) - 48) * 10 + (line.charCodeAt(2) - 48);
       continue;
@@ -145,7 +145,7 @@ function parseEndScroll(text) {
 // filling 640x400 presentation and 2 for the even-scanline 320x200 inheritance page.
 function drawEndScrollText(target, atlas, text, sourceY, divisor) {
   // Unmapped bytes have static width 0 (MAIN.C:14-15) but still advance two
-  // pixels at :71/:77. The released text contains CR, tab, and quote bytes that
+  // pixels at :71/:77. The released text contains tab and quote bytes that
   // rely on this rule; treating them as spaces would recenter their lines.
   let sourceWidth = 0;
   for (const character of text) {

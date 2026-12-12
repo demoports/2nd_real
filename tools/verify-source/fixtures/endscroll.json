@@ -1,0 +1,59 @@
+{
+  "source": "Lossless native DOSBox-X capture of scene.org Second Reality release",
+  "capture": {
+    "name": "second_013.avi",
+    "sha256": "469590d9642b80bc6faf80acdbfa453296cc2de48a749cc490600c37e0780bf6",
+    "emulator": "DOSBox-X 2026.12.01 (5ca87b1)",
+    "profile": "486 / fixed 12019 cycles / normal core / ET4000 / GUS",
+    "refresh": "native",
+    "frameRate": "2190197/31250",
+    "decodedFormat": "rgb24",
+    "extraction": "ffmpeg select=eq(n,FRAME), passthrough, rgb24; no scaling, cropping, shifting, or filtering"
+  },
+  "alignment": {
+    "formula": "localRetrace = captureFrame - 3",
+    "scope": "One fixed phase for all five samples, chosen before correcting horizontal alignment."
+  },
+  "frames": [
+    {
+      "captureFrame": 1000,
+      "localRetrace": 997,
+      "file": "endscroll-1000.rgb.gz",
+      "width": 640,
+      "height": 400,
+      "rgbSha256": "96bd9d4dd3ebe754821baffdc25253ad94914b22844d733bd71030a90b089e8a"
+    },
+    {
+      "captureFrame": 18000,
+      "localRetrace": 17997,
+      "file": "endscroll-18000.rgb.gz",
+      "width": 640,
+      "height": 400,
+      "rgbSha256": "2e24be71e841ba8b7749807d173c97608b66127db155c0cd6689ec776300cd4c"
+    },
+    {
+      "captureFrame": 19500,
+      "localRetrace": 19497,
+      "file": "endscroll-19500.rgb.gz",
+      "width": 640,
+      "height": 400,
+      "rgbSha256": "48328f551f5eb74cbef08f3ffe88915d293ff57efc8e6267cd8f223c41459238"
+    },
+    {
+      "captureFrame": 20000,
+      "localRetrace": 19997,
+      "file": "endscroll-20000.rgb.gz",
+      "width": 640,
+      "height": 400,
+      "rgbSha256": "c75e2639cc18083c79834a9b904bfcf24fd8ed1365d693b9dffd1efb27527e6f"
+    },
+    {
+      "captureFrame": 22000,
+      "localRetrace": 21997,
+      "file": "endscroll-22000.rgb.gz",
+      "width": 640,
+      "height": 400,
+      "rgbSha256": "75d864cd7347d35b134f091a947d3181ecd5a488f3199290ff91d888eaca8ef9"
+    }
+  ]
+}
