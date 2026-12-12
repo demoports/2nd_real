@@ -51,6 +51,7 @@ Corrections made during the audit:
 | Water scanout | Apply the original scattered source stores and palette uploads at their observed CPU/VGA times. | All 4,267 WATER-owned frames match exactly: 273,088,000 pixels, including all 2,069 visible frames. The healthy mini-balls handoff excludes the corrupted route's inherited particles and long black wait. See `water-comparison.json`. |
 | Forest scanout | Preserve released waits, cleared text-strip tail, scattered writes and the dim final palette. | All 2,011 process frames match exactly: 128,704,000 pixels. Eighteen fixtures also pass through the shared native music clock. See `forest-comparison.json`. |
 | Intro terminal page | Include the released scroll position 320 and its insertion limit 304. | The last panorama and inherited page now match exactly, removing 28,508 differing pixels in the full-height terminal frame. Full intro timing remains separate. See `alku-terminal-source.json`. |
+| Intro process clock | Replay source caption operations, copper arithmetic, latched page/pan values and the released cleanup side effect. | All 5,609 graphics frames match through the global native music clock. All 927,744 DAC components validate independently. See `alku-global-full-comparison.json`. |
 
 The released U2A executable and the source snapshot are different builds. The
 release calls `vid_setpal`, which waits for retrace; the snapshot writes the

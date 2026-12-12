@@ -334,6 +334,8 @@ export function createSecondRealityEffects(assets, {
     normalReplacements.add('plz');
     normalReplacements.add('outta');
     normalReplacements.add('beg');
+    normalReplacements.add('alku');
+    normalReplacements.add('u2a');
     normalReplacements.add('forest');
     normalReplacements.add('panic');
     normalReplacements.add('jplogo');
@@ -354,7 +356,7 @@ export function createSecondRealityEffects(assets, {
     return reuse[name];
   };
 
-  const alku = use('alku', () => new IntroEffect(assets.images, { pacing: resolvedPacing }));
+  const alku = use('alku', () => new IntroEffect(assets.images, { pacing: resolvedPacing, normal486Scanout: native486Scanout }));
   const tunnel = use('tunnel', () => new TunnelEffect({
     pacing: resolvedPacing, normal486Scanout,
   }));

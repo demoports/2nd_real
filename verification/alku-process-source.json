@@ -1,0 +1,115 @@
+{
+  "scope": "Normal486 ALKU process3 graphics, including source operations, palette arithmetic, VGA latches and cleanup.",
+  "releaseSha256": "21b7531174763b3cf1c057e8fc4492252bc6b425d3d1dacaac0263a18abaa9a7",
+  "loadImageSha256": "2c5f0c9659420a8e8eb3f6c37de0c5bdfa31a3ac3bd0465cc84320ad869f88ef",
+  "runtimeSegments": {
+    "main": "2A1C",
+    "copper": "2C80",
+    "data": "7A27"
+  },
+  "instructions": [
+    {
+      "mainOffset": "0244",
+      "bytes": "26c706b506fe16",
+      "meaning": "Select text-in delta pointer DS:16FE."
+    },
+    {
+      "mainOffset": "0250",
+      "bytes": "26c706b3004000",
+      "meaning": "Restart copper count 64 without resetting fadepal or fractional bytes."
+    },
+    {
+      "mainOffset": "026E",
+      "bytes": "26c706b506fe22",
+      "meaning": "Select text-out delta pointer DS:22FE."
+    },
+    {
+      "mainOffset": "027A",
+      "bytes": "26c706b3004000",
+      "meaning": "Restart copper count 64."
+    },
+    {
+      "mainOffset": "0469",
+      "bytes": "ff46fc",
+      "meaning": "Increment 16-bit outer counter on every busy-loop visit."
+    },
+    {
+      "mainOffset": "046C",
+      "bytes": "833ea200057d046a01eb026a00",
+      "meaning": "After fifth caption, use nonblocking do_scroll(0)."
+    },
+    {
+      "mainOffset": "0756",
+      "bytes": "bac403b80208efbace03",
+      "meaning": "Leave VGA map mask 8 selected for plane3."
+    },
+    {
+      "mainOffset": "0769",
+      "bytes": "c746feff9fc746fc00c0",
+      "meaning": "Far pointer 9FFF:C000 aliases VGA BFF0."
+    },
+    {
+      "mainOffset": "0775",
+      "bytes": "c45efc268a07243f04c0268807",
+      "meaning": "Remap prefix bytes with (index&63)+192."
+    },
+    {
+      "mainOffset": "07C2",
+      "bytes": "68803e68ff9f6800c06800a06a009a2408f000",
+      "meaning": "Copy 16000 bytes from 9FFF:C000 to A000:0000 using the retained plane3 mask."
+    },
+    {
+      "mainOffset": "080D",
+      "bytes": "bad403b80941ef9a14005403",
+      "meaning": "CRTC09=41 changes line-compare high bit, immediately followed by close_copper."
+    }
+  ],
+  "coverage": {
+    "graphicsFrames": 5609,
+    "dacUploads": 1208,
+    "dacComponents": 927744,
+    "sourceOperations": 1614,
+    "scrollCommits": 320,
+    "insertionColumns": 1280,
+    "captions": 5,
+    "manualFadeCalls": 7,
+    "manualFadeAmounts": 448,
+    "suppressedBusyWaitRepeats": 14977992
+  },
+  "paletteValidation": {
+    "allValuesRegenerated": true,
+    "allUploadsEntirelyInBlanking": true,
+    "vgaStateAtEachComponent": {
+      "linesDone": 400,
+      "renderMax": 1,
+      "renderStep": 0,
+      "addressLineTotal": 1
+    },
+    "terminalCarry": "Unsigned 8-bit integer and fraction bytes; signed net steps applied before 6-bit VGA masking."
+  },
+  "cleanup": {
+    "closeCopperPicMs": 84185.71811298777,
+    "closeCopperVerticalMs": 84173.66108740515,
+    "closeCopperCall": "2C80:0020 DIS7",
+    "lineCompareAtCall": 880,
+    "oldLineCompare": 368,
+    "firstNewLatchCapture": "second_002.avi:8",
+    "artifactCaptures": [
+      5,
+      6,
+      7
+    ],
+    "artifactPixelsPerFrame": 16,
+    "sourceMemory": "plane3 offsets BFF0..BFFF, exposed at x=3+4*n,y=184 before next line-compare latch"
+  },
+  "evidenceFiles": [
+    "alku-profile.json",
+    "alku-full-comparison.json",
+    "alku-global-full-comparison.json"
+  ],
+  "limits": [
+    "Timing calibration applies only to the measured normal486 route.",
+    "Boot text-mode frames are excluded.",
+    "RGB equivalence is checked at every native completed graphics scanout; wall-clock rendering holds the last completed scan."
+  ]
+}

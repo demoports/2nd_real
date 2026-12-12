@@ -6,6 +6,10 @@
 
 import { INTRO_SYNC_CUES, introSyncCuesForPacing } from '../TIMELINE.js';
 import { getPacingProfile } from '../runtime/PACING.js';
+import {
+  ALKU_NORMAL_486_OPERATIONS, ALKU_NORMAL_486_PALETTES,
+  alkuNormal486StateAt,
+} from '../runtime/ALKU_PACING.js';
 
 const SOURCE_RATE = 70;
 const WIDTH = 320;
@@ -212,6 +216,30 @@ function makeDofade(from, to) {
   }));
 }
 
+// Palette arithmetic used by the released dofade/copper callbacks. Kind8
+// retains the signed net copper steps during the terminal busy loop, including
+// byte wrapping before the VGA DAC masks each component to six bits.
+export function alkuPaletteFromRecipe(palettes, kind, amount) {
+  const output = new Uint8Array(768);
+  const base = palettes.base6, text = palettes.text6, card = palettes.card6;
+  for (let component = 0; component < 768; component += 1) {
+    let value;
+    switch (kind) {
+      case 0: value = 0; break;
+      case 1: value = base[component]; break;
+      case 2: value = card[component] * amount / 64; break;
+      case 3: value = card[component] * (64 - amount) / 64; break;
+      case 4: value = base[component] * amount / 128; break;
+      case 5: case 8: value = base[component] + (text[component] - base[component]) * amount / 64; break;
+      case 6: value = text[component] + (base[component] - text[component]) * amount / 64; break;
+      case 7: value = (text[component] * (64 - amount) + base[component] * amount) / 64; break;
+      default: throw new RangeError('Unknown ALKU palette recipe');
+    }
+    output[component] = Math.floor(value) & 63;
+  }
+  return output;
+}
+
 function fontPixels(asset) {
   const pixels = new Uint8Array(32 * 1500);
   for (let y = 0; y < Math.min(32, asset.height); y += 1) {
@@ -292,7 +320,7 @@ function subsampleEvenRows(physical, target = new Uint8Array(WIDTH * HEIGHT)) {
 }
 
 class PanoramaMachine {
-  constructor(landscape, font, glyphs, palettes, pictureStart, syncCues) {
+  constructor(landscape, font, glyphs, palettes, pictureStart, syncCues, simulate = true) {
     this.landscape = landscape;
     this.font = font;
     this.glyphs = glyphs;
@@ -312,7 +340,7 @@ class PanoramaMachine {
     this.displayP = 0;
     this.loadInitialPicture();
     this.capture();
-    this.simulate();
+    if (simulate) this.simulate();
   }
 
   // MAIN.C:165-166,407-408 outlines both 88-byte pages. ASMYT.ASM:77-79 clears
@@ -591,9 +619,68 @@ export const ALKU_CONSTANTS = Object.freeze({
   physicalHeight: PHYSICAL_HEIGHT,
 });
 
+// Replay source memory operations, independently of display-page latching.
+// Insertion completes one column at a time while the copper displays the
+// other page; the timing profile records these operation boundaries only.
+class Normal486Panorama extends PanoramaMachine {
+  constructor(effect) {
+    super(effect.landscape, effect.font, effect.glyphs, effect.palettes,
+      effect.pictureStart, effect.syncCues, false);
+    this.operation = 0;
+    this.insertionScroll = 0;
+  }
+
+  capture() {}
+
+  advanceTo(operation) {
+    if (operation < this.operation) {
+      for (const plane of this.planes) plane.fill(0);
+      this.tbuf.fill(0);
+      this.dtau = Array.from({ length: 4 }, () => []);
+      this.loadInitialPicture();
+      this.operation = 0;
+      this.insertionScroll = 0;
+    }
+    while (this.operation < operation) {
+      const [kind, value, mode] = ALKU_NORMAL_486_OPERATIONS[this.operation++];
+      switch (kind) {
+        case 0:
+          this.clearTbufSourceBug();
+          for (const [text, y] of CAPTIONS[value]) this.addText(160, y, text);
+          break;
+        case 1: this.clearTextMemory(); break;
+        case 2:
+          this.insertionScroll = value;
+          this.buildDelta();
+          break;
+        case 3: {
+          const world = value + this.insertionScroll;
+          const plane = this.planes[world & 3];
+          const addressX = Math.floor(world / 4);
+          for (let y = 1; y < 184; y += 1) {
+            const address = (addressX + (y + 100) * VIRTUAL_PITCH) & 0xffff;
+            plane[address] ^= this.tbuf[y * TBUF_WIDTH + value - 2];
+            plane[(address + PAGE_OFFSET) & 0xffff]
+              ^= this.tbuf[y * TBUF_WIDTH + value - 1];
+          }
+          break;
+        }
+        case 4:
+          this.a = value;
+          this.p = value & 1;
+          if (mode === 1) this.applyScrollText();
+          if ((value & 3) === 0) this.loadPictureGroup(Math.floor(value / 4) + 86);
+          break;
+        default: throw new RangeError(`Unknown ALKU source operation ${kind}`);
+      }
+    }
+  }
+}
+
 export class AlkuEffect {
-  constructor(images, { pacing = 'ideal' } = {}) {
+  constructor(images, { pacing = 'ideal', normal486Scanout = false } = {}) {
     this.pacing = getPacingProfile(typeof pacing === 'string' ? pacing : pacing?.id ?? pacing);
+    this.normal486Scanout = normal486Scanout && this.pacing.id === '486dx33';
     this.timing = ALKU_PACING_SCHEDULES[this.pacing.id];
     this.syncCues = introSyncCuesForPacing(this.pacing);
     this.landscape = images.introLandscape;
@@ -623,12 +710,60 @@ export class AlkuEffect {
     }
     this.cardFadeIn = makeDofade(new Uint8Array(768), this.palettes.card6);
     this.cardFadeOut = makeDofade(this.palettes.card6, new Uint8Array(768));
+    this.normalPalettes = new Map();
   }
 
   // Card and panorama pages are immutable after construction.
   reset() {}
 
-  presentationFrame(localTime) {
+  normalFrameAt(processLocalMs) {
+    const state = alkuNormal486StateAt(processLocalMs);
+    if (this.normalFrame?.frame === state.frame) return this.normalFrame;
+    this.normalPanorama ??= new Normal486Panorama(this);
+    const machine = this.normalPanorama;
+    machine.advanceTo(state.operation);
+    let pixels, height = PHYSICAL_HEIGHT;
+    if (state.phase < 4) {
+      pixels = state.phase ? this.cards[state.phase - 1].physicalPixels : this.physicalInitial;
+    } else {
+      machine.displayA = state.a;
+      machine.displayP = state.a & 1;
+      pixels = machine.decodePhysicalDisplay();
+      if (state.phase >= 5) {
+        pixels = subsampleEvenRows(pixels);
+        height = HEIGHT;
+        if (state.phase >= 6) {
+          for (let index = 0; index < pixels.length; index += 1) pixels[index] |= 192;
+          if (state.phase === 6) {
+            // Released MAIN:0795-0813 leaves map mask 8 while copying from
+            // 9FFF:C000 (VGA BFF0), then changes CRTC09. Until the next
+            // vertical latch the old line compare resets row184 to address0,
+            // exposing the 16 prefix bytes copied into plane3. Keep the
+            // source memory, including this visible cleanup side effect.
+            pixels.fill(0, 184 * WIDTH);
+            for (let x = 0; x < 16; x += 1) {
+              pixels[184 * WIDTH + x * 4 + 3] = (machine.planes[3][0xbff0 + x] & 63) | 192;
+            }
+          }
+        }
+      }
+    }
+    if (!this.normalPalettes.has(state.palette)) {
+      this.normalPalettes.set(state.palette, expand6(alkuPaletteFromRecipe(
+        this.palettes, ...ALKU_NORMAL_486_PALETTES[state.palette],
+      )));
+    }
+    this.normalFrame = Object.freeze({
+      frame: state.frame, pixels, width: WIDTH, height,
+      palette: this.normalPalettes.get(state.palette),
+    });
+    return this.normalFrame;
+  }
+
+  presentationFrame(localTime, state = {}) {
+    if (this.normal486Scanout && Number.isFinite(state.processLocalMs)) {
+      return this.normalFrameAt(state.processLocalMs);
+    }
     const presentation = alkuPresentationAt(localTime, this.pacing);
     if (presentation.phase !== 'panorama') {
       const card = presentation.phase === 'card'
@@ -646,9 +781,16 @@ export class AlkuEffect {
     });
   }
 
-  render(screen, localTime) {
+  render(screen, localTime, state = {}) {
     if (screen.width !== WIDTH || screen.height !== HEIGHT) {
       throw new Error(`ALKU requires a ${WIDTH}x${HEIGHT} indexed framebuffer`);
+    }
+    if (this.normal486Scanout && Number.isFinite(state.processLocalMs)) {
+      const frame = this.normalFrameAt(state.processLocalMs);
+      if (frame.height === HEIGHT) screen.pixels.set(frame.pixels);
+      else subsampleEvenRows(frame.pixels, screen.pixels);
+      screen.setPalette(frame.palette);
+      return;
     }
     const presentation = alkuPresentationAt(localTime, this.pacing);
     if (presentation.phase !== 'panorama') {
