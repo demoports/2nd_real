@@ -1,0 +1,66 @@
+{
+  "source": "Lossless native DOSBox-X capture of scene.org Second Reality release",
+  "capture": {
+    "name": "second_004.avi",
+    "sha256": "f2db4ab1e505a4288b1a28026540af2b46196362fec90e290a0aa839c6fc6c33",
+    "emulator": "DOSBox-X 2026.12.01 (5ca87b1)",
+    "profile": "486 / fixed 12019 cycles / normal core / ET4000 / GUS",
+    "refresh": "native",
+    "frameRate": "2190197/31250",
+    "decodedFormat": "rgb24",
+    "extraction": "ffmpeg select=eq(n,FRAME), passthrough, rgb24; no scaling, cropping, shifting, or filtering"
+  },
+  "executable": {
+    "name": "GLENZ.EXE",
+    "sha256": "78851b8516036a43c71c9f834bb01a850d827983c07719185b0944706a89568c",
+    "binding": "Released executable matches original-source MAIN/DATA/GLENZ.EXE byte-for-byte; de-PKLITE output equals GLENZ/V.EXE; de-EXEPACK load image offsets below.",
+    "correction": {
+      "imageOffset": "0x6f05..0x6f26",
+      "instructions": [
+        "pop edx; pop eax",
+        "mov es:[di], eax",
+        "mov es:[di+4], ecx",
+        "mov es:[di+8], edx"
+      ],
+      "meaning": "rotlist writes matrix row 2 to Y and row 1 to Z; the two transforms exchange axes twice, but nonuniform scaling is affected."
+    }
+  },
+  "alignment": {
+    "formula": "localRetrace = captureFrame + 46",
+    "scope": "One fixed source-state phase for all three samples. This validates completed-page geometry and RGB; it does not assert audio-clock or uninterrupted scanout equivalence."
+  },
+  "frames": [
+    {
+      "captureFrame": 1254,
+      "localRetrace": 1300,
+      "file": "glenz-1254.rgb.gz",
+      "width": 320,
+      "height": 200,
+      "rgbSha256": "af9b5cc0544e09bf61d9f073838fc0d128c7ea4011a338ff3ef22c3ed2fef853"
+    },
+    {
+      "captureFrame": 1400,
+      "localRetrace": 1446,
+      "file": "glenz-1400.rgb.gz",
+      "width": 320,
+      "height": 200,
+      "rgbSha256": "2c480f9f3afa6af755157c58ba6f2fe758d951e9d851fdbda1e4a94dd7a9e75f"
+    },
+    {
+      "captureFrame": 1800,
+      "localRetrace": 1846,
+      "file": "glenz-1800.rgb.gz",
+      "width": 320,
+      "height": 200,
+      "rgbSha256": "a7aa9bf8139bb5ffb5a34adca377854f00cfdee9a19aa020483c6d864eac87b8"
+    }
+  ],
+  "sensitivity": {
+    "revertingAxisStores": {
+      "1254": 10124,
+      "1400": 6315,
+      "1800": 7619
+    },
+    "unit": "differing pixels in independent native RGB samples"
+  }
+}

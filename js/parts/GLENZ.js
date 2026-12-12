@@ -269,8 +269,11 @@ function fixedTransform(points, matrix, translation = [0, 0, 0]) {
     const tz = Math.floor((x * matrix[6] + y * matrix[7] + z * matrix[8]) / 32768);
     return [
       signed32(tx + translation[0]),
-      signed32(ty + translation[1]),
-      signed32(tz + translation[2]),
+      // Released rotlist stores row 2 (ECX) as Y and row 1 (EDX) as Z
+      // (image 0x6f05..0x6f26). The two transform calls exchange these axes
+      // twice, but the nonuniform jello scale between them still matters.
+      signed32(tz + translation[1]),
+      signed32(ty + translation[2]),
     ];
   });
 }

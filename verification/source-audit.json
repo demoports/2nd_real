@@ -369,5 +369,58 @@
       "unit": "differing pixels in independent native RGB samples"
     },
     "scope": "One fixed source-state phase for all three samples. This validates completed-page rasterization; it does not assert audio-clock or uninterrupted scanout equivalence. Later captured frames contain partial in-place updates."
+  },
+  "glenzReleasedTransform": {
+    "finding": "Port transform output order differed from released rotlist.",
+    "name": "GLENZ.EXE",
+    "sha256": "78851b8516036a43c71c9f834bb01a850d827983c07719185b0944706a89568c",
+    "binding": "Released executable matches original-source MAIN/DATA/GLENZ.EXE byte-for-byte; de-PKLITE output equals GLENZ/V.EXE; de-EXEPACK load image offsets below.",
+    "correction": {
+      "imageOffset": "0x6f05..0x6f26",
+      "instructions": [
+        "pop edx; pop eax",
+        "mov es:[di], eax",
+        "mov es:[di+4], ecx",
+        "mov es:[di+8], edx"
+      ],
+      "meaning": "rotlist writes matrix row 2 to Y and row 1 to Z; the two transforms exchange axes twice, but nonuniform scaling is affected."
+    },
+    "regression": "node --test tools/verify-source/glenz.test.mjs",
+    "snapshots": [
+      {
+        "captureFrame": 1254,
+        "localRetrace": 1300,
+        "referenceRgbSha256": "af9b5cc0544e09bf61d9f073838fc0d128c7ea4011a338ff3ef22c3ed2fef853",
+        "changedPixelsAfter": 0,
+        "rmseAfter": 0
+      },
+      {
+        "captureFrame": 1400,
+        "localRetrace": 1446,
+        "referenceRgbSha256": "2c480f9f3afa6af755157c58ba6f2fe758d951e9d851fdbda1e4a94dd7a9e75f",
+        "changedPixelsAfter": 0,
+        "rmseAfter": 0
+      },
+      {
+        "captureFrame": 1800,
+        "localRetrace": 1846,
+        "referenceRgbSha256": "a7aa9bf8139bb5ffb5a34adca377854f00cfdee9a19aa020483c6d864eac87b8",
+        "changedPixelsAfter": 0,
+        "rmseAfter": 0
+      }
+    ],
+    "sensitivity": {
+      "revertingAxisStores": {
+        "1254": 10124,
+        "1400": 6315,
+        "1800": 7619
+      },
+      "unit": "differing pixels in independent native RGB samples"
+    },
+    "scope": "One fixed source-state phase for all three samples. This validates completed-page geometry and RGB; it does not assert audio-clock or uninterrupted scanout equivalence.",
+    "remainingScanoutEvidence": {
+      "diagnostic": "Geometry at captureFrame+46 combined with palette at captureFrame+47 exactly reproduces native frames500/600/700/900/1000; frames800/1100 match both geometry and palette at+47. This identifies visible in-place updates and is not used to alter production presentation.",
+      "fullSequencePass": false
+    }
   }
 }
