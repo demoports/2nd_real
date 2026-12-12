@@ -1,0 +1,317 @@
+{
+  "date": "2026-12-12",
+  "source": {
+    "url": "https://github.com/mtuomi/SecondReality",
+    "commit": "5ac51c69f590535c0b937c77a6d2e18654b453ea"
+  },
+  "scope": "Targeted numeric-table and source-state audit. This does not certify whole-demo pixel or timing equivalence.",
+  "numericTables": {
+    "comparedEntries": 33429,
+    "mismatches": 0,
+    "checks": [
+      {
+        "name": "COMAN sine",
+        "sourcePath": "COMAN/SIN1024.INC",
+        "sourceSha256": "fa6d0a6a87499e5fca9eb5b74a6254be0fc43ba78c847d79a97225137ff8f959",
+        "entries": 1024,
+        "candidateEntries": 1024,
+        "mismatches": 0,
+        "detail": "Compare the exact production sine formula against all retained table words."
+      },
+      {
+        "name": "TECHNO sine",
+        "sourcePath": "TECHNO/SIN1024.INC",
+        "sourceSha256": "fa6d0a6a87499e5fca9eb5b74a6254be0fc43ba78c847d79a97225137ff8f959",
+        "entries": 1024,
+        "candidateEntries": 1024,
+        "mismatches": 0,
+        "detail": "Compare the exact production sine formula against all retained table words."
+      },
+      {
+        "name": "DOTS sine",
+        "sourcePath": "DOTS/SIN1024.INC",
+        "sourceSha256": "fa6d0a6a87499e5fca9eb5b74a6254be0fc43ba78c847d79a97225137ff8f959",
+        "entries": 1024,
+        "candidateEntries": 1024,
+        "mismatches": 0,
+        "detail": "Compare exported production table against all retained table words."
+      },
+      {
+        "name": "GLENZ sine",
+        "sourcePath": "GLENZ/SIN1024.INC",
+        "sourceSha256": "fa6d0a6a87499e5fca9eb5b74a6254be0fc43ba78c847d79a97225137ff8f959",
+        "entries": 1024,
+        "candidateEntries": 1024,
+        "mismatches": 0,
+        "detail": "Compare exported production table against all retained table words."
+      },
+      {
+        "name": "JPLOGO sine",
+        "sourcePath": "JPLOGO/SIN1024.INC",
+        "sourceSha256": "76ee2420dee3e005a8a990561c7307e5f8fa32f56312fba7ec9cac34213b1261",
+        "entries": 1024,
+        "candidateEntries": 1024,
+        "mismatches": 0,
+        "detail": "Compare exported production table against all retained table words."
+      },
+      {
+        "name": "GLENZ positive sine quadrant",
+        "sourcePath": "GLENZ/MATHSIN.INC",
+        "sourceSha256": "6e080ce58bb66d98162cb4a8f902428c78600a6ce17fcab8d8fe89f7f095bda3",
+        "entries": 900,
+        "candidateEntries": 900,
+        "mismatches": 0,
+        "detail": "The remaining sine addresses intentionally overlap cosine storage."
+      },
+      {
+        "name": "GLENZ cosine",
+        "sourcePath": "GLENZ/MATHSIN.INC",
+        "sourceSha256": "6e080ce58bb66d98162cb4a8f902428c78600a6ce17fcab8d8fe89f7f095bda3",
+        "entries": 3600,
+        "candidateEntries": 3600,
+        "mismatches": 0,
+        "detail": "Includes retained compiler rounding at indices 600 and 3000."
+      },
+      {
+        "name": "TUNNEL pointX",
+        "sourcePath": "TUNNELI/TUNNEL.DAT",
+        "sourceSha256": "7ae9ab3ca755a60709451e4e1d8e11944ad49df022e3bc30f3772acb0e698e33",
+        "entries": 8832,
+        "candidateEntries": 8832,
+        "mismatches": 0,
+        "detail": "Every runtime-used signed 16-bit word; unused duplicate cosine endpoint excluded."
+      },
+      {
+        "name": "TUNNEL pointY",
+        "sourcePath": "TUNNELI/TUNNEL.DAT",
+        "sourceSha256": "7ae9ab3ca755a60709451e4e1d8e11944ad49df022e3bc30f3772acb0e698e33",
+        "entries": 8832,
+        "candidateEntries": 8832,
+        "mismatches": 0,
+        "detail": "Every runtime-used signed 16-bit word; unused duplicate cosine endpoint excluded."
+      },
+      {
+        "name": "TUNNEL sine",
+        "sourcePath": "TUNNELI/SINIT.DAT",
+        "sourceSha256": "282ac11e5943b4d0a775f95e67830a244f5872ae92b859278ddd2ed9cd4e31a3",
+        "entries": 4097,
+        "candidateEntries": 4097,
+        "mismatches": 0,
+        "detail": "Every runtime-used signed 16-bit word; unused duplicate cosine endpoint excluded."
+      },
+      {
+        "name": "TUNNEL cosine",
+        "sourcePath": "TUNNELI/SINIT.DAT",
+        "sourceSha256": "282ac11e5943b4d0a775f95e67830a244f5872ae92b859278ddd2ed9cd4e31a3",
+        "entries": 2048,
+        "candidateEntries": 2048,
+        "mismatches": 0,
+        "detail": "Every runtime-used signed 16-bit word; unused duplicate cosine endpoint excluded."
+      }
+    ]
+  },
+  "jplogo": {
+    "finding": "JP.C clears out-of-range display rows without invalidating lasty/lasts. A later identical source row and width skip redraw and leave the row black.",
+    "executable": {
+      "sourcePath": "MAIN/DATA/JPLOGO.EXE",
+      "sha256": "eb7363f84e687990868ba14ca6ca07d4e84dd1f49d6392a796ec16d58727a214",
+      "dePkliteOutputEqualsSourcePath": "JPLOGO/JP.EXE",
+      "dePkliteOutputSha256": "ce50885515bdcedf6386259f6aec6978d2e254c8488831a6df16f83e828b9e67",
+      "deExepackCodeOffsets": {
+        "cacheComparison": "0x0243..0x025d",
+        "cacheUpdate": "0x028b..0x029e",
+        "clearWithoutInvalidation": "0x02a6..0x02bc"
+      },
+      "releaseBinding": {
+        "container": "SECOND.EXE from scene.org 2ndreal1.zip",
+        "method": "Decode the PACK.C filename-key XOR for PACKING.INC entry JPLOGO.EXE, then restore MZ tag.",
+        "matchesSourceExecutableByteForByte": true,
+        "sha256": "eb7363f84e687990868ba14ca6ca07d4e84dd1f49d6392a796ec16d58727a214"
+      }
+    },
+    "reproduction": {
+      "profile": "486dx33",
+      "localTimeSeconds": 1.9,
+      "bounceFrame": 25,
+      "physicalRow": 393,
+      "visiblyDifferentPixelsBeforeFix": 185
+    },
+    "completedPages": [
+      {
+        "profile": "ideal",
+        "differingPagesBefore": 84,
+        "differingPagesAfter": 0
+      },
+      {
+        "profile": "486dx33",
+        "differingPagesBefore": 77,
+        "differingPagesAfter": 0
+      },
+      {
+        "profile": "386dx33",
+        "differingPagesBefore": 83,
+        "differingPagesAfter": 0
+      }
+    ],
+    "correction": "Sparse per-profile cleared-row masks preserve release cache artifacts in physical presentation, inherited raster, and direct/reverse seeks.",
+    "regression": "node --test tools/verify-source/jplogo.test.mjs",
+    "regressionResult": {
+      "tests": 3,
+      "passed": 3
+    }
+  },
+  "presentation": {
+    "coman": {
+      "finding": "Normal playback enabled interpolated camera poses between completed source pages.",
+      "probe": {
+        "profile": "486dx33",
+        "localTimeSeconds": 10,
+        "completedGeometryFrame": 228,
+        "interpolationFraction": 0.6666666666666666,
+        "differentIndexedPixels": 27052,
+        "totalPixels": 64000
+      },
+      "correction": "Normal playback now presents completed source pages; optional interpolation API retained."
+    },
+    "frameScheduling": {
+      "finding": "The independent 60 Hz playback gate suppressed authored 70 Hz pages even on a 140 Hz display.",
+      "correction": "Playback samples audio position at every display refresh."
+    },
+    "regression": "node --test tools/verify-source/presentation.test.mjs",
+    "regressionResult": {
+      "tests": 2,
+      "passed": 2
+    },
+    "dac": {
+      "reference": "DOSBox-X src/hardware/vga_dac.cpp dacexpand(), six-bit mode",
+      "levelsCompared": 64,
+      "previouslyDifferentLevels": 30,
+      "correction": "Expand six-bit DAC values by bit replication instead of truncating multiplication by 255/63.",
+      "regression": "node --test tools/verify-source/vga-palette.test.mjs",
+      "paths": [
+        "indexed framebuffer",
+        "indexed presentation override",
+        "resolved RGB6 override",
+        "mid-raster palette events"
+      ]
+    }
+  },
+  "limits": [
+    "Source-state replay uses the existing per-profile completed-page schedules; it does not independently validate those schedule timestamps.",
+    "Whole-demo timing, raster changes during scanout, and physical VGA output require separate reference capture comparison.",
+    "Table parity does not prove every arithmetic path or complete frame is equivalent."
+  ],
+  "seekDeterminism": {
+    "profile": "486dx33",
+    "method": "For each scene, compare rendering consecutive 70 Hz samples from its start through min(2 seconds, half its duration) against a fresh direct seek to the same endpoint.",
+    "sceneEndpoints": 19,
+    "consecutiveRetraces": 2622,
+    "rgbIndexPaletteOrDimensionMismatches": 0,
+    "limit": "This is a targeted reconstruction check, not a full uninterrupted-demo comparison."
+  },
+  "endscroll": {
+    "finding": "The port retained CR bytes that the released text-mode read() removes, shifting centered text left by one pixel and adding three rows to each of six [8 directives.",
+    "binaryEvidence": {
+      "releasedExecutableSha256": "9fc42d30e5c34c4c943e557482c8a63795e3f95d861770b65d361a6b09c23236",
+      "openFlagsImageOffset": "0x16b2",
+      "defaultFileMode": "0x4000 (text)",
+      "readCrRemovalImageOffsets": "0x0cbf..0x0cce",
+      "widthCalculationImageOffsets": "0x136b..0x1397",
+      "directiveImageOffsets": "0x1662..0x1683"
+    },
+    "correction": "Discard CR before parsing while retaining CP437 bytes. The malformed [8 directive consumes 42 rows after LF translation. Correct the process return timing accordingly.",
+    "completedScrollCalls": {
+      "before": 11501,
+      "after": 11483
+    },
+    "exitRetrace": {
+      "before": 23003,
+      "after": 22967
+    },
+    "capture": {
+      "name": "second_013.avi",
+      "sha256": "469590d9642b80bc6faf80acdbfa453296cc2de48a749cc490600c37e0780bf6",
+      "emulator": "DOSBox-X 2026.12.01 (5ca87b1)",
+      "profile": "486 / fixed 12019 cycles / normal core / ET4000 / GUS",
+      "refresh": "native",
+      "frameRate": "2190197/31250",
+      "decodedFormat": "rgb24",
+      "extraction": "ffmpeg select=eq(n,FRAME), passthrough, rgb24; no scaling, cropping, shifting, or filtering"
+    },
+    "alignment": {
+      "formula": "localRetrace = captureFrame - 3",
+      "scope": "One fixed phase for all five samples, chosen before correcting horizontal alignment."
+    },
+    "firstSnapshotBefore": {
+      "exact": false,
+      "changedPixels": 13376,
+      "totalPixels": 256000,
+      "changedFraction": 0.05225,
+      "changedChannels": 40128,
+      "mae": 7.1881171875,
+      "rmse": 34.97597680015527,
+      "maxError": 243,
+      "bounds": {
+        "x": 49,
+        "y": 52,
+        "width": 537,
+        "height": 348
+      }
+    },
+    "snapshots": [
+      {
+        "captureFrame": 1000,
+        "localRetrace": 997,
+        "referenceRgbSha256": "96bd9d4dd3ebe754821baffdc25253ad94914b22844d733bd71030a90b089e8a",
+        "changedPixelsAfter": 0,
+        "rmseAfter": 0
+      },
+      {
+        "captureFrame": 18000,
+        "localRetrace": 17997,
+        "referenceRgbSha256": "2e24be71e841ba8b7749807d173c97608b66127db155c0cd6689ec776300cd4c",
+        "changedPixelsAfter": 0,
+        "rmseAfter": 0
+      },
+      {
+        "captureFrame": 19500,
+        "localRetrace": 19497,
+        "referenceRgbSha256": "48328f551f5eb74cbef08f3ffe88915d293ff57efc8e6267cd8f223c41459238",
+        "changedPixelsAfter": 0,
+        "rmseAfter": 0
+      },
+      {
+        "captureFrame": 20000,
+        "localRetrace": 19997,
+        "referenceRgbSha256": "c75e2639cc18083c79834a9b904bfcf24fd8ed1365d693b9dffd1efb27527e6f",
+        "changedPixelsAfter": 0,
+        "rmseAfter": 0
+      },
+      {
+        "captureFrame": 22000,
+        "localRetrace": 21997,
+        "referenceRgbSha256": "75d864cd7347d35b134f091a947d3181ecd5a488f3199290ff91d888eaca8ef9",
+        "changedPixelsAfter": 0,
+        "rmseAfter": 0
+      }
+    ],
+    "regression": "node --test tools/verify-source/endscroll.test.mjs",
+    "regressionResult": {
+      "tests": 2,
+      "passed": 2
+    },
+    "scope": "Five independent 640x400 reference samples, including text before and after the malformed directives; no image shifting or per-sample time adjustment."
+  },
+  "plasmaPresentation": {
+    "finding": "The browser pinned the even copper dither phase instead of alternating CRTC line compare and pixel pan.",
+    "correction": "Presentation now uses the same per-source-retrace scanout phase as the original copper state.",
+    "regression": "node --test tools/verify-source/plasma.test.mjs",
+    "diagnosticMidpoint": {
+      "beforeBestRmse": 36.90114549797201,
+      "afterBestRmse": 2.02787026520436,
+      "remainingChangedPixels": 34838,
+      "totalPixels": 256000,
+      "qualification": "Separate local time search, not a strict full-sequence pass. Residual pixel differences remain."
+    }
+  }
+}

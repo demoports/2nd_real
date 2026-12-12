@@ -1,0 +1,30 @@
+{
+  "method": "PKLITE unpack released SECOND.EXE member, then EXEPACK unpack both release and snapshot; disassemble 16-bit image with Capstone.",
+  "releaseFunction": "At load-image 0x0acb, push cp and far-call vid_setpal (0x0207:0x1b60).",
+  "sourceFunction": "At load-image 0x0acb, zero DAC index at0x3c8 then send768 bytes via outp(0x3c9,cp[a]); loop ends0x0b17.",
+  "sourceReferences": [
+    "VISU/C/U2A.C:244",
+    "VISU/AVID.ASM:164"
+  ],
+  "behavior": "Both write the same palette values. Released vid_setpal waits for vertical retrace; snapshot direct loop omits the wait.",
+  "growthExplanation": "The direct loop replacement adds60 bytes. Linking the14-byte outp helper plus alignment adds20 more decompressed bytes.",
+  "limitation": "Observed difference explains size growth and setup timing; every relocation-adjusted instruction was not exhaustively proven equivalent.",
+  "builds": [
+    {
+      "name": "release",
+      "bytes": 161344,
+      "sha256": "222718cc2a93daf2d4951ac26a7ce243bc62b6e2b9de8a2eb0148c3da5b1bd2a",
+      "imageBytes": 159920,
+      "headerBytes": 1424,
+      "paletteUploadBytes": "8b46f28b56f452509a601b070283c404"
+    },
+    {
+      "name": "source",
+      "bytes": 161424,
+      "sha256": "b4061e20cc7f352427beb5ebd87879ae5a58824cdf526e2cbccdb92adfb7c085",
+      "imageBytes": 160000,
+      "headerBytes": 1424,
+      "paletteUploadBytes": "33c050b8c803509ab420270c83c404c746f00000eb2f908b46f0998b4ef28b5ef403c183d200b90c00d3e203d38bd88ec2268a079850b8c903509ab420270c83c404ff46f0817ef000037ccb"
+    }
+  ]
+}

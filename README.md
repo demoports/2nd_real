@@ -52,10 +52,9 @@ audio time, and seeking reconstructs the same indexed state as uninterrupted
 playback.
 
 Machine profiles reproduce the completed pages that a DOS CPU exposes between
-VGA retraces without slowing visual presentation to the rate of those pages.
-COMAN retains its exact completed terrain pages and interpolates the source
-camera state for smooth presentation. The interpolation is audio-clocked rather
-than callback-counted, so it remains independent of display refresh rate.
+VGA retraces. COMAN holds each completed terrain page until the next source
+page becomes visible. Presentation samples the audio clock on every display
+refresh, preserving authored 70 Hz page changes when the display allows them.
 
 Effects stay indexed until presentation. Palette fades, color cycling, VGA
 banks, delta animation, and mapping streams therefore retain their source
@@ -79,6 +78,18 @@ deterministic at other device rates.
 - `js/runtime/` — asset decoders, pacing profiles, and Canvas2D presentation
 - `js/parts/` — deterministic effect implementations
 - `data/` — exact runtime assets used by the port
+
+## Verification
+
+The [fidelity audit](verification/README.md) records release/source checks,
+the 486DX-33 emulator reference, known differences, and reproducible commands.
+The port is not yet certified pixel-perfect: the full native-rate comparison
+still fails strict RGB equality despite the corrections documented there.
+
+Run the focused regressions with `node --test tools/verify-source/*.test.mjs`.
+The [frame comparison tools](tools/verify/README.md) compare every captured frame
+with zero pixel tolerance. Large local captures live in the ignored
+`.verification/` directory.
 
 ## Credits, provenance, and licenses
 

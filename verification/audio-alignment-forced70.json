@@ -1,0 +1,946 @@
+{
+  "referenceLabel": "Auxiliary DOSBox-X forced70Hz capture; unsuitable as primary native-rate fidelity baseline",
+  "referenceWav": "second_001.wav",
+  "portPacing": "486dx33",
+  "portCanonicalToOutputScale": 1.006958041958042,
+  "mapping": "captureSeconds = canonicalToCaptureSlope * portCanonicalSeconds + captureIntercept",
+  "method": "24 log spectral bands, 512-sample FFT, 55-sample hop at 11025 Hz; coarse 10s windows then affine-warped 6s windows; independent fit per loader song.",
+  "limitations": [
+    "Diagnostic correspondence only, not proof of exact tracker state or pixel perfection.",
+    "GUS and IBXM PCM differ; original copper polling quantizes note timing while the port uses an average rational tick clock.",
+    "Audio/video capture phase and within-song timing uncertainty remain; mode changes must use measured audio offsets."
+  ],
+  "models": [
+    {
+      "region": "intro",
+      "canonicalStart": 0,
+      "canonicalEnd": 109.2495918367347,
+      "canonicalToCaptureSlope": 1.0023695177882443,
+      "captureIntercept": 3.9374662772787854,
+      "points": 14,
+      "retainedPoints": 14,
+      "rmsResidualSeconds": 0.035614764445483275,
+      "maxResidualSeconds": 0.11208973762764174,
+      "correlationMin": 0.8347114829873717,
+      "correlationMedian": 0.8929394613707164
+    },
+    {
+      "region": "purple-motion",
+      "canonicalStart": 109.2495918367347,
+      "canonicalEnd": 479.66884353741494,
+      "canonicalToCaptureSlope": 1.001474622152271,
+      "captureIntercept": 5.1268314776467445,
+      "points": 71,
+      "retainedPoints": 71,
+      "rmsResidualSeconds": 0.009308567112369569,
+      "maxResidualSeconds": 0.02109399792266231,
+      "correlationMin": 0.8359506775643275,
+      "correlationMedian": 0.9136569874510609
+    },
+    {
+      "region": "finale",
+      "canonicalStart": 479.66884353741494,
+      "canonicalEnd": 984.7586621315193,
+      "canonicalToCaptureSlope": 1.0012557192587006,
+      "captureIntercept": 6.237321134386042,
+      "points": 38,
+      "retainedPoints": 38,
+      "rmsResidualSeconds": 0.008312729838347799,
+      "maxResidualSeconds": 0.033777381980939936,
+      "correlationMin": 0.8203826267573627,
+      "correlationMedian": 0.8981503261714339
+    }
+  ],
+  "points": [
+    {
+      "region": "intro",
+      "portOutputTime": 35.0,
+      "captureTime": 38.80279855221513,
+      "correlation": 0.9005706138647896
+    },
+    {
+      "region": "intro",
+      "portOutputTime": 40.0,
+      "captureTime": 43.770790803517,
+      "correlation": 0.8934829162202418
+    },
+    {
+      "region": "intro",
+      "portOutputTime": 45.0,
+      "captureTime": 48.74159802956788,
+      "correlation": 0.8523506502923852
+    },
+    {
+      "region": "intro",
+      "portOutputTime": 50.0,
+      "captureTime": 53.70723598563045,
+      "correlation": 0.8347114829873717
+    },
+    {
+      "region": "intro",
+      "portOutputTime": 55.0,
+      "captureTime": 58.685995524292125,
+      "correlation": 0.866695145564444
+    },
+    {
+      "region": "intro",
+      "portOutputTime": 60.0,
+      "captureTime": 63.65304055665923,
+      "correlation": 0.8485829383550053
+    },
+    {
+      "region": "intro",
+      "portOutputTime": 65.0,
+      "captureTime": 68.63208346966658,
+      "correlation": 0.8956589046795981
+    },
+    {
+      "region": "intro",
+      "portOutputTime": 70.0,
+      "captureTime": 73.5992361930192,
+      "correlation": 0.8535534812100604
+    },
+    {
+      "region": "intro",
+      "portOutputTime": 75.0,
+      "captureTime": 78.56710002003281,
+      "correlation": 0.8543148981059927
+    },
+    {
+      "region": "intro",
+      "portOutputTime": 80.0,
+      "captureTime": 83.5391987165227,
+      "correlation": 0.8923960065211912
+    },
+    {
+      "region": "intro",
+      "portOutputTime": 85.0,
+      "captureTime": 88.52142131049746,
+      "correlation": 0.9421496374647604
+    },
+    {
+      "region": "intro",
+      "portOutputTime": 90.0,
+      "captureTime": 93.49762353997052,
+      "correlation": 0.9132162170767236
+    },
+    {
+      "region": "intro",
+      "portOutputTime": 95.0,
+      "captureTime": 98.61665833896838,
+      "correlation": 0.952502088501667
+    },
+    {
+      "region": "intro",
+      "portOutputTime": 100.0,
+      "captureTime": 103.48355417016977,
+      "correlation": 0.9286524731741775
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 120.00975508063365,
+      "captureTime": 124.47470711242694,
+      "correlation": 0.9600593340319589
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 125.00975508063365,
+      "captureTime": 129.44595808796564,
+      "correlation": 0.9684759124117445
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 130.00975508063365,
+      "captureTime": 134.41734402353362,
+      "correlation": 0.9191052203972465
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 135.00975508063365,
+      "captureTime": 139.3882806111945,
+      "correlation": 0.9229225577535103
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 140.00975508063365,
+      "captureTime": 144.35974423243402,
+      "correlation": 0.9144766338316656
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 145.00975508063365,
+      "captureTime": 149.3313635107973,
+      "correlation": 0.9190339708375163
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 150.00975508063365,
+      "captureTime": 154.30277256446854,
+      "correlation": 0.9139412103110881
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 155.00975508063365,
+      "captureTime": 159.2800199977953,
+      "correlation": 0.9178768937729505
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 160.00975508063365,
+      "captureTime": 164.26030801035878,
+      "correlation": 0.8758404241098668
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 165.00975508063365,
+      "captureTime": 169.2313822075547,
+      "correlation": 0.8848170914690717
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 170.00975508063365,
+      "captureTime": 174.21030368428276,
+      "correlation": 0.8518700372801136
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 175.00975508063365,
+      "captureTime": 179.1886302631037,
+      "correlation": 0.8902123468088922
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 180.00975508063365,
+      "captureTime": 184.1605909493228,
+      "correlation": 0.9028330343815569
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 185.00975508063365,
+      "captureTime": 189.13169108329944,
+      "correlation": 0.9186869698932262
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 190.00975508063365,
+      "captureTime": 194.10283965618686,
+      "correlation": 0.9750447406615433
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 195.00975508063365,
+      "captureTime": 199.07385981814372,
+      "correlation": 0.8639681728709726
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 200.00975508063365,
+      "captureTime": 204.04560180568214,
+      "correlation": 0.8670163302192064
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 205.00975508063365,
+      "captureTime": 209.01633919890304,
+      "correlation": 0.8841365125047218
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 210.00975508063365,
+      "captureTime": 213.98751532532836,
+      "correlation": 0.9099219901557237
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 215.00975508063365,
+      "captureTime": 218.9581834274487,
+      "correlation": 0.9586659376886114
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 220.00975508063365,
+      "captureTime": 223.93053762574758,
+      "correlation": 0.9391467526044521
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 225.00975508063365,
+      "captureTime": 228.90202905057257,
+      "correlation": 0.8879446936282598
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 230.00975508063365,
+      "captureTime": 233.8887795609871,
+      "correlation": 0.9914365109459587
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 235.00975508063365,
+      "captureTime": 238.86825124659896,
+      "correlation": 0.9878102426043152
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 240.00975508063365,
+      "captureTime": 243.8437933423525,
+      "correlation": 0.9775066024413792
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 245.00975508063365,
+      "captureTime": 248.81419545280357,
+      "correlation": 0.9840729172123913
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 250.00975508063365,
+      "captureTime": 253.7877358724267,
+      "correlation": 0.8595027519425176
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 255.00975508063365,
+      "captureTime": 258.7574384517389,
+      "correlation": 0.8471467898974472
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 260.0097550806337,
+      "captureTime": 263.7294993634603,
+      "correlation": 0.8496191726058759
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 265.0097550806337,
+      "captureTime": 268.7139633624811,
+      "correlation": 0.9381919303120324
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 270.0097550806337,
+      "captureTime": 273.68733444736074,
+      "correlation": 0.9463023974710729
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 275.0097550806337,
+      "captureTime": 278.6585286266477,
+      "correlation": 0.9545326809488177
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 280.0097550806337,
+      "captureTime": 283.6311493313137,
+      "correlation": 0.9259380215966135
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 285.0097550806337,
+      "captureTime": 288.60001826978186,
+      "correlation": 0.8836157433884433
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 290.0097550806337,
+      "captureTime": 293.57153563173773,
+      "correlation": 0.8778710181072763
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 295.0097550806337,
+      "captureTime": 298.54268143585324,
+      "correlation": 0.8818671388761512
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 300.0097550806337,
+      "captureTime": 303.5149517221547,
+      "correlation": 0.8802078549130951
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 305.0097550806337,
+      "captureTime": 308.48614506086165,
+      "correlation": 0.8616845231397371
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 310.0097550806337,
+      "captureTime": 313.45774146050843,
+      "correlation": 0.9604736565824157
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 315.0097550806337,
+      "captureTime": 318.4297315197212,
+      "correlation": 0.9615864933841758
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 320.0097550806337,
+      "captureTime": 323.4009587499981,
+      "correlation": 0.9625718310145562
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 325.0097550806337,
+      "captureTime": 328.3723402027123,
+      "correlation": 0.9343935084143132
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 330.0097550806337,
+      "captureTime": 333.34374838587087,
+      "correlation": 0.935213973739177
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 335.0097550806337,
+      "captureTime": 338.31475771264496,
+      "correlation": 0.9377713030205534
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 340.0097550806337,
+      "captureTime": 343.28606756127704,
+      "correlation": 0.9335000387995852
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 345.0097550806337,
+      "captureTime": 348.25752541434883,
+      "correlation": 0.8977754856928528
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 350.0097550806337,
+      "captureTime": 353.2289713433834,
+      "correlation": 0.854902276758091
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 355.0097550806337,
+      "captureTime": 358.2004523922984,
+      "correlation": 0.8510963921477951
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 360.0097550806337,
+      "captureTime": 363.1723393141493,
+      "correlation": 0.8545379261028834
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 365.0097550806337,
+      "captureTime": 368.14325714421744,
+      "correlation": 0.8574480877261299
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 370.0097550806337,
+      "captureTime": 373.1143008768102,
+      "correlation": 0.8610280079767494
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 375.0097550806337,
+      "captureTime": 378.0869480334583,
+      "correlation": 0.9131295038574871
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 380.0097550806337,
+      "captureTime": 383.0605413390045,
+      "correlation": 0.9413025757317385
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 385.0097550806337,
+      "captureTime": 388.0405160114409,
+      "correlation": 0.8714609744092695
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 390.0097550806337,
+      "captureTime": 393.013529657845,
+      "correlation": 0.8417543879908743
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 395.0097550806337,
+      "captureTime": 397.9853288280972,
+      "correlation": 0.8431034326704356
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 400.0097550806337,
+      "captureTime": 402.9568088260131,
+      "correlation": 0.8359506775643275
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 405.0097550806337,
+      "captureTime": 407.92783931148233,
+      "correlation": 0.8436739103147488
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 410.0097550806337,
+      "captureTime": 412.8989657201337,
+      "correlation": 0.8596260641442823
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 415.0097550806337,
+      "captureTime": 417.8721447023858,
+      "correlation": 0.956370124358886
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 420.0097550806337,
+      "captureTime": 422.842930298792,
+      "correlation": 0.9541725289533394
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 425.0097550806337,
+      "captureTime": 427.8126913289139,
+      "correlation": 0.9560830625736974
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 430.0097550806337,
+      "captureTime": 432.78542217149163,
+      "correlation": 0.907349353108333
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 435.0097550806337,
+      "captureTime": 437.75781124511934,
+      "correlation": 0.9030624188525436
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 440.0097550806337,
+      "captureTime": 442.7284764192332,
+      "correlation": 0.8998713136247295
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 445.0097550806337,
+      "captureTime": 447.71081296757825,
+      "correlation": 0.9072113283265328
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 450.0097550806337,
+      "captureTime": 452.6858697139071,
+      "correlation": 0.9136569874510609
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 455.0097550806337,
+      "captureTime": 457.65684531283506,
+      "correlation": 0.9150947368913864
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 460.0097550806337,
+      "captureTime": 462.62736207371205,
+      "correlation": 0.9302619818126493
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 465.0097550806337,
+      "captureTime": 467.5990991003548,
+      "correlation": 0.9286874720193834
+    },
+    {
+      "region": "purple-motion",
+      "portOutputTime": 470.0097550806337,
+      "captureTime": 472.56911833641084,
+      "correlation": 0.9137685558148185
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 493.00639947671374,
+      "captureTime": 496.45322605583215,
+      "correlation": 0.8786191943929318
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 498.00639947671374,
+      "captureTime": 501.42839065565016,
+      "correlation": 0.8555343176307532
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 503.00639947671374,
+      "captureTime": 506.39524696964577,
+      "correlation": 0.8958886483748734
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 508.00639947671374,
+      "captureTime": 511.3710197818191,
+      "correlation": 0.938824428064407
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 513.0063994767138,
+      "captureTime": 516.3380081907042,
+      "correlation": 0.9156396053012462
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 518.0063994767138,
+      "captureTime": 521.3129694052607,
+      "correlation": 0.9022275051413023
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 523.0063994767138,
+      "captureTime": 526.2820760198048,
+      "correlation": 0.9034964187922415
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 528.0063994767138,
+      "captureTime": 531.2559500033425,
+      "correlation": 0.8925263467834114
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 533.0063994767138,
+      "captureTime": 536.2328180756984,
+      "correlation": 0.9053935156238013
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 538.0063994767138,
+      "captureTime": 541.200889021194,
+      "correlation": 0.9190109958054384
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 543.0063994767138,
+      "captureTime": 546.1743975088806,
+      "correlation": 0.897758137660651
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 548.0063994767138,
+      "captureTime": 551.1411196430234,
+      "correlation": 0.8835852102571202
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 553.0063994767138,
+      "captureTime": 556.1140954752898,
+      "correlation": 0.8576561104693976
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 558.0063994767138,
+      "captureTime": 561.0827432794877,
+      "correlation": 0.8427565548653567
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 563.0063994767138,
+      "captureTime": 566.0560998960264,
+      "correlation": 0.8378804001744766
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 568.0063994767138,
+      "captureTime": 571.0265414691626,
+      "correlation": 0.8603324017392261
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 573.0063994767138,
+      "captureTime": 575.9995316371094,
+      "correlation": 0.872828773805114
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 578.0063994767138,
+      "captureTime": 580.9680797812913,
+      "correlation": 0.9128938699528075
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 583.0063994767138,
+      "captureTime": 585.9387523171163,
+      "correlation": 0.907988512621567
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 588.0063994767138,
+      "captureTime": 590.9077055082938,
+      "correlation": 0.9055147431552172
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 593.0063994767138,
+      "captureTime": 595.8815866187923,
+      "correlation": 0.9012554726678186
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 598.0063994767138,
+      "captureTime": 600.8507256139641,
+      "correlation": 0.8927753716906895
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 603.0063994767138,
+      "captureTime": 605.8245983756266,
+      "correlation": 0.9027831895922441
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 608.0063994767138,
+      "captureTime": 610.7945252270852,
+      "correlation": 0.9016510662587811
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 613.0063994767138,
+      "captureTime": 615.7680976881545,
+      "correlation": 0.8729310073412074
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 618.0063994767138,
+      "captureTime": 620.7345293544373,
+      "correlation": 0.8917485380131285
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 623.0063994767138,
+      "captureTime": 625.7093969973351,
+      "correlation": 0.9162301593771853
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 628.0063994767138,
+      "captureTime": 630.6790214353389,
+      "correlation": 0.9038849769806796
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 633.0063994767138,
+      "captureTime": 635.6514784857712,
+      "correlation": 0.8999323010214189
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 638.0063994767138,
+      "captureTime": 640.6211874216788,
+      "correlation": 0.9119610419855512
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 643.0063994767138,
+      "captureTime": 645.5941804887055,
+      "correlation": 0.9256124577858466
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 648.0063994767138,
+      "captureTime": 650.5674319458705,
+      "correlation": 0.8798370378334359
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 653.0063994767138,
+      "captureTime": 655.5367087502466,
+      "correlation": 0.8618243740479546
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 658.0063994767138,
+      "captureTime": 660.5138431973566,
+      "correlation": 0.8593060813675629
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 663.0063994767138,
+      "captureTime": 665.5048587720253,
+      "correlation": 0.8203826267573627
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 668.0063994767138,
+      "captureTime": 670.4946312833276,
+      "correlation": 0.8649976584207407
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 673.0063994767138,
+      "captureTime": 675.4499771015171,
+      "correlation": 0.8985425146822168
+    },
+    {
+      "region": "finale",
+      "portOutputTime": 678.0063994767138,
+      "captureTime": 680.4092625770414,
+      "correlation": 0.9071635998288469
+    }
+  ],
+  "streams": [
+    {
+      "file": "second_000.avi",
+      "fps": "70/1",
+      "frames": 39,
+      "duration": 0.557143,
+      "width": 720,
+      "height": 400,
+      "audioStart": null,
+      "audioMatchUnique": false
+    },
+    {
+      "file": "second_001.avi",
+      "fps": "70/1",
+      "frames": 292,
+      "duration": 4.171429,
+      "width": 720,
+      "height": 400,
+      "audioStart": null,
+      "audioMatchUnique": false
+    },
+    {
+      "file": "second_002.avi",
+      "fps": "70/1",
+      "frames": 5599,
+      "duration": 79.985714,
+      "width": 640,
+      "height": 400,
+      "audioStart": 4.1879818594104306,
+      "audioMatchUnique": true
+    },
+    {
+      "file": "second_003.avi",
+      "fps": "70/1",
+      "frames": 1885,
+      "duration": 26.928571,
+      "width": 320,
+      "height": 200,
+      "audioStart": 84.17399092970521,
+      "audioMatchUnique": true
+    },
+    {
+      "file": "second_004.avi",
+      "fps": "70/1",
+      "frames": 742,
+      "duration": 10.6,
+      "width": 640,
+      "height": 400,
+      "audioStart": 111.11698412698412,
+      "audioMatchUnique": true
+    },
+    {
+      "file": "second_005.avi",
+      "fps": "70/1",
+      "frames": 7024,
+      "duration": 100.342857,
+      "width": 320,
+      "height": 200,
+      "audioStart": 121.71698412698413,
+      "audioMatchUnique": true
+    },
+    {
+      "file": "second_006.avi",
+      "fps": "70/1",
+      "frames": 601,
+      "duration": 8.585714,
+      "width": 640,
+      "height": 400,
+      "audioStart": 222.08798185941043,
+      "audioMatchUnique": true
+    },
+    {
+      "file": "second_007.avi",
+      "fps": "70/1",
+      "frames": 5712,
+      "duration": 81.6,
+      "width": 320,
+      "height": 200,
+      "audioStart": 230.6739909297052,
+      "audioMatchUnique": true
+    },
+    {
+      "file": "second_008.avi",
+      "fps": "70/1",
+      "frames": 4636,
+      "duration": 66.228571,
+      "width": 640,
+      "height": 400,
+      "audioStart": 312.31698412698415,
+      "audioMatchUnique": true
+    },
+    {
+      "file": "second_009.avi",
+      "fps": "70/1",
+      "frames": 6690,
+      "duration": 95.571429,
+      "width": 320,
+      "height": 200,
+      "audioStart": 378.5449886621315,
+      "audioMatchUnique": true
+    },
+    {
+      "file": "second_010.avi",
+      "fps": "70/1",
+      "frames": 935,
+      "duration": 13.357143,
+      "width": 640,
+      "height": 400,
+      "audioStart": 474.14598639455784,
+      "audioMatchUnique": true
+    },
+    {
+      "file": "second_011.avi",
+      "fps": "70/1",
+      "frames": 3834,
+      "duration": 54.771429,
+      "width": 320,
+      "height": 200,
+      "audioStart": 487.5029931972789,
+      "audioMatchUnique": true
+    },
+    {
+      "file": "second_012.avi",
+      "fps": "70/1",
+      "frames": 618,
+      "duration": 8.828571,
+      "width": 640,
+      "height": 400,
+      "audioStart": 542.2879818594105,
+      "audioMatchUnique": true
+    },
+    {
+      "file": "second_013.avi",
+      "fps": "70/1",
+      "frames": 7779,
+      "duration": 111.128571,
+      "width": 320,
+      "height": 200,
+      "audioStart": 551.1169841269841,
+      "audioMatchUnique": true
+    },
+    {
+      "file": "second_014.avi",
+      "fps": "70/1",
+      "frames": 2642,
+      "duration": 37.742857,
+      "width": 640,
+      "height": 400,
+      "audioStart": 662.2459863945578,
+      "audioMatchUnique": true
+    }
+  ]
+}

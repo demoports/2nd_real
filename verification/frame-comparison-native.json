@@ -1,0 +1,1412 @@
+{
+  "version": 1,
+  "notes": [
+    "Diagnostic fixed piecewise alignment from audio-alignment-native.json; residual timing uncertainty up to39ms can change exact-frame status.",
+    "Each capture frame001..013 is compared exactly once;000 launcher and014 returned DOS text are excluded.",
+    "Song model switches at the audio-predicted onset of each new song, including explicit backward canonical-time steps across loader delay; timing disparities remain separate from pixel geometry.",
+    "Endscroll uses one fixed source-retrace mapping, portTime = sceneStart + (referenceFrame -3)/70. One anchor at reference frame1000 matches source retrace997 exactly after DOS text-mode CRLF decoding was corrected. The entire ending uses this frozen phase; no per-frame optimization."
+  ],
+  "excludedReferenceFiles": [
+    {
+      "file": "second_000.avi",
+      "frames": 293,
+      "reason": "DOS launcher/setup text, outside the port visual timeline"
+    },
+    {
+      "file": "second_014.avi",
+      "frames": 1733,
+      "reason": "Returned DOS text after the demo exits, outside the port visual timeline"
+    }
+  ],
+  "comparedFrames": 69091,
+  "exactFrames": 36823,
+  "dimensionMismatches": 0,
+  "changedPixels": 1389847235,
+  "totalPixels": 11429632000,
+  "exact": false,
+  "productionCodeConsistent": true,
+  "referenceCoverage": [
+    {
+      "video": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_001.avi",
+      "referenceFrames": 5599,
+      "ranges": [
+        [
+          0,
+          5598
+        ]
+      ],
+      "gaps": [],
+      "overlaps": [],
+      "allFramesComparedExactlyOnce": true
+    },
+    {
+      "video": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_002.avi",
+      "referenceFrames": 1885,
+      "ranges": [
+        [
+          0,
+          1884
+        ]
+      ],
+      "gaps": [],
+      "overlaps": [],
+      "allFramesComparedExactlyOnce": true
+    },
+    {
+      "video": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_003.avi",
+      "referenceFrames": 742,
+      "ranges": [
+        [
+          0,
+          239
+        ],
+        [
+          240,
+          741
+        ]
+      ],
+      "gaps": [],
+      "overlaps": [],
+      "allFramesComparedExactlyOnce": true
+    },
+    {
+      "video": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_004.avi",
+      "referenceFrames": 7024,
+      "ranges": [
+        [
+          0,
+          7023
+        ]
+      ],
+      "gaps": [],
+      "overlaps": [],
+      "allFramesComparedExactlyOnce": true
+    },
+    {
+      "video": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_005.avi",
+      "referenceFrames": 601,
+      "ranges": [
+        [
+          0,
+          600
+        ]
+      ],
+      "gaps": [],
+      "overlaps": [],
+      "allFramesComparedExactlyOnce": true
+    },
+    {
+      "video": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_006.avi",
+      "referenceFrames": 5712,
+      "ranges": [
+        [
+          0,
+          5711
+        ]
+      ],
+      "gaps": [],
+      "overlaps": [],
+      "allFramesComparedExactlyOnce": true
+    },
+    {
+      "video": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_007.avi",
+      "referenceFrames": 4636,
+      "ranges": [
+        [
+          0,
+          4635
+        ]
+      ],
+      "gaps": [],
+      "overlaps": [],
+      "allFramesComparedExactlyOnce": true
+    },
+    {
+      "video": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_008.avi",
+      "referenceFrames": 6690,
+      "ranges": [
+        [
+          0,
+          6689
+        ]
+      ],
+      "gaps": [],
+      "overlaps": [],
+      "allFramesComparedExactlyOnce": true
+    },
+    {
+      "video": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_009.avi",
+      "referenceFrames": 935,
+      "ranges": [
+        [
+          0,
+          865
+        ],
+        [
+          866,
+          934
+        ]
+      ],
+      "gaps": [],
+      "overlaps": [],
+      "allFramesComparedExactlyOnce": true
+    },
+    {
+      "video": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_010.avi",
+      "referenceFrames": 3835,
+      "ranges": [
+        [
+          0,
+          3834
+        ]
+      ],
+      "gaps": [],
+      "overlaps": [],
+      "allFramesComparedExactlyOnce": true
+    },
+    {
+      "video": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_011.avi",
+      "referenceFrames": 617,
+      "ranges": [
+        [
+          0,
+          616
+        ]
+      ],
+      "gaps": [],
+      "overlaps": [],
+      "allFramesComparedExactlyOnce": true
+    },
+    {
+      "video": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_012.avi",
+      "referenceFrames": 7779,
+      "ranges": [
+        [
+          0,
+          7778
+        ]
+      ],
+      "gaps": [],
+      "overlaps": [],
+      "allFramesComparedExactlyOnce": true
+    },
+    {
+      "video": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_013.avi",
+      "referenceFrames": 23036,
+      "ranges": [
+        [
+          0,
+          23035
+        ]
+      ],
+      "gaps": [],
+      "overlaps": [],
+      "allFramesComparedExactlyOnce": true
+    }
+  ],
+  "allSelectedVideosFullyCompared": true,
+  "code": {
+    "revision": "a2a1df3ab32cb64782574311e91de9891a9db907",
+    "productionDiffSha256": "35f5a1b0751c6425a7988bfeb00536cb5dcc011b1e71452cb1984bdc5a04285a",
+    "untrackedProduction": [],
+    "productionModified": true
+  },
+  "scope": "Production frame generator at fixed mapped reference timestamps; normal program only; timing fits remain diagnostic.",
+  "alignment": "verification/frame-alignment-native.json",
+  "rawSummary": ".verification/comparison-native-final/summary.json",
+  "exactFraction": 0.5329637724160889,
+  "scenes": {
+    "alkutekstit-i": {
+      "frames": 6551,
+      "exactFrames": 4586,
+      "changedPixels": 23806532,
+      "totalPixels": 1555200000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 3268,
+          "videoTime": 46.628225680155715,
+          "portTime": 46.818343031689025,
+          "scene": "alkutekstit-i",
+          "localTime": 46.81832199546485,
+          "nativeSize": [
+            320,
+            400
+          ],
+          "referenceExpansion": null,
+          "expansion": {
+            "x": 2,
+            "y": 1
+          },
+          "exact": true,
+          "changedPixels": 0,
+          "totalPixels": 256000,
+          "changedFraction": 0,
+          "changedChannels": 0,
+          "mae": 0,
+          "rmse": 0,
+          "maxError": 0,
+          "bounds": null,
+          "reference": "alkutekstit-i-midpoint-reference.png",
+          "port": "alkutekstit-i-midpoint-port.png",
+          "difference": "alkutekstit-i-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/001-0-intro"
+        },
+        {
+          "frame": 0,
+          "videoTime": 0,
+          "portTime": 80.06200241374295,
+          "scene": "alkutekstit-i",
+          "localTime": 80.06199546485261,
+          "nativeSize": [
+            320,
+            400
+          ],
+          "referenceExpansion": {
+            "x": 1,
+            "y": 2
+          },
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 14254,
+          "totalPixels": 128000,
+          "changedFraction": 0.111359375,
+          "changedChannels": 38786,
+          "mae": 2.348046875,
+          "rmse": 15.521364811929393,
+          "maxError": 255,
+          "bounds": {
+            "x": 0,
+            "y": 50,
+            "width": 320,
+            "height": 300
+          },
+          "reference": "alkutekstit-i-midpoint-reference.png",
+          "port": "alkutekstit-i-midpoint-port.png",
+          "difference": "alkutekstit-i-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/002-0-intro"
+        }
+      ],
+      "exactFraction": 0.7000457945351855,
+      "changedPixelFraction": 0.01530769804526749,
+      "meanFrameRmse": 2.887958394376815
+    },
+    "alkutekstit-ii": {
+      "frames": 708,
+      "exactFrames": 188,
+      "changedPixels": 1729015,
+      "totalPixels": 46336000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 1306,
+          "videoTime": 18.634168524566512,
+          "portTime": 98.68769855743547,
+          "scene": "alkutekstit-ii",
+          "localTime": 5.051609977324263,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 288,
+          "totalPixels": 64000,
+          "changedFraction": 0.0045,
+          "changedChannels": 855,
+          "mae": 0.3983125,
+          "rmse": 7.321101067007157,
+          "maxError": 243,
+          "bounds": {
+            "x": 133,
+            "y": 81,
+            "width": 43,
+            "height": 22
+          },
+          "reference": "alkutekstit-ii-midpoint-reference.png",
+          "port": "alkutekstit-ii-midpoint-port.png",
+          "difference": "alkutekstit-ii-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/002-0-intro"
+        }
+      ],
+      "exactFraction": 0.2655367231638418,
+      "changedPixelFraction": 0.03731472289364641,
+      "meanFrameRmse": 10.348737818311784
+    },
+    "alkutekstit-iii": {
+      "frames": 203,
+      "exactFrames": 37,
+      "changedPixels": 4816322,
+      "totalPixels": 12992000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 1761,
+          "videoTime": 25.126164450047188,
+          "portTime": 105.17674277288731,
+          "scene": "alkutekstit-iii",
+          "localTime": 1.4414285714285715,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 5541,
+          "totalPixels": 64000,
+          "changedFraction": 0.086578125,
+          "changedChannels": 16169,
+          "mae": 1.4510208333333334,
+          "rmse": 6.094139090142265,
+          "maxError": 102,
+          "bounds": {
+            "x": 0,
+            "y": 87,
+            "width": 320,
+            "height": 26
+          },
+          "reference": "alkutekstit-iii-midpoint-reference.png",
+          "port": "alkutekstit-iii-midpoint-port.png",
+          "difference": "alkutekstit-iii-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/002-0-intro"
+        }
+      ],
+      "exactFraction": 0.18226600985221675,
+      "changedPixelFraction": 0.3707144396551724,
+      "meanFrameRmse": 15.603334367928381
+    },
+    "logo": {
+      "frames": 718,
+      "exactFrames": 556,
+      "changedPixels": 18542658,
+      "totalPixels": 179584000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 1884,
+          "videoTime": 26.881143568363942,
+          "portTime": 106.93092395640505,
+          "scene": "logo",
+          "localTime": 0.30988662131519273,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 7040,
+          "totalPixels": 64000,
+          "changedFraction": 0.11,
+          "changedChannels": 21120,
+          "mae": 0.44,
+          "rmse": 1.3266499161421599,
+          "maxError": 4,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 22
+          },
+          "reference": "logo-midpoint-reference.png",
+          "port": "logo-midpoint-port.png",
+          "difference": "logo-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/002-0-intro"
+        },
+        {
+          "frame": 239,
+          "videoTime": 3.410081376241498,
+          "portTime": 110.36829818547994,
+          "scene": "logo",
+          "localTime": 3.747256235827664,
+          "nativeSize": [
+            320,
+            400
+          ],
+          "referenceExpansion": null,
+          "expansion": {
+            "x": 2,
+            "y": 1
+          },
+          "exact": true,
+          "changedPixels": 0,
+          "totalPixels": 256000,
+          "changedFraction": 0,
+          "changedChannels": 0,
+          "mae": 0,
+          "rmse": 0,
+          "maxError": 0,
+          "bounds": null,
+          "reference": "logo-midpoint-reference.png",
+          "port": "logo-midpoint-port.png",
+          "difference": "logo-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/003-0-intro"
+        },
+        {
+          "frame": 375,
+          "videoTime": 5.350546092429129,
+          "portTime": 111.18343878165628,
+          "scene": "logo",
+          "localTime": 4.562403628117914,
+          "nativeSize": [
+            320,
+            400
+          ],
+          "referenceExpansion": null,
+          "expansion": {
+            "x": 2,
+            "y": 1
+          },
+          "exact": true,
+          "changedPixels": 0,
+          "totalPixels": 256000,
+          "changedFraction": 0,
+          "changedChannels": 0,
+          "mae": 0,
+          "rmse": 0,
+          "maxError": 0,
+          "bounds": null,
+          "reference": "logo-midpoint-reference.png",
+          "port": "logo-midpoint-port.png",
+          "difference": "logo-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/003-1-purple-motion"
+        }
+      ],
+      "exactFraction": 0.7743732590529248,
+      "changedPixelFraction": 0.10325339673913043,
+      "meanFrameRmse": 1.6111844191953384
+    },
+    "glenz": {
+      "frames": 2601,
+      "exactFrames": 329,
+      "changedPixels": 31249097,
+      "totalPixels": 175360000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 741,
+          "videoTime": 10.572679078639958,
+          "portTime": 116.40433075646072,
+          "scene": "glenz",
+          "localTime": 0.6454195011337869,
+          "nativeSize": [
+            320,
+            400
+          ],
+          "referenceExpansion": null,
+          "expansion": {
+            "x": 2,
+            "y": 1
+          },
+          "exact": false,
+          "changedPixels": 7040,
+          "totalPixels": 256000,
+          "changedFraction": 0.0275,
+          "changedChannels": 21120,
+          "mae": 3.3275,
+          "rmse": 20.06557998165017,
+          "maxError": 121,
+          "bounds": {
+            "x": 0,
+            "y": 254,
+            "width": 640,
+            "height": 24
+          },
+          "reference": "glenz-midpoint-reference.png",
+          "port": "glenz-midpoint-port.png",
+          "difference": "glenz-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/003-1-purple-motion"
+        },
+        {
+          "frame": 1254,
+          "videoTime": 17.892226133083007,
+          "portTime": 134.30662921881884,
+          "scene": "glenz",
+          "localTime": 18.547732426303856,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 10822,
+          "totalPixels": 64000,
+          "changedFraction": 0.16909375,
+          "changedChannels": 27924,
+          "mae": 3.951375,
+          "rmse": 16.088479962383023,
+          "maxError": 162,
+          "bounds": {
+            "x": 93,
+            "y": 37,
+            "width": 139,
+            "height": 113
+          },
+          "reference": "glenz-midpoint-reference.png",
+          "port": "glenz-midpoint-port.png",
+          "difference": "glenz-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/004-0-purple-motion"
+        }
+      ],
+      "exactFraction": 0.12648981161091888,
+      "changedPixelFraction": 0.17819968635948905,
+      "meanFrameRmse": 12.066467594721207
+    },
+    "dottitunneli": {
+      "frames": 1078,
+      "exactFrames": 44,
+      "changedPixels": 5776605,
+      "totalPixels": 68992000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 3093,
+          "videoTime": 44.13130417035545,
+          "portTime": 160.53947168238545,
+          "scene": "dottitunneli",
+          "localTime": 7.683219954648526,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 6058,
+          "totalPixels": 64000,
+          "changedFraction": 0.09465625,
+          "changedChannels": 18174,
+          "mae": 10.057734375,
+          "rmse": 37.22314279282447,
+          "maxError": 239,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 200
+          },
+          "reference": "dottitunneli-midpoint-reference.png",
+          "port": "dottitunneli-midpoint-port.png",
+          "difference": "dottitunneli-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/004-0-purple-motion"
+        }
+      ],
+      "exactFraction": 0.04081632653061224,
+      "changedPixelFraction": 0.0837286207096475,
+      "meanFrameRmse": 32.8060015382187
+    },
+    "techno": {
+      "frames": 4000,
+      "exactFrames": 871,
+      "changedPixels": 187968273,
+      "totalPixels": 371584000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 5634,
+          "videoTime": 80.38660449265522,
+          "portTime": 196.78615613041302,
+          "scene": "techno",
+          "localTime": 28.549501133786848,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 42948,
+          "totalPixels": 64000,
+          "changedFraction": 0.6710625,
+          "changedChannels": 128844,
+          "mae": 46.054604166666664,
+          "rmse": 64.18236469233585,
+          "maxError": 207,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 319,
+            "height": 199
+          },
+          "reference": "techno-midpoint-reference.png",
+          "port": "techno-midpoint-port.png",
+          "difference": "techno-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/004-0-purple-motion"
+        },
+        {
+          "frame": 0,
+          "videoTime": 0,
+          "portTime": 216.6418160539023,
+          "scene": "techno",
+          "localTime": 48.40517006802721,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": {
+            "x": 2,
+            "y": 2
+          },
+          "exact": false,
+          "changedPixels": 225728,
+          "totalPixels": 256000,
+          "changedFraction": 0.88175,
+          "changedChannels": 677184,
+          "mae": 110.41614583333333,
+          "rmse": 121.86145740997576,
+          "maxError": 207,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 638,
+            "height": 398
+          },
+          "reference": "techno-midpoint-reference.png",
+          "port": "techno-midpoint-port.png",
+          "difference": "techno-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/005-0-purple-motion"
+        },
+        {
+          "frame": 0,
+          "videoTime": 0,
+          "portTime": 225.21478958712115,
+          "scene": "techno",
+          "localTime": 56.97814058956916,
+          "nativeSize": [
+            320,
+            400
+          ],
+          "referenceExpansion": {
+            "x": 1,
+            "y": 2
+          },
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 127848,
+          "totalPixels": 128000,
+          "changedFraction": 0.9988125,
+          "changedChannels": 380461,
+          "mae": 142.06347395833333,
+          "rmse": 168.3298068370295,
+          "maxError": 255,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 400
+          },
+          "reference": "techno-midpoint-reference.png",
+          "port": "techno-midpoint-port.png",
+          "difference": "techno-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/006-0-purple-motion"
+        }
+      ],
+      "exactFraction": 0.21775,
+      "changedPixelFraction": 0.505856745715639,
+      "meanFrameRmse": 63.5409318216699
+    },
+    "panicfake": {
+      "frames": 416,
+      "exactFrames": 304,
+      "changedPixels": 11370,
+      "totalPixels": 26624000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 216,
+          "videoTime": 3.081914549239178,
+          "portTime": 228.29597173618606,
+          "scene": "panicfake",
+          "localTime": 2.973197278911565,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": null,
+          "exact": true,
+          "changedPixels": 0,
+          "totalPixels": 64000,
+          "changedFraction": 0,
+          "changedChannels": 0,
+          "mae": 0,
+          "rmse": 0,
+          "maxError": 0,
+          "bounds": null,
+          "reference": "panicfake-midpoint-reference.png",
+          "port": "panicfake-midpoint-port.png",
+          "difference": "panicfake-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/006-0-purple-motion"
+        }
+      ],
+      "exactFraction": 0.7307692307692307,
+      "changedPixelFraction": 0.00042705829326923075,
+      "meanFrameRmse": 0.8020139185268599
+    },
+    "vuori-scrolli": {
+      "frames": 2060,
+      "exactFrames": 122,
+      "changedPixels": 16609282,
+      "totalPixels": 131840000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 1453,
+          "videoTime": 20.73158259279873,
+          "portTime": 245.94144543245136,
+          "scene": "vuori-scrolli",
+          "localTime": 14.685396825396825,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 5596,
+          "totalPixels": 64000,
+          "changedFraction": 0.0874375,
+          "changedChannels": 16304,
+          "mae": 2.2174427083333335,
+          "rmse": 9.375726916262725,
+          "maxError": 118,
+          "bounds": {
+            "x": 0,
+            "y": 27,
+            "width": 269,
+            "height": 173
+          },
+          "reference": "vuori-scrolli-midpoint-reference.png",
+          "port": "vuori-scrolli-midpoint-port.png",
+          "difference": "vuori-scrolli-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/006-0-purple-motion"
+        }
+      ],
+      "exactFraction": 0.059223300970873784,
+      "changedPixelFraction": 0.12598059769417475,
+      "meanFrameRmse": 8.408223597078793
+    },
+    "rotazoomer": {
+      "frames": 3228,
+      "exactFrames": 1231,
+      "changedPixels": 40892457,
+      "totalPixels": 206592000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 4098,
+          "videoTime": 58.470767698065515,
+          "portTime": 283.671662026325,
+          "scene": "rotazoomer",
+          "localTime": 23.037278911564627,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": null,
+          "exact": true,
+          "changedPixels": 0,
+          "totalPixels": 64000,
+          "changedFraction": 0,
+          "changedChannels": 0,
+          "mae": 0,
+          "rmse": 0,
+          "maxError": 0,
+          "bounds": null,
+          "reference": "rotazoomer-midpoint-reference.png",
+          "port": "rotazoomer-midpoint-port.png",
+          "difference": "rotazoomer-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/006-0-purple-motion"
+        }
+      ],
+      "exactFraction": 0.38135068153655516,
+      "changedPixelFraction": 0.1979382405901487,
+      "meanFrameRmse": 16.72781003916773
+    },
+    "plasmacube": {
+      "frames": 4651,
+      "exactFrames": 60,
+      "changedPixels": 755444567,
+      "totalPixels": 1188736000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 2325,
+          "videoTime": 33.173385773060595,
+          "portTime": 339.90290934069833,
+          "scene": "plasmacube",
+          "localTime": 33.18489795918367,
+          "nativeSize": [
+            320,
+            400
+          ],
+          "referenceExpansion": null,
+          "expansion": {
+            "x": 2,
+            "y": 1
+          },
+          "exact": false,
+          "changedPixels": 120686,
+          "totalPixels": 256000,
+          "changedFraction": 0.4714296875,
+          "changedChannels": 359726,
+          "mae": 20.774734375,
+          "rmse": 37.39732394893606,
+          "maxError": 117,
+          "bounds": {
+            "x": 0,
+            "y": 61,
+            "width": 640,
+            "height": 281
+          },
+          "reference": "plasmacube-midpoint-reference.png",
+          "port": "plasmacube-midpoint-port.png",
+          "difference": "plasmacube-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/007-0-purple-motion"
+        },
+        {
+          "frame": 0,
+          "videoTime": 0,
+          "portTime": 372.8686943692621,
+          "scene": "plasmacube",
+          "localTime": 66.15068027210884,
+          "nativeSize": [
+            320,
+            400
+          ],
+          "referenceExpansion": {
+            "x": 1,
+            "y": 2
+          },
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 36753,
+          "totalPixels": 128000,
+          "changedFraction": 0.2871328125,
+          "changedChannels": 71229,
+          "mae": 0.74196875,
+          "rmse": 1.7227521586113308,
+          "maxError": 4,
+          "bounds": {
+            "x": 84,
+            "y": 39,
+            "width": 175,
+            "height": 306
+          },
+          "reference": "plasmacube-midpoint-reference.png",
+          "port": "plasmacube-midpoint-port.png",
+          "difference": "plasmacube-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/008-0-purple-motion"
+        }
+      ],
+      "exactFraction": 0.012900451515803053,
+      "changedPixelFraction": 0.6355023882510499,
+      "meanFrameRmse": 47.137560201608785
+    },
+    "mini-vector-balls": {
+      "frames": 2573,
+      "exactFrames": 108,
+      "changedPixels": 73966461,
+      "totalPixels": 164672000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 1301,
+          "videoTime": 18.56282791000079,
+          "portTime": 391.4271109245096,
+          "scene": "mini-vector-balls",
+          "localTime": 18.34861678004535,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 32371,
+          "totalPixels": 64000,
+          "changedFraction": 0.505796875,
+          "changedChannels": 97113,
+          "mae": 26.775182291666667,
+          "rmse": 39.93483891760426,
+          "maxError": 211,
+          "bounds": {
+            "x": 0,
+            "y": 49,
+            "width": 320,
+            "height": 151
+          },
+          "reference": "mini-vector-balls-midpoint-reference.png",
+          "port": "mini-vector-balls-midpoint-port.png",
+          "difference": "mini-vector-balls-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/008-0-purple-motion"
+        }
+      ],
+      "exactFraction": 0.04197434900893898,
+      "changedPixelFraction": 0.44917448625145745,
+      "meanFrameRmse": 38.499241685056575
+    },
+    "peilipalloscroll": {
+      "frames": 2079,
+      "exactFrames": 576,
+      "changedPixels": 10116416,
+      "totalPixels": 133056000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 3627,
+          "videoTime": 51.75048180597453,
+          "portTime": 424.6068779556438,
+          "scene": "peilipalloscroll",
+          "localTime": 14.834285714285715,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 7069,
+          "totalPixels": 64000,
+          "changedFraction": 0.110453125,
+          "changedChannels": 15944,
+          "mae": 1.9049791666666667,
+          "rmse": 8.643516356205962,
+          "maxError": 223,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 314,
+            "height": 200
+          },
+          "reference": "peilipalloscroll-midpoint-reference.png",
+          "port": "peilipalloscroll-midpoint-port.png",
+          "difference": "peilipalloscroll-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/008-0-purple-motion"
+        }
+      ],
+      "exactFraction": 0.27705627705627706,
+      "changedPixelFraction": 0.07603126503126503,
+      "meanFrameRmse": 8.622714753908026
+    },
+    "3d-sinusfield": {
+      "frames": 2011,
+      "exactFrames": 224,
+      "changedPixels": 41259188,
+      "totalPixels": 128704000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 5672,
+          "videoTime": 80.92879316335471,
+          "portTime": 453.7782552465594,
+          "scene": "3d-sinusfield",
+          "localTime": 14.339319727891157,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 28508,
+          "totalPixels": 64000,
+          "changedFraction": 0.4454375,
+          "changedChannels": 60030,
+          "mae": 3.317083333333333,
+          "rmse": 9.829030131876355,
+          "maxError": 247,
+          "bounds": {
+            "x": 0,
+            "y": 85,
+            "width": 320,
+            "height": 115
+          },
+          "reference": "3d-sinusfield-midpoint-reference.png",
+          "port": "3d-sinusfield-midpoint-port.png",
+          "difference": "3d-sinusfield-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/008-0-purple-motion"
+        }
+      ],
+      "exactFraction": 0.1113873694679264,
+      "changedPixelFraction": 0.3205742478866236,
+      "meanFrameRmse": 9.342592331135059
+    },
+    "jellypic": {
+      "frames": 808,
+      "exactFrames": 37,
+      "changedPixels": 37352676,
+      "totalPixels": 205312000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 6689,
+          "videoTime": 95.4394741660225,
+          "portTime": 468.2854878650734,
+          "scene": "jellypic",
+          "localTime": 0.15950113378684808,
+          "nativeSize": [
+            320,
+            400
+          ],
+          "referenceExpansion": {
+            "x": 1,
+            "y": 2
+          },
+          "expansion": null,
+          "exact": true,
+          "changedPixels": 0,
+          "totalPixels": 128000,
+          "changedFraction": 0,
+          "changedChannels": 0,
+          "mae": 0,
+          "rmse": 0,
+          "maxError": 0,
+          "bounds": null,
+          "reference": "jellypic-midpoint-reference.png",
+          "port": "jellypic-midpoint-port.png",
+          "difference": "jellypic-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/008-0-purple-motion"
+        },
+        {
+          "frame": 390,
+          "videoTime": 5.564567936126294,
+          "portTime": 473.8912446058716,
+          "scene": "jellypic",
+          "localTime": 5.765238095238095,
+          "nativeSize": [
+            320,
+            400
+          ],
+          "referenceExpansion": null,
+          "expansion": {
+            "x": 2,
+            "y": 1
+          },
+          "exact": false,
+          "changedPixels": 94514,
+          "totalPixels": 256000,
+          "changedFraction": 0.3691953125,
+          "changedChannels": 283050,
+          "mae": 13.8512109375,
+          "rmse": 36.78054615582582,
+          "maxError": 255,
+          "bounds": {
+            "x": 132,
+            "y": 0,
+            "width": 378,
+            "height": 394
+          },
+          "reference": "jellypic-midpoint-reference.png",
+          "port": "jellypic-midpoint-port.png",
+          "difference": "jellypic-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/009-0-purple-motion"
+        }
+      ],
+      "exactFraction": 0.04579207920792079,
+      "changedPixelFraction": 0.18193128506857856,
+      "meanFrameRmse": 23.425084425973996
+    },
+    "vector-part-ii": {
+      "frames": 3974,
+      "exactFrames": 193,
+      "changedPixels": 75152670,
+      "totalPixels": 281024000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 865,
+          "videoTime": 12.341926319869856,
+          "portTime": 480.6669923873801,
+          "scene": "vector-part-ii",
+          "localTime": 0.998140589569161,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": {
+            "x": 2,
+            "y": 2
+          },
+          "exact": false,
+          "changedPixels": 226598,
+          "totalPixels": 256000,
+          "changedFraction": 0.8851484375,
+          "changedChannels": 679794,
+          "mae": 69.657890625,
+          "rmse": 96.68041522200865,
+          "maxError": 255,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 400
+          },
+          "reference": "vector-part-ii-midpoint-reference.png",
+          "port": "vector-part-ii-midpoint-port.png",
+          "difference": "vector-part-ii-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/009-0-purple-motion"
+        },
+        {
+          "frame": 934,
+          "videoTime": 13.326426800876817,
+          "portTime": 480.6436710618094,
+          "scene": "vector-part-ii",
+          "localTime": 0.9748072562358276,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": {
+            "x": 2,
+            "y": 2
+          },
+          "exact": false,
+          "changedPixels": 118000,
+          "totalPixels": 256000,
+          "changedFraction": 0.4609375,
+          "changedChannels": 354000,
+          "mae": 3.6875,
+          "rmse": 5.431390245600108,
+          "maxError": 8,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 400
+          },
+          "reference": "vector-part-ii-midpoint-reference.png",
+          "port": "vector-part-ii-midpoint-port.png",
+          "difference": "vector-part-ii-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/009-1-finale"
+        },
+        {
+          "frame": 1883,
+          "videoTime": 26.8668754454508,
+          "portTime": 507.52507828251254,
+          "scene": "vector-part-ii",
+          "localTime": 27.856213151927438,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 8026,
+          "totalPixels": 64000,
+          "changedFraction": 0.12540625,
+          "changedChannels": 23996,
+          "mae": 8.912979166666666,
+          "rmse": 29.743112473030344,
+          "maxError": 239,
+          "bounds": {
+            "x": 0,
+            "y": 25,
+            "width": 319,
+            "height": 149
+          },
+          "reference": "vector-part-ii-midpoint-reference.png",
+          "port": "vector-part-ii-midpoint-port.png",
+          "difference": "vector-part-ii-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/010-0-finale"
+        }
+      ],
+      "exactFraction": 0.04856567689984902,
+      "changedPixelFraction": 0.26742438368253246,
+      "meanFrameRmse": 32.753483371486226
+    },
+    "endpictureflash": {
+      "frames": 590,
+      "exactFrames": 395,
+      "changedPixels": 37847816,
+      "totalPixels": 151040000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 294,
+          "videoTime": 4.194828136464436,
+          "portTime": 539.5849797389252,
+          "scene": "endpictureflash",
+          "localTime": 4.212018140589569,
+          "nativeSize": [
+            320,
+            400
+          ],
+          "referenceExpansion": null,
+          "expansion": {
+            "x": 2,
+            "y": 1
+          },
+          "exact": true,
+          "changedPixels": 0,
+          "totalPixels": 256000,
+          "changedFraction": 0,
+          "changedChannels": 0,
+          "mae": 0,
+          "rmse": 0,
+          "maxError": 0,
+          "bounds": null,
+          "reference": "endpictureflash-midpoint-reference.png",
+          "port": "endpictureflash-midpoint-port.png",
+          "difference": "endpictureflash-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/011-0-finale"
+        }
+      ],
+      "exactFraction": 0.6694915254237288,
+      "changedPixelFraction": 0.2505814088983051,
+      "meanFrameRmse": 2.5018323464005605
+    },
+    "credits-greetings": {
+      "frames": 7809,
+      "exactFrames": 3931,
+      "changedPixels": 27296837,
+      "totalPixels": 505536000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 616,
+          "videoTime": 8.789163714496915,
+          "portTime": 544.1793086247148,
+          "scene": "credits-greetings",
+          "localTime": 0.37777777777777777,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": {
+            "x": 2,
+            "y": 2
+          },
+          "exact": true,
+          "changedPixels": 0,
+          "totalPixels": 256000,
+          "changedFraction": 0,
+          "changedChannels": 0,
+          "mae": 0,
+          "rmse": 0,
+          "maxError": 0,
+          "bounds": null,
+          "reference": "credits-greetings-midpoint-reference.png",
+          "port": "credits-greetings-midpoint-port.png",
+          "difference": "credits-greetings-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/011-0-finale"
+        },
+        {
+          "frame": 3877,
+          "videoTime": 55.317512534260615,
+          "portTime": 599.5105927202184,
+          "scene": "credits-greetings",
+          "localTime": 55.70907029478458,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 6088,
+          "totalPixels": 64000,
+          "changedFraction": 0.095125,
+          "changedChannels": 18264,
+          "mae": 19.75253125,
+          "rmse": 67.81991987056605,
+          "maxError": 255,
+          "bounds": {
+            "x": 23,
+            "y": 108,
+            "width": 273,
+            "height": 78
+          },
+          "reference": "credits-greetings-midpoint-reference.png",
+          "port": "credits-greetings-midpoint-port.png",
+          "difference": "credits-greetings-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/012-0-finale"
+        },
+        {
+          "frame": 0,
+          "videoTime": 0,
+          "portTime": 655.1872335600907,
+          "scene": "credits-greetings",
+          "localTime": 111.38571428571429,
+          "nativeSize": [
+            320,
+            200
+          ],
+          "referenceExpansion": null,
+          "expansion": {
+            "x": 2,
+            "y": 2
+          },
+          "exact": false,
+          "changedPixels": 688,
+          "totalPixels": 256000,
+          "changedFraction": 0.0026875,
+          "changedChannels": 2064,
+          "mae": 0.5794375,
+          "rmse": 11.717916303677885,
+          "maxError": 255,
+          "bounds": {
+            "x": 138,
+            "y": 396,
+            "width": 344,
+            "height": 4
+          },
+          "reference": "credits-greetings-midpoint-reference.png",
+          "port": "credits-greetings-midpoint-port.png",
+          "difference": "credits-greetings-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/013-end-scrolling"
+        }
+      ],
+      "exactFraction": 0.5033935202970931,
+      "changedPixelFraction": 0.053995832146474236,
+      "meanFrameRmse": 23.438507877964124
+    },
+    "end-scrolling": {
+      "frames": 23033,
+      "exactFrames": 23031,
+      "changedPixels": 8993,
+      "totalPixels": 5896448000,
+      "dimensionMismatches": 0,
+      "examples": [
+        {
+          "frame": 11519,
+          "videoTime": 164.3545078365097,
+          "portTime": 819.7443764172335,
+          "scene": "end-scrolling",
+          "localTime": 164.5142857142857,
+          "nativeSize": [
+            640,
+            400
+          ],
+          "referenceExpansion": null,
+          "expansion": null,
+          "exact": true,
+          "changedPixels": 0,
+          "totalPixels": 256000,
+          "changedFraction": 0,
+          "changedChannels": 0,
+          "mae": 0,
+          "rmse": 0,
+          "maxError": 0,
+          "bounds": null,
+          "reference": "end-scrolling-midpoint-reference.png",
+          "port": "end-scrolling-midpoint-port.png",
+          "difference": "end-scrolling-midpoint-difference.png",
+          "directory": ".verification/comparison-native-final/013-end-scrolling"
+        }
+      ],
+      "exactFraction": 0.9999131680632136,
+      "changedPixelFraction": 1.5251554834368081e-06,
+      "meanFrameRmse": 0.00090600044724173
+    }
+  }
+}

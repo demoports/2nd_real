@@ -1,0 +1,42 @@
+{
+  "referenceVideo": "second_001.avi",
+  "referenceFrameIndex": 3505,
+  "referencePTS": 50.00977081057092,
+  "portTime": 50.19835067797932,
+  "alignment": "Fixed native intro audio fit; no per-frame search.",
+  "referenceSize": [
+    640,
+    400
+  ],
+  "portExpansion": {
+    "x": 2,
+    "y": 1
+  },
+  "beforeDacFix": {
+    "exact": false,
+    "changedPixels": 42246,
+    "totalPixels": 256000,
+    "changedFraction": 0.1650234375,
+    "changedChannels": 46592,
+    "mae": 0.06066666666666667,
+    "rmse": 0.24630604269214887,
+    "maxError": 1,
+    "bounds": {
+      "x": 0,
+      "y": 58,
+      "width": 640,
+      "height": 292
+    }
+  },
+  "afterDacFix": {
+    "exact": true,
+    "changedPixels": 0,
+    "totalPixels": 256000,
+    "changedFraction": 0,
+    "changedChannels": 0,
+    "mae": 0,
+    "rmse": 0,
+    "maxError": 0,
+    "bounds": null
+  }
+}

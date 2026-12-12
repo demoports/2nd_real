@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "program": "1",
+  "machine": "486dx33",
+  "commonRaster": true,
+  "notes": [
+    "Diagnostic fixed piecewise alignment from audio-alignment-native.json; residual timing uncertainty up to39ms can change exact-frame status.",
+    "Each capture frame001..013 is compared exactly once;000 launcher and014 returned DOS text are excluded.",
+    "Song model switches at the audio-predicted onset of each new song, including explicit backward canonical-time steps across loader delay; timing disparities remain separate from pixel geometry.",
+    "Endscroll uses one fixed source-retrace mapping, portTime = sceneStart + (referenceFrame -3)/70. One anchor at reference frame1000 matches source retrace997 exactly after DOS text-mode CRLF decoding was corrected. The entire ending uses this frozen phase; no per-frame optimization."
+  ],
+  "segments": [
+    {
+      "name": "001-0-intro",
+      "video": "../.verification/reference/capture/second_001.avi",
+      "offset": 0.2113177655426558,
+      "scaleTime": 0.9995453308870303,
+      "startFrame": 0,
+      "frames": 5599,
+      "region": "intro",
+      "audioStart": 4.196984126984127
+    },
+    {
+      "name": "002-0-intro",
+      "video": "../.verification/reference/capture/second_002.avi",
+      "offset": 80.06200241374295,
+      "scaleTime": 0.9995453308870303,
+      "startFrame": 0,
+      "frames": 1885,
+      "region": "intro",
+      "audioStart": 84.08399092970521
+    },
+    {
+      "name": "003-0-intro",
+      "video": "../.verification/reference/capture/second_003.avi",
+      "offset": 106.95976726791294,
+      "scaleTime": 0.9995453308870303,
+      "startFrame": 0,
+      "frames": 240,
+      "region": "intro",
+      "audioStart": 110.99399092970522
+    },
+    {
+      "name": "003-1-purple-motion",
+      "video": "../.verification/reference/capture/second_003.avi",
+      "offset": 105.83416421730746,
+      "scaleTime": 0.9997623554571167,
+      "startFrame": 240,
+      "frames": 502,
+      "region": "purple-motion",
+      "audioStart": 110.99399092970522
+    },
+    {
+      "name": "004-0-purple-motion",
+      "video": "../.verification/reference/capture/second_004.avi",
+      "offset": 116.41865507563641,
+      "scaleTime": 0.9997623554571167,
+      "startFrame": 0,
+      "frames": 7024,
+      "region": "purple-motion",
+      "audioStart": 121.5809977324263
+    },
+    {
+      "name": "005-0-purple-motion",
+      "video": "../.verification/reference/capture/second_005.avi",
+      "offset": 216.6418160539023,
+      "scaleTime": 0.9997623554571167,
+      "startFrame": 0,
+      "frames": 601,
+      "region": "purple-motion",
+      "audioStart": 221.82798185941044
+    },
+    {
+      "name": "006-0-purple-motion",
+      "video": "../.verification/reference/capture/second_006.avi",
+      "offset": 225.21478958712115,
+      "scaleTime": 0.9997623554571167,
+      "startFrame": 0,
+      "frames": 5712,
+      "region": "purple-motion",
+      "audioStart": 230.4029931972789
+    },
+    {
+      "name": "007-0-purple-motion",
+      "video": "../.verification/reference/capture/second_007.avi",
+      "offset": 306.73740704173565,
+      "scaleTime": 0.9997623554571167,
+      "startFrame": 0,
+      "frames": 4636,
+      "region": "purple-motion",
+      "audioStart": 311.9449886621315
+    },
+    {
+      "name": "008-0-purple-motion",
+      "video": "../.verification/reference/capture/second_008.avi",
+      "offset": 372.8686943692621,
+      "scaleTime": 0.9997623554571167,
+      "startFrame": 0,
+      "frames": 6690,
+      "region": "purple-motion",
+      "audioStart": 378.09199546485263
+    },
+    {
+      "name": "009-0-purple-motion",
+      "video": "../.verification/reference/capture/second_009.avi",
+      "offset": 468.3279990589488,
+      "scaleTime": 0.9997623554571167,
+      "startFrame": 0,
+      "frames": 866,
+      "region": "purple-motion",
+      "audioStart": 473.5739909297052
+    },
+    {
+      "name": "009-1-finale",
+      "video": "../.verification/reference/capture/second_009.avi",
+      "offset": 467.3172636725937,
+      "scaleTime": 0.9999985433708966,
+      "startFrame": 866,
+      "frames": 69,
+      "region": "finale",
+      "audioStart": 473.5739909297052
+    },
+    {
+      "name": "010-0-finale",
+      "video": "../.verification/reference/capture/second_010.avi",
+      "offset": 480.6582419721344,
+      "scaleTime": 0.9999985433708966,
+      "startFrame": 0,
+      "frames": 3835,
+      "region": "finale",
+      "audioStart": 486.9149886621315
+    },
+    {
+      "name": "011-0-finale",
+      "video": "../.verification/reference/capture/second_011.avi",
+      "offset": 535.3901577127696,
+      "scaleTime": 0.9999985433708966,
+      "startFrame": 0,
+      "frames": 617,
+      "region": "finale",
+      "audioStart": 541.6469841269841
+    },
+    {
+      "name": "012-0-finale",
+      "video": "../.verification/reference/capture/second_012.avi",
+      "offset": 544.1931607630564,
+      "scaleTime": 0.9999985433708966,
+      "startFrame": 0,
+      "frames": 7779,
+      "region": "finale",
+      "audioStart": 550.45
+    },
+    {
+      "name": "013-end-scrolling",
+      "video": "../.verification/reference/capture/second_013.avi",
+      "offset": 655.1872335600907,
+      "scaleTime": 1.0012329142857144,
+      "frames": 23036,
+      "region": "fixed-retrace-end-scroll",
+      "anchor": {
+        "referenceFrame": 1000,
+        "sourceRetrace": 997,
+        "exact": true
+      }
+    }
+  ],
+  "excludedReferenceFiles": [
+    {
+      "file": "second_000.avi",
+      "frames": 293,
+      "reason": "DOS launcher/setup text, outside the port visual timeline"
+    },
+    {
+      "file": "second_014.avi",
+      "frames": 1733,
+      "reason": "Returned DOS text after the demo exits, outside the port visual timeline"
+    }
+  ]
+}

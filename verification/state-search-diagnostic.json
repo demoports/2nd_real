@@ -1,0 +1,225 @@
+{
+  "diagnosticOnly": true,
+  "explanation": "Nearest state search does not change strict frame comparison or certify temporal fidelity.",
+  "results": [
+    {
+      "scene": "glenz",
+      "referenceFrame": 1254,
+      "alignedTime": 134.30662921881884,
+      "alignedRmse": 16.088479962383023,
+      "searchWindowSeconds": 1,
+      "stepSeconds": 0.007142857142857143,
+      "best": {
+        "time": 134.33520064739028,
+        "delta": 0.02857142857142857,
+        "exact": false,
+        "changedPixels": 10124,
+        "totalPixels": 64000,
+        "changedFraction": 0.1581875,
+        "changedChannels": 26402,
+        "mae": 1.777375,
+        "rmse": 9.478357474619042,
+        "maxError": 130,
+        "bounds": {
+          "x": 93,
+          "y": 37,
+          "width": 132,
+          "height": 106
+        }
+      }
+    },
+    {
+      "scene": "dottitunneli",
+      "referenceFrame": 3093,
+      "alignedTime": 160.53947168238545,
+      "alignedRmse": 37.22314279282447,
+      "searchWindowSeconds": 1,
+      "stepSeconds": 0.007142857142857143,
+      "best": {
+        "time": 160.51804311095688,
+        "delta": -0.02142857142857143,
+        "exact": false,
+        "changedPixels": 2869,
+        "totalPixels": 64000,
+        "changedFraction": 0.044828125,
+        "changedChannels": 8607,
+        "mae": 3.46115625,
+        "rmse": 21.68181697874973,
+        "maxError": 239,
+        "bounds": {
+          "x": 0,
+          "y": 0,
+          "width": 320,
+          "height": 199
+        }
+      }
+    },
+    {
+      "scene": "techno",
+      "referenceFrame": 5634,
+      "alignedTime": 196.78615613041302,
+      "alignedRmse": 64.18236469233585,
+      "searchWindowSeconds": 1,
+      "stepSeconds": 0.007142857142857143,
+      "best": {
+        "time": 196.8575847018416,
+        "delta": 0.07142857142857142,
+        "exact": true,
+        "changedPixels": 0,
+        "totalPixels": 64000,
+        "changedFraction": 0,
+        "changedChannels": 0,
+        "mae": 0,
+        "rmse": 0,
+        "maxError": 0,
+        "bounds": null
+      }
+    },
+    {
+      "scene": "plasmacube",
+      "referenceFrame": 2325,
+      "alignedTime": 339.90290934069833,
+      "alignedRmse": 37.39732394893606,
+      "searchWindowSeconds": 1,
+      "stepSeconds": 0.007142857142857143,
+      "best": {
+        "time": 339.9386236264126,
+        "delta": 0.03571428571428571,
+        "exact": false,
+        "changedPixels": 34838,
+        "totalPixels": 256000,
+        "changedFraction": 0.1360859375,
+        "changedChannels": 97180,
+        "mae": 0.6595390625,
+        "rmse": 2.02787026520436,
+        "maxError": 21,
+        "bounds": {
+          "x": 0,
+          "y": 62,
+          "width": 640,
+          "height": 280
+        }
+      }
+    },
+    {
+      "scene": "mini-vector-balls",
+      "referenceFrame": 1301,
+      "alignedTime": 391.4271109245096,
+      "alignedRmse": 39.93483891760426,
+      "searchWindowSeconds": 1,
+      "stepSeconds": 0.007142857142857143,
+      "best": {
+        "time": 391.29853949593814,
+        "delta": -0.12857142857142856,
+        "exact": false,
+        "changedPixels": 32338,
+        "totalPixels": 64000,
+        "changedFraction": 0.50528125,
+        "changedChannels": 97014,
+        "mae": 26.635296875,
+        "rmse": 39.63447106843991,
+        "maxError": 211,
+        "bounds": {
+          "x": 0,
+          "y": 49,
+          "width": 320,
+          "height": 151
+        }
+      }
+    },
+    {
+      "scene": "3d-sinusfield",
+      "referenceFrame": 5672,
+      "alignedTime": 453.7782552465594,
+      "alignedRmse": 9.829030131876355,
+      "searchWindowSeconds": 1,
+      "stepSeconds": 0.007142857142857143,
+      "best": {
+        "time": 453.699683817988,
+        "delta": -0.07857142857142857,
+        "exact": true,
+        "changedPixels": 0,
+        "totalPixels": 64000,
+        "changedFraction": 0,
+        "changedChannels": 0,
+        "mae": 0,
+        "rmse": 0,
+        "maxError": 0,
+        "bounds": null
+      }
+    },
+    {
+      "scene": "jellypic",
+      "referenceFrame": 390,
+      "alignedTime": 473.8912446058716,
+      "alignedRmse": 36.78054615582582,
+      "searchWindowSeconds": 1,
+      "stepSeconds": 0.007142857142857143,
+      "best": {
+        "time": 473.81267317730016,
+        "delta": -0.07857142857142857,
+        "exact": true,
+        "changedPixels": 0,
+        "totalPixels": 256000,
+        "changedFraction": 0,
+        "changedChannels": 0,
+        "mae": 0,
+        "rmse": 0,
+        "maxError": 0,
+        "bounds": null
+      }
+    },
+    {
+      "scene": "vector-part-ii",
+      "referenceFrame": 1883,
+      "alignedTime": 507.52507828251254,
+      "alignedRmse": 29.743112473030344,
+      "searchWindowSeconds": 1,
+      "stepSeconds": 0.007142857142857143,
+      "best": {
+        "time": 507.5893639967982,
+        "delta": 0.06428571428571428,
+        "exact": false,
+        "changedPixels": 660,
+        "totalPixels": 64000,
+        "changedFraction": 0.0103125,
+        "changedChannels": 1977,
+        "mae": 0.12574479166666666,
+        "rmse": 1.6371453178220516,
+        "maxError": 77,
+        "bounds": {
+          "x": 70,
+          "y": 67,
+          "width": 62,
+          "height": 40
+        }
+      }
+    },
+    {
+      "scene": "credits-greetings",
+      "referenceFrame": 3877,
+      "alignedTime": 599.5105927202184,
+      "alignedRmse": 67.81991987056605,
+      "searchWindowSeconds": 1,
+      "stepSeconds": 0.007142857142857143,
+      "best": {
+        "time": 598.5105927202184,
+        "delta": -1,
+        "exact": false,
+        "changedPixels": 6088,
+        "totalPixels": 64000,
+        "changedFraction": 0.095125,
+        "changedChannels": 18264,
+        "mae": 19.75253125,
+        "rmse": 67.81991987056605,
+        "maxError": 255,
+        "bounds": {
+          "x": 23,
+          "y": 108,
+          "width": 273,
+          "height": 78
+        }
+      }
+    }
+  ]
+}

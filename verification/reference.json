@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-12",
+  "baselineCommit": "a2a1df3ab32cb64782574311e91de9891a9db907",
+  "originalSource": {
+    "url": "https://github.com/mtuomi/SecondReality",
+    "commit": "5ac51c69f590535c0b937c77a6d2e18654b453ea"
+  },
+  "release": {
+    "archiveUrls": [
+      "https://files.scene.org/get/parties/1993/assembly93/demo/2ndreal1.zip",
+      "https://files.scene.org/get/parties/1993/assembly93/demo/2ndreal2.zip"
+    ],
+    "sha256": {
+      "2ndreal1.zip": "9e8b7adeb94093de00ed7308c40d60ef7b6e115a86beb8c7356d28c3937c6f45",
+      "2ndreal2.zip": "17fbad158d93f70151d6ea9ebd5859924b05688b451580ba66ebd91d4dc2f0f2",
+      "release/SECOND.EXE": "a0b637b1c6729aeee8874cb7de701f608fe6ec3028fd72652a962a3a2bd25d8f",
+      "release/REALITY.FC": "cffb5839d0660f646c2474ff46452543997c3fc9469fa64401556c2d271aa63b"
+    }
+  },
+  "emulator": {
+    "version": "DOSBox-X 2026.12.01",
+    "commit": "5ca87b1",
+    "cpu": "486",
+    "cycles": "fixed 12019",
+    "core": "normal",
+    "video": "svga_et4000",
+    "sound": "Gravis UltraSound,1024KB",
+    "refresh": "native (no forcerate override)",
+    "capture": "lossless ZMBV RGB with PCM audio",
+    "host": "macOS-26.5.1-arm64-arm-64bit-Mach-O"
+  },
+  "scope": "Full normal route; timing fits and frame mismatch counts are not physical-hardware certification."
+}
