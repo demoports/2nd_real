@@ -625,8 +625,7 @@ function dtau(count) {
 // thus odd displays line 61/pan 0 and even line 60/pan 2. Both OUTs precede
 // scanline 60, so the overwritten 3Ch is hidden. do_drop runs afterward and
 // replaces the line compare while active, but never the alternating pan.
-// Null `pinnedOdd` alternates; fixed parity freezes only the dither phase.
-function makePlasmaRasterStates(pinnedOdd = null) {
+function makePlasmaRasterStates() {
   const lineCompares = new Int16Array(PLASMA_END_FRAME + 2);
   const pans = new Uint8Array(PLASMA_END_FRAME + 2);
   // Frame 0 is the display before the first copper2 interrupt: init_plz's
@@ -638,7 +637,7 @@ function makePlasmaRasterStates(pinnedOdd = null) {
   let cueIndex = 0;
   for (let frame = 1; frame < lineCompares.length; frame += 1) {
     // pompota: pompi equals the number of interrupts that have run.
-    const odd = pinnedOdd === null ? (frame & 1) === 1 : pinnedOdd;
+    const odd = (frame & 1) === 1;
     let lineCompare = PLASMA_BASE_LINE_COMPARE + (odd ? 1 : 0);
     const pan = odd ? 0 : PLASMA_PEL_PAN_PIXELS;
     if (copDrop) {
@@ -668,8 +667,6 @@ function makePlasmaRasterStates(pinnedOdd = null) {
 }
 
 const PLASMA_RASTER_STATES = makePlasmaRasterStates();
-// The even-retrace phase, held for every displayed frame.
-const PLASMA_PRESENTATION_STATES = makePlasmaRasterStates(false);
 
 function plasmaRasterStateAt(frame, states = PLASMA_RASTER_STATES) {
   const index = clamp(Math.trunc(frame), 0, states.lineCompares.length - 1);
@@ -1403,13 +1400,8 @@ export class PlasmaEffect {
     this.plasmaPaletteFrames = makePlasmaPaletteFrames(this.plasmaPalettes);
     this.cube = new CubeRenderer(this.assets);
     this.pacing = getPacingProfile(pacing);
-    // Two slots keyed by frame parity: presentationFrame() needs both pompota
-    // phases live at once, and consecutive frames never share a slot.
-    this.plasmaPhysical = [
-      new Uint8Array(SCREEN_WIDTH * PLASMA_PHYSICAL_HEIGHT),
-      new Uint8Array(SCREEN_WIDTH * PLASMA_PHYSICAL_HEIGHT),
-    ];
-    this.plasmaRasterFrame = [-1, -1];
+    this.plasmaPhysical = new Uint8Array(SCREEN_WIDTH * PLASMA_PHYSICAL_HEIGHT);
+    this.plasmaRasterFrame = -1;
   }
 
   reset() {
@@ -1440,13 +1432,12 @@ export class PlasmaEffect {
   // parameters, producing a 320x400 checkerboard of two plasmas. pompota's
   // (2,1) shift inverts that dither each retrace for 70 Hz CRT fusion; render()
   // retains only the even-scanline inheritance page.
-  plasmaRaster(frame, states = PLASMA_RASTER_STATES) {
-    const slot = states === PLASMA_RASTER_STATES ? 0 : 1;
-    if (this.plasmaRasterFrame[slot] === frame) return this.plasmaPhysical[slot];
-    const raster = this.plasmaPhysical[slot];
+  plasmaRaster(frame) {
+    if (this.plasmaRasterFrame === frame) return this.plasmaPhysical;
+    const raster = this.plasmaPhysical;
     raster.fill(0);
     const parameters = plasmaParameters(frame);
-    const { lineCompare, pan } = plasmaRasterStateAt(frame, states);
+    const { lineCompare, pan } = plasmaRasterStateAt(frame);
     // set_plzstart(60) (PLZ.C:177) restarts addressing after the line-compare
     // scanline, so with pompota's 60 the 280 authored rows occupy lines
     // 61..340 and with its 61 they occupy 62..341; everything outside comes
@@ -1475,7 +1466,7 @@ export class PlasmaEffect {
         }
       }
     }
-    this.plasmaRasterFrame[slot] = frame;
+    this.plasmaRasterFrame = frame;
     return raster;
   }
 
@@ -1497,11 +1488,10 @@ export class PlasmaEffect {
   presentationFrame(localTime) {
     const frame = sourceFrame(localTime);
     if (frame < PLASMA_END_FRAME) {
-      // Pin the even dither phase: alternating at 60 Hz beats against the source
-      // parity, while averaging the (2,1)-offset phases blurs and invents colors.
-      // The pinned raster contains only hardware-written palette indices.
+      // Copper alternates the scanline offset and pixel pan every source
+      // retrace. Preserve that phase when presenting the physical raster.
       return Object.freeze({
-        pixels: this.plasmaRaster(frame, PLASMA_PRESENTATION_STATES),
+        pixels: this.plasmaRaster(frame),
         width: SCREEN_WIDTH,
         height: PLASMA_PHYSICAL_HEIGHT,
       });
