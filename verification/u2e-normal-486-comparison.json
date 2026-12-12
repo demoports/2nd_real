@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "scope": "Released U2E.EXE process in the normal 486 route, all captured frames from dispatch to next executable dispatch",
+  "method": "Exact original normal-core cycle clock and source queue/DAC observations; no per-frame image search or soundtrack fit",
+  "timing": {
+    "traceSha256": "0e0d65455738f5c73352e30088cb35aff980da20b9dcf99348d5f21cb2a6d5d3",
+    "imageSha256": "3dc58f41d2adfd610b1c17edbdd65fce75ce872af3fa5581a8ee7c5b0aa0ed5d",
+    "route": "normal",
+    "cpuCore": "normal",
+    "cpuType": "486",
+    "cyclesPerMs": 12019,
+    "dispatchCycle": 5840436841,
+    "dispatchPicMs": 485933.67509776185,
+    "animationGateCycle": 47519233,
+    "nextDispatchCycle": 668414223,
+    "queuedPages": 1831,
+    "drawnPages": 1830,
+    "copperSelections": 1830,
+    "pageLatches": 1829,
+    "capturedFrames": 3896,
+    "packedBytes": 11382,
+    "packedSha256": "7648c8b236c8d49621452ec0eba7970be30c416561d98f928e69136db9a6cefb",
+    "terminalPageSnapshots": [
+      1799,
+      1800,
+      1801,
+      1798
+    ],
+    "finalVisibleSnapshot": 1800,
+    "finalVisibleSlot": 1
+  },
+  "palette": {
+    "traceSha256": "9f8288fa0c6210850521632172e893b6d66f1b1e84ea16da218b935c7983e0a9",
+    "dacWrites": 51456,
+    "completeColorCommits": 17152,
+    "firstUploadUnknownPreviousColors": 256,
+    "firstUploadUnknownActiveColors": [
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      200,
+      201,
+      202,
+      203,
+      204,
+      205,
+      206,
+      207,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239,
+      240,
+      241,
+      242,
+      243,
+      244,
+      245,
+      246,
+      247,
+      248,
+      249,
+      250,
+      251,
+      252,
+      253,
+      254,
+      255
+    ],
+    "inheritedMaximumUsedColor": 65,
+    "correctedFrames": 63,
+    "packedBytes": 7688,
+    "packedSha256": "eda2d4ab1766d4ff5b74bcda48c319e39c2d0e85cd77fe02b4020f050ed20a94",
+    "method": "Read-only DAC commits, exact emulator linesDone row boundaries; no fitted scanline or image comparison",
+    "initialState": "First-upload old values are unnecessary: used colors0..65 commit before row0, and all unknown active-row commits address unused colors162..255. Every initial frame is still compared exactly."
+  },
+  "code": {
+    "revision": "b43b5e9b1703a41d0d72ffdb238f574ccd8c95dc",
+    "productionDiffSha256": "6996a155f88ab0b2c5daaf0de32c98776241772a6d6c58e6a3c43c67ee8682f6",
+    "untrackedProduction": [
+      {
+        "path": "data/PLZPART/RELEASE_RATA.INC",
+        "sha256": "5098dbdd40cc5c4ada5d42c044e546f2c5031f6fe1f47c14dac425c11c9dc8d6"
+      },
+      {
+        "path": "data/PLZPART/RELEASE_SINIT.INC",
+        "sha256": "2dc63cb478c8ca552fa2bc7188d49f7879a24d1f9ac0084905ab652b38df9359"
+      },
+      {
+        "path": "js/runtime/JPLOGO_HISTORY.js",
+        "sha256": "d09c4d435fbd942646a55b4477316f31a9b6f612c7a74ebb03b95f9940006550"
+      },
+      {
+        "path": "js/runtime/PLZ_CUBE_PACING.js",
+        "sha256": "05894f2dbb2abc0579d73e0ff12011353b116a125acc5e37c7f56505e4a223b1"
+      },
+      {
+        "path": "js/runtime/U2E_PACING.js",
+        "sha256": "e67403c9430050a007a8b866e3ea509f3196b5474860f8ea5ada9d0354eb98b2"
+      },
+      {
+        "path": "js/runtime/U2E_PALETTE.js",
+        "sha256": "83791952e47def5a5f99082e0c3491566ef0e90d000801801d5af150335853cc"
+      }
+    ],
+    "productionModified": true
+  },
+  "comparedFrames": 3896,
+  "exactFrames": 3896,
+  "exact": true,
+  "comparedNativePixels": 262400000,
+  "differentPixels": 0,
+  "differentChannels": 0,
+  "phases": {
+    "lead": {
+      "frames": 119,
+      "exactFrames": 119,
+      "changedPixels": 0,
+      "rmseSum": 0
+    },
+    "pre-page": {
+      "frames": 160,
+      "exactFrames": 160,
+      "changedPixels": 0,
+      "rmseSum": 0
+    },
+    "animation": {
+      "frames": 3601,
+      "exactFrames": 3601,
+      "changedPixels": 0,
+      "rmseSum": 0
+    },
+    "fade": {
+      "frames": 15,
+      "exactFrames": 15,
+      "changedPixels": 0,
+      "rmseSum": 0
+    },
+    "complete": {
+      "frames": 1,
+      "exactFrames": 1,
+      "changedPixels": 0,
+      "rmseSum": 0
+    }
+  },
+  "coverage": [
+    {
+      "file": "second_009.avi",
+      "firstFrame": 867,
+      "lastFrame": 934,
+      "frames": 68
+    },
+    {
+      "file": "second_010.avi",
+      "firstFrame": 0,
+      "lastFrame": 3827,
+      "frames": 3828
+    }
+  ],
+  "inheritedRaster": "Normal-route JPLOGO terminal memory reconstructed from independently traced bounce history, including its final row399 write.",
+  "artifacts": ".verification/comparison-u2e-final",
+  "limitations": [
+    "normal486Scanout remains opt-in pending registry/process-clock integration. Existing START4 and other-machine schedules remain separate.",
+    "This certifies the listed process frames under the pinned reference configuration, not the entire demo or arbitrary other emulator configurations."
+  ]
+}

@@ -20,6 +20,10 @@ import {
   u2ePacingAt,
 } from '../runtime/PACING.js';
 import { JellyEffect, jpLogoPalette } from './STILLS.js';
+import {
+  u2eNormal486StateAt, U2E_NORMAL_486_TERMINAL_PAGES,
+} from '../runtime/U2E_PACING.js';
+import { u2eNormal486PaletteEventsAt } from '../runtime/U2E_PALETTE.js';
 
 const SCREEN_WIDTH = 320;
 const SCREEN_HEIGHT = 200;
@@ -1682,10 +1686,11 @@ export class U2AEffect extends VisuEffect {
 }
 
 export class U2EEffect extends VisuEffect {
-  constructor(sceneAssets, jelly = null, { pacing = 'ideal' } = {}) {
+  constructor(sceneAssets, jelly = null, { pacing = 'ideal', normal486Scanout = false } = {}) {
     super(sceneAssets, 'U2E');
     this.jelly = jelly;
     this.pacing = getPacingProfile(pacing);
+    this.normal486Scanout = normal486Scanout && this.pacing.id === '486dx33';
     this.animationAudioFrame = secondRealityTrackerEventFrame(
       'skaven', U2E_ANIMATION_AUDIO_FRAME, this.pacing,
     );
@@ -1700,8 +1705,10 @@ export class U2EEffect extends VisuEffect {
   // page preserves both row parity and handoff timing.
   inheritedTallPages() {
     if (!this.tallPages) {
-      const source = new JellyEffect(this.jelly, { pacing: this.pacing })
-        .presentationFrame(U2E_JPLOGO_HANDOFF_TIME);
+      const jelly = new JellyEffect(this.jelly, { pacing: this.pacing });
+      const source = this.normal486Scanout
+        ? jelly.terminalPresentationFrame({ normal486: true })
+        : jelly.presentationFrame(U2E_JPLOGO_HANDOFF_TIME);
       if (source.width !== SCREEN_WIDTH || source.height !== U2E_PHYSICAL_HEIGHT) return null;
       const inherited = Uint8Array.from(source.pixels);
       const faded = Uint8Array.from(inherited);
@@ -1730,7 +1737,8 @@ export class U2EEffect extends VisuEffect {
       writePlanarRaster(planeMemory, inherited.pixels, U2E_PHYSICAL_HEIGHT);
     }
 
-    const { completedPageCount, pageSnapshots } = u2eTerminalPageState(this.pacing);
+    const { completedPageCount, pageSnapshots } = this.normal486Scanout
+      ? U2E_NORMAL_486_TERMINAL_PAGES : u2eTerminalPageState(this.pacing);
     const page = new IndexedFramebuffer(SCREEN_WIDTH, SCREEN_HEIGHT);
     for (let pageIndex = 0; pageIndex < U2E_VGA_PLANE_COUNT; pageIndex += 1) {
       page.clear(255);
@@ -1766,6 +1774,19 @@ export class U2EEffect extends VisuEffect {
     // 0, U2E.C:273-278 runs its own vid_init(1) and there is nothing inherited
     // to present -- the 320x200 page is the whole truth.
     if (!this.jelly) return null;
+    if (this.normal486Scanout) {
+      const processLocalMs = state.processLocalMs ?? localTime * 1000;
+      const timing = u2eNormal486StateAt(processLocalMs);
+      const paletteEvents = u2eNormal486PaletteEventsAt(processLocalMs);
+      if (timing.physicalHeight !== U2E_PHYSICAL_HEIGHT) {
+        return paletteEvents.length && this.normalFramePixels
+          ? { pixels: this.normalFramePixels, width: SCREEN_WIDTH, height: SCREEN_HEIGHT, paletteEvents }
+          : null;
+      }
+      const pages = this.inheritedTallPages();
+      const page = timing.transitionTick < U2E_FADESET_TICK ? pages?.inherited : pages?.faded;
+      return page && paletteEvents.length ? { ...page, paletteEvents } : page;
+    }
     const tick = Math.floor(audioFrame(localTime, state) * VGA_RATE / AUDIO_RATE);
     if (tick >= U2E_DOUBLE_SCAN_TICK) return null;
     const pages = this.inheritedTallPages();
@@ -1774,6 +1795,25 @@ export class U2EEffect extends VisuEffect {
   }
 
   render(screen, localTime, state = {}) {
+    if (this.normal486Scanout) {
+      this.normalFramePixels = screen.pixels;
+      const timing = u2eNormal486StateAt(state.processLocalMs ?? localTime * 1000);
+      const key = `u2e:normal486:${timing.phase}:${timing.transitionTick}:${timing.snapshot}:${timing.fadeStep}`;
+      if (this.restoreCache(screen, key)) return;
+      if (timing.snapshot === null) {
+        if (timing.transitionTick < U2E_FADESET_TICK) copyJellyFinal(screen, this.jelly);
+        else drawFadeSet(screen, this.jelly);
+        screen.setPalette(timing.transitionTick >= U2E_TRANSITION_FRAMES
+          ? this.palette : transitionPalette(this.transitionSourcePalette, timing.transitionTick));
+      } else {
+        screen.clear(255);
+        drawSnapshot(screen, this.scene, timing.snapshot, timing.snapshot, this.scratch);
+        screen.setPalette(timing.fadeStep > 0
+          ? u2eFinalFadePalette(this.palette, timing.fadeStep) : this.palette);
+      }
+      this.saveCache(screen, key);
+      return;
+    }
     const localAudioFrame = audioFrame(localTime, state);
     const tick = Math.floor(localAudioFrame * VGA_RATE / AUDIO_RATE);
     const activeAudioFrame = Math.max(0, localAudioFrame - this.animationAudioFrame);

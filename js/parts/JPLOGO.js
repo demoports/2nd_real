@@ -3,6 +3,7 @@
 
 import { clamp } from '../runtime/MATH.js';
 import { IndexedFramebuffer } from '../runtime/VGA.js';
+import { JPLOGO_NORMAL_486_BOUNCE_FRAMES } from '../runtime/JPLOGO_HISTORY.js';
 import {
   JPLOGO_BOUNCE_FIRST_RETRACES,
   JPLOGO_PROCESS_LEAD_AUDIO_FRAMES,
@@ -157,14 +158,15 @@ function jellyRowWidth(sourceY, xScale) {
 
 const JELLY_CLEARED_ROWS = new Map();
 
-function clearedJellyRows(effect) {
-  if (JELLY_CLEARED_ROWS.has(effect.pacingId)) return JELLY_CLEARED_ROWS.get(effect.pacingId);
-  const frames = effect.timing
+function clearedJellyRows(effect, observedFrames = null) {
+  const key = observedFrames ? `${effect.pacingId}:normal` : effect.pacingId;
+  if (JELLY_CLEARED_ROWS.has(key)) return JELLY_CLEARED_ROWS.get(key);
+  const frames = observedFrames ?? (effect.timing
     ? Array.from(
       { length: effect.timing.finalSettledRetrace - effect.timing.bounceFirstRetrace + 1 },
       (_, age) => effect.sourceFrameAt((effect.timing.bounceFirstRetrace + age) / 70),
     )
-    : Array.from({ length: 511 }, (_, age) => JPLOGO_FIRST_BOUNCE_RETRACE + age);
+    : Array.from({ length: 511 }, (_, age) => JPLOGO_FIRST_BOUNCE_RETRACE + age));
   const lastSourceY = new Int16Array(TALL_PHYSICAL_HEIGHT).fill(-1);
   const lastWidth = new Int16Array(TALL_PHYSICAL_HEIGHT).fill(-1);
   const cleared = new Uint8Array(TALL_PHYSICAL_HEIGHT);
@@ -196,7 +198,7 @@ function clearedJellyRows(effect) {
     }
     if (hasClearedRow) rowsByFrame.set(frame, rows);
   }
-  JELLY_CLEARED_ROWS.set(effect.pacingId, rowsByFrame);
+  JELLY_CLEARED_ROWS.set(key, rowsByFrame);
   return rowsByFrame;
 }
 
@@ -322,6 +324,31 @@ export class JellyEffect {
       this.presentationSourceFrame = frame;
     }
     return this.presentation;
+  }
+
+  // U2E inherits the completed VGA page after JPLOGO returns. The normal
+  // route skips different bounce frames from START 3, which changes the
+  // stale row cache even after the slab settles. Replay that observed source
+  // history instead of borrowing the partial-start terminal page.
+  terminalPresentationFrame({ normal486 = false } = {}) {
+    if (!normal486 || this.pacingId !== '486dx33') {
+      const retrace = this.timing?.finalSettledRetrace
+        ?? JPLOGO_FIRST_BOUNCE_RETRACE + 510;
+      const lead = this.timing ? 0 : JPLOGO_PROCESS_LEAD_AUDIO_FRAMES / LOADER_SAMPLE_RATE;
+      return this.presentationFrame(retrace / 70 + lead);
+    }
+    if (!this.normalTerminalPresentation) {
+      const frames = JPLOGO_NORMAL_486_BOUNCE_FRAMES.map(
+        frame => JPLOGO_FIRST_BOUNCE_RETRACE - 1 + frame,
+      );
+      const page = new IndexedFramebuffer(this.asset.width, TALL_PHYSICAL_HEIGHT);
+      const frame = frames.at(-1);
+      drawJellyPage(page, this.asset, frame, clearedJellyRows(this, frames).get(frame));
+      this.normalTerminalPresentation = Object.freeze({
+        pixels: page.pixels, width: page.width, height: page.height,
+      });
+    }
+    return this.normalTerminalPresentation;
   }
 
   render(screen, localTime) {

@@ -1,0 +1,22 @@
+{
+  "traceSha256": "8b229e3d7c728c168c582ed68d89318787dbc76a2f350c15ec8a670ffbf2ceaa",
+  "process": 18,
+  "route": "normal",
+  "releasedExecutableSha256": "eb7363f84e687990868ba14ca6ca07d4e84dd1f49d6392a796ec16d58727a214",
+  "unpackedImageSha256": "ce50885515bdcedf6386259f6aec6978d2e254c8488831a6df16f83e828b9e67",
+  "scope": "Completed bounce history and terminal row cache; asynchronous scanout is separate.",
+  "source": "JP.C row loop and stale lasty/lasts cache; each predicted draw/clear call checked against released execution.",
+  "bounceIterations": 603,
+  "finalBounceFrame": 700,
+  "validatedRowCalls": 79484,
+  "drawCalls": 66499,
+  "clearCalls": 12985,
+  "lastBottomRowWrite": {
+    "bounceFrame": 379,
+    "sourceY": 399,
+    "width": 184,
+    "picMs": 480384.43639237876
+  },
+  "terminalClearedRows": [],
+  "generatedSha256": "d09c4d435fbd942646a55b4477316f31a9b6f612c7a74ebb03b95f9940006550"
+}

@@ -35,6 +35,7 @@ Corrections made during the audit:
 | GLENZ | Preserve the original swapped Y/Z stores around nonuniform jello scaling. | Three native completed-page samples match exactly, eliminating 10,124 / 6,315 / 7,619 differing pixels. |
 | VISU shading | Skip the first color increment when entering the generated Gouraud fill code. | Three native city frames match exactly, eliminating 637 / 660 / 714 differing pixels. |
 | VISU clipping | Preserve the released clipper's strict boundary test while an edge is hidden. | Two native regression frames match exactly; this resolves five residual pixels in the complete city animation comparison. |
+| U2E page/palette timing | Replay independently observed normal-route queues, VGA latches and DAC commits; inherit JPLOGO's normal-route row-cache history. | All 3,896 process frames match exactly: 262,400,000 pixels. The schedule is opt-in pending global source-clock integration. |
 | Mini-ball initialization | Start the 486 permutation cursor at the healthy original run's observed value 20. Keep seek checkpoints separate from other profiles. | Two independently traced completed states now match native frames exactly; other frames still expose in-place scanout differences. |
 
 The released U2A executable and the source snapshot are different builds. The

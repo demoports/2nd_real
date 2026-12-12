@@ -1,0 +1,9 @@
+{
+  "capture": "second_010.avi",
+  "captureFrame": 19,
+  "processCycle": 15088016,
+  "file": "u2e-palette-19.rgb.gz",
+  "rgbSha256": "09a74738baf8a77d49a2f301b73477aefe50560d39d5f318070a5ddbe0dffa32",
+  "paletteTraceSha256": "9f8288fa0c6210850521632172e893b6d66f1b1e84ea16da218b935c7983e0a9",
+  "evidence": "DAC index252 commits at linesDone9; source topnine rows retain previousgray. No image-aligned timing."
+}

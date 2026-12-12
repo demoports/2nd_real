@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
+import { gunzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
 import { decodeIndexedAsset } from '../../js/runtime/ASSETS.js';
 import {
   JellyEffect, JPLOGO_FIRST_BOUNCE_RETRACE, JPLOGO_PACING_SCHEDULES,
 } from '../../js/parts/JPLOGO.js';
 import { JPLOGO_PROCESS_LEAD_AUDIO_FRAMES } from '../../js/runtime/LOADER_TIMING.js';
-import { IndexedFramebuffer } from '../../js/runtime/VGA.js';
+import { IndexedFramebuffer, vga6ToRgb8 } from '../../js/runtime/VGA.js';
 
 // Literal JP.C row-cache reference, checked against the released executable.
 // MAIN/DATA/JPLOGO.EXE SHA256:
@@ -17,6 +19,28 @@ import { IndexedFramebuffer } from '../../js/runtime/VGA.js';
 const asset = decodeIndexedAsset(fs.readFileSync(
   new URL('../../data/JPLOGO/ICEKNGDM.LBM', import.meta.url),
 ));
+
+test('normal 486 JPLOGO terminal page matches the independent pre-return capture', () => {
+  const fixture = JSON.parse(fs.readFileSync(new URL('./fixtures/jplogo-normal-terminal.json', import.meta.url)));
+  const reference = gunzipSync(fs.readFileSync(new URL(`./fixtures/${fixture.file}`, import.meta.url)));
+  assert.equal(createHash('sha256').update(reference).digest('hex'), fixture.rgbSha256);
+  const effect = new JellyEffect(asset, { pacing: '486dx33' });
+  const ordinary = effect.terminalPresentationFrame();
+  const partialCopy = ordinary.pixels.slice();
+  const normal = effect.terminalPresentationFrame({ normal486: true });
+  const actual = Buffer.alloc(reference.length);
+  for (let y = 0; y < 400; y++) {
+    for (let x = 0; x < 640; x++) {
+      const color = normal.pixels[y * 320 + (x >> 1)] * 3;
+      for (let channel = 0; channel < 3; channel++) {
+        actual[(y * 640 + x) * 3 + channel] = vga6ToRgb8(effect.palette[color + channel] >>> 2);
+      }
+    }
+  }
+  assert.deepEqual(actual, reference);
+  assert.deepEqual(ordinary.pixels, partialCopy, 'normal history must not mutate the partial-start page');
+  assert.notDeepEqual(normal.pixels.subarray(399 * 320), partialCopy.subarray(399 * 320));
+});
 
 function sourceBounds() {
   let top = 0;
