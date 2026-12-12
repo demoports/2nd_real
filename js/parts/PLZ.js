@@ -7,6 +7,7 @@ import { clamp, signed16, truncDiv } from '../runtime/MATH.js';
 import { plzCubeFrameAt } from '../runtime/EFFECT_PACING.js';
 import { getPacingProfile } from '../runtime/PACING.js';
 import { plz486ScanoutAt, forEachPlz486Span } from '../runtime/PLZ_PACING.js';
+import { plz486CubeFrameAt } from '../runtime/PLZ_CUBE_PACING.js';
 
 const SOURCE_RATE = 70;
 const SCREEN_WIDTH = 320;
@@ -95,6 +96,8 @@ export const PLZ_ASSET_PATHS = Object.freeze({
   tile: 'PLZPART/TILE.INC',
   tilePalette: 'PLZPART/TILEPAL.INC',
   sinit: 'PLZPART/SINIT.INC',
+  releasedRata: 'PLZPART/RELEASE_RATA.INC',
+  releasedSinit: 'PLZPART/RELEASE_SINIT.INC',
   psini: 'PLZPART/PSINI.INC',
   lsini4: 'PLZPART/LSINI4.INC',
   lsini16: 'PLZPART/LSINI16.INC',
@@ -107,6 +110,8 @@ export const PLZ_SOURCE_SIGNATURE = Object.freeze({
   tile: Object.freeze({ values: 20335, fnv1a: '39b0c6d7' }),
   tilePalette: Object.freeze({ values: 768, fnv1a: 'd5a09391' }),
   sinit: Object.freeze({ values: 2575, fnv1a: 'fe036a91' }),
+  releasedRata: Object.freeze({ values: 1088, fnv1a: '1c8b6f2b' }),
+  releasedSinit: Object.freeze({ values: 10240, fnv1a: 'c911e425' }),
   psini: Object.freeze({ values: 16384, fnv1a: 'f5bdf9fa' }),
   lsini4: Object.freeze({ values: 8192, fnv1a: '70fddc9b' }),
   lsini16: Object.freeze({ values: 8192, fnv1a: '5bb23317' }),
@@ -346,6 +351,8 @@ export function decodePlzAssets(sources) {
   // fills INCLUDE.ASM's uninitialized kuva/dist tables.
   const tileValues = parseAssemblerData(sources.tile, 'TILE.INC', 'db', 20335);
   const tilePaletteValues = parseAssemblerData(sources.tilePalette, 'TILEPAL.INC', 'db', 768);
+  const releasedRataValues = parseAssemblerData(sources.releasedRata, 'RELEASE_RATA.INC', 'dw', 1088);
+  const releasedSinitValues = parseAssemblerData(sources.releasedSinit, 'RELEASE_SINIT.INC', 'dw', 10240);
   const sinitValues = parseAssemblerData(sources.sinit, 'SINIT.INC', 'db', 2575);
   const psiniValues = parseAssemblerData(sources.psini, 'PSINI.INC', 'db', 16384);
   const lsini4Values = parseAssemblerData(sources.lsini4, 'LSINI4.INC', 'dw', 8192);
@@ -356,6 +363,8 @@ export function decodePlzAssets(sources) {
   requireLength(rataValues, 136 * 8, 'RATA.INC (expanded REPT)');
   requireLength(tileValues, 20335, 'TILE.INC');
   requireLength(tilePaletteValues, 768, 'TILEPAL.INC');
+  requireLength(releasedRataValues, 1088, 'RELEASE_RATA.INC');
+  requireLength(releasedSinitValues, 10240, 'RELEASE_SINIT.INC');
   requireLength(sinitValues, 2575, 'SINIT.INC');
   requireLength(psiniValues, 16384, 'PSINI.INC');
   requireLength(lsini4Values, 8192, 'LSINI4.INC');
@@ -378,6 +387,8 @@ export function decodePlzAssets(sources) {
   }
 
   const spline = Int16Array.from(splineValues, signed16);
+  const releasedRata = Int16Array.from(releasedRataValues, signed16);
+  const releasedSinit = Int16Array.from(releasedSinitValues, signed16);
   const rata = Int16Array.from(rataValues, signed16);
   const tile = Uint8Array.from(tileValues);
   const tilePalette = Uint8Array.from(tilePaletteValues);
@@ -397,6 +408,8 @@ export function decodePlzAssets(sources) {
 
   const provenance = Object.freeze({
     spline: Object.freeze({ values: spline.length, fnv1a: fnv1a(wordsToBytes(spline)) }),
+    releasedRata: Object.freeze({ values: releasedRata.length, fnv1a: fnv1a(wordsToBytes(releasedRata)) }),
+    releasedSinit: Object.freeze({ values: releasedSinit.length, fnv1a: fnv1a(wordsToBytes(releasedSinit)) }),
     rata: Object.freeze({ values: rata.length, fnv1a: fnv1a(wordsToBytes(rata)) }),
     tile: Object.freeze({ values: tile.length, fnv1a: fnv1a(tile) }),
     tilePalette: Object.freeze({ values: tilePalette.length, fnv1a: fnv1a(tilePalette) }),
@@ -419,6 +432,8 @@ export function decodePlzAssets(sources) {
     tile,
     tilePalette,
     sinit,
+    releasedRata,
+    releasedSinit,
     psini,
     lsini4,
     lsini16,
@@ -789,17 +804,17 @@ export function plzSplineStateAt(decoded, frame) {
   const position = 4 * 256 + frame * 4;
   const point = position >> 8;
   const fraction = position & 255;
-  if (point < 0 || point + 3 >= decoded.rata.length / 8) {
+  if (point < 0 || point + 3 >= decoded.releasedRata.length / 8) {
     throw new RangeError(`PLZ spline frame ${frame} is outside RATA.INC`);
   }
 
   const output = new Int16Array(8);
   for (let channel = 0; channel < 8; channel += 1) {
     let sum = 0;
-    sum = add32(sum, mul32(decoded.rata[(point + 3) * 8 + channel], decoded.spline[fraction]));
-    sum = add32(sum, mul32(decoded.rata[(point + 2) * 8 + channel], decoded.spline[256 + fraction]));
-    sum = add32(sum, mul32(decoded.rata[(point + 1) * 8 + channel], decoded.spline[512 + fraction]));
-    sum = add32(sum, mul32(decoded.rata[point * 8 + channel], decoded.spline[768 + fraction]));
+    sum = add32(sum, mul32(decoded.releasedRata[(point + 3) * 8 + channel], decoded.spline[fraction]));
+    sum = add32(sum, mul32(decoded.releasedRata[(point + 2) * 8 + channel], decoded.spline[256 + fraction]));
+    sum = add32(sum, mul32(decoded.releasedRata[(point + 1) * 8 + channel], decoded.spline[512 + fraction]));
+    sum = add32(sum, mul32(decoded.releasedRata[point * 8 + channel], decoded.spline[768 + fraction]));
     output[channel] = signed16(sum >> 15);
   }
 
@@ -810,64 +825,50 @@ export function plzSplineStateAt(decoded, frame) {
   });
 }
 
-// count_const (VECT.C:153-178).  C's `>>15+7` parses as `>>22`, and the three
-// composed terms round with +16384 before their own >>15 while the other six do
-// not -- an asymmetry of the original that the matrix is reproduced with.
+// The released count_const (image 12D40) retains 15 fractional bits and
+// uses an 8192-step sine table. VECT.C's 1024-step/8-bit matrix is stale.
+// Its composed terms still round with +16384 before the inner >>15.
 function matrixConstants(sine, state) {
-  const kx = state.kx & 1023;
-  const ky = state.ky & 1023;
-  const kz = state.kz & 1023;
+  const kx = state.kx & 8191;
+  const ky = state.ky & 8191;
+  const kz = state.kz & 8191;
   const sx = sine[kx];
   const sy = sine[ky];
   const sz = sine[kz];
-  const cx = sine[kx + 256];
-  const cy = sine[ky + 256];
-  const cz = sine[kz + 256];
-
+  const cx = sine[kx + 2048];
+  const cy = sine[ky + 2048];
+  const cz = sine[kz + 2048];
   const roundedSxCz = add32(mul32(sx, cz), 16384) >> 15;
   const roundedSxSy = add32(mul32(sx, sy), 16384) >> 15;
   const roundedCxCz = add32(mul32(cx, cz), 16384) >> 15;
   const roundedCxSy = add32(mul32(cx, sy), 16384) >> 15;
-
   return Object.freeze({
-    cxx: signed16(mul32(cy, cz) >> 22),
-    cxy: signed16(mul32(cy, sz) >> 22),
-    cxz: signed16((-sy) >> 7),
-    cyx: signed16(sub32(mul32(roundedSxCz, sy), mul32(cx, sz)) >> 22),
-    cyy: signed16(add32(mul32(roundedSxSy, sz), mul32(cx, cz)) >> 22),
-    cyz: signed16(mul32(cy, sx) >> 22),
-    czx: signed16(add32(mul32(roundedCxCz, sy), mul32(sx, sz)) >> 22),
-    czy: signed16(sub32(mul32(roundedCxSy, sz), mul32(sx, cz)) >> 22),
-    czz: signed16(mul32(cy, cx) >> 22),
+    cxx: signed16(mul32(cy, cz) >> 15),
+    cxy: signed16(mul32(cy, sz) >> 15),
+    cxz: signed16(-sy),
+    cyx: signed16(sub32(mul32(roundedSxCz, sy), mul32(cx, sz)) >> 15),
+    cyy: signed16(add32(mul32(roundedSxSy, sz), mul32(cx, cz)) >> 15),
+    cyz: signed16(mul32(cy, sx) >> 15),
+    czx: signed16(add32(mul32(roundedCxCz, sy), mul32(sx, sz)) >> 15),
+    czy: signed16(sub32(mul32(roundedCxSy, sz), mul32(sx, cz)) >> 15),
+    czz: signed16(mul32(cy, cx) >> 15),
   });
 }
 
-// rotate (VECT.C:180-201).  Every product is taken >>1 before the shared >>7 to
-// keep the 16-bit intermediates from overflowing, and the projection's +160+160
-// is the 640-wide page's centre, not 320 of a 320-wide one.
+// Released rotate (image 1307A) retains four subpixel bits through projection.
+// Only the world coordinates used by face culling/lighting are shifted >>4.
 function rotateAndProject(decoded, state) {
-  const matrix = matrixConstants(decoded.sinit, state);
+  const matrix = matrixConstants(decoded.releasedSinit, state);
   return CUBE_VERTICES.map(([x, y, z]) => {
-    const xx = signed16(((
-      (mul32(x, matrix.cxx) >> 1)
-      + (mul32(y, matrix.cxy) >> 1)
-      + (mul32(z, matrix.cxz) >> 1)
-    ) >> 7) + state.tx);
-    const yy = signed16(((
-      (mul32(x, matrix.cyx) >> 1)
-      + (mul32(y, matrix.cyy) >> 1)
-      + (mul32(z, matrix.cyz) >> 1)
-    ) >> 7) + state.ty);
-    const zz = signed16(((
-      (mul32(x, matrix.czx) >> 1)
-      + (mul32(y, matrix.czy) >> 1)
-      + (mul32(z, matrix.czz) >> 1)
-    ) >> 7) + state.dis);
-    if (!zz) throw new Error('PLZ source spline projected a vertex at z=0');
+    const transform = (a, b, c, translation) => signed16((add32(
+      add32(mul32(x, a), mul32(y, b)), mul32(z, c),
+    ) >> 11) + (translation << 4));
+    const xx = transform(matrix.cxx, matrix.cxy, matrix.cxz, state.tx);
+    const yy = transform(matrix.cyx, matrix.cyy, matrix.cyz, state.ty);
+    const zz = transform(matrix.czx, matrix.czy, matrix.czz, state.dis);
+    if (!zz) throw new Error('PLZ released spline projected a vertex at z=0');
     return Object.freeze({
-      x: xx,
-      y: yy,
-      z: zz,
+      x: xx >> 4, y: yy >> 4, z: zz >> 4,
       screenX: signed16(truncDiv(xx * 256, zz) + 320),
       screenY: signed16(truncDiv(yy * 142, zz) + 66),
     });
@@ -900,11 +901,11 @@ function crossAndView(vertices, face) {
 export function plzCubeGeometryAt(decoded, frame) {
   const state = plzSplineStateAt(decoded, frame);
   const vertices = rotateAndProject(decoded, state);
-  const lsKx = state.lsKx & 1023;
-  const lsKy = state.lsKy & 1023;
-  const lightY = decoded.sinit[lsKx + 256] >> 8;
-  const lightX = mul32(decoded.sinit[lsKx] >> 8, decoded.sinit[lsKy] >> 8) >> 7;
-  const lightZ = mul32(decoded.sinit[lsKx] >> 8, decoded.sinit[lsKy + 256] >> 8) >> 7;
+  const lsKx = state.lsKx & 8191;
+  const lsKy = state.lsKy & 8191;
+  const lightY = decoded.releasedSinit[lsKx + 2048] >> 8;
+  const lightX = mul32(decoded.releasedSinit[lsKx] >> 8, decoded.releasedSinit[lsKy] >> 8) >> 7;
+  const lightZ = mul32(decoded.releasedSinit[lsKx] >> 8, decoded.releasedSinit[lsKy + 2048] >> 8) >> 7;
   const faces = [];
   for (let index = 0; index < CUBE_FACES.length; index += 1) {
     const face = CUBE_FACES[index];
@@ -1039,7 +1040,7 @@ function drawScanline(page, y, leftEdge, rightEdge, texture, distortion, phase) 
       | (((rightEdge.textureY >>> 16) & 0xff) << 8)
       | ((rightEdge.textureX >>> 16) & 0xff)) >>> 0;
     let ecx = addY >>> 0;                     // :110's clobber
-    const eax = rol32by16(addX);
+    let eax = rol32by16(addX);
     const rolled = rol32by16(addY);
     let stepHigh = rolled & 0xff;             // mov dh,dl
     const stepLow = eax & 0xff;               // mov dl,al
@@ -1048,12 +1049,17 @@ function drawScanline(page, y, leftEdge, rightEdge, texture, distortion, phase) 
     const edx = ((rolled & 0xffff0000) | (stepHigh << 8) | stepLow) >>> 0;
     for (let index = 0; index < interior; index += 1) {
       const packed = ebx & 0xffff;
-      writeFullGroup(
-        page, y, rightByte - 1 - index,
-        sampleTexturePacked(texture, distortion, phase, packed),
-      );
+      const color = sampleTexturePacked(texture, distortion, phase, packed);
+      writeFullGroup(page, y, rightByte - 1 - index, color);
       const nextX = ecx + eax;                // add ecx,eax
       ecx = nextX >>> 0;
+      // The unrolled mapper holds the x step AND output pair in EAX. Each
+      // MOV AH/AL,texel changes the low word used by the next ADD ECX,EAX.
+      // The odd leading group writes AL; each pair then writes AH followed
+      // by AL (released image F720..F75E, PLZA.ASM:133..164).
+      eax = ((interior - index) & 1)
+        ? ((eax & 0xffffff00) | color) >>> 0
+        : ((eax & 0xffff00ff) | (color << 8)) >>> 0;
       const nextB = ebx + edx + (nextX >= 0x100000000 ? 1 : 0); // adc ebx,edx
       ebx = nextB >>> 0;
       if (nextB >= 0x100000000) {             // adc bh,0
@@ -1366,7 +1372,7 @@ class CubeRenderer {
     screen.setPalette(expandDacPalette(this.visiblePalette));
   }
 
-  render(screen, frame) {
+  seek(frame) {
     this.lastRenderAdvanceCount = 0;
     if (frame < this.processedFrame
         || frame - this.processedFrame > PLZ_CUBE_MAX_ADVANCES_PER_RENDER) {
@@ -1374,6 +1380,10 @@ class CubeRenderer {
     } else {
       for (let next = this.processedFrame + 1; next <= frame; next += 1) this.advance(next);
     }
+  }
+
+  render(screen, frame) {
+    this.seek(frame);
     this.present(screen);
   }
 
@@ -1414,6 +1424,7 @@ export class PlasmaEffect {
 
   reset() {
     this.cube.reset();
+    this.scanoutCube?.reset();
   }
 
   render(screen, localTime) {
@@ -1543,6 +1554,22 @@ export class PlasmaEffect {
     if (this.normal486Scanout) {
       const scanout = plz486ScanoutAt(frame);
       if (scanout) return this.calibratedPlasmaScanout(frame, scanout);
+      const logicalFrame = plz486CubeFrameAt(frame);
+      if (logicalFrame !== null) {
+        // Keep captured presentation independent of the completed page that
+        // render() hands to the next part. The guest trace fixes this clock.
+        this.scanoutCube ??= new CubeRenderer(this.assets);
+        this.scanoutCube.seek(logicalFrame);
+        const pixels = this.scanoutCube.presentationRaster();
+        const palette = this.scanoutCube.visiblePalette;
+        for (let i = 0; i < pixels.length; i += 1) {
+          for (let channel = 0; channel < 3; channel += 1) {
+            this.plasmaScanoutRgb6[i * 3 + channel] = palette[pixels[i] * 3 + channel] & 63;
+          }
+        }
+        return Object.freeze({ pixels, width: SCREEN_WIDTH, height: CUBE_PHYSICAL_HEIGHT,
+          resolvedRgb6: this.plasmaScanoutRgb6 });
+      }
     }
     if (frame < PLASMA_END_FRAME) {
       // Copper alternates the scanline offset and pixel pan every source

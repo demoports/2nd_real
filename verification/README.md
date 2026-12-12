@@ -31,6 +31,7 @@ Corrections made during the audit:
 | Tunnel | Use the release's last ring 74 and dark-ramp divisor five. | Three native completed-page samples match exactly; later in-place scanout differences remain. |
 | Tunnel scanout | Apply original source writes before each VGA row's deadline, using independently measured 486 CPU stalls. | All 1,061 animation frames match exactly: 67,904,000 pixels, zero differences. Global audio/timeline alignment remains separate. |
 | Plasma scanout | Replay the four asynchronous drawing passes at independently traced CPU/VGA times. | All 2,591 plasma frames match exactly: 663,296,000 pixels, zero differences. The following vector cube remains separate. |
+| Vector cube | Use the released sine/motion tables, 15-bit matrix, subpixel projection and texture-mapper register feedback. | Together with plasma, all 4,636 frames match exactly: 1,186,816,000 pixels, zero differences. |
 | Plasma pan | Latch the preceding copper callback's pan while applying the current line compare. | Three consecutive captured frames establish the pan phase independently; the same midpoint drops from 34,838 to 20,392 differing pixels. |
 | GLENZ | Preserve the original swapped Y/Z stores around nonuniform jello scaling. | Three native completed-page samples match exactly, eliminating 10,124 / 6,315 / 7,619 differing pixels. |
 | VISU shading | Skip the first color increment when entering the generated Gouraud fill code. | Three native city frames match exactly, eliminating 637 / 660 / 714 differing pixels. |
@@ -150,8 +151,8 @@ test checks that the port itself no longer imposes a 60 Hz software limit.
   reproduces all in-place scanout writes exactly at one fixed source phase;
   [full tunnel results](tunnel-scanout-comparison.json) cover every animation
   frame. The [plasma comparison](plasma-scanout-comparison.json) now also passes
-  all 2,591 plasma frames; the following cube and other effects still need
-  equivalent verification.
+  all 2,591 plasma frames. The later [full plasma/cube comparison](plasma-full-comparison.json)
+  covers all 4,636 frames exactly. Other effects still need equivalent verification.
 - **The normal-route DOTS reference blacks out early.** Starting the same
   executable at part 3 displays the complete particle sequence. Disabling
   DOSBox-X's memory-I/O optimization produces an identical START 3 RGB stream,

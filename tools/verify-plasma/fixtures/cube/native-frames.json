@@ -1,0 +1,52 @@
+{
+  "capture": "second_007.avi",
+  "captureSha256": "3b2bd5b15da68086d0f2579a64ea44e575d8ef1fec2878ced0c6966d1f13bc5f",
+  "source": "Unmodified released PLZPART.EXE; DOSBox-X 2026.12.01, 486/fixed12019, native VGA cadence",
+  "fixtures": [
+    {
+      "frame": 2591,
+      "file": "native-2591.png",
+      "sha256Rgb": "351a8054b23144894668c6a51d5dbba82f56523ef43cc45b6f4d7060a969c31a"
+    },
+    {
+      "frame": 2636,
+      "file": "native-2636.png",
+      "sha256Rgb": "351a8054b23144894668c6a51d5dbba82f56523ef43cc45b6f4d7060a969c31a"
+    },
+    {
+      "frame": 2637,
+      "file": "native-2637.png",
+      "sha256Rgb": "34a6a59c3cb6753d777a061ae7a0943d7f1e91b7de88b4653b08b4d117ed449d"
+    },
+    {
+      "frame": 2700,
+      "file": "native-2700.png",
+      "sha256Rgb": "1b47adc9968a7175db8e7974bb65b2c112d9b4be2359a41f987423be7737c8b2"
+    },
+    {
+      "frame": 3000,
+      "file": "native-3000.png",
+      "sha256Rgb": "d4f3baeeb4a86ea3bc50c8cf1cec57f1cce3eaae35e83c534da8957df3ac8798"
+    },
+    {
+      "frame": 3500,
+      "file": "native-3500.png",
+      "sha256Rgb": "5306c262cc51e7f17d2256610c1126abf760a17afab9192ceefe62998bf46743"
+    },
+    {
+      "frame": 4000,
+      "file": "native-4000.png",
+      "sha256Rgb": "7af07fe2b054a7d429e13f51c28af1a8dd395a157974dd0a3c295b101c9cf24f"
+    },
+    {
+      "frame": 4500,
+      "file": "native-4500.png",
+      "sha256Rgb": "4631610539ed06b7af8df38ff3314f0f7874e3f1a10ca94f1eb9b967a955be0a"
+    },
+    {
+      "frame": 4635,
+      "file": "native-4635.png",
+      "sha256Rgb": "351a8054b23144894668c6a51d5dbba82f56523ef43cc45b6f4d7060a969c31a"
+    }
+  ]
+}

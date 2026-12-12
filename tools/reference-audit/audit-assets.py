@@ -101,11 +101,32 @@ def main():
     executable_builds = []
     with tempfile.TemporaryDirectory(prefix='second-reality-audit-') as temporary:
         temp = Path(temporary)
-        for name in ['CRED.EXE', 'ENDSCRL.EXE']:
+        for name in ['CRED.EXE', 'ENDSCRL.EXE', 'PLZPART.EXE']:
             (temp / name).write_bytes(released[name])
         credits = unpack(args.deark, temp / 'CRED.EXE', 'pklite', temp / 'credits').read_bytes()
         scroll_lzexe = unpack(args.deark, temp / 'ENDSCRL.EXE', 'pklite', temp / 'scroll-pklite')
         scroll = unpack(args.deark, scroll_lzexe, 'lzexe', temp / 'scroll-lzexe').read_bytes()
+        cube_packed = unpack(args.deark, temp / 'PLZPART.EXE', 'pklite', temp / 'cube-pklite')
+        cube = unpack(args.deark, cube_packed, 'lzexe', temp / 'cube-lzexe').read_bytes()
+        cube_header = struct.unpack_from('<H', cube, 8)[0] * 16
+        for name, offset, count in [('RELEASE_RATA.INC', 0x13894, 1088),
+                                    ('RELEASE_SINIT.INC', 0x28b10, 10240)]:
+            values = []
+            for line in (REPO / 'data/PLZPART' / name).read_text().splitlines():
+                line = line.split(';')[0].strip()
+                if line:
+                    if not line.startswith('dw '):
+                        raise ValueError(f'Unexpected released cube table directive: {line}')
+                    values.extend(int(v) for v in line[3:].split(','))
+            if len(values) != count:
+                raise ValueError(f'Wrong released cube table length: {name}')
+            port_table = struct.pack('<' + 'h' * count, *values)
+            original_table = cube[cube_header + offset:cube_header + offset + count * 2]
+            embedded.append({'asset': 'PLZPART/' + name, 'bytes': len(port_table),
+                             'sha256': digest(port_table), 'referenceSha256': digest(original_table),
+                             'reference': 'released PLZPART.EXE, PKLITE then LZEXE decompressed',
+                             'unpackedSha256': digest(cube), 'imageOffset': offset,
+                             'equal': port_table == original_table})
         for name in ['U2A.EXE', 'U2E.EXE']:
             (temp / name).write_bytes(released[name])
             decoded = unpack(args.deark, temp / name, 'pklite', temp / (name.lower() + '-unpacked')).read_bytes()

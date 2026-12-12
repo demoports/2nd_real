@@ -95,3 +95,30 @@ test('PLZ line compare and pel pan preserve the released copper callback phase',
     assert.ok(unequalPairs(raster.pixels, 320, 1, 2 - captured.phase, y) > 0);
   }
 });
+
+test('released cube tables, subpixel projection and mapper registers match original captured frames', async () => {
+  const fixtureRoot = new URL('../verify-plasma/fixtures/cube/', import.meta.url);
+  const metadata = JSON.parse(readFileSync(new URL('native-frames.json', fixtureRoot)));
+  const { demo } = await createRenderer();
+  const effect = demo.effects.plz;
+  effect.normal486Scanout = true;
+  const cases = [...metadata.fixtures, metadata.fixtures.find(entry => entry.frame === 3500),
+    metadata.fixtures.find(entry => entry.frame === 2636)];
+  for (const entry of cases) {
+    const reference = readImage(fileURLToPath(new URL(entry.file, fixtureRoot)));
+    assert.equal(sha256(reference.rgb), entry.sha256Rgb);
+    const frame = effect.presentationFrame(entry.frame / 70);
+    const rgb = Buffer.alloc(frame.resolvedRgb6.length);
+    for (let i = 0; i < rgb.length; i++) rgb[i] = vga6ToRgb8(frame.resolvedRgb6[i]);
+    const actual = expand({ width: frame.width, height: frame.height, rgb }, reference.width, reference.height);
+    assert.equal(compare(reference, actual, { difference: false }).changedPixels, 0, `cube capture ${entry.frame}`);
+  }
+  assert.equal(effect.scanoutCube.processedFrame, 1);
+  // Presentation can seek independently without replacing the inherited page.
+  effect.render(demo.screen, 3500 / 70);
+  const inherited = Buffer.from(demo.screen.pixels);
+  const completedFrame = effect.cube.processedFrame;
+  effect.presentationFrame(4000 / 70);
+  assert.deepEqual(Buffer.from(demo.screen.pixels), inherited);
+  assert.equal(effect.cube.processedFrame, completedFrame);
+});

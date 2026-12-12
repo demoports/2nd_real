@@ -43,6 +43,7 @@ the alignment reader expects little-endian float32 mono at 11025 Hz.
 
 The asset audit checks every port file with an original-source counterpart,
 the release soundtrack, seven embedded credit cards, the released end font,
+the released cube spline and sine tables,
 and all 41 FLI display-frame index arrays against FFmpeg. The trailing FLI loop
 delta is recorded separately. The original `PACK.C` container algorithm extracts
 released members without executing DOS code. Executable differences are recorded

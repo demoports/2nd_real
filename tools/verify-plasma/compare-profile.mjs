@@ -8,9 +8,11 @@ import { PLZ_486_FRAME_COUNT } from '../../js/runtime/PLZ_PACING.js';
 
 const options = args();
 if (!options.capture || !options.output) throw new Error('--capture <native AVI007> --output <directory> required');
-const count = Number(options.count ?? PLZ_486_FRAME_COUNT);
-if (!Number.isInteger(count) || count < 1 || count > PLZ_486_FRAME_COUNT) {
-  throw new Error(`--count must be an integer from 1 to ${PLZ_486_FRAME_COUNT}`);
+const full = Boolean(options.full);
+const maximum = full ? 4636 : PLZ_486_FRAME_COUNT;
+const count = Number(options.count ?? maximum);
+if (!Number.isInteger(count) || count < 1 || count > maximum) {
+  throw new Error(`--count must be an integer from 1 to ${maximum}`);
 }
 const renderer = await createRenderer();
 const effect = renderer.demo.effects.plz;
@@ -53,7 +55,7 @@ for await (const chunk of child.stdout) {
 await completion;
 if (frame !== count || pending.length) throw new Error('Incomplete reference decode');
 const result = { capture: options.capture, captureSha256: sha256(readFileSync(options.capture)),
-  alignment: 'Each captured plasma frame is its corresponding traced source retrace; no image fit or audio correlation',
+  alignment: 'Each captured frame uses its traced plasma retrace or released cube clock; no image fit or audio correlation',
   width: 640, height: 400, frames: frame, exact, allExact: exact === frame,
   totalPixels: frame * 640 * 400, changedPixels: failures.reduce((n, f) => n + f.changedPixels, 0),
   worst, failures };

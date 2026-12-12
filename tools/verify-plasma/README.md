@@ -1,9 +1,12 @@
-# Plasma scanout evidence
+# Plasma and cube scanout evidence
 
 The calibrated normal-route 486 plasma matches **all 2,591 captured frames**
 (663,296,000 RGB pixels), with zero differing pixels. This covers AVI007 frames
 0 through 2590, including startup, three palettes and their collapses. The
-following black wait and vector cube are outside this profile. See
+following black wait and vector cube also match all 2,045 remaining frames
+with the released cube implementation and its independently traced clock.
+Together all **4,636 PLZ frames** (1,186,816,000 RGB pixels) are exact; see
+`verification/plasma-full-comparison.json`. For the plasma-only run, see
 `verification/plasma-scanout-comparison.json` for the complete comparison.
 
 `generate-profile.py` reads the unmodified guest's CPU trace. It reconstructs
@@ -19,7 +22,7 @@ reference; see `.verification/reference/trace-plz-irq/equivalence.json`.
 The initial 55 copper callbacks occur during `initvect`, before plasma starts.
 The four drawing passes subsequently snapshot different parameter ages and can
 catch the scanning beam within a row. These effects are calibrated only for
-the normal route's 486 profile. `normal486Scanout` affects presentation; it
+the normal route's 486 profile. `normal 486Scanout` affects presentation; it
 does not replace the completed framebuffer inherited by following parts.
 
 Rebuild and validate the profile:
@@ -86,4 +89,42 @@ node tools/verify-plasma/diagnose-passes.mjs \
   --reference /tmp/plasma-reference.png \
   --state verification/plasma-pass-diagnostic.json \
   --time 339.9386236264126
+```
+
+## Released vector cube
+
+The surviving `VECT.C`, `RATA.INC` and `SINIT.INC` describe an older build.
+The released executable masks angles to 8191, uses an 8192-step sine table and
+2048-word cosine offset, retains 15 fractional matrix bits, and projects with
+four subpixel bits. The release also changes 15 camera-distance control points
+and most angular spline controls. `RELEASE_RATA.INC` and `RELEASE_SINIT.INC`
+are exact integer tables extracted from the release, with original source
+assets retained. The extractor requires the verified unpacked executable hash;
+`audit-assets.py` independently binds the new tables to the actual release.
+
+PLZA's texture mapper also uses EAX both for the X increment and for each
+AH/AL output pair. Loading a texel modifies the low word used by the following
+ADD ECX,EAX. Preserving that feedback fixes small one-texel differences that
+remain after the released geometry is restored.
+
+`generate-cube-profile.py` observes VECT.frames at DS:2B3A in the guest trace,
+plus the first plane-map write of each drawing pass. It proves 1,998 consecutive
+logical iterations: capture frame minus 2635, then a hold at 1998 after exit.
+There are 1,997 positive frame observations before the callback is removed.
+This mapping uses no images. Its capture packets are identical to the primary
+reference, and the generated timing correction is limited to normal 486
+presentation. All 9 cube fixtures are extracted directly from the original.
+
+To regenerate the released data, first unpack the packed member using the
+same Deark revision documented in `../reference-audit/README.md`:
+
+```sh
+mkdir -p /tmp/plz-pklite /tmp/plz-lzexe
+/path/to/deark -m pklite -od /tmp/plz-pklite .verification/reference/original-source/MAIN/DATA/PLZPART.EXE
+/path/to/deark -m lzexe -od /tmp/plz-lzexe /tmp/plz-pklite/output.000.exe
+python3 tools/verify-plasma/extract-cube-data.py --unpacked-executable /tmp/plz-lzexe/output.000.exe
+python3 tools/verify-plasma/generate-cube-profile.py --trace .verification/reference/trace-plz-vector/events.jsonl
+node tools/verify-plasma/compare-profile.mjs --full --capture .verification/reference/capture/second_007.avi --output /tmp/plz-full-comparison
+node tools/verify-plasma/capture-fixtures.mjs --capture .verification/reference/capture/second_007.avi --output tools/verify-plasma/fixtures/cube --frames 2591,2636,2637,2700,3000,3500,4000,4500,4635
+node --test tools/verify-source/plasma.test.mjs
 ```

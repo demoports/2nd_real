@@ -834,10 +834,32 @@
     }
   ],
   "portOnlyFiles": [
+    "PLZPART/RELEASE_RATA.INC",
+    "PLZPART/RELEASE_SINIT.INC",
     "credit-cards.b64",
     "endscrl-font.b64"
   ],
   "releasedEmbeddedAssets": [
+    {
+      "asset": "PLZPART/RELEASE_RATA.INC",
+      "bytes": 2176,
+      "sha256": "8456d90ba416a6eabd41c73f000957545cf7e82905fb0aba7a7b1a75585ccf2b",
+      "referenceSha256": "8456d90ba416a6eabd41c73f000957545cf7e82905fb0aba7a7b1a75585ccf2b",
+      "reference": "released PLZPART.EXE, PKLITE then LZEXE decompressed",
+      "unpackedSha256": "5d29e88b3b49a7bedc68b4267e9314055b19b48c1358189b1cf8e61a97069399",
+      "imageOffset": 80020,
+      "equal": true
+    },
+    {
+      "asset": "PLZPART/RELEASE_SINIT.INC",
+      "bytes": 20480,
+      "sha256": "c3883a02952d0d06bbdec6572630996cf28f960ec575a735f2a5ba5c297fee14",
+      "referenceSha256": "c3883a02952d0d06bbdec6572630996cf28f960ec575a735f2a5ba5c297fee14",
+      "reference": "released PLZPART.EXE, PKLITE then LZEXE decompressed",
+      "unpackedSha256": "5d29e88b3b49a7bedc68b4267e9314055b19b48c1358189b1cf8e61a97069399",
+      "imageOffset": 166672,
+      "equal": true
+    },
     {
       "asset": "PIC02",
       "bytes": 16784,
