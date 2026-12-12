@@ -2,6 +2,8 @@
 
 The frozen pre-fix original/port comparison covers 48,799 active ticks and 390,392 channel states. All 35,840 packed row tokens, 18,403 semantic note targets, 128 key-offs and 15,015 checked sample-start offsets agree at the corresponding song and tick. This establishes the symbolic note sequence and scheduling; it does **not** establish identical sounding output. The audit found a concrete shared-effect-memory incompatibility that changes audible pitch slides, alongside volume, tuning and GUS rendering differences. The durable result is [`verification/native-tracker-channels.json`](../../verification/native-tracker-channels.json).
 
+The current corrected replay additionally matches every explicit pitch field and all previously corrected logical fields across all 390,392 states. The fresh production result is [the complete modulation report](../../verification/native-modulation-fix.json). This establishes sequencer state equality; hardware voice updates and acoustic output are separate stages. The original pre-fix evidence remains preserved.
+
 `export-ibxm.mjs` exports the normal 486 route at each independently traced sequencer call. It separates raw S3M row inputs, note/sample trigger events and resulting per-channel state. A row containing a note with portamento is a pitch target and does not necessarily restart a sample. A delayed note can restart a sample on a later tick. Those distinctions remain explicit in the output.
 
 ```sh
@@ -36,9 +38,9 @@ The original-side capture has its own control: the same emulator binary with obs
 - `order`, `row`, `tickRemaining`, `speed`, `tempo`, `globalVolume`: current port sequencer state.
 - `rawInputs`: independently decoded S3M fields only when a row is read. `null` means the field was absent; note 255 is empty, 254 is key-off; other notes encode octave and semitone. Channel indices follow `modules.json`.
 - `events`: row read, instrument selection, sample-offset command, note target (with portamento flag), sample start, key-off and retrigger. Instrument selection alone is not labeled a note start.
-- `channels`: post-tick instrument/sample identity, floating period, rounded oscillator frequency, volume, panning, mixer gain/pan, sample position/offset, loop bounds, vibrato/arpeggio contributions and remembered effect parameters.
+- `channels`: post-tick instrument/sample identity, base/target period, playback frequency, volume, panning, mixer gain/pan, sample position/offset, loop bounds and remembered effects. Native exports also include `sourceCurrentPeriod`, `sourceFrequencyHz`, `sourceSpeed` and `sourceC2Rate`.
 
-Periods and sample positions use IBXM's units, not an assumed original-player representation. `frequencyHz` is the resulting sample playback rate after effects; `volume` is before global/module gain, while `mixedAmplitude` is after it. `keyOn` is logical envelope state: a one-shot sample may already have reached its end even if this flag remains true. `samplePosition` and offsets count source samples, not bytes. The modules used here are eight-bit, but that fact is retained in metadata rather than assumed by a future comparator.
+Each export declares its units. Older frozen exports use generic IBXM floating periods. In native mode, `period` is the integer base and `sourceCurrentPeriod` includes modulation; `vibratoAdd` is the combined current-minus-base diagnostic, including arpeggio and held offsets. `frequencyHz` is playback rate and is zero when source speed is zero, even if the stored `sourceFrequencyHz` remains nonzero. `volume` is before global/module gain, while `mixedAmplitude` is after it. `keyOn` is logical envelope state: a one-shot sample may already have reached its end even if this flag remains true. `samplePosition` and offsets count source samples, not bytes. Sample bit depth remains explicit in metadata.
 
 The original comparison retains strict numeric differences before classifying their causes. Pending `SDx` note/instrument values and inactive channels are separated from sounding state. The GUS hardware voice number is dynamically allocated and is not the tracker channel number; its advancing oscillator position is not STMIK's restart-command position.
 
@@ -89,3 +91,32 @@ node --test tools/verify-tracker-channels/k-timing.test.mjs
 ```
 
 Run the export/comparison/classification workflow under `.verification/tracker-channels-k-timing/`, then `python3 tools/verify-tracker-channels/summarize-k-fix.py`. The resulting [`verification/native-k-timing-fix.json`](../../verification/native-k-timing-fix.json) requires zero remaining numerical volume discrepancies after separating explicitly retained key-off and dormant-state representations. It preserves all raw mismatch counts and the earlier reports.
+
+## Complete pitch and modulation verification
+
+The [released pitch rules](PITCH.md) and [retirement/carry rules](RETIREMENT.md) now drive the compatibility implementation. Both native song handoffs preserve volume, silence counter, stored frequency and C2 rate. Their values are derived by executing the preceding song, prepared before live audio rendering, and reused for direct seeks. Captured channel values are never playback inputs.
+
+```sh
+python3 tools/verify-tracker-channels/build-retained-state-fixture.py
+node --test tools/verify-tracker-channels/modulation.test.mjs \
+  tools/verify-tracker-channels/keyoff.test.mjs \
+  tools/verify-tracker-channels/retained-state.test.mjs
+node tools/verify-tracker-channels/export-ibxm.mjs \
+  .verification/tracker-channels-modulation/ibxm \
+  .verification/reference/native-clock-calibration.json
+python3 tools/verify-tracker-channels/compare-original.py \
+  --trace .verification/reference/trace-music-channels/events.jsonl \
+  --port .verification/tracker-channels-modulation/ibxm \
+  --out .verification/tracker-channels-modulation/compare-original
+python3 tools/verify-tracker-channels/analyze-differences.py \
+  --original .verification/tracker-channels-modulation/compare-original \
+  --port .verification/tracker-channels-modulation/ibxm \
+  --out .verification/tracker-channels-modulation/classification.json
+python3 tools/verify-tracker-channels/summarize-modulation-fix.py
+```
+
+The exporter refuses a nonempty destination; preserve existing evidence before reproducing a run. The summary requires complete coverage and source hashes, all 43,381,003 port PCM frames to pass observer equivalence, and every current/base/target period, stored Hz, fixed-point speed, C2 rate, vibrato phase, H/G memory and effective playback Hz comparison to pass. Every preceding raw-input/event and logical-state invariant must remain exact. It also reads the exported records to verify all 1,998 retained-frequency states have zero speed/playback and no available sample.
+
+Raw diagnostics remain visible. Comparing source current period to port base produces 8,276 differences; comparing stored source Hz to stopped playback produces 1,998. The explicitly corresponding fields all match. Pending SD input caches still differ from applied instrument/note state (16 and 1,271 records); semantic events match. The 165 source Q resets correspond to 160 explicit port retriggers plus five simultaneous new-note starts.
+
+The older tick-schedule trace and newer controlled channel trace retain 407 instruction-time differences of at most about 1.25 microseconds, with ten rounded sample positions differing by one sample. No alignment fit is applied. Instruction execution, GUS register updates and acoustic onset remain distinct; sequencer equality does not establish hardware waveform equality.
