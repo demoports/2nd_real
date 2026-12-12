@@ -35,6 +35,7 @@ import {
   SECOND_REALITY_LOOPING,
   NORMAL_486_WATER_FIRST_VISIBLE_PIC_MS,
   NORMAL_486_DOTS_FIRST_VISIBLE_DELAY_MS,
+  NORMAL_486_JPLOGO_FIRST_VISIBLE_DELAY_MS,
 } from './runtime/LOADER_TIMING.js';
 import {
   CREDIT_PACING_CARD_COUNT,
@@ -452,7 +453,8 @@ function native486Scenes() {
     const dispatch = NATIVE_486_PROCESSES.find(entry => entry.process === process).picMs;
     const visible = index === 0 ? origin
       : process === 15 ? dispatch + NORMAL_486_DOTS_FIRST_VISIBLE_DELAY_MS
-      : process === 16 ? NORMAL_486_WATER_FIRST_VISIBLE_PIC_MS : dispatch;
+      : process === 16 ? NORMAL_486_WATER_FIRST_VISIBLE_PIC_MS
+      : process === 18 ? dispatch + NORMAL_486_JPLOGO_FIRST_VISIBLE_DELAY_MS : dispatch;
     return [source[0], source[1], source[2], Math.ceil((visible - origin) * 44.1),
       Object.freeze({ kind: 'native-process', process, dispatchPicMs: dispatch }),
       { ...(source[5] ?? {}), nativeProcess: process, nativeProcessStartPicMs: dispatch, nativeVisualStartPicMs: visible }];

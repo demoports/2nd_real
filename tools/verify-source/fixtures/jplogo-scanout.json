@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "reference": ".verification/reference/capture/second_009.avi",
+  "normalization": "640x400 capture repeats each source pixel horizontally; every adjacent RGB pair was asserted identical before selecting one of each pair. Fixtures are 320x400.",
+  "frames": [
+    {
+      "captureFrame": 8,
+      "processLocalMs": 263.7870871120725,
+      "file": "jplogo-scanout-8.rgb.gz",
+      "rgbSha256": "fec9afb531a8e036eba1d81651896e1b2c1f78b0234dbadc8e7549563f09407b"
+    },
+    {
+      "captureFrame": 16,
+      "processLocalMs": 377.94417172809716,
+      "file": "jplogo-scanout-16.rgb.gz",
+      "rgbSha256": "9ed26c571dda9e5688de51ca77309c519c01e3e0e34c0687faf94e513498626b"
+    },
+    {
+      "captureFrame": 100,
+      "processLocalMs": 1576.4629336883268,
+      "file": "jplogo-scanout-100.rgb.gz",
+      "rgbSha256": "8bb5620bbd9085c52a22b7bd8bf953591e93a57cbc48a0e35368cfc72475424a"
+    },
+    {
+      "captureFrame": 166,
+      "processLocalMs": 2518.1545885681007,
+      "file": "jplogo-scanout-166.rgb.gz",
+      "rgbSha256": "a04970f128b567f814f88fe97c7fc3c109dce91cd6513706ea6ddd0b82bde645"
+    },
+    {
+      "captureFrame": 242,
+      "processLocalMs": 3602.527664531159,
+      "file": "jplogo-scanout-242.rgb.gz",
+      "rgbSha256": "adb5965eb184a92db994a9686749f84ecc26e043e6283219ae6fefa34af58b94"
+    },
+    {
+      "captureFrame": 476,
+      "processLocalMs": 6941.254763291455,
+      "file": "jplogo-scanout-476.rgb.gz",
+      "rgbSha256": "09f0501ef59df54da839e098d9cd2b9adaca614f003ffc1f504d82eb9f207982"
+    },
+    {
+      "captureFrame": 799,
+      "processLocalMs": 11549.839004908894,
+      "file": "jplogo-scanout-799.rgb.gz",
+      "rgbSha256": "2f649c8ae2abfe221c24193dda85605200dbed01fb1f6ba9ec4a4aba73f215ea"
+    }
+  ],
+  "dispatchPicMs": 473425.83259838587,
+  "clockTraceSha256": "258e14f5910a9eeb20ba81e1f783ca6ec78323752e3b19316a9107b535a488fc",
+  "inheritedDispatchPicMs": 444717.7700307846,
+  "inheritedFrames": [
+    {
+      "captureFrame": 6680,
+      "picMs": 473432.808386721,
+      "processLocalMs": 28715.038355936413,
+      "file": "jplogo-inherited-coman.rgb.gz",
+      "rgbSha256": "ea0787f65f73b0013d03b359490e3125211b28ad5c1502ffb1544c0ded4192f5"
+    },
+    {
+      "captureFrame": 6681,
+      "picMs": 473447.0757134537,
+      "processLocalMs": 28729.305682669103,
+      "file": "jplogo-inherited-coman.rgb.gz",
+      "rgbSha256": "ea0787f65f73b0013d03b359490e3125211b28ad5c1502ffb1544c0ded4192f5"
+    },
+    {
+      "captureFrame": 6682,
+      "picMs": 473461.34395540395,
+      "processLocalMs": 28743.573924619355,
+      "file": "jplogo-inherited-coman.rgb.gz",
+      "rgbSha256": "ea0787f65f73b0013d03b359490e3125211b28ad5c1502ffb1544c0ded4192f5"
+    },
+    {
+      "captureFrame": 6683,
+      "picMs": 473475.61228055577,
+      "processLocalMs": 28757.842249771173,
+      "file": "jplogo-inherited-coman.rgb.gz",
+      "rgbSha256": "ea0787f65f73b0013d03b359490e3125211b28ad5c1502ffb1544c0ded4192f5"
+    },
+    {
+      "captureFrame": 6684,
+      "picMs": 473489.8806889092,
+      "processLocalMs": 28772.110658124613,
+      "file": "jplogo-inherited-coman.rgb.gz",
+      "rgbSha256": "ea0787f65f73b0013d03b359490e3125211b28ad5c1502ffb1544c0ded4192f5"
+    },
+    {
+      "captureFrame": 6685,
+      "picMs": 473504.1479324403,
+      "processLocalMs": 28786.37790165568,
+      "file": "jplogo-inherited-coman.rgb.gz",
+      "rgbSha256": "ea0787f65f73b0013d03b359490e3125211b28ad5c1502ffb1544c0ded4192f5"
+    },
+    {
+      "captureFrame": 6686,
+      "picMs": 473518.41625759215,
+      "processLocalMs": 28800.646226807556,
+      "file": "jplogo-inherited-coman.rgb.gz",
+      "rgbSha256": "ea0787f65f73b0013d03b359490e3125211b28ad5c1502ffb1544c0ded4192f5"
+    },
+    {
+      "captureFrame": 6687,
+      "picMs": 473532.68458274397,
+      "processLocalMs": 28814.914551959373,
+      "file": "jplogo-inherited-coman.rgb.gz",
+      "rgbSha256": "ea0787f65f73b0013d03b359490e3125211b28ad5c1502ffb1544c0ded4192f5"
+    },
+    {
+      "captureFrame": 6688,
+      "picMs": 473546.9529910974,
+      "processLocalMs": 28829.182960312814,
+      "file": "jplogo-inherited-coman.rgb.gz",
+      "rgbSha256": "ea0787f65f73b0013d03b359490e3125211b28ad5c1502ffb1544c0ded4192f5"
+    },
+    {
+      "captureFrame": 6689,
+      "picMs": 473556.3390465097,
+      "processLocalMs": 28838.56901572511,
+      "file": "jplogo-inherited-coman.rgb.gz",
+      "rgbSha256": "ea0787f65f73b0013d03b359490e3125211b28ad5c1502ffb1544c0ded4192f5"
+    }
+  ],
+  "boundaryFrames": [
+    {
+      "captureFrame": 0,
+      "picMs": 473575.48897578835,
+      "renderer": "jplogo",
+      "file": "jplogo-scanout-0.rgb.gz",
+      "rgbSha256": "fec9afb531a8e036eba1d81651896e1b2c1f78b0234dbadc8e7549563f09407b"
+    },
+    {
+      "captureFrame": 867,
+      "picMs": 485945.90090689744,
+      "renderer": "u2e",
+      "file": "jplogo-scanout-867.rgb.gz",
+      "rgbSha256": "2f649c8ae2abfe221c24193dda85605200dbed01fb1f6ba9ec4a4aba73f215ea"
+    }
+  ],
+  "heldFrames": [
+    {
+      "captureFrame": 800,
+      "picMs": 484989.93984524504,
+      "file": "jplogo-scanout-799.rgb.gz",
+      "rgbSha256": "2f649c8ae2abfe221c24193dda85605200dbed01fb1f6ba9ec4a4aba73f215ea"
+    },
+    {
+      "captureFrame": 866,
+      "picMs": 485931.632498544,
+      "file": "jplogo-scanout-799.rgb.gz",
+      "rgbSha256": "2f649c8ae2abfe221c24193dda85605200dbed01fb1f6ba9ec4a4aba73f215ea"
+    }
+  ]
+}

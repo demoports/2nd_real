@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "scope": "Normal route, DOSBox-X 2026.12.01, normal core 486/fixed12019, ET4000, native VGA scanout. No per-frame image alignment or pixel tolerance.",
+  "reference": ".verification/reference/capture/second_009.avi",
+  "nativeRaster": [
+    640,
+    400
+  ],
+  "sourceRaster": [
+    320,
+    400
+  ],
+  "normalization": "Exact horizontal source-pixel duplication; no interpolation.",
+  "provenance": {
+    "traceSha256": "dcc84da84370c0cb2dcebda3f37d88d62c68f448420f2e1405be593e406fa631",
+    "route": "normal",
+    "process": 18,
+    "dispatchPicMs": 473425.83259838587,
+    "nextDispatchPicMs": 484979.5257508944,
+    "method": "Released generated row instructions, source row pointers, CPU slice budgets, plane-switch writes and IRQ boundaries; no pixel input.",
+    "observedDispatchPicMs": 473425.83259838587,
+    "clockTraceSha256": "258e14f5910a9eeb20ba81e1f783ca6ec78323752e3b19316a9107b535a488fc",
+    "clockBinding": "Canonical trace-enabled completed-frame timestamps matched by second_009.avi frame identity; packet equivalence covers all 800 source frames.",
+    "maximumClockDifferenceCycles": 0
+  },
+  "validation": {
+    "rows": 79884,
+    "initialRows": 400,
+    "bounceRows": 79484,
+    "bounces": 603,
+    "sourceInstructions": 22067899,
+    "missingFirstFourInstructionSlices": 108
+  },
+  "source": {
+    "releaseExecutableSha256": "eb7363f84e687990868ba14ca6ca07d4e84dd1f49d6392a796ec16d58727a214",
+    "unpackedImageSha256": "274c38535766ee3eb314b243c42838c56ded756418812f75b0fbdd4d72e15272",
+    "generatedRoutines": 54,
+    "rowDescriptors": 5899,
+    "partialDescriptors": 636,
+    "packedBytes": 259397,
+    "packedSha256": "32d3c56c6752a68799f8f304d4b4dfff6f07bbeaf164094eee852a771ab9eb44",
+    "noCapturedPixelsInRuntime": true
+  },
+  "comparisons": [
+    {
+      "comparedFrames": 800,
+      "exactFrames": 800,
+      "changedPixels": 0,
+      "examples": [],
+      "exact": true,
+      "nativePixelsCompared": 204800000,
+      "firstCaptureFrame": 0,
+      "lastCaptureFrame": 799
+    },
+    {
+      "renderer": "production JellyEffect",
+      "comparedFrames": 800,
+      "exactFrames": 800,
+      "changedPixels": 0,
+      "examples": [],
+      "exact": true,
+      "nativePixelsCompared": 204800000,
+      "firstCaptureFrame": 0,
+      "lastCaptureFrame": 799
+    },
+    {
+      "renderer": "production JellyEffect",
+      "inheritedTerminalFrames": 67,
+      "comparedFrames": 867,
+      "exactFrames": 867,
+      "changedPixels": 0,
+      "examples": [],
+      "exact": true,
+      "nativePixelsCompared": 221952000,
+      "firstCaptureFrame": 0,
+      "lastCaptureFrame": 866
+    }
+  ],
+  "traceEquivalence": {
+    "schema": 1,
+    "passed": true,
+    "prefixAllowed": true,
+    "scope": "Compressed lossless video packets only; audio is not checked.",
+    "control": ".verification/reference/trace-enabled",
+    "trace": ".verification/reference/trace-jplogo-full",
+    "comparedFrames": 871,
+    "files": [
+      {
+        "file": "second_009.avi",
+        "controlFrames": 935,
+        "traceFrames": 871,
+        "comparedFrames": 871,
+        "commonPrefixIdentical": true,
+        "completeStreamsIdentical": false,
+        "controlComparedPacketSha256": "6adf2559970472fc2335bed39a6e009ec723ebc825cc0d07dddf7129755dcb2e",
+        "traceComparedPacketSha256": "6adf2559970472fc2335bed39a6e009ec723ebc825cc0d07dddf7129755dcb2e"
+      }
+    ]
+  },
+  "tests": {
+    "fixtures": [
+      8,
+      16,
+      100,
+      166,
+      242,
+      476,
+      799
+    ],
+    "seekDirections": [
+      "forward",
+      "reverse"
+    ],
+    "sourceRegression": "JPLOGO ideal/486/386 and U2E inherited terminal page all passed.",
+    "globalClock": {
+      "passed": true,
+      "fixtureEpochs": 21,
+      "seekDirections": [
+        "forward",
+        "reverse"
+      ],
+      "covers": [
+        "COMAN inherited scans6680..6689",
+        "JPLOGO first completed frame0",
+        "palette and partial-store frames8,16,100,166,242,476",
+        "terminal frame799 and loader holds800,866",
+        "U2E first completed frame867"
+      ],
+      "firstFrameDelayBoundToRuntimeProvenance": true
+    },
+    "testCount": 9,
+    "failures": 0
+  },
+  "limits": [
+    "The 10 inherited old-mode COMAN scans are separately verified against the preceding production source renderer at their canonical process17 clock.",
+    "The 67 loader-gap frames retain the completed JPLOGO page. U2E begins at capture frame 867.",
+    "This schedule applies only to the pinned normal-route 486 profile; other machines and partial routes retain their source renderers."
+  ],
+  "inheritedComan": {
+    "capture": "second_008.avi",
+    "firstFrame": 6680,
+    "lastFrame": 6689,
+    "comparedFrames": 10,
+    "nativePixelsCompared": 640000,
+    "exactFrames": 10,
+    "changedPixels": 0,
+    "renderer": "production ComanEffect",
+    "sourceState": "Released startrise160 has moved the terrain below the output page.",
+    "rgbSha256": "ea0787f65f73b0013d03b359490e3125211b28ad5c1502ffb1544c0ded4192f5"
+  }
+}

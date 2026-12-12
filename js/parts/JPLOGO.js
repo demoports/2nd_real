@@ -2,8 +2,9 @@
 // picture scrolls in, then bounces as a jelly slab until it settles for U2E.
 
 import { clamp } from '../runtime/MATH.js';
-import { IndexedFramebuffer } from '../runtime/VGA.js';
+import { IndexedFramebuffer, expandPalette6 } from '../runtime/VGA.js';
 import { JPLOGO_NORMAL_486_BOUNCE_FRAMES } from '../runtime/JPLOGO_HISTORY.js';
+import { jpLogoNormal486StateAt, jpLogoNormal486RowDescriptor } from '../runtime/JPLOGO_TIMING.js';
 import {
   JPLOGO_BOUNCE_FIRST_RETRACES,
   JPLOGO_PROCESS_LEAD_AUDIO_FRAMES,
@@ -219,6 +220,47 @@ function drawJellyRow(target, asset, targetY, sourceY, width) {
   }
 }
 
+const JELLY_ROW_STORES = new Map();
+
+// DOL.C emits black margin stores first, followed by four planar passes.
+// A source prefix therefore needs this ordering when scanout crosses a row.
+function jellyRowStores(width) {
+  if (JELLY_ROW_STORES.has(width)) return JELLY_ROW_STORES.get(width);
+  const stores = [];
+  const store = (offset, mask, ...sources) => stores.push({ offset, mask, sources });
+  if (width === 0) {
+    for (let x = 32; x < 288; x += 8) store(x / 4, 15, -1, -1);
+  } else {
+    const span = width + 1;
+    const left = 160 - width / 2;
+    const indices = Array.from({ length: 320 }, (_, x) => (
+      x < left || x > 160 + width / 2 ? -1
+        : Math.trunc(((x - left) * 185 + Math.trunc(span / 2)) / span)
+    ));
+    indices.fill(-2, 0, 32);
+    indices.fill(-2, 288);
+    for (const step of [8, 4]) {
+      for (let x = 0; x < 320; x += step) {
+        if (indices.slice(x, x + step).every(value => value === -1)) {
+          store(x / 4, 15, ...Array(step / 4).fill(-1));
+          indices.fill(-2, x, x + step);
+        }
+      }
+    }
+    for (let plane = 0; plane < 4; plane += 1) {
+      for (let x = plane; x < 320; x += 8) {
+        const a = indices[x], b = indices[x + 4];
+        if (a === -2 && b === -2) continue;
+        if (a === -2) store(Math.trunc(x / 4) + 1, 1 << plane, b);
+        else if (b === -2) store(Math.trunc(x / 4), 1 << plane, a);
+        else store(Math.trunc(x / 4), 1 << plane, a, b);
+      }
+    }
+  }
+  JELLY_ROW_STORES.set(width, stores);
+  return stores;
+}
+
 // JP.C:85-103 and :207-210 always write all 400 physical rows. `rowStep` is 1
 // for 320x400 presentation and 2 for the even-scanline 320x200 inheritance page.
 function drawJellyPage(target, asset, frame, clearedRows = null) {
@@ -262,10 +304,13 @@ function drawJellyPage(target, asset, frame, clearedRows = null) {
 }
 
 export class JellyEffect {
-  constructor(asset, { pacing = 'ideal' } = {}) {
+  constructor(asset, { pacing = 'ideal', normal486Scanout = false } = {}) {
     this.asset = asset;
     this.palette = jpLogoPalette(asset);
     this.pacingId = pacingProfileId(pacing, 'JPLOGO');
+    this.normal486Scanout = normal486Scanout && this.pacingId === '486dx33';
+    this.normalRowCache = new Map();
+    this.normalCaptureFrame = -1;
     this.timing = this.pacingId === 'ideal' ? null : JPLOGO_PACING_SCHEDULES[this.pacingId];
     this.presentationPage = new IndexedFramebuffer(asset.width, TALL_PHYSICAL_HEIGHT);
     this.presentation = Object.freeze({
@@ -317,7 +362,11 @@ export class JellyEffect {
     return activeTime < 0 ? -1 : frame;
   }
 
-  presentationFrame(localTime) {
+  presentationFrame(localTime, state = null) {
+    if (this.normal486Scanout) {
+      this.renderNormal486(state?.processLocalMs ?? localTime * 1000);
+      return this.normalPresentation;
+    }
     const frame = this.sourceFrameAt(localTime);
     if (this.presentationSourceFrame !== frame) {
       drawJellyPage(this.presentationPage, this.asset, frame, this.clearedRowsByFrame.get(frame));
@@ -351,7 +400,57 @@ export class JellyEffect {
     return this.normalTerminalPresentation;
   }
 
-  render(screen, localTime) {
+  normalRowPixels(index) {
+    if (this.normalRowCache.has(index)) return this.normalRowCache.get(index);
+    const row = jpLogoNormal486RowDescriptor(index);
+    const pixels = new Uint8Array(320);
+    if (row[1] > 0) {
+      drawJellyRow({ setPixel(x, _y, color) { pixels[x] = color; } }, this.asset, 0, row[0], row[1]);
+    }
+    if (row.length === 5) {
+      const [, , sourceY, width, prefix] = row;
+      const stores = jellyRowStores(width);
+      for (let instruction = 0; instruction < prefix; instruction += 1) {
+        const { offset, mask, sources } = stores[instruction];
+        for (let byte = 0; byte < sources.length; byte += 1) {
+          const source = sources[byte];
+          const color = source < 0 ? 0 : source === 184 ? 65
+            : this.asset.pixels[sourceY * this.asset.width + 70 + source] || 64;
+          for (let plane = 0; plane < 4; plane += 1) {
+            if (mask & (1 << plane)) pixels[(offset + byte) * 4 + plane] = color;
+          }
+        }
+      }
+    }
+    this.normalRowCache.set(index, pixels);
+    return pixels;
+  }
+
+  renderNormal486(processLocalMs) {
+    const state = jpLogoNormal486StateAt(processLocalMs);
+    if (state.captureFrame !== this.normalCaptureFrame) {
+      for (let y = 0; y < 400; y += 1) {
+        this.presentationPage.pixels.set(this.normalRowPixels(state.rowIds[y]), y * 320);
+      }
+      this.normalPalette = expandPalette6(state.palette6);
+      this.normalPresentation = {
+        pixels: this.presentationPage.pixels, width: 320, height: 400,
+        paletteEvents: state.paletteEvents,
+      };
+      this.normalCaptureFrame = state.captureFrame;
+    }
+  }
+
+  render(screen, localTime, state = null) {
+    if (this.normal486Scanout) {
+      this.renderNormal486(state?.processLocalMs ?? localTime * 1000);
+      const step = Math.max(1, Math.round(400 / screen.height));
+      for (let y = 0; y < screen.height; y += 1) {
+        screen.pixels.set(this.presentationPage.pixels.subarray(y * step * 320, y * step * 320 + 320), y * 320);
+      }
+      screen.setPalette(this.normalPalette);
+      return;
+    }
     const frame = this.sourceFrameAt(localTime);
     drawJellyPage(screen, this.asset, frame, this.clearedRowsByFrame.get(frame));
     screen.setPalette(this.palette);

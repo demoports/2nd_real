@@ -334,6 +334,7 @@ export function createSecondRealityEffects(assets, {
     normalReplacements.add('plz');
     normalReplacements.add('outta');
     normalReplacements.add('forest');
+    normalReplacements.add('jplogo');
     normalReplacements.add('dots');
     normalReplacements.add('water');
     normalReplacements.add('coman');
@@ -425,7 +426,7 @@ export function createSecondRealityEffects(assets, {
       { pacing: resolvedPacing, inherited: water },
     )),
     jplogo: use('jplogo', () => (
-      new JellyEffect(assets.images.jelly, { pacing: resolvedPacing })
+      new JellyEffect(assets.images.jelly, { pacing: resolvedPacing, normal486Scanout: native486Scanout })
     )),
     // U2E transforms the inherited JPLOGO page before Skaven order 19.
     u2e,

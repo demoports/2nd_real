@@ -16,6 +16,8 @@ export const NORMAL_486_WATER_FIRST_VISIBLE_PIC_MS = 415204.8379232881;
 // Healthy START3 MINVBALL reaches its first completed mode13 scan after these
 // measured normal-core cycles. Its first three scans still belong to PLZ.
 export const NORMAL_486_DOTS_FIRST_VISIBLE_DELAY_MS = 545086 / 12019;
+// JPLOGO retains COMAN's terminal black page during its mode setup.
+export const NORMAL_486_JPLOGO_FIRST_VISIBLE_DELAY_MS = 1798720 / 12019;
 
 export const SECOND_REALITY_LOOPING = Object.freeze({
   disabled: 0,
