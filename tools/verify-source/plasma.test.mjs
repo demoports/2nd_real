@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { createRenderer } from '../verify/common.mjs';
+import { createRenderer, readImage, expand, compare, sha256 } from '../verify/common.mjs';
+import { fileURLToPath } from 'node:url';
+import { vga6ToRgb8 } from '../../js/runtime/VGA.js';
+import { createSecondRealityEffects } from '../../js/SECONDREALITY.js';
 
 test('PLZ scanout alternates the original copper line-compare phase', async () => {
   const { demo } = await createRenderer();
@@ -21,6 +24,47 @@ test('PLZ scanout alternates the original copper line-compare phase', async () =
     }
     assert.equal(firstNonzeroRow, expected.get(frame), `source retrace ${frame}`);
   }
+});
+
+test('registry limits PLZ calibration to normal 486 and replaces partial-route state', async () => {
+  const { demo } = await createRenderer({ program: '3', machine: '486dx33' });
+  assert.equal(demo.effects.plz.normal486Scanout, false);
+  const normal = createSecondRealityEffects(demo.assets, {
+    program: 'normal', pacing: '486dx33', reuse: demo.effects, reuseProgram: 'start3',
+  });
+  assert.equal(normal.plz.normal486Scanout, true);
+  assert.notEqual(normal.plz, demo.effects.plz);
+  for (const pacing of ['ideal', '386dx33']) {
+    const effects = createSecondRealityEffects(demo.assets, { program: 'normal', pacing });
+    assert.equal(effects.plz.normal486Scanout, false);
+  }
+});
+
+test('normal 486 PLZ scanout matches independently captured startup, stores, drops and palettes', async () => {
+  const fixtureRoot = new URL('../verify-plasma/fixtures/', import.meta.url);
+  const metadata = JSON.parse(readFileSync(new URL('native-frames.json', fixtureRoot)));
+  const { demo } = await createRenderer();
+  const effect = demo.effects.plz;
+  effect.normal486Scanout = true;
+  const cases = [...metadata.fixtures, metadata.fixtures.find(entry => entry.frame === 491)];
+  for (const entry of cases) {
+    const reference = readImage(fileURLToPath(new URL(entry.file, fixtureRoot)));
+    assert.equal(sha256(reference.rgb), entry.sha256Rgb);
+    const frame = effect.presentationFrame(entry.frame / 70);
+    const rgb = Buffer.alloc(frame.resolvedRgb6.length);
+    for (let i = 0; i < rgb.length; i++) rgb[i] = vga6ToRgb8(frame.resolvedRgb6[i]);
+    const actual = expand({ width: frame.width, height: frame.height, rgb }, reference.width, reference.height);
+    assert.equal(compare(reference, actual, { difference: false }).changedPixels, 0, `native frame ${entry.frame}`);
+  }
+  // A scanout correction must not replace the completed page inherited by a
+  // following part. The presentation API is the only calibrated path.
+  effect.normal486Scanout = false;
+  effect.render(demo.screen, 2325 / 70);
+  const inherited = Buffer.from(demo.screen.pixels);
+  effect.normal486Scanout = true;
+  effect.render(demo.screen, 2325 / 70);
+  effect.presentationFrame(2325 / 70);
+  assert.deepEqual(Buffer.from(demo.screen.pixels), inherited);
 });
 
 test('PLZ line compare and pel pan preserve the released copper callback phase', async () => {

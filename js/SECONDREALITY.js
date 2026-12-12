@@ -324,9 +324,10 @@ export function createSecondRealityEffects(assets, {
     : null;
   if (normalReplacements && normal486Scanout) {
     // Scanout timing is calibrated for the normal route. A partial start
-    // joining that route needs its own tunnel and the dependent TECHNO state.
+    // joining that route needs fresh tunnel/plasma renderers and TECHNO state.
     normalReplacements.add('tunnel');
     normalReplacements.add('techno');
+    normalReplacements.add('plz');
   }
   if (reuse && !normalReplacements) {
     throw new Error('Effect reuse is only valid when a partial start joins the normal route');
@@ -396,7 +397,9 @@ export function createSecondRealityEffects(assets, {
     panic,
     forest,
     lens,
-    plz: use('plz', () => new PlasmaEffect(assets.effects.plz, { pacing: resolvedPacing })),
+    plz: use('plz', () => new PlasmaEffect(assets.effects.plz, {
+      pacing: resolvedPacing, normal486Scanout,
+    })),
     dots: use('dots', () => new DotsEffect({ pacing: resolvedPacing })),
     water,
     coman: use('coman', () => new HeightFieldEffect(

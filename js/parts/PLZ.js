@@ -6,6 +6,7 @@
 import { clamp, signed16, truncDiv } from '../runtime/MATH.js';
 import { plzCubeFrameAt } from '../runtime/EFFECT_PACING.js';
 import { getPacingProfile } from '../runtime/PACING.js';
+import { plz486ScanoutAt, forEachPlz486Span } from '../runtime/PLZ_PACING.js';
 
 const SOURCE_RATE = 70;
 const SCREEN_WIDTH = 320;
@@ -1397,7 +1398,7 @@ class CubeRenderer {
 }
 
 export class PlasmaEffect {
-  constructor(sources, { pacing = 'ideal' } = {}) {
+  constructor(sources, { pacing = 'ideal', normal486Scanout = false } = {}) {
     this.assets = decodePlzAssets(sources);
     this.plasmaPalettes = makePlasmaPalettes(this.assets.ptau);
     this.plasmaPaletteFrames = makePlasmaPaletteFrames(this.plasmaPalettes);
@@ -1405,6 +1406,10 @@ export class PlasmaEffect {
     this.pacing = getPacingProfile(pacing);
     this.plasmaPhysical = new Uint8Array(SCREEN_WIDTH * PLASMA_PHYSICAL_HEIGHT);
     this.plasmaRasterFrame = -1;
+    this.normal486Scanout = normal486Scanout && this.pacing.id === '486dx33';
+    this.plasmaScanout = new Uint8Array(SCREEN_WIDTH * PLASMA_PHYSICAL_HEIGHT);
+    this.plasmaScanoutRgb6 = new Uint8Array(this.plasmaScanout.length * 3);
+    this.plasmaScanoutFrame = -1;
   }
 
   reset() {
@@ -1483,6 +1488,51 @@ export class PlasmaEffect {
     screen.setPalette(plasmaPaletteAt(this.plasmaPaletteFrames, frame));
   }
 
+  // The normal 486 executable continuously writes four complementary passes.
+  // A scanline can therefore contain several parameter ages. The calibration
+  // stores independently traced pass ages and store/scanout boundaries; every
+  // pixel still uses ASMYT's original lookup arithmetic and source tables.
+  calibratedPlasmaScanout(frame, scanout) {
+    if (this.plasmaScanoutFrame !== frame) {
+      const pixels = this.plasmaScanout;
+      pixels.fill(0);
+      const snapshots = new Map();
+      forEachPlz486Span(scanout, (plane, y, firstColumn, endColumn, state) => {
+        const screenY = y + scanout.lineCompare + 1;
+        if (screenY >= PLASMA_PHYSICAL_HEIGHT || state === 65535) return;
+        const kind = ((y & 1) ^ plane) ? 1 : 0;
+        const key = state * 2 + kind;
+        let parameters = snapshots.get(key);
+        if (!parameters) {
+          const initial = PLZ_INITIAL[state >> 12];
+          const age = state & 4095;
+          parameters = kind
+            ? [initial[4] - age * 3, initial[5] - age * 2, initial[6] + age, initial[7] + age * 2]
+            : [initial[0] - age, initial[1] - age * 2, initial[2] + age * 2, initial[3] + age * 3];
+          snapshots.set(key, parameters);
+        }
+        for (let column = firstColumn; column < endColumn; column++) {
+          const value = plasmaValue(this.assets, y, column, parameters);
+          for (let duplicate = 0; duplicate < 2; duplicate++) {
+            const x = column * 4 + plane + duplicate * 2 - scanout.pan;
+            if (x >= 0 && x < SCREEN_WIDTH) pixels[screenY * SCREEN_WIDTH + x] = value;
+          }
+        }
+      });
+      const palette = scanout.extraPalette6
+        ?? Uint8Array.from(plasmaPaletteAt(this.plasmaPaletteFrames, scanout.paletteFrame), value => value >> 2);
+      for (let pixel = 0; pixel < pixels.length; pixel++) {
+        const color = pixels[pixel] * 3;
+        this.plasmaScanoutRgb6[pixel * 3] = palette[color];
+        this.plasmaScanoutRgb6[pixel * 3 + 1] = palette[color + 1];
+        this.plasmaScanoutRgb6[pixel * 3 + 2] = palette[color + 2];
+      }
+      this.plasmaScanoutFrame = frame;
+    }
+    return Object.freeze({ pixels: this.plasmaScanout, width: SCREEN_WIDTH,
+      height: PLASMA_PHYSICAL_HEIGHT, resolvedRgb6: this.plasmaScanoutRgb6 });
+  }
+
   // Plasma, black wait and cube are all 400-scanline modes -- tw_opengraph2 for
   // the first two, tw_opengraph for the cube -- so every phase publishes 400
   // lines.  Returning null for the cube would drop the canvas to the 320x200
@@ -1490,6 +1540,10 @@ export class PlasmaEffect {
   // partway through the effect.
   presentationFrame(localTime) {
     const frame = sourceFrame(localTime);
+    if (this.normal486Scanout) {
+      const scanout = plz486ScanoutAt(frame);
+      if (scanout) return this.calibratedPlasmaScanout(frame, scanout);
+    }
     if (frame < PLASMA_END_FRAME) {
       // Copper alternates the scanline offset and pixel pan every source
       // retrace. Preserve that phase when presenting the physical raster.

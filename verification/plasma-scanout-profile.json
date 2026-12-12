@@ -1,0 +1,126 @@
+{
+  "trace": ".verification/reference/trace-plz-irq/events.jsonl",
+  "traceSha256": "457f9416d3cf777343c26fb599a808cf048ee7f300547bcdea6ee6c7ad097ef4",
+  "profileSha256": "b6102e7b65a6906e4296df46b46fbba8d1e205b8f6716337289513b69a793f1e",
+  "packedBytes": 163342,
+  "instructionModel": {
+    "cyclesPerMillisecond": 12019,
+    "firstDwordStoreInstruction": 29,
+    "instructionsBetweenDwordStores": 18,
+    "storesPerRow": 21,
+    "hardwareIrqPauses": 9378,
+    "rowsObserved": 982240,
+    "unaccountedRows": [],
+    "firstSliceEndCycle": "CPU_Core_Normal_Run postdecrement, from recorded cpuCycles"
+  },
+  "extraPaletteCount": 1,
+  "frameCount": 2591,
+  "scope": "AVI007 frames0..2590: plasma through the final collapse; vector cube is outside this profile",
+  "allFrameStatesSha256": "fe4b5fe1df69a5b41e7b53e722e308ae73409de9c31c95fc661a4f1f90bdeba0",
+  "keyFrames": [
+    {
+      "frame": 0,
+      "lineCompare": 60,
+      "pan": 0,
+      "paletteFrame": 0,
+      "words": 33,
+      "initialUndrawnGroups": 7746
+    },
+    {
+      "frame": 1,
+      "lineCompare": 60,
+      "pan": 2,
+      "paletteFrame": 0,
+      "words": 23,
+      "initialUndrawnGroups": 0
+    },
+    {
+      "frame": 3,
+      "lineCompare": 60,
+      "pan": 2,
+      "paletteFrame": 4,
+      "words": 33,
+      "initialUndrawnGroups": 0
+    },
+    {
+      "frame": 128,
+      "lineCompare": 60,
+      "pan": 0,
+      "paletteFrame": 127,
+      "words": 33,
+      "initialUndrawnGroups": 0
+    },
+    {
+      "frame": 491,
+      "lineCompare": 61,
+      "pan": 2,
+      "paletteFrame": 127,
+      "words": 39,
+      "initialUndrawnGroups": 0
+    },
+    {
+      "frame": 975,
+      "lineCompare": 60,
+      "pan": 2,
+      "paletteFrame": 127,
+      "words": 33,
+      "initialUndrawnGroups": 0
+    },
+    {
+      "frame": 1037,
+      "lineCompare": 400,
+      "pan": 2,
+      "paletteFrame": 127,
+      "words": 33,
+      "initialUndrawnGroups": 0
+    },
+    {
+      "frame": 1200,
+      "lineCompare": 60,
+      "pan": 0,
+      "paletteFrame": 1071,
+      "words": 33,
+      "initialUndrawnGroups": 0
+    },
+    {
+      "frame": 2071,
+      "lineCompare": 400,
+      "pan": 2,
+      "paletteFrame": 1071,
+      "words": 27,
+      "initialUndrawnGroups": 0
+    },
+    {
+      "frame": 2325,
+      "lineCompare": 61,
+      "pan": 2,
+      "paletteFrame": 2105,
+      "words": 33,
+      "initialUndrawnGroups": 0
+    },
+    {
+      "frame": 2588,
+      "lineCompare": 60,
+      "pan": 0,
+      "paletteFrame": 1040,
+      "words": 23,
+      "initialUndrawnGroups": 0
+    },
+    {
+      "frame": 2589,
+      "lineCompare": 500,
+      "pan": 2,
+      "paletteFrame": 32768,
+      "words": 23,
+      "initialUndrawnGroups": 0
+    },
+    {
+      "frame": 2590,
+      "lineCompare": 500,
+      "pan": 0,
+      "paletteFrame": 32768,
+      "words": 23,
+      "initialUndrawnGroups": 0
+    }
+  ]
+}

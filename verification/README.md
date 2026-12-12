@@ -30,9 +30,11 @@ Corrections made during the audit:
 | Credits | Use the wording embedded in released CRED.EXE, which differs on six cards from the surviving C source. | All 21 held credit-card pages match independent native captures exactly. |
 | Tunnel | Use the release's last ring 74 and dark-ramp divisor five. | Three native completed-page samples match exactly; later in-place scanout differences remain. |
 | Tunnel scanout | Apply original source writes before each VGA row's deadline, using independently measured 486 CPU stalls. | All 1,061 animation frames match exactly: 67,904,000 pixels, zero differences. Global audio/timeline alignment remains separate. |
+| Plasma scanout | Replay the four asynchronous drawing passes at independently traced CPU/VGA times. | All 2,591 plasma frames match exactly: 663,296,000 pixels, zero differences. The following vector cube remains separate. |
 | Plasma pan | Latch the preceding copper callback's pan while applying the current line compare. | Three consecutive captured frames establish the pan phase independently; the same midpoint drops from 34,838 to 20,392 differing pixels. |
 | GLENZ | Preserve the original swapped Y/Z stores around nonuniform jello scaling. | Three native completed-page samples match exactly, eliminating 10,124 / 6,315 / 7,619 differing pixels. |
 | VISU shading | Skip the first color increment when entering the generated Gouraud fill code. | Three native city frames match exactly, eliminating 637 / 660 / 714 differing pixels. |
+| VISU clipping | Preserve the released clipper's strict boundary test while an edge is hidden. | Two native regression frames match exactly; this resolves five residual pixels in the complete city animation comparison. |
 | Mini-ball initialization | Start the 486 permutation cursor at the healthy original run's observed value 20. Keep seek checkpoints separate from other profiles. | Two independently traced completed states now match native frames exactly; other frames still expose in-place scanout differences. |
 
 The released U2A executable and the source snapshot are different builds. The
@@ -146,7 +148,9 @@ test checks that the port itself no longer imposes a 60 Hz software limit.
   still needs accurate page and palette timing. The normal 486 tunnel now
   reproduces all in-place scanout writes exactly at one fixed source phase;
   [full tunnel results](tunnel-scanout-comparison.json) cover every animation
-  frame. Plasma and other effects still need equivalent scanout modeling.
+  frame. The [plasma comparison](plasma-scanout-comparison.json) now also passes
+  all 2,591 plasma frames; the following cube and other effects still need
+  equivalent verification.
 - **The normal-route DOTS reference blacks out early.** Starting the same
   executable at part 3 displays the complete particle sequence. Disabling
   DOSBox-X's memory-I/O optimization produces an identical START 3 RGB stream,
@@ -172,11 +176,12 @@ test checks that the port itself no longer imposes a 60 Hz software limit.
 
 ## Validation
 
-All nine focused source/presentation regression tests pass. The harness
-self-test also passes, including 19 seek checkpoints, lossless frame roundtrips,
-and deliberate invalid-input failures. The current production-code fingerprint
-matches the one in the full capture report. The full reference comparison
-correctly exits with failure because not all frames match.
+Focused source/presentation regression tests pass for the corrections above.
+The harness self-test also passes, including 19 seek checkpoints, lossless frame
+roundtrips, and deliberate invalid-input failures. The full capture report is
+a historical baseline at its recorded production-code fingerprint; later fixes
+are covered by their separate comparison reports. Whole-demo equivalence has
+not yet been established.
 
 ## Reproduce
 

@@ -1,0 +1,14 @@
+{
+  "capture": ".verification/reference/capture/second_007.avi",
+  "captureSha256": "3b2bd5b15da68086d0f2579a64ea44e575d8ef1fec2878ced0c6966d1f13bc5f",
+  "alignment": "Each captured plasma frame is its corresponding traced source retrace; no image fit or audio correlation",
+  "width": 640,
+  "height": 400,
+  "frames": 2591,
+  "exact": 2591,
+  "allExact": true,
+  "totalPixels": 663296000,
+  "changedPixels": 0,
+  "worst": null,
+  "failures": []
+}
