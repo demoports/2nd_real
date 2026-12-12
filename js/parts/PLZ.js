@@ -6,6 +6,7 @@
 import { clamp, signed16, truncDiv } from '../runtime/MATH.js';
 import { plzCubeFrameAt } from '../runtime/EFFECT_PACING.js';
 import { getPacingProfile } from '../runtime/PACING.js';
+import { plzNormal486ProcessStateAt } from '../runtime/PLZ_PROCESS.js';
 import { plz486ScanoutAt, forEachPlz486Span } from '../runtime/PLZ_PACING.js';
 import { plz486CubeFrameAt } from '../runtime/PLZ_CUBE_PACING.js';
 
@@ -1427,11 +1428,20 @@ export class PlasmaEffect {
     this.scanoutCube?.reset();
   }
 
-  render(screen, localTime) {
+  render(screen, localTime, state) {
     if (screen.width !== SCREEN_WIDTH || screen.height !== SCREEN_HEIGHT) {
       throw new RangeError('PlasmaEffect requires the original 320x200 indexed framebuffer');
     }
-    const frame = sourceFrame(localTime);
+    const process = this.normal486Scanout && state?.processLocalMs !== undefined
+      ? plzNormal486ProcessStateAt(state.processLocalMs) : null;
+    if (process?.inherited) {
+      // LENS MAIN.C:274-275 leaves all 256 DAC entries white during loading.
+      screen.clear(0);
+      this.inheritedPalette ??= new Uint8Array(768).fill(252);
+      screen.setPalette(this.inheritedPalette);
+      return;
+    }
+    const frame = process?.frame ?? sourceFrame(localTime);
     if (frame < PLASMA_END_FRAME) {
       if (this.cube.processedFrame || this.cube.processedWallFrame) this.cube.reset();
       this.renderPlasma(screen, frame);
@@ -1549,8 +1559,15 @@ export class PlasmaEffect {
   // lines.  Returning null for the cube would drop the canvas to the 320x200
   // page mid-part: a resolution loss and a visible change of scanline structure
   // partway through the effect.
-  presentationFrame(localTime) {
-    const frame = sourceFrame(localTime);
+  presentationFrame(localTime, state) {
+    const process = this.normal486Scanout && state?.processLocalMs !== undefined
+      ? plzNormal486ProcessStateAt(state.processLocalMs) : null;
+    if (process?.inherited) {
+      this.inheritedScanout ??= { pixels: new Uint8Array(320 * 200), width: 320, height: 200,
+        resolvedRgb6: new Uint8Array(320 * 200 * 3).fill(63) };
+      return this.inheritedScanout;
+    }
+    const frame = process?.frame ?? sourceFrame(localTime);
     if (this.normal486Scanout) {
       const scanout = plz486ScanoutAt(frame);
       if (scanout) return this.calibratedPlasmaScanout(frame, scanout);

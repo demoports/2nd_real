@@ -1,5 +1,18 @@
 # Plasma and cube scanout evidence
 
+The complete process clock also matches the 67 inherited white LENS frames
+before the mode switch and the three final cube frames retained during
+MINVBALL loading: **4,703 frames, 1,191,104,000 pixels, zero differences**.
+See `verification/plasma-process-comparison.json`. The production APIs accept
+`{ processLocalMs }` since the observed PLZ dispatch, PIC 310978.2600881937 ms,
+and select the most recently completed VGA scan. The clock remains available
+after the MINVBALL dispatch so its loading interval can retain the cube.
+
+Regenerate that clock with `node tools/verify-plasma/build-process.mjs` and
+compare it with `node tools/verify-plasma/compare-process.mjs`. Both use the
+preserved original reference observations; the clock contains no image data.
+Other routes retain their existing retrace-based API.
+
 The calibrated normal-route 486 plasma matches **all 2,591 captured frames**
 (663,296,000 RGB pixels), with zero differing pixels. This covers AVI007 frames
 0 through 2590, including startup, three palettes and their collapses. The

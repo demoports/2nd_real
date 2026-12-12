@@ -5,6 +5,7 @@ import { createRenderer, readImage, expand, compare, sha256 } from '../verify/co
 import { fileURLToPath } from 'node:url';
 import { vga6ToRgb8 } from '../../js/runtime/VGA.js';
 import { createSecondRealityEffects } from '../../js/SECONDREALITY.js';
+import { plzNormal486CompletedScans, plzNormal486ProcessStateAt, PLZ_NORMAL_486_PROCESS_PROVENANCE } from '../../js/runtime/PLZ_PROCESS.js';
 
 test('PLZ scanout alternates the original copper line-compare phase', async () => {
   const { demo } = await createRenderer();
@@ -50,7 +51,7 @@ test('normal 486 PLZ scanout matches independently captured startup, stores, dro
   for (const entry of cases) {
     const reference = readImage(fileURLToPath(new URL(entry.file, fixtureRoot)));
     assert.equal(sha256(reference.rgb), entry.sha256Rgb);
-    const frame = effect.presentationFrame(entry.frame / 70);
+    const frame = effect.presentationFrame(0, { processLocalMs: plzNormal486CompletedScans()[67 + entry.frame] });
     const rgb = Buffer.alloc(frame.resolvedRgb6.length);
     for (let i = 0; i < rgb.length; i++) rgb[i] = vga6ToRgb8(frame.resolvedRgb6[i]);
     const actual = expand({ width: frame.width, height: frame.height, rgb }, reference.width, reference.height);
@@ -107,7 +108,7 @@ test('released cube tables, subpixel projection and mapper registers match origi
   for (const entry of cases) {
     const reference = readImage(fileURLToPath(new URL(entry.file, fixtureRoot)));
     assert.equal(sha256(reference.rgb), entry.sha256Rgb);
-    const frame = effect.presentationFrame(entry.frame / 70);
+    const frame = effect.presentationFrame(0, { processLocalMs: plzNormal486CompletedScans()[67 + entry.frame] });
     const rgb = Buffer.alloc(frame.resolvedRgb6.length);
     for (let i = 0; i < rgb.length; i++) rgb[i] = vga6ToRgb8(frame.resolvedRgb6[i]);
     const actual = expand({ width: frame.width, height: frame.height, rgb }, reference.width, reference.height);
@@ -121,4 +122,27 @@ test('released cube tables, subpixel projection and mapper registers match origi
   effect.presentationFrame(4000 / 70);
   assert.deepEqual(Buffer.from(demo.screen.pixels), inherited);
   assert.equal(effect.cube.processedFrame, completedFrame);
+});
+
+test('PLZ process clock retains the inherited white display and selects scans only on completion', async () => {
+  const { demo } = await createRenderer();
+  const scans = plzNormal486CompletedScans(), effect = demo.effects.plz;
+  assert.equal(scans.length, 4703);
+  for (const index of [1, 66, 67, 2660, 4700, 4702]) {
+    assert.equal(plzNormal486ProcessStateAt(scans[index] - 0.001).index, index - 1);
+    assert.equal(plzNormal486ProcessStateAt(scans[index]).index, index);
+    assert.equal(plzNormal486ProcessStateAt(scans[index] + 0.001).index, index);
+  }
+  for (const processLocalMs of [0, scans[66], scans[67] - 0.001]) {
+    const state = { processLocalMs };
+    effect.render(demo.screen, 999, state);
+    const raster = effect.presentationFrame(999, state);
+    assert.equal(raster.width, 320); assert.equal(raster.height, 200);
+    assert.ok(raster.resolvedRgb6.every(value => value === 63));
+    assert.ok(demo.screen.palette.every(value => value === 252));
+  }
+  const end = PLZ_NORMAL_486_PROCESS_PROVENANCE.processDurationMs;
+  assert.equal(plzNormal486ProcessStateAt(end - 0.001).owned, true);
+  assert.equal(plzNormal486ProcessStateAt(end).owned, false);
+  for (const value of [-1, NaN, Infinity]) assert.throws(() => plzNormal486ProcessStateAt(value), RangeError);
 });
