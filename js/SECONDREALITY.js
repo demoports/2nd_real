@@ -333,6 +333,7 @@ export function createSecondRealityEffects(assets, {
     normalReplacements.add('techno');
     normalReplacements.add('plz');
     normalReplacements.add('outta');
+    normalReplacements.add('beg');
     normalReplacements.add('forest');
     normalReplacements.add('jplogo');
     normalReplacements.add('dots');
@@ -397,7 +398,7 @@ export function createSecondRealityEffects(assets, {
     outta: praxis,
     beg: use('beg', () => new BegLogoEffect(
       assets.images.title, standaloneBeg ? freshMode13BegPalette() : praxis.finalPalette,
-      { pacing: resolvedPacing, settled: standaloneBeg },
+      { pacing: resolvedPacing, settled: standaloneBeg, normal486Scanout: native486Scanout },
     )),
     glenz: use('glenz', () => new GlenzEffect(
       assets.images.glenzBackground, assets.images.title,

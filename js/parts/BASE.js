@@ -90,7 +90,7 @@ function columnEmpty(asset, x) {
   return true;
 }
 
-function tallFadePalette(source, pictureAmount, denominator = 128) {
+export function tallFadePalette(source, pictureAmount, denominator = 128) {
   const amount = clamp(Math.trunc(pictureAmount), 0, denominator);
   const output = paletteFromVgaMixer(source, (base) => Math.trunc(
     ((denominator - amount) * VGA_WHITE + base * amount) / denominator,
