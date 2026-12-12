@@ -1,0 +1,373 @@
+{
+  "schema": 1,
+  "complete": true,
+  "exact": true,
+  "counts": {
+    "ticks": 48799,
+    "predictedWrites": 924193,
+    "observedWrites": 924193,
+    "mismatchingTicks": 0,
+    "stateFieldsCompared": 2342208,
+    "stateFieldMismatches": 0,
+    "shutdownCommits": 3,
+    "shutdownPredictedWrites": 97,
+    "shutdownObservedWrites": 97,
+    "shutdownMismatches": 0
+  },
+  "songTicks": [
+    5243,
+    19294,
+    24262
+  ],
+  "statistics": {
+    "allocations": 15302,
+    "emptyAllocations": 4252,
+    "deferredCacheRestarts": 127
+  },
+  "failure": null,
+  "examples": [],
+  "provenance": {
+    "trace": {
+      "schema": 3,
+      "traceSha256": "91b65f2ba29a676e0d026a459d28f8904752491464ba3480520dab9941e1f529",
+      "cacheSha256": "84035a49b39b298a651df4244693407c962c70ff410f9d4d7439645554536281",
+      "logicalSha256": "ce48f7e5f9b0b97d4286b859e534170bdfdc80f2e92f46eff0174909f6964a87",
+      "ticks": 48799
+    },
+    "driverSha256": "785a2b02a77b859c423ba4304d006e7420da6c49ef0ec7be4c0ac623ab5f25ad",
+    "comparatorSha256": "76da55a5ba0400e8ae3e18358f2f68ca4fa3ab8fc211a9a45a9aaab6d59b0078",
+    "prototypeSha256": "d2f9ac3224e554a27bc0017c1a6f38951c37d6dfe570901a57d8e31585357ae0",
+    "fixtureSha256": "773abb9571bad32df5cd7a840950d76f3c807b22efc87bc7314a5aba074fac5b",
+    "sourceSegmentSha256": "294f0bcdd96b9ddc9605178e1d954504f4227a7d27e3efee82e30eb56865d92e"
+  },
+  "shutdownStates": [
+    {
+      "song": 0,
+      "cursor": 14,
+      "busy": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "channels": [
+        {
+          "hardwareVoice": 4,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 0,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 64,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 6,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 7,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 2,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 8,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 9,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        }
+      ],
+      "statistics": {
+        "allocations": 306,
+        "emptyAllocations": 543,
+        "deferredCacheRestarts": 25
+      }
+    },
+    {
+      "song": 1,
+      "cursor": 2,
+      "busy": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "channels": [
+        {
+          "hardwareVoice": 255,
+          "rampMode": 64,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 64,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 7,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 10,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 8,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 9,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 4,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 64,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        }
+      ],
+      "statistics": {
+        "allocations": 10256,
+        "emptyAllocations": 1357,
+        "deferredCacheRestarts": 51
+      }
+    },
+    {
+      "song": 2,
+      "cursor": 2,
+      "busy": [
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "channels": [
+        {
+          "hardwareVoice": 8,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 12,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 13,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 4,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 9,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 15,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 0,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 3,
+          "rampMode": 0,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        },
+        {
+          "hardwareVoice": 255,
+          "rampMode": 255,
+          "cachedPosition": 0
+        }
+      ],
+      "statistics": {
+        "allocations": 15302,
+        "emptyAllocations": 4252,
+        "deferredCacheRestarts": 127
+      }
+    }
+  ],
+  "scope": "All normal-route commits and three shutdowns. Logical original post-sequencer values plus explicit note/Q cache-reset intent are the only inputs. Hardware driver state is carried internally; observed writes and next-tick state are targets only. No command timing, sample upload, tracker-to-driver integration or physical PCM claim."
+}
