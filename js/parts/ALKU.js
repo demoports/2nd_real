@@ -52,7 +52,7 @@ const CARD_SPECS = Object.freeze([
 const DOSBOX_CAPTURE_RATE = 2_190_197 / 31_250;
 const I486_VGA_RATE = 99_999_999 / 1_436_800;
 
-export const ALKU_PACING_SCHEDULES = Object.freeze({
+const ALKU_PACING_SCHEDULES = Object.freeze({
   ideal: Object.freeze({ identity: true }),
   '486dx33': Object.freeze({
     identity: false,
@@ -79,7 +79,7 @@ function calibratedCaptureFrame(localTime, timing) {
   );
 }
 
-export function alkuPresentationAt(localTime, pacing = 'ideal') {
+function alkuPresentationAt(localTime, pacing = 'ideal') {
   const profile = getPacingProfile(typeof pacing === 'string' ? pacing : pacing?.id ?? pacing);
   const timing = ALKU_PACING_SCHEDULES[profile.id];
   if (timing.identity) {
@@ -219,7 +219,7 @@ function makeDofade(from, to) {
 // Palette arithmetic used by the released dofade/copper callbacks. Kind8
 // retains the signed net copper steps during the terminal busy loop, including
 // byte wrapping before the VGA DAC masks each component to six bits.
-export function alkuPaletteFromRecipe(palettes, kind, amount) {
+function alkuPaletteFromRecipe(palettes, kind, amount) {
   const output = new Uint8Array(768);
   const base = palettes.base6, text = palettes.text6, card = palettes.card6;
   for (let component = 0; component < 768; component += 1) {
@@ -608,17 +608,6 @@ class PanoramaMachine {
   }
 }
 
-export const ALKU_CONSTANTS = Object.freeze({
-  sourceRate: SOURCE_RATE,
-  scrollRetraces: SCROLL_RETRACES,
-  cardRetraces: CARD_RETRACES,
-  pictureFadeRetraces: PICTURE_FADE_RETRACES,
-  textFadeRetraces: TEXT_FADE_RETRACES,
-  virtualPitch: VIRTUAL_PITCH,
-  pageOffset: PAGE_OFFSET,
-  physicalHeight: PHYSICAL_HEIGHT,
-});
-
 // Replay source memory operations, independently of display-page latching.
 // Insertion completes one column at a time while the copper displays the
 // other page; the timing profile records these operation boundaries only.
@@ -677,7 +666,7 @@ class Normal486Panorama extends PanoramaMachine {
   }
 }
 
-export class AlkuEffect {
+class AlkuEffect {
   constructor(images, { pacing = 'ideal', normal486Scanout = false } = {}) {
     this.pacing = getPacingProfile(typeof pacing === 'string' ? pacing : pacing?.id ?? pacing);
     this.normal486Scanout = normal486Scanout && this.pacing.id === '486dx33';

@@ -1,4 +1,4 @@
-// Complete source timing; preserves both historical component contracts.
+// Complete source timing for active playback, initialization and shutdown.
 import { createNormal486StmikGusProgram } from './SecondRealityGusProgram.js';
 import { createNormal486StmikGusTiming } from './StmikGusTiming486.js';
 import { createNormal486StmikInitializationTiming } from './StmikGusInitializationTiming486.js';
@@ -68,10 +68,6 @@ function compose(active, initialization) {
       // retain that policy separately when timing becomes a coverage object.
       return group.kind === 'ram-upload' ? { ...output, uploadTiming: group.timing } : output;
     },
-    getProgress() {
-      return { groups, writes, timedGroups, complete: stage === expectedRoute.length
-        && groups === 48837 && writes === 925149 && timedGroups === 48823 };
-    },
     finish() {
       if (stage !== expectedRoute.length || groups !== 48837 || writes !== 925149 || timedGroups !== 48823) {
         throw new Error('Incomplete complete GUS program');
@@ -96,7 +92,6 @@ export async function createCompleteNormal486StmikGusTiming(pack, options = {}) 
 
 /** All925149 register commands receive source-derived cpuCycle fields.
  * RAM/lifecycle groups remain explicitly untimed; no upload endpoint is made up.
- * The old active-only factory and historical proofs remain unchanged.
  */
 export async function createCompleteNormal486StmikGusProgram(pack, options = {}) {
   const bytes = copyPack(pack);

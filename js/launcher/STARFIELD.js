@@ -13,7 +13,7 @@ function seededRandom(seed) {
   };
 }
 
-export function createLauncherStars(count = 500, seed = 0x19930730) {
+function createLauncherStars(count = 500, seed = 0x19930730) {
   const random = seededRandom(seed);
   return Object.freeze(Array.from({ length: count }, () => {
     const bright = random() < 0.009;
@@ -28,9 +28,9 @@ export function createLauncherStars(count = 500, seed = 0x19930730) {
   }));
 }
 
-export const LAUNCHER_STARS = createLauncherStars();
+const LAUNCHER_STARS = createLauncherStars();
 
-export function launcherStarPixelRatio(width, height, devicePixelRatio = 1) {
+function launcherStarPixelRatio(width, height, devicePixelRatio = 1) {
   const area = Math.max(1, width * height * 2);
   const desired = Math.max(0.125, Math.min(2, Number(devicePixelRatio) || 1));
   return Math.max(0.125, Math.min(
@@ -41,7 +41,7 @@ export function launcherStarPixelRatio(width, height, devicePixelRatio = 1) {
   ));
 }
 
-export function drawLauncherStars(
+function drawLauncherStars(
   canvas, width, height, devicePixelRatio = 1, stars = LAUNCHER_STARS,
 ) {
   if (!(width > 0 && height > 0)) return null;

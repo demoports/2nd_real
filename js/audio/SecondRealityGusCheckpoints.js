@@ -14,7 +14,6 @@ function validateProvider(provider, frame) {
 
 /** Build the complete canonical one-second index once. Provider snapshots are
  * opaque: their consumed look-ahead frontier is never reconstructed or rewound.
- * Provider is supplied by the worker adapter, keeping protocol tests independent.
  */
 export async function buildSecondRealityGusCheckpointIndex(plan, {
   Provider, signal, onProgress = () => {}, yieldControl = yieldSecondRealityGusPreparation,

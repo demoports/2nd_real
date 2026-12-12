@@ -6,13 +6,6 @@
 // apply them in ST3's order); it is inert for Second Reality, whose two modules
 // use S only as SDx.
 
-// The Second Reality modules use this subset of Scream Tracker commands.
-// Export it so fixture tests detect any newly required command. Their S
-// commands are limited to SDx (note delay).
-const IBXM_SECOND_REALITY_S3M_EFFECTS = Object.freeze([
-	"A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "O", "Q", "S"
-]);
-
 // Released STMIK 3.00 table at 0A24; octave shifts precede C2-rate division.
 const IBXM_STMIK_NOTE_PERIODS = Object.freeze([
 	27392, 25856, 24384, 23040, 21696, 20480,
@@ -1243,8 +1236,7 @@ function IBXMChannel( replay, id, initialStmikState ) {
 	}
 	var calculateFrequency = function() {
 		if( replay.stmikCompatibility ) {
-			// Retain a current-minus-base diagnostic for the legacy observer;
-			// native arpeggio and held offsets also contribute to this delta.
+			// Native arpeggio and held offsets also contribute to this delta.
 			vibratoAdd = stmikCurrentPeriod - period;
 			freq = stmikSpeed == 0 ? 0 : stmikSourceFrequency;
 			return;
@@ -2052,4 +2044,4 @@ function IBXMModule( moduleData ) {
 	}
 }
 
-export { IBXMModule, IBXMReplay, IBXM_SECOND_REALITY_S3M_EFFECTS };
+export { IBXMModule, IBXMReplay };

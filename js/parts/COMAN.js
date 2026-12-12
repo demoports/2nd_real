@@ -24,7 +24,7 @@ const INTERPOLATION_SCALE = 1 << 16;
 // Random seeks rebuild scalar camera/control history, then run THELOOP only for
 // the requested page. drawColumn overwrites every byte surviving ASM.ASM's
 // post-copy clear, bounding the expensive ray pass to one page.
-export const COMAN_MAX_TERRAIN_ADVANCES_PER_RENDER = 1;
+const COMAN_MAX_TERRAIN_ADVANCES_PER_RENDER = 1;
 
 function addWord(left, right) {
   return (left + right) & 0xffff;
@@ -106,14 +106,14 @@ function legacyRandom(state) {
   return (state.seed >>> 16) & 32767;
 }
 
-export const COMAN_WAVE_SIN = Int16Array.from({ length: 1024 }, (_value, index) => {
+const COMAN_WAVE_SIN = Int16Array.from({ length: 1024 }, (_value, index) => {
   let envelope = index / 700;
   if (envelope > 1) envelope = 2 - envelope;
   return Math.trunc(Math.sin(index * 3.1415926535 * 3 / 1024)
     * envelope * envelope * 400);
 });
 
-export function generateComanWaves() {
+function generateComanWaves() {
   const wave1 = new Int16Array(32768);
   const wave2 = new Int16Array(32768);
   const random = { seed: 1 };
@@ -135,7 +135,7 @@ export function generateComanWaves() {
 }
 
 /** Decode a retained W1DTA/W2DTA byte stream into signed LE16 words. */
-export function decodeComanWave(source) {
+function decodeComanWave(source) {
   if (source instanceof Int16Array) {
     if (source.length !== 32768) throw new Error('COMAN wave must contain 32768 words');
     return Int16Array.from(source);
@@ -265,7 +265,7 @@ function cloneState(state) {
   return { ...state };
 }
 
-export const COMAN_CONSTANTS = Object.freeze({
+const COMAN_CONSTANTS = Object.freeze({
   sourceRate: SOURCE_RATE,
   horizon: HORIZON,
   bail: BAIL,
@@ -291,7 +291,7 @@ export const COMAN_CONSTANTS = Object.freeze({
 // page zero. Controls lead by one hidden-page flip. `lastCaptured*` is the last
 // nonblack page: MAIN.C:63-66 sinks by tick 1946 but exits at tick 2010.97, so
 // geometry remains unclamped through scene end.
-export const COMAN_PACING_SCHEDULES = Object.freeze({
+const COMAN_PACING_SCHEDULES = Object.freeze({
   '486dx33': Object.freeze({
     firstPageTick: 14,
     controlStartTick: 11,
@@ -315,7 +315,7 @@ export const COMAN_PACING_SCHEDULES = Object.freeze({
 // Only the 386 proxy inherits WATER: its ignored-wait fade remains visible
 // through WATER tick 2136. WATER raw 86:61 precedes COMAN raw 93:00 by
 // 1,310,160 audio frames; COMAN's canonical clock advances underneath.
-export const COMAN_WATER_HANDOFF = Object.freeze({
+const COMAN_WATER_HANDOFF = Object.freeze({
   audioFrameOffset: 1_310_160,
   retraceOffset: 1_310_160 / 630,
   inheritedWaterBaseTick: Math.floor(1_310_160 / 630),
@@ -361,7 +361,7 @@ function idealComanPresentation(tick) {
 }
 
 /** Resolve COMAN's completed page and its independent source control clocks. */
-export function comanPresentationAt(tick, pacing = 'ideal') {
+function comanPresentationAt(tick, pacing = 'ideal') {
   if (!Number.isSafeInteger(tick) || tick < 0) {
     throw new RangeError('COMAN tick must be a safe integer >= 0');
   }
@@ -416,7 +416,7 @@ function comanGeometryVisibleStartTick(geometryFrame, profile) {
  * presentation between them is derived. The result depends on time alone, so
  * a late or high-refresh rAF skips/repeats samples without changing motion.
  */
-export function comanSmoothPresentationAt(localTime, pacing = 'ideal') {
+function comanSmoothPresentationAt(localTime, pacing = 'ideal') {
   if (!Number.isFinite(localTime) || localTime < 0) {
     throw new RangeError('COMAN local time must be finite and >= 0');
   }
@@ -531,7 +531,7 @@ function interpolatedSin(scaledRotation, offset = 0) {
  * Interpolate only COMAN's camera pose. Integer source pages and their vbuf
  * history remain authoritative; this derived pose is used by presentation.
  */
-export function interpolateComanPose(lower, upper, mix) {
+function interpolateComanPose(lower, upper, mix) {
   if (!lower || !upper) throw new TypeError('COMAN interpolation requires two poses');
   if (!Number.isFinite(mix) || mix < 0 || mix > 1) {
     throw new RangeError('COMAN interpolation mix must be finite and within 0..1');
@@ -621,7 +621,7 @@ function copyComanPage(vbuf, output, rise) {
   }
 }
 
-export class ComanEffect {
+class ComanEffect {
   constructor(background, retainedWaves = null, {
     pacing = 'ideal', inherited = null, smoothPresentation = false, normal486Scanout = false,
   } = {}) {

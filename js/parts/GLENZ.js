@@ -53,26 +53,6 @@ const BOTTOM_BYTES = (HEIGHT - BOTTOM_FIRST_ROW) * WIDTH;
 // the incremental page equals that frame's polygon mask. From then on each
 // completed page can be captured directly. A cold seek therefore needs at
 // most those 26 historical rasters plus its final presentation raster.
-export const GLENZ_MAX_SEEK_RASTER_PASSES = 27;
-
-// Exported phase boundaries; comparison sites retain MAIN.C's literals.
-export const GLENZ_PHASES = Object.freeze({
-  zoomEnd: ZOOM_FRAME_COUNT,
-  bounceEnd: ZOOM_FRAME_COUNT + BOUNCE_FRAME_COUNT,
-  fullPalette: FULL_PALETTE_FRAME,
-  vectorSetup: VECTOR_STATE_ZERO_FRAME,
-  vectorStart: FIRST_VECTOR_FRAME,
-  firstPaletteFade: 701,
-  firstPaletteBlack: 765,
-  backgroundErase: 765,
-  backgroundEraseEnd: 789,
-  replacementPalette: 790,
-  primaryMotion: 901,
-  secondaryStart: 801,
-  scaleDown: 2010,
-  finalPaletteFade: 2070,
-  finalPaletteBlack: 2134,
-});
 
 function sourceFrame(localTime) {
   return Math.max(0, Math.floor(localTime * SOURCE_RATE + 1e-7));
@@ -106,7 +86,7 @@ function normalizeAngle(angle) {
 }
 
 // SIN1024.INC is a direct C cast of sin(angle)*256.
-export const GLENZ_SINE_1024 = Int16Array.from(
+const GLENZ_SINE_1024 = Int16Array.from(
   { length: 1024 },
   (_, index) => Math.trunc(Math.sin(index * Math.PI / 512) * 256),
 );
@@ -114,7 +94,7 @@ export const GLENZ_SINE_1024 = Int16Array.from(
 // MATHSIN.INC was made with the period compiler's `value + .5` conversion,
 // including its asymmetric negative rounding. Two exact half-way cosine
 // values landed below the boundary in that compiler's floating point.
-export const GLENZ_COSINE_3600 = Int16Array.from({ length: 3600 }, (_, index) => {
+const GLENZ_COSINE_3600 = Int16Array.from({ length: 3600 }, (_, index) => {
   let value = Math.trunc(Math.cos(index * Math.PI / 1800) * 32767 + 0.5);
   if (index === 600 || index === 3000) value -= 1;
   return value;
@@ -123,7 +103,7 @@ export const GLENZ_COSINE_3600 = Int16Array.from({ length: 3600 }, (_, index) =>
 // In the assembly, sintable16 contains one positive quadrant immediately
 // followed by costable16. Indexing beyond that quadrant intentionally falls
 // through into cosine storage.
-export const GLENZ_SINE_3600 = Int16Array.from({ length: 3600 }, (_, index) => (
+const GLENZ_SINE_3600 = Int16Array.from({ length: 3600 }, (_, index) => (
   index < 900
     ? Math.trunc(Math.sin(index * Math.PI / 1800) * 32767 + 0.5)
     : GLENZ_COSINE_3600[index - 900]
@@ -161,7 +141,7 @@ function assertAsset(asset, width, height, name) {
 // MAIN.C:60-74 points[] and MAIN.C:135-149 pointsb[], with the source's own
 // multiplications folded in: ZZZ=50 and QQQ=99 (MAIN.C:57-58), so 100*ZZZ=5000,
 // 170*ZZZ=8500, 60*QQQ=5940 and 105*QQQ=10395.
-export const GLENZ_POINTS = Object.freeze([
+const GLENZ_POINTS = Object.freeze([
   Object.freeze([-5000, -5000, -5000]),
   Object.freeze([5000, -5000, -5000]),
   Object.freeze([5000, 5000, -5000]),
@@ -178,7 +158,7 @@ export const GLENZ_POINTS = Object.freeze([
   Object.freeze([0, -8500, 0]),
 ]);
 
-export const GLENZ_POINTS_B = Object.freeze([
+const GLENZ_POINTS_B = Object.freeze([
   Object.freeze([-5940, -5940, -5940]),
   Object.freeze([5940, -5940, -5940]),
   Object.freeze([5940, 5940, -5940]),
@@ -199,7 +179,7 @@ function face(color, a, b, c) {
   return Object.freeze({ color, vertices: Object.freeze([a, b, c]) });
 }
 
-export const GLENZ_PRIMARY_FACES = Object.freeze([
+const GLENZ_PRIMARY_FACES = Object.freeze([
   face(0x4002, 0, 1, 8), face(0x4004, 1, 2, 8),
   face(0x4006, 2, 3, 8), face(0x4008, 3, 0, 8),
   face(0x400a, 2, 1, 10), face(0x400c, 1, 5, 10),
@@ -214,7 +194,7 @@ export const GLENZ_PRIMARY_FACES = Object.freeze([
   face(0x402e, 7, 6, 9), face(0x4030, 6, 5, 9),
 ]);
 
-export const GLENZ_SECONDARY_FACES = Object.freeze([
+const GLENZ_SECONDARY_FACES = Object.freeze([
   face(0x4004, 0, 1, 8), face(0x4002, 1, 2, 8),
   face(0x4004, 2, 3, 8), face(0x4002, 3, 0, 8),
   face(0x4004, 2, 1, 10), face(0x4002, 1, 5, 10),
@@ -235,7 +215,7 @@ function fixedMultiply16(a, b) {
 
 // Literal MATH.ASM calcmatrix (rY*rX*rZ). cmatrix_yxz stores the C `ry`
 // argument in the assembly's rx slot and `rx` in its ry slot.
-export function glenzMatrixYXZ(rotx, roty, rotz) {
+function glenzMatrixYXZ(rotx, roty, rotz) {
   const rx = normalizeAngle(roty);
   const ry = normalizeAngle(rotx);
   const rz = normalizeAngle(rotz);
@@ -398,13 +378,6 @@ function advanceMotion(state, frame) {
   return state;
 }
 
-export function glenzMotionState(targetFrame) {
-  const frame = Math.max(0, Math.trunc(targetFrame));
-  const state = initialMotionState();
-  for (let current = 1; current <= frame; current += 1) advanceMotion(state, current);
-  return state;
-}
-
 function objectTranslation(state, secondary) {
   if (secondary) {
     return [
@@ -420,7 +393,7 @@ function objectTranslation(state, secondary) {
   ];
 }
 
-export function glenzProjectObject(state, secondary = false) {
+function glenzProjectObject(state, secondary = false) {
   const points = secondary ? GLENZ_POINTS_B : GLENZ_POINTS;
   const matrix = secondary
     ? glenzMatrixYXZ(
@@ -662,7 +635,7 @@ function rasterizeRows(
   return target;
 }
 
-export function rasterizeGlenzPolygons(target, background, polygons) {
+function rasterizeGlenzPolygons(target, background, polygons) {
   return rasterizeRows(target, background, polygons, 0, HEIGHT);
 }
 
@@ -887,7 +860,6 @@ export class GlenzEffect {
       bottomPixels: null,
     };
     this.lastSeekStatePasses = 0;
-    this.lastSeekRasterPasses = 0;
     this.lastSeekPresentationPasses = 0;
   }
 
@@ -935,7 +907,6 @@ export class GlenzEffect {
     if (frame >= 764 && frame <= 789) {
       const mask = new Uint8Array(BOTTOM_BYTES);
       rasterizeRows(mask, mask, polygons, BOTTOM_FIRST_ROW, HEIGHT, BOTTOM_FIRST_ROW);
-      this.lastSeekRasterPasses += 1;
       if (!history.previousBottomMask) {
         history.bottomBackground = Uint8Array.from(this.vectorBackground.subarray(BOTTOM_OFFSET));
         history.bottomPixels = Uint8Array.from(history.bottomBackground);
@@ -1037,7 +1008,6 @@ export class GlenzEffect {
     const target = Math.min(Math.max(0, targetFrame), 2200);
     if (target < this.historyFrame) this.reset();
     this.lastSeekStatePasses = 0;
-    this.lastSeekRasterPasses = 0;
     this.lastSeekPresentationPasses = 0;
     // The ideal profile is one outer pass per retrace, so each frame needs its
     // own palette-slot pass rather than one pass over the whole span. Only the
@@ -1051,7 +1021,6 @@ export class GlenzEffect {
   ensureHardwareHistory(targetTick) {
     if (targetTick < this.hardwareHistoryTick) this.reset();
     this.lastSeekStatePasses = 0;
-    this.lastSeekRasterPasses = 0;
     this.lastSeekPresentationPasses = 0;
     const finalTimelineFrame = glenzTimelineFrameAt(targetTick, this.pacing);
     const finalFrame = Math.min(2200, Math.max(0, finalTimelineFrame - VECTOR_STATE_ZERO_FRAME));
@@ -1093,8 +1062,7 @@ export class GlenzEffect {
     return this.scanout;
   }
 
-  // Optional whole-process clock, measured from the original loader dispatch.
-  // Without it, the existing local-retrace diagnostic API is unchanged.
+  // Process-local clock measured from the original loader dispatch.
   normalProcessFrame(processLocalMs) {
     const timing = glenzNormal486ProcessStateAt(processLocalMs);
     const key = `${timing.phase}/${timing.frame ?? timing.localRetrace ?? ''}/${timing.firstScan ?? false}`;
@@ -1213,15 +1181,9 @@ export class GlenzEffect {
     rasterizeGlenzPolygons(
       screen.pixels, rasterBackground, [...history.primary, ...history.secondary],
     );
-    this.lastSeekRasterPasses += 1;
     if (frame >= 765 && frame <= 789 && history.bottomPixels) {
       screen.pixels.set(history.bottomPixels, BOTTOM_OFFSET);
     }
     screen.setPalette(expandPalette6(history.palette));
   }
 }
-
-// Export MAIN.C's dis_getmframe() gate conversion from the module tick clock.
-export const GLENZ_MUSIC_TICK_SAMPLES = MUSIC_TICK_SAMPLES;
-export const GLENZ_RETRACE_SAMPLES = RETRACE_SAMPLES;
-export const GLENZ_GATE_TICKS = Object.freeze({ fullPalette: 300, vector: 333 });

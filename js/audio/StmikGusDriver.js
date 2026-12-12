@@ -22,8 +22,6 @@ const SLOTS = 16;
 const NONE = 255;
 const MAX_UINT32 = 0xffffffff;
 const LOGICAL_WORDS = ['commandPosition', 'sampleEnd', 'sampleLoop', 'speed', 'sampleBase'];
-const STATISTICS = ['allocations', 'emptyAllocations', 'deferredCacheRestarts'];
-
 function integer(value, max, name) {
   if (!Number.isSafeInteger(value) || value < 0 || value > max) {
     throw new RangeError(`${name} must be an integer from 0 to ${max}`);
@@ -32,16 +30,6 @@ function integer(value, max, name) {
 }
 
 function initialChannel() { return { hardwareVoice: NONE, rampMode: NONE, cachedPosition: 0 }; }
-
-function checkpointRecord(value, keys, name) {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    throw new TypeError(`${name} must be an object`);
-  }
-  if (Object.keys(value).some(key => !keys.includes(key))) {
-    throw new TypeError(`${name} contains unsupported fields`);
-  }
-  return value;
-}
 
 function logicalChannel(record, slot) {
   if (!record || typeof record.dirty !== 'boolean'
@@ -66,102 +54,21 @@ export class StmikGusDriver {
   #pending = Array(SLOTS).fill(null);
   #channels = Array.from({ length: SLOTS }, initialChannel);
   #commands = [];
-  #statistics = { allocations: 0, emptyAllocations: 0, deferredCacheRestarts: 0 };
-  #checkpointReady = true;
-
-  // Source song initialization (5614/569a/7386). Audit counters accumulate.
+  // Source song initialization (5614/569a/7386).
   reset() {
     this.#cursor = 0;
     this.#busy.fill(false);
     this.#pending.fill(null);
     this.#channels = Array.from({ length: SLOTS }, initialChannel);
     this.#commands = [];
-    this.#checkpointReady = true;
   }
 
-  getChannels() { return this.#channels.map(channel => ({ ...channel })); }
-  getStatistics() { return { ...this.#statistics }; }
   getState() {
-    return { cursor: this.#cursor, busy: [...this.#busy], channels: this.getChannels(),
-      statistics: this.getStatistics() };
-  }
-
-  // A driver checkpoint is only valid after a completed synchronous call.
-  // Returned commands may still be pending in a caller's scheduler: that
-  // queue/cursor, GF1 state and adapter frontier must be checkpointed separately.
-  // Keep getState() unchanged for the existing independent source comparisons.
-  saveState() {
-    if (!this.#checkpointReady || this.#pending.some(value => value !== null)) {
-      throw new Error('Cannot checkpoint an incomplete STMIK driver call');
-    }
-    return { version: 1, boundary: 'complete', pendingStarts: [...this.#pending], ...this.getState() };
-  }
-
-  restoreState(state) {
-    checkpointRecord(state, ['version', 'boundary', 'pendingStarts', 'cursor', 'busy', 'channels', 'statistics'], 'Driver checkpoint');
-    if (state.version !== 1 || state.boundary !== 'complete') {
-      throw new RangeError('Unsupported STMIK driver checkpoint version or continuation');
-    }
-    if (!Array.isArray(state.pendingStarts) || state.pendingStarts.length !== SLOTS
-      || Array.from(state.pendingStarts).some(value => value !== null)) {
-      throw new RangeError('Driver checkpoint requires 16 empty pending starts');
-    }
-    const cursor = integer(state.cursor, SLOTS - 1, 'Checkpoint allocation cursor');
-    if (!Array.isArray(state.busy) || state.busy.length !== SLOTS) {
-      throw new RangeError('Driver checkpoint requires 16 busy flags');
-    }
-    const busy = Array.from(state.busy, value => {
-      if (typeof value !== 'boolean') throw new TypeError('Checkpoint busy flags must be boolean');
-      return value;
-    });
-    if (!Array.isArray(state.channels) || state.channels.length !== SLOTS) {
-      throw new RangeError('Driver checkpoint requires 16 channel records');
-    }
-    const allocated = new Set();
-    const channels = Array.from(state.channels, (record, slot) => {
-      checkpointRecord(record, ['hardwareVoice', 'rampMode', 'cachedPosition'], `Checkpoint slot ${slot}`);
-      const hardwareVoice = integer(record.hardwareVoice, NONE, 'Checkpoint hardware voice');
-      const rampMode = integer(record.rampMode, NONE, 'Checkpoint ramp mode');
-      const cachedPosition = integer(record.cachedPosition, MAX_UINT32, 'Checkpoint cached position');
-      if (hardwareVoice !== NONE) {
-        if (hardwareVoice >= SLOTS || rampMode > 63 || allocated.has(hardwareVoice)) {
-          throw new RangeError('Checkpoint has invalid or duplicate allocated voice state');
-        }
-        allocated.add(hardwareVoice);
-      } else if (rampMode !== 64 && rampMode !== NONE) {
-        throw new RangeError('Unallocated checkpoint slot requires the initial or quiet ramp sentinel');
-      }
-      return { hardwareVoice, rampMode, cachedPosition };
-    });
-    if (busy.some((value, voice) => value !== allocated.has(voice))) {
-      throw new RangeError('Checkpoint busy flags disagree with allocated channels');
-    }
-    checkpointRecord(state.statistics, STATISTICS, 'Checkpoint statistics');
-    const statistics = Object.fromEntries(STATISTICS.map(key =>
-      [key, integer(state.statistics[key], Number.MAX_SAFE_INTEGER, `Checkpoint ${key}`)]));
-    if (statistics.allocations < allocated.size || statistics.deferredCacheRestarts > statistics.allocations) {
-      throw new RangeError('Checkpoint statistics disagree with allocation history');
-    }
-    const pending = Array(SLOTS).fill(null), commands = [];
-    // No live mutation before every check and detached allocation has passed.
-    this.#cursor = cursor;
-    this.#busy = busy;
-    this.#channels = channels;
-    this.#statistics = statistics;
-    this.#pending = pending;
-    this.#commands = commands;
-    this.#checkpointReady = true;
-  }
-
-  #requireCounterRoom(increments) {
-    if (!this.#checkpointReady) throw new Error('Reset or restore after an incomplete STMIK driver call');
-    // Reserve the worst possible increments before mutation, rather than
-    // allowing diagnostic counters to lose precision halfway through a call.
-    for (const [key, count] of Object.entries(increments)) {
-      if (this.#statistics[key] > Number.MAX_SAFE_INTEGER - count) {
-        throw new RangeError(`STMIK ${key} counter has insufficient exact-integer capacity`);
-      }
-    }
+    return {
+      cursor: this.#cursor,
+      busy: [...this.#busy],
+      channels: this.#channels.map(channel => ({ ...channel })),
+    };
   }
 
   #word(voice, register, value, sourceIp) {
@@ -224,10 +131,8 @@ export class StmikGusDriver {
     if ((record.sampleEnd & 0xffff) === 0) {
       this.#busy[voice] = false;
       state.hardwareVoice = NONE;
-      this.#statistics.emptyAllocations++;
       return;
     }
-    this.#statistics.allocations++;
     this.#busy[voice] = true;
     state.hardwareVoice = voice;
     this.#byte(voice, 0, 2, 0x7037);
@@ -269,29 +174,20 @@ export class StmikGusDriver {
       throw new RangeError('A commit requires exactly 16 physical channel slots');
     }
     const records = Array.from(logical, logicalChannel); // Validate before mutation, including holes.
-    this.#requireCounterRoom({ allocations: SLOTS, emptyAllocations: SLOTS, deferredCacheRestarts: SLOTS });
-    this.#checkpointReady = false;
     this.#commands = [];
     for (let slot = 0; slot < SLOTS; slot++) {
       const record = records[slot], state = this.#channels[slot];
       if (record.resetPositionCache) state.cachedPosition = MAX_UINT32;
       if (!record.dirty) continue;
-      if (state.hardwareVoice !== NONE && (record.sampleEnd & 0xffff)
-        && state.cachedPosition !== record.commandPosition && !record.resetPositionCache) {
-        this.#statistics.deferredCacheRestarts++;
-      }
       this.#channel(record, state);
     }
     this.#startPending();
-    this.#checkpointReady = true;
-    return { commands: this.#commands, channels: this.getChannels() };
+    return this.#commands;
   }
 
   shutdown() {
     // Source 5625..5660 marks all 48 records dirty and zeros these command
     // fields. The first 16 carry state; the other 32 still traverse allocation.
-    this.#requireCounterRoom({ emptyAllocations: 48 });
-    this.#checkpointReady = false;
     this.#commands = [];
     for (let slot = 0; slot < 48; slot++) {
       const state = slot < SLOTS ? this.#channels[slot] : initialChannel();
@@ -300,7 +196,6 @@ export class StmikGusDriver {
         sampleEnd: 0, sampleLoop: 0, sampleBase: 0, speed: 0 }, state);
     }
     this.#startPending();
-    this.#checkpointReady = true;
-    return { commands: this.#commands, channels: this.getChannels() };
+    return this.#commands;
   }
 }

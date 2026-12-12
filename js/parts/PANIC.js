@@ -14,7 +14,7 @@ import {
 } from './BASE.js';
 import { linkedTrollPalette } from './TECHNO.js';
 
-export const PANIC_VERTICAL_SIZES = Object.freeze((() => {
+const PANIC_VERTICAL_SIZES = Object.freeze((() => {
   const sizes = [];
   for (let value = 32; value > 2; value = Math.trunc(value * 5 / 6)) sizes.push(value);
   return sizes;
@@ -24,7 +24,7 @@ export const PANIC_VERTICAL_SIZES = Object.freeze((() => {
 // 100*160 displays buffer rows 150..249 as a 100-row band. Wait 2 latches start
 // zero and offset 0xa0, so display row r reads buffer row 2r and collapses the
 // band to 50 rows (75..124). Wait 3 leaves that state unchanged.
-export const PANIC_LEAD_BANDS = Object.freeze([100, 50, 50]);
+const PANIC_LEAD_BANDS = Object.freeze([100, 50, 50]);
 // :80/:84 write fadepals[3] then fadepals[20], which the third wait holds.
 const PANIC_LEAD_WHITENING = Object.freeze([3, 20, 20]);
 // :116 steps x by 3 from 20 while x<=160: 47 blanking iterations ending at 158.
@@ -32,16 +32,16 @@ const PANIC_HORIZONTAL_FRAMES = 47;
 // The squeeze ends at a=3 (:91). Its b=a/2=1 copyline (:101) puts picture row
 // 400*1/3 on display row 100, and :104-105 then blank display rows 99 and 101,
 // so that single scanline is what the horizontal close erases.
-export const PANIC_CLOSING_SOURCE_ROW = (() => {
+const PANIC_CLOSING_SOURCE_ROW = (() => {
   const closing = PANIC_VERTICAL_SIZES[PANIC_VERTICAL_SIZES.length - 1];
   return Math.trunc(Math.trunc(closing / 2) * 400 / closing);
 })();
-export const PANIC_FIRST_AUTHORED_RETRACE = 1;
+
 // The raster PANICEND inherits, before :67-70's CRTC 09 = 0x41 halves it:
 // TECHNO's 400 single-scanline rows of 320 visible pixels.
-export const PANIC_INHERITED_WIDTH = 320;
-export const PANIC_INHERITED_HEIGHT = 400;
-export const PANIC_PACING_SCHEDULES = Object.freeze({
+const PANIC_INHERITED_WIDTH = 320;
+const PANIC_INHERITED_HEIGHT = 400;
+const PANIC_PACING_SCHEDULES = Object.freeze({
   ideal: Object.freeze({ profileId: 'ideal', firstAuthoredRetrace: 1 }),
   '486dx33': Object.freeze({ profileId: '486dx33', firstAuthoredRetrace: -11 }),
   '386dx33': Object.freeze({ profileId: '386dx33', firstAuthoredRetrace: 13 }),

@@ -10,14 +10,6 @@ import {
   stmikGusPanWrites, stmikGusColdLogicalClearWrites, stmikGusResetWrites,
 } from './StmikGusInitialization.js';
 
-export const SECOND_REALITY_GUS_PROGRAM_SCOPE = Object.freeze({
-  program: 'normal', pacing: '486dx33', looping: false,
-  songs: 3, activeTicks: 48799, initializationGroups: 21,
-  commandTiming: 'external', sampleUploadTiming: 'aggregate-per-module',
-});
-
-// The checked source call route is also independently implemented by the
-// verification tool. Production does not import tools or reference fixtures.
 function initializationRoute() {
   const groups = [];
   const add = (routine, caller, commands) => groups.push({
@@ -132,9 +124,9 @@ export function createNormal486StmikGusProgram(pack, options = {}) {
         if (tick) replay.advanceStmikTick();
         const logical = replay.getStmikDriverInputs();
         const driverStateBefore = driver.getState();
-        const result = driver.commit(logical);
+        const commands = driver.commit(logical);
         yield { kind: 'active', song: songIndex, tick, logical, driverStateBefore,
-          commands: result.commands, driverStateAfter: driver.getState() };
+          commands, driverStateAfter: driver.getState() };
       }
       retained = replay.getStmikRetainedState();
       // restartmus stops the first two songs BEFORE shutup. Soundoff clears
@@ -144,7 +136,7 @@ export function createNormal486StmikGusProgram(pack, options = {}) {
       const shutdown = driver.shutdown();
       yield { kind: 'shutdown', song: songIndex, tick: song.tickCount - 1,
         caller: songIndex < 2 ? '25F6 -> 5614' : '22F6 -> 5614',
-        logical: replay.getStmikDriverInputs(), commands: shutdown.commands,
+        logical: replay.getStmikDriverInputs(), commands: shutdown,
         driverStateBefore, driverStateAfter: driver.getState() };
       if (songIndex === 2) yield lifecycle('stop-sequencing', songIndex, 'soundoff -> 22F9');
     }

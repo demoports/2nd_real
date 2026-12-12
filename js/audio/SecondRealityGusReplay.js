@@ -69,7 +69,6 @@ export class SecondRealityGusReplay {
   get segmentIndex() { return secondRealityGusReplayCue(this.#metadata, this.positionFrames).segmentIndex; }
   get segmentPositionFrames() { return secondRealityGusReplayCue(this.#metadata, this.positionFrames).segmentPositionFrames; }
   get statistics() { return this.#provider.statistics; }
-  savePreparedState() { return { planId: this.#plan.id, frame: this.positionFrames, state: this.#provider.saveState() }; }
   setMuted(muted) { this.muted = Boolean(muted); return this.muted; }
   render(left, right, count = left?.length ?? 0) {
     if (!(left instanceof Float32Array) || !(right instanceof Float32Array)) throw new TypeError('Stereo Float32Array outputs are required');

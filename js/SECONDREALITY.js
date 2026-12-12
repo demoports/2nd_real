@@ -1,22 +1,23 @@
-import { CREDIT_NAMES, loadSecondRealityAssets } from './ASSETS.js';
+import { loadSecondRealityAssets } from './ASSETS.js';
 import { SecondRealityMusic } from './audio/SecondRealityMusic.js';
 import { usesNative486Clock } from './audio/SecondRealityNativeClock.js';
 import {
   SECOND_REALITY_LOOPING, SECOND_REALITY_PROGRAMS, SECOND_REALITY_SAMPLE_RATE,
 } from './audio/SecondRealityReplay.js';
-import {
-  HIDDEN_SCENE, sceneAtInScenes, scenesForHiddenExit, scenesForProgram,
-} from './TIMELINE.js';
+import { sceneAtInScenes, scenesForProgram } from './TIMELINE.js';
 import { getPacingProfile } from './runtime/PACING.js';
 import { AnimationFramePresentationClock } from './runtime/PRESENTATION.js';
 import {
   IndexedFramebuffer, context2d, downloadCanvas, present,
 } from './runtime/VGA.js';
 import { observeLauncherStars } from './launcher/STARFIELD.js';
-import {
-  BegLogoEffect, CreditsEffect, EndLogoEffect, EndScrollEffect, JellyEffect,
-  PanicEffect, PraxisEffect,
-} from './parts/STILLS.js';
+import { BegLogoEffect } from './parts/BEG.js';
+import { CreditsEffect } from './parts/CREDITS.js';
+import { EndLogoEffect } from './parts/END.js';
+import { EndScrollEffect } from './parts/ENDSCRL.js';
+import { JellyEffect } from './parts/JPLOGO.js';
+import { PanicEffect } from './parts/PANIC.js';
+import { PraxisEffect } from './parts/PAM.js';
 import { IntroEffect } from './parts/ALKU.js';
 import { HeightFieldEffect } from './parts/COMAN.js';
 import {
@@ -54,25 +55,11 @@ const LOADER_START_PROGRAMS = Object.freeze({
   U: SECOND_REALITY_PROGRAMS.hidden,
 });
 
-const PROGRAM_LOADER_STARTS = Object.freeze({
-  [SECOND_REALITY_PROGRAMS.normal]: '1',
-  [SECOND_REALITY_PROGRAMS.start2]: '2',
-  [SECOND_REALITY_PROGRAMS.start3]: '3',
-  [SECOND_REALITY_PROGRAMS.start4]: '4',
-  [SECOND_REALITY_PROGRAMS.start5]: '5',
-  [SECOND_REALITY_PROGRAMS.hidden]: 'U',
-});
+const PROGRAM_LOADER_STARTS = Object.fromEntries(
+  Object.entries(LOADER_START_PROGRAMS).map(([command, program]) => [program, command]),
+);
 
-export const SECOND_REALITY_PROGRAM_LABELS = Object.freeze({
-  [SECOND_REALITY_PROGRAMS.normal]: 'START',
-  [SECOND_REALITY_PROGRAMS.start2]: 'START 2',
-  [SECOND_REALITY_PROGRAMS.start3]: 'START 3',
-  [SECOND_REALITY_PROGRAMS.start4]: 'START 4',
-  [SECOND_REALITY_PROGRAMS.start5]: 'START 5',
-  [SECOND_REALITY_PROGRAMS.hidden]: 'START U',
-});
-
-export function secondRealityProgramFromSearch(search = '') {
+function secondRealityProgramFromSearch(search = '') {
   const params = new URLSearchParams(String(search));
   // `hidden` aliases the loader's canonical bare U/u command.
   if (params.has('hidden')) return SECOND_REALITY_PROGRAMS.hidden;
@@ -80,7 +67,7 @@ export function secondRealityProgramFromSearch(search = '') {
   return LOADER_START_PROGRAMS[start] ?? SECOND_REALITY_PROGRAMS.normal;
 }
 
-export function secondRealityPacingFromSearch(search = '') {
+function secondRealityPacingFromSearch(search = '') {
   const params = new URLSearchParams(String(search));
   const machine = params.get('machine')?.trim().toLowerCase();
   if (machine === 'ideal') return getPacingProfile('ideal');
@@ -88,7 +75,7 @@ export function secondRealityPacingFromSearch(search = '') {
   return getPacingProfile('486dx33');
 }
 
-export function secondRealityLoopingFromSearch(search = '') {
+function secondRealityLoopingFromSearch(search = '') {
   const value = new URLSearchParams(String(search)).get('looping')?.trim();
   if (value === String(SECOND_REALITY_LOOPING.enabled)) {
     return SECOND_REALITY_LOOPING.enabled;
@@ -99,7 +86,7 @@ export function secondRealityLoopingFromSearch(search = '') {
   return SECOND_REALITY_LOOPING.disabled;
 }
 
-export function secondRealityStartHref(search = '', start = '1') {
+function secondRealityStartHref(search = '', start = '1') {
   const command = String(start).trim().toUpperCase();
   if (!Object.hasOwn(LOADER_START_PROGRAMS, command)) {
     throw new Error(`Unknown Second Reality loader start: ${start}`);
@@ -111,7 +98,7 @@ export function secondRealityStartHref(search = '', start = '1') {
   return `./?${params.toString()}`;
 }
 
-export function disposeMusicAfterFailure(activeMusic, report = (error) => console.error(error)) {
+function disposeMusicAfterFailure(activeMusic, report = (error) => console.error(error)) {
   if (!activeMusic) return Promise.resolve();
   try {
     // Gate output before asynchronous teardown, including visual failures.
@@ -119,7 +106,6 @@ export function disposeMusicAfterFailure(activeMusic, report = (error) => consol
   } catch (error) {
     report(error);
   }
-  // Teardown still runs if immediate gating fails.
   try {
     return Promise.resolve(activeMusic.dispose()).catch(report);
   } catch (error) {
@@ -128,57 +114,27 @@ export function disposeMusicAfterFailure(activeMusic, report = (error) => consol
   }
 }
 
-export async function beginSecondRealityPlayback(activeMusic, {
-  hasFailed = () => false,
-  setStarted = () => {},
-  isStarted = () => true,
-  updateLock = async () => {},
-} = {}) {
-  await activeMusic.play();
-  // A concurrent error can latch failure while play() settles.
-  if (hasFailed() || activeMusic.error) return false;
-  setStarted(true);
-  await updateLock();
-  // Wake-lock acquisition must not commit a cancelled start.
-  return !hasFailed() && !activeMusic.error && isStarted();
-}
-
-export function secondRealityCanStopPlayback(started = false, starting = false) {
-  return Boolean(started || starting);
-}
-
-export function createSecondRealityVisibilityController({
-  getMusic = () => null,
-  isStarted = () => false,
-  hasFailed = () => false,
-  isHidden = () => false,
-  updateLock = async () => {},
-  setPrompt = () => {},
-  report = () => {},
-} = {}) {
+function createSecondRealityVisibilityController() {
+  const report = (error) => {
+    if (music?.error) fail(music.error);
+    else if (error?.name !== 'AbortError') console.error(error);
+  };
   let epoch = 0;
   let transitions = Promise.resolve();
   let resumeOwner = null;
 
-  const setBlocked = (activeMusic, blocked) => {
-    activeMusic?.setVisibilityBlocked?.(blocked);
-  };
   const isCurrent = (activeMusic) => activeMusic
-    && activeMusic === getMusic()
-    && isStarted()
-    && !hasFailed()
+    && activeMusic === music
+    && started
+    && !failed
     && !activeMusic.error;
   const refreshLock = async () => {
     try {
-      await updateLock();
+      await updateWakeLock();
     } catch (error) {
       report(error);
     }
   };
-  const reportTransitionFailure = (error) => {
-    if (error?.name !== 'AbortError') report(error);
-  };
-
   const applyTransition = async ({ hidden, activeMusic, transitionEpoch }) => {
     if (transitionEpoch !== epoch) return false;
 
@@ -186,9 +142,9 @@ export function createSecondRealityVisibilityController({
       if (!isCurrent(activeMusic)) return false;
       if (resumeOwner === activeMusic) {
         try {
-          await (activeMusic.pauseForVisibility?.() ?? activeMusic.pause());
+          await activeMusic.pauseForVisibility();
         } catch (error) {
-          reportTransitionFailure(error);
+          report(error);
         }
       }
       // Ignore acknowledgements from an invalidated session.
@@ -196,26 +152,25 @@ export function createSecondRealityVisibilityController({
     }
 
     // Only the latest visible state may reopen output.
-    if (isHidden()) return false;
+    if (document.hidden) return false;
     if (!isCurrent(activeMusic)) {
-      if (activeMusic === getMusic()) setBlocked(activeMusic, false);
+      if (activeMusic === music) activeMusic?.setVisibilityBlocked(false);
       if (resumeOwner === activeMusic) resumeOwner = null;
-      setPrompt(false);
+      setVisibilityPrompt(false);
       await refreshLock();
       return false;
     }
 
-    if (transitionEpoch !== epoch || !isCurrent(activeMusic) || isHidden()) return false;
     const visibilityPaused = resumeOwner === activeMusic;
-    setBlocked(activeMusic, false);
-    setPrompt(visibilityPaused);
+    activeMusic?.setVisibilityBlocked(false);
+    setVisibilityPrompt(visibilityPaused);
     await refreshLock();
     return visibilityPaused;
   };
 
   return Object.freeze({
-    handle(hidden = isHidden()) {
-      const activeMusic = getMusic();
+    handle(hidden = document.hidden) {
+      const activeMusic = music;
       const transition = {
         hidden: Boolean(hidden),
         activeMusic,
@@ -223,9 +178,9 @@ export function createSecondRealityVisibilityController({
       };
       if (transition.hidden) {
         // Gate output before queued transport work.
-        setBlocked(activeMusic, true);
+        activeMusic?.setVisibilityBlocked(true);
         if (isCurrent(activeMusic) && !activeMusic.paused) resumeOwner = activeMusic;
-        setPrompt(false);
+        setVisibilityPrompt(false);
         refreshLock();
       }
       const result = transitions.then(() => applyTransition(transition));
@@ -234,9 +189,9 @@ export function createSecondRealityVisibilityController({
     },
     releaseOwnership() {
       resumeOwner = null;
-      setPrompt(false);
+      setVisibilityPrompt(false);
     },
-    async prepareGesture(activeMusic = getMusic()) {
+    async prepareGesture(activeMusic = music) {
       const gestureEpoch = epoch;
       // Drain queued transitions unless the session changes.
       let pending;
@@ -244,58 +199,39 @@ export function createSecondRealityVisibilityController({
         pending = transitions;
         await pending;
       } while (pending !== transitions && gestureEpoch === epoch);
-      return gestureEpoch === epoch && isCurrent(activeMusic) && !isHidden();
+      return gestureEpoch === epoch && isCurrent(activeMusic) && !document.hidden;
     },
     cancel() {
       epoch += 1;
       resumeOwner = null;
-      setPrompt(false);
-      const activeMusic = getMusic();
-      setBlocked(activeMusic, false);
-      // Epoch-fence stale work and give new sessions an empty queue.
+      setVisibilityPrompt(false);
+      const activeMusic = music;
+      activeMusic?.setVisibilityBlocked(false);
       transitions = Promise.resolve();
       refreshLock();
-    },
-    get visibilityPaused() {
-      return resumeOwner !== null;
     },
   });
 }
 
-export async function toggleSecondRealityPlaybackFromGesture(
-  activeMusic,
-  visibilityController,
-  isHidden = () => false,
-) {
-  const hiddenNow = typeof isHidden === 'function'
-    ? () => Boolean(isHidden())
-    : () => Boolean(isHidden);
-  if (hiddenNow()) return false;
-  if (visibilityController?.prepareGesture
-      && !await visibilityController.prepareGesture(activeMusic)) return false;
-  const beganPaused = Boolean(activeMusic.paused);
-  await activeMusic.toggle();
-  // Reapply a hide that occurs while toggle() awaits browser or audio work.
-  if (hiddenNow()) {
-    // User pauses must not become visibility-owned.
-    if (!beganPaused && activeMusic.paused) {
-      visibilityController?.releaseOwnership?.();
-    }
-    await visibilityController?.handle?.(true);
-    return true;
+async function togglePlayback() {
+  if (!await visibilityPlayback.prepareGesture()) return;
+  const beganPaused = music.paused;
+  await music.toggle();
+  // A hide during a user pause must not take ownership of that pause.
+  if (document.hidden) {
+    if (!beganPaused && music.paused) visibilityPlayback.releaseOwnership();
+    await visibilityPlayback.handle(true);
+    return;
   }
-  if (visibilityController?.prepareGesture
-      && !await visibilityController.prepareGesture(activeMusic)) return false;
-  // Retain ownership if a new hide re-paused the transport; otherwise clear it
-  // only after a successful resume or user pause.
-  if (!beganPaused || !activeMusic.paused) visibilityController?.releaseOwnership?.();
-  return true;
+  if (!await visibilityPlayback.prepareGesture()) return;
+  if (!beganPaused || !music.paused) visibilityPlayback.releaseOwnership();
 }
 
 const selectedProgram = secondRealityProgramFromSearch(globalThis.location?.search ?? '');
 const selectedPacing = secondRealityPacingFromSearch(globalThis.location?.search ?? '');
 const selectedLooping = secondRealityLoopingFromSearch(globalThis.location?.search ?? '');
-const selectedStartLabel = SECOND_REALITY_PROGRAM_LABELS[selectedProgram];
+const selectedStartLabel = selectedProgram === SECOND_REALITY_PROGRAMS.normal
+  ? 'START' : `START ${PROGRAM_LOADER_STARTS[selectedProgram]}`;
 
 function freshMode13BegPalette() {
   const palette = new Uint8ClampedArray(256 * 3);
@@ -304,7 +240,7 @@ function freshMode13BegPalette() {
   return palette;
 }
 
-export function createSecondRealityEffects(assets, {
+function createSecondRealityEffects(assets, {
   program = SECOND_REALITY_PROGRAMS.normal,
   pacing = 'ideal',
   looping = SECOND_REALITY_LOOPING.disabled,
@@ -325,34 +261,12 @@ export function createSecondRealityEffects(assets, {
       [SECOND_REALITY_PROGRAMS.start5]: new Set(['end']),
     }[reuseProgram]
     : null;
-  if (normalReplacements && normal486Scanout) {
-    // Scanout timing is calibrated for the normal route. A partial start
-    // joining that route needs fresh calibrated renderers and TECHNO state.
-    normalReplacements.add('glenz');
-    normalReplacements.add('tunnel');
-    normalReplacements.add('techno');
-    normalReplacements.add('plz');
-    normalReplacements.add('outta');
-    normalReplacements.add('beg');
-    normalReplacements.add('alku');
-    normalReplacements.add('u2a');
-    normalReplacements.add('forest');
-    normalReplacements.add('lens');
-    normalReplacements.add('panic');
-    normalReplacements.add('jplogo');
-    normalReplacements.add('dots');
-    normalReplacements.add('water');
-    normalReplacements.add('coman');
-    normalReplacements.add('u2e');
-    normalReplacements.add('end');
-    normalReplacements.add('credits');
-    normalReplacements.add('endscrl');
-  }
   if (reuse && !normalReplacements) {
     throw new Error('Effect reuse is only valid when a partial start joins the normal route');
   }
   const use = (name, create) => {
-    if (!reuse || normalReplacements.has(name)) return create();
+    // Every 486 renderer needs fresh scanout state when joining the full route.
+    if (!reuse || normal486Scanout || normalReplacements.has(name)) return create();
     if (!Object.hasOwn(reuse, name)) {
       throw new Error(`Reusable partial effect graph is missing ${name}`);
     }
@@ -371,7 +285,7 @@ export function createSecondRealityEffects(assets, {
     { pacing: resolvedPacing, normal486Scanout: native486Scanout },
   ));
   const credits = use('credits', () => new CreditsEffect(
-    CREDIT_NAMES.map((name) => assets.credits[name]), assets.creditsFontSource,
+    assets.credits, assets.creditsFontSource,
     { pacing: resolvedPacing, normal486Scanout: native486Scanout },
   ));
   const u2a = use('u2a', () => new U2AEffect(
@@ -450,7 +364,7 @@ export function createSecondRealityEffects(assets, {
   });
 }
 
-export function createSecondRealityHiddenEffects(assets, { pacing = 'ideal' } = {}) {
+function createSecondRealityHiddenEffects(assets, { pacing = 'ideal' } = {}) {
   const resolvedPacing = getPacingProfile(pacing);
   return Object.freeze({
     ddstars: new DDStarsEffect(assets.effects.ddstars, { pacing: resolvedPacing }),
@@ -497,7 +411,6 @@ export class SecondRealityDemo {
     this.effects = initialEffects;
     this.output = output;
     this.lastTime = -1;
-    this.lastScene = null;
     this.lastLoopCount = null;
   }
 
@@ -536,16 +449,7 @@ export class SecondRealityDemo {
     this.screen = screen;
   }
 
-  beginHiddenExit(exitFrame) {
-    if (this.program !== SECOND_REALITY_PROGRAMS.hidden) {
-      throw new Error('Only START U can return from the hidden DDSTARS route');
-    }
-    this.scenes = scenesForHiddenExit(exitFrame, this.pacing, this.looping);
-    return this.scenes.loopStartFrame;
-  }
-
   resetToProgramStart() {
-    this.scenes = scenesForProgram(this.program, this.pacing, this.looping);
     if (this.effectsProgram !== this.program) this.configureEffectsProgram(this.program);
     this.reset(0, { allGraphs: true });
   }
@@ -555,7 +459,6 @@ export class SecondRealityDemo {
     this.screen.clear(0);
     this.screen.clearPresentationFrame();
     this.lastTime = time;
-    this.lastScene = null;
     this.lastLoopCount = null;
     const resetEffects = new Set();
     const graphs = allGraphs && this.effectGraphs
@@ -571,7 +474,6 @@ export class SecondRealityDemo {
     this.screen.clear(0);
     this.screen.clearPresentationFrame();
     this.lastTime = time;
-    this.lastScene = null;
     this.lastLoopCount = null;
     for (const effect of Object.values(this.effects)) {
       if (effect.rewind) effect.rewind();
@@ -580,7 +482,6 @@ export class SecondRealityDemo {
   }
 
   render(time) {
-    // One active scene table covers static programs and hidden-return routes.
     const scene = sceneAtInScenes(time, this.scenes);
     // Forward jumps retain deterministic state; backward jumps rebuild it. The
     // tolerance absorbs small clock regressions at transport edges.
@@ -610,32 +511,13 @@ export class SecondRealityDemo {
       this.rewind(time);
     }
     this.screen.clearPresentationFrame();
-    if (scene.renderer === 'loader-fade') {
-      // VMODE.ASM:9-38 intercepts DDSTARS's mode-3 request, preserving its
-      // scanout through the fade. Rebuild the held page after skips or rewinds.
-      if (this.lastScene !== scene.id) {
-        const effect = this.effects[HIDDEN_SCENE.renderer];
-        if (!effect) throw new Error('The DDSTARS loader fade has no inherited renderer');
-        effect.render(this.screen, scene.fadeStartFrame / SECOND_REALITY_SAMPLE_RATE, scene);
-      }
-    } else {
-      const effect = this.effects[scene.renderer];
-      if (!effect) throw new Error(`No renderer for Second Reality part: ${scene.renderer}`);
-      effect.render(this.screen, scene.localTime, scene);
-      const presentationFrame = effect.presentationFrame?.(scene.localTime, scene);
-      if (presentationFrame) {
-        this.screen.setPresentationFrame(
-          presentationFrame.pixels, presentationFrame.width, presentationFrame.height,
-          {
-            paletteEvents: presentationFrame.paletteEvents ?? null,
-            resolvedRgb6: presentationFrame.resolvedRgb6 ?? null,
-          },
-        );
-      }
-    }
+    const effect = this.effects[scene.renderer];
+    if (!effect) throw new Error(`No renderer for Second Reality part: ${scene.renderer}`);
+    effect.render(this.screen, scene.localTime, scene);
+    const frame = effect.presentationFrame?.(scene.localTime, scene);
+    if (frame) this.screen.setPresentationFrame(frame.pixels, frame.width, frame.height, frame);
     if (this.output) present(this.output, this.screen);
     this.lastTime = time;
-    this.lastScene = scene.id;
     this.lastLoopCount = scene.loopCount;
   }
 }
@@ -691,21 +573,9 @@ function setVisibilityPrompt(visible) {
   setRuntimePrompt(visible ? 'PAUSED WHILE HIDDEN · PRESS SPACE TO RESUME' : '');
 }
 
-const visibilityPlayback = createSecondRealityVisibilityController({
-  getMusic: () => music,
-  isStarted: () => started,
-  hasFailed: () => failed,
-  isHidden: () => Boolean(document.hidden),
-  updateLock: updateWakeLock,
-  setPrompt: setVisibilityPrompt,
-  report: (error) => {
-    if (music?.error) fail(music.error);
-    else if (error?.name !== 'AbortError') console.error(error);
-  },
-});
+const visibilityPlayback = createSecondRealityVisibilityController();
 
 function clearDisplay() {
-  // Blank the current native raster selected by present().
   display.fillStyle = '#000';
   display.fillRect(0, 0, display.canvas.width, display.canvas.height);
 }
@@ -791,7 +661,6 @@ function fail(error) {
   starting = false;
   started = false;
   setRuntimePrompt('');
-  // Fatal paths fail closed during loading and playback.
   disposeMusicAfterFailure(music);
   visibilityPlayback.cancel();
   updateWakeLock();
@@ -801,10 +670,6 @@ function fail(error) {
   clearDisplay();
   showLauncher();
   console.error(error);
-}
-
-async function seekBy(seconds) {
-  await music.seekBy(seconds);
 }
 
 async function toggleFullscreen() {
@@ -836,13 +701,11 @@ if (canvas && display && stage && boot && startButton && loadStatus) {
     startButton.disabled = true;
     visibilityPlayback.cancel();
     try {
-      const current = await beginSecondRealityPlayback(music, {
-        hasFailed: () => failed || generation !== startGeneration,
-        setStarted: (value) => { started = value; },
-        isStarted: () => started,
-        updateLock: updateWakeLock,
-      });
-      if (generation !== startGeneration || !current || failed) return;
+      await music.play();
+      if (failed || generation !== startGeneration || music.error) return;
+      started = true;
+      await updateWakeLock();
+      if (failed || generation !== startGeneration || music.error || !started) return;
       starting = false;
       demo.resetToProgramStart();
       demo.render(0);
@@ -871,7 +734,7 @@ if (canvas && display && stage && boot && startButton && loadStatus) {
     if (!music) return;
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     try {
-      if (event.code === 'Escape' && secondRealityCanStopPlayback(started, starting)) {
+      if (event.code === 'Escape' && (started || starting)) {
         // Fullscreen owns the first Escape press.
         if (document.fullscreenElement) return;
         event.preventDefault();
@@ -881,16 +744,14 @@ if (canvas && display && stage && boot && startButton && loadStatus) {
       if (!started) return;
       if (event.code === 'Space') {
         event.preventDefault();
-        await toggleSecondRealityPlaybackFromGesture(
-          music, visibilityPlayback, () => Boolean(document.hidden),
-        );
+        await togglePlayback();
         await updateWakeLock();
       } else if (event.code === 'ArrowLeft') {
         event.preventDefault();
-        await seekBy(-5);
+        await music.seekBy(-5);
       } else if (event.code === 'ArrowRight') {
         event.preventDefault();
-        await seekBy(5);
+        await music.seekBy(5);
       } else if (event.code === 'KeyF') {
         await toggleFullscreen();
       } else if (event.code === 'PrintScreen') {
@@ -917,7 +778,6 @@ if (canvas && display && stage && boot && startButton && loadStatus) {
       pacing: selectedPacing.id,
       looping: selectedLooping,
     });
-    // Attach the error listener before awaiting visual assets.
     music.addEventListener('error', (event) => fail(event.detail));
     music.addEventListener('progress', (event) => {
       if (!failed) loadStatus.textContent = `Preparing audio · ${Math.round(event.detail.fraction * 100)}%`;
@@ -928,12 +788,10 @@ if (canvas && display && stage && boot && startButton && loadStatus) {
     });
     const [assets] = await Promise.all([
       loadSecondRealityAssets(({ completed, total, path }) => {
-        // Ignore progress that arrives after a concurrent load failure.
         if (!failed) loadStatus.textContent = `${completed}/${total} · ${path}`;
       }, { signal: applicationAbort.signal }),
       music.ready,
     ]);
-    // Recheck audio after both initialization branches settle.
     if (!failed) {
       if (music.error) throw music.error;
       demo = new SecondRealityDemo(assets, display, {

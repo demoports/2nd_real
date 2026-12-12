@@ -15,14 +15,14 @@ import {
   vgaPalette,
 } from './BASE.js';
 import { IndexedFramebuffer } from '../runtime/VGA.js';
-import { creditsNormal486StateAt, CREDITS_NORMAL_486_PROVENANCE } from '../runtime/CREDITS_TIMING.js';
+import { creditsNormal486StateAt, CREDITS_NORMAL_486_PROFILE } from '../runtime/CREDITS_TIMING.js';
 
 // CREDITS/MAIN.C:32. ALKU uses a different order for the same FONA atlas.
-export const CREDITS_FONT_ORDER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/?!:,."()+-';
+const CREDITS_FONT_ORDER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/?!:,."()+-';
 
 // The released CRED.EXE differs from the CREDITS/MAIN.C snapshot. These
 // strings come from its unpacked data segment (file offsets 0x67c12..0x67ff2).
-export const CREDIT_TEXT = Object.freeze([
+const CREDIT_TEXT = Object.freeze([
   ['GRAPHICS - MARVEL', 'MUSIC - SKAVEN', 'CODE - WILDFIRE'],
   ['GRAPHICS - MARVEL', 'MUSIC - SKAVEN', 'CODE - PSI', 'OBJECTS - WILDFIRE'],
   ['GRAPHICS - MARVEL', 'MUSIC - SKAVEN', 'CODE - WILDFIRE', 'ANIMATION - TRUG'],
@@ -63,22 +63,20 @@ const CREDIT_EXIT = Object.freeze((() => {
 })());
 
 // MAIN.C:194 `for(a=0;a<200 && !dis_exit();a++) dis_waitb();`
-export const CREDIT_HOLD_FRAMES = 200;
+const CREDIT_HOLD_FRAMES = 200;
 // The single dis_waitb() at MAIN.C:168, between tw_clrscr() and the palette
 // upload, so one retrace of every card is a cleared black split screen.
-export const CREDIT_SETUP_FRAMES = 1;
-export const CREDIT_ENTRANCE_FRAMES = CREDIT_ENTRANCE.length;
-export const CREDIT_EXIT_FRAMES = CREDIT_EXIT.length;
-export const CREDIT_CARD_FRAMES = CREDIT_SETUP_FRAMES
+const CREDIT_SETUP_FRAMES = 1;
+const CREDIT_ENTRANCE_FRAMES = CREDIT_ENTRANCE.length;
+const CREDIT_EXIT_FRAMES = CREDIT_EXIT.length;
+const CREDIT_CARD_FRAMES = CREDIT_SETUP_FRAMES
   + CREDIT_ENTRANCE_FRAMES + CREDIT_HOLD_FRAMES + CREDIT_EXIT_FRAMES;
-export const CREDIT_TOTAL_FRAMES = CREDIT_CARD_FRAMES * CREDIT_TEXT.length;
-export const CREDIT_CANONICAL_HANDOFF_RETRACE = CREDIT_TOTAL_FRAMES - 1;
 
 if (CREDIT_CARD_FRAMES !== CREDIT_PACING_CARD_RETRACES
     || CREDIT_TEXT.length !== CREDIT_PACING_CARD_COUNT) {
   throw new Error('CRED source dimensions disagree with calibrated pacing data');
 }
-export const CREDIT_PACING_SCHEDULES = RUNTIME_CREDIT_PACING_SCHEDULES;
+const CREDIT_PACING_SCHEDULES = RUNTIME_CREDIT_PACING_SCHEDULES;
 
 function creditPhase(cardFrame) {
   if (cardFrame < CREDIT_SETUP_FRAMES) return ['setup', cardFrame];
@@ -90,7 +88,7 @@ function creditPhase(cardFrame) {
   return ['exit', visualFrame - CREDIT_ENTRANCE_FRAMES - CREDIT_HOLD_FRAMES];
 }
 
-export function creditPresentationAt(retrace, pacing = 'ideal', cardCount = CREDIT_TEXT.length) {
+function creditPresentationAt(retrace, pacing = 'ideal', cardCount = CREDIT_TEXT.length) {
   if (!Number.isSafeInteger(cardCount) || cardCount < 1 || cardCount > CREDIT_TEXT.length) {
     throw new RangeError(`CREDITS cardCount must be in 1..${CREDIT_TEXT.length}`);
   }
@@ -121,7 +119,7 @@ export function creditPresentationAt(retrace, pacing = 'ideal', cardCount = CRED
 
 // prtc(), MAIN.C:236-243. An unmapped byte has static `fonaw` width 0 but still
 // contributes the two-pixel spacing added at :240.
-export function atlasTextWidth(atlas, text, spacing = 2, includeTrailingSpacing = false) {
+function atlasTextWidth(atlas, text, spacing = 2, includeTrailingSpacing = false) {
   let width = 0;
   for (const character of String(text)) width += (atlas.glyphs.get(character)?.[1] ?? 0) + spacing;
   return Math.max(0, width - (includeTrailingSpacing ? 0 : spacing));
@@ -129,7 +127,7 @@ export function atlasTextWidth(atlas, text, spacing = 2, includeTrailingSpacing 
 
 // prt(), MAIN.C:215-234. An unmapped byte draws no columns and advances the
 // same two pixels counted by prtc(); ENDSCRL/MAIN.C:71,77 uses the same rule.
-export function drawAtlasText(screen, atlas, text, x, y, options = {}) {
+function drawAtlasText(screen, atlas, text, x, y, options = {}) {
   if (!atlas) return;
   const spacing = options.spacing ?? 2;
   const scaleX = options.scaleX ?? 1;
@@ -167,7 +165,7 @@ export function drawAtlasText(screen, atlas, text, x, y, options = {}) {
   }
 }
 
-export function parseCreditsFont(source) {
+function parseCreditsFont(source) {
   if (source?.pixels && source.width && source.height) return source;
   if (source === undefined || source === null) return null;
   const text = typeof source === 'string'
@@ -332,7 +330,7 @@ export class CreditsEffect {
 
   renderFinalHandoff(screen) {
     if (this.normal486Scanout) {
-      this.render(screen, 0, { processLocalMs: CREDITS_NORMAL_486_PROVENANCE.lastFrameCycle / 12019 });
+      this.render(screen, 0, { processLocalMs: CREDITS_NORMAL_486_PROFILE.lastFrameCycle / 12019 });
       return;
     }
     // CPU setup delays CRED completion on calibrated profiles; ENDSCRL inherits

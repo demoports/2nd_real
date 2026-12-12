@@ -7,47 +7,6 @@ function integer(value, minimum, maximum, label) {
   }
   return value;
 }
-export function encodeGusPlanCommands(record) {
-  if (!(record?.times instanceof Float64Array)
-    || ![record.targets, record.values, record.sourceIps].every(column => column instanceof Uint16Array)) {
-    throw new TypeError('Expected exported source plan');
-  }
-  const eventCount = integer(record.times.length, 1, 2000000, 'event count');
-  const columns = [record.targets, record.values, record.sourceIps];
-  if (columns.some(column => column.length !== eventCount)) throw new Error('Mismatched source columns');
-  const header = new TextEncoder().encode(JSON.stringify({ version: 1, id: record.id, metadata: record.metadata }));
-  integer(header.length, 1, 16384, 'header length');
-  const deltas = new Uint8Array(eventCount * 8);
-  let deltaLength = 0;
-  let previousCycle = 0;
-  for (const time of record.times) {
-    const cycle = integer(time / 441, previousCycle, Math.floor(Number.MAX_SAFE_INTEGER / 441), 'CPU cycle');
-    let delta = cycle - previousCycle;
-    previousCycle = cycle;
-    while (delta >= 128) {
-      deltas[deltaLength++] = delta % 128 + 128;
-      delta = Math.floor(delta / 128);
-    }
-    deltas[deltaLength++] = delta;
-  }
-  const bytes = new Uint8Array(20 + header.length + deltaLength + eventCount * 6);
-  const view = new DataView(bytes.buffer);
-  bytes.set(MAGIC);
-  view.setUint32(8, header.length, true);
-  view.setUint32(12, eventCount, true);
-  view.setUint32(16, deltaLength, true);
-  bytes.set(header, 20);
-  bytes.set(deltas.subarray(0, deltaLength), 20 + header.length);
-  let offset = 20 + header.length + deltaLength;
-  for (const column of columns) {
-    for (const value of column) {
-      view.setUint16(offset, value, true);
-      offset += 2;
-    }
-  }
-  return bytes;
-}
-
 /** Parse an authenticated command container. The caller reconstructs RAM and
  * authenticates the complete plan. Reject malformed lengths/deltas/trailers.
  */

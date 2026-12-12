@@ -3,7 +3,7 @@
 // ENDSCROL.TXT through a 401-row circular buffer until the '%' row exits.
 
 import { IndexedFramebuffer } from '../runtime/VGA.js';
-import { endScrollNormal486StateAt, ENDSCRL_NORMAL_486_PROVENANCE } from '../runtime/ENDSCRL_PACING.js';
+import { endScrollNormal486StateAt, ENDSCRL_NORMAL_486_PROFILE } from '../runtime/ENDSCRL_PACING.js';
 import {
   makeGlyphAtlas,
   pacingProfileId,
@@ -24,16 +24,16 @@ const ENDSCROLL_FONT_ORDER = 'ABCDEFGHIJKLMNOPQRSTUVWXabcdefghijklmnopqrstuvwxyz
 
 export const ENDSCROLL_FONT_WIDTH = 1550;
 export const ENDSCROLL_FONT_HEIGHT = 25;
-export const ENDSCROLL_FONT_BYTES = ENDSCROLL_FONT_WIDTH * ENDSCROLL_FONT_HEIGHT;
-export const ENDSCROLL_FONT_FNV1A = 'c52e5890';
+const ENDSCROLL_FONT_BYTES = ENDSCROLL_FONT_WIDTH * ENDSCROLL_FONT_HEIGHT;
+const ENDSCROLL_FONT_FNV1A = 'c52e5890';
 
-export const ENDSCROLL_MODE_SWITCH_RETRACE = 1;
-export const ENDSCROLL_FIRST_SCROLL_RETRACE = 3;
+const ENDSCROLL_MODE_SWITCH_RETRACE = 1;
+const ENDSCROLL_FIRST_SCROLL_RETRACE = 3;
 // The released text advances 11,483 scanlines before the `%` row calls
 // exit(0).  The first completed scroll is presented on retrace 3 and each
 // source loop consumes two retraces, so this is the exact process-return tick
 // MAIN/U2.ASM observes before it starts fademusic.
-export const ENDSCROLL_RELEASED_SCROLL_CALLS = 11_483;
+const ENDSCROLL_RELEASED_SCROLL_CALLS = 11_483;
 export const ENDSCROLL_EXIT_RETRACE = ENDSCROLL_FIRST_SCROLL_RETRACE
   + (ENDSCROLL_RELEASED_SCROLL_CALLS - 1) * 2;
 
@@ -48,7 +48,7 @@ function endScrollSchedule(profileId, modeSwitchRetrace, firstScrollRetrace,
 // one retrace. Captures do not expose profile-specific missed waits, so both
 // proxies retain the source clock: inherited page, EGA mode switch, then one
 // completed do_scroll() every two retraces.
-export const ENDSCROLL_PACING_SCHEDULES = Object.freeze({
+const ENDSCROLL_PACING_SCHEDULES = Object.freeze({
   ideal: endScrollSchedule(
     'ideal', ENDSCROLL_MODE_SWITCH_RETRACE, ENDSCROLL_FIRST_SCROLL_RETRACE, 2,
   ),
@@ -60,7 +60,7 @@ export const ENDSCROLL_PACING_SCHEDULES = Object.freeze({
   ),
 });
 
-export function endScrollPresentationAt(retrace, pacing = 'ideal') {
+function endScrollPresentationAt(retrace, pacing = 'ideal') {
   const profileId = pacingProfileId(pacing, 'ENDSCRL');
   const timing = ENDSCROLL_PACING_SCHEDULES[profileId];
   const tick = Number.isFinite(retrace)
@@ -242,8 +242,8 @@ export class EndScrollEffect {
         } else if (phase === 3) {
           // INT10 mode 3 clears B800 with text words 0720h before the old
           // planar renderer finishes. The two bytes land in planes 0/1.
-          const word=ENDSCRL_NORMAL_486_PROVENANCE.biosClearWord;
-          for(let y=0;y<ENDSCRL_NORMAL_486_PROVENANCE.finalGraphicsRows;y+=1) {
+          const word=ENDSCRL_NORMAL_486_PROFILE.biosClearWord;
+          for(let y=0;y<ENDSCRL_NORMAL_486_PROFILE.finalGraphicsRows;y+=1) {
             for(let x=0;x<ENDSCROLL_DISPLAY_WIDTH;x+=1) {
               const shift=7-(x&7);
               this.presentationPage.pixels[y*ENDSCROLL_DISPLAY_WIDTH+x]=((word>>>shift)&1)|(((word>>>(8+shift))&1)<<1);
@@ -285,7 +285,7 @@ export class EndScrollEffect {
       screen.clear(0);
       if (phase === 3) {
         this.exitPalette ??= new Uint8Array(PALETTE_BYTES);
-        ENDSCRL_NORMAL_486_PROVENANCE.biosPalette6.forEach((rgb,index)=>rgb.forEach((value,c)=>{this.exitPalette[index*3+c]=value*4;}));
+        ENDSCRL_NORMAL_486_PROFILE.biosPalette6.forEach((rgb,index)=>rgb.forEach((value,c)=>{this.exitPalette[index*3+c]=value*4;}));
         screen.setPalette(this.exitPalette);
       } else {
         screen.setPalette(this.palette);

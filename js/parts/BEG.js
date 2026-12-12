@@ -14,7 +14,7 @@ import {
 import { BEG_RETURN_RETRACES } from '../runtime/LOADER_TIMING.js';
 import { begNormal486StateAt } from '../runtime/BEG_PACING.js';
 
-export const BEG_PACING_SCHEDULES = Object.freeze({
+const BEG_PACING_SCHEDULES = Object.freeze({
   ideal: Object.freeze({
     profileId: 'ideal', handoffPamRetrace: 180, pureWhiteRetrace: 32,
     fadeInDelayRetrace: 33, firstNonWhiteRetrace: 34,

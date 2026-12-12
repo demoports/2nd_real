@@ -7,38 +7,38 @@ import { signed16 } from '../runtime/MATH.js';
 import { asBytes, decodeLBM } from '../runtime/ASSETS.js';
 import { getPacingProfile } from '../runtime/PACING.js';
 
-export const DDSTARS_FRAME_RATE = 70;
+const DDSTARS_FRAME_RATE = 70;
 export const DDSTARS_WIDTH = 320;
-export const DDSTARS_HEIGHT = 200;
+const DDSTARS_HEIGHT = 200;
 export const DDSTARS_PHYSICAL_HEIGHT = 400;
-export const DDSTARS_INITIAL_STARS = 512;
-export const DDSTARS_EXPANDED_STARS = 1024;
-export const DDSTARS_TEXT1_FRAME = 1200;
-export const DDSTARS_EXPANSION_RESET_FRAME = 1500;
-export const DDSTARS_TEXT2_FRAME = 3200;
+const DDSTARS_INITIAL_STARS = 512;
+const DDSTARS_EXPANDED_STARS = 1024;
+const DDSTARS_TEXT1_FRAME = 1200;
+const DDSTARS_EXPANSION_RESET_FRAME = 1500;
+const DDSTARS_TEXT2_FRAME = 3200;
 // clearsbu (STARS.ASM:232-247) zeroes 128 conceptual 8 KiB pages; every
 // runtime fetch then masks the page number with 63 (:253, :263, :728), so only
 // the first 64 are ever addressed. STARS.ASM:269-276's starfetch2 would have
 // used a third, +43 page, but nothing in the released source calls it.
 // DDSTARS_EMS_PAGES records clearsbu's full conceptual extent.
-export const DDSTARS_EMS_PAGES = 128;
-export const DDSTARS_ACTIVE_TEMPORAL_PAGES = 64;
-export const DDSTARS_DUPLICATE_PAGE_OFFSET = 17;
-export const DDSTARS_MIRROR_PAGE_OFFSET = 32;
+
+const DDSTARS_ACTIVE_TEMPORAL_PAGES = 64;
+const DDSTARS_DUPLICATE_PAGE_OFFSET = 17;
+const DDSTARS_MIRROR_PAGE_OFFSET = 32;
 // Checkpoints include the observable 512 KiB EMS field and four VGA planes.
 // Eight reusable snapshots bound cached-window seeks to 255 replayed pages and
 // memory to a fixed 29.3-second horizon.
-export const DDSTARS_CHECKPOINT_INTERVAL = 256;
-export const DDSTARS_CHECKPOINT_LIMIT = 8;
+const DDSTARS_CHECKPOINT_INTERVAL = 256;
+const DDSTARS_CHECKPOINT_LIMIT = 8;
 
 // Silent DOSBox-X ET4000/GUS calibration proxies. Only the CPU/EMS
 // precomputation before the first page is machine-dependent; subsequent pages
 // advance once per canonical tracker retrace.
-export const DDSTARS_FIRST_VISIBLE_TICKS = Object.freeze({
+const DDSTARS_FIRST_VISIBLE_TICKS = Object.freeze({
   '486dx33': 9,
   '386dx33': 17,
 });
-export const DDSTARS_FIRST_VISIBLE_LOGICAL_FRAME = 2;
+const DDSTARS_FIRST_VISIBLE_LOGICAL_FRAME = 2;
 
 const PLANE_ROW_BYTES = DDSTARS_WIDTH / 8;
 const VGA_PLANE_BYTES = 65536;
@@ -52,14 +52,7 @@ const RANDOM_MULTIPLIER = 0x343fd;
 const RANDOM_INCREMENT = 0x269ec3;
 const UINT32_RANGE = 0x100000000;
 
-export const DDSTARS_CHECKPOINT_STATE_BYTES =
-  DDSTARS_EXPANDED_STARS // depths
-  + DDSTARS_EXPANDED_STARS * Int16Array.BYTES_PER_ELEMENT * 2 // starX + starY
-  + DDSTARS_ACTIVE_TEMPORAL_PAGES * EMS_PAGE_BYTES
-  + 4 * VGA_PLANE_BYTES
-  + 256 * 3; // palette
-export const DDSTARS_CHECKPOINT_MEMORY_LIMIT =
-  DDSTARS_CHECKPOINT_STATE_BYTES * DDSTARS_CHECKPOINT_LIMIT;
+ // palette
 
 function bytesOf(source) {
   const bytes = asBytes(source);
@@ -96,7 +89,7 @@ function omfIndex(bytes, cursor, end) {
 // DOOBJ stores TEXTS.16 as a sequence of 16-bit LEDATA records.  Rebuilding
 // the segment also validates every record checksum, so the browser consumes
 // the same runtime bytes that the released executable was linked against.
-export function extractDDStarsOmfText(source) {
+function extractDDStarsOmfText(source) {
   const bytes = bytesOf(source);
   const chunks = [];
   let maximum = 0;
@@ -196,7 +189,7 @@ function validateTextRuntime(runtime) {
   return runtime;
 }
 
-export function decodeDDStarsText(source) {
+function decodeDDStarsText(source) {
   if (!source) throw new Error('DDSTARS requires TEXTS.LBM or _TEXTPIC.OBK');
   if (source.width !== undefined && source.height !== undefined) {
     return encodeTextImage(source);
@@ -211,7 +204,7 @@ export function decodeDDStarsText(source) {
 // STARS.ASM uses Microsoft's LCG constants, but deliberately returns DX from
 // the 32x32 multiplication before the low-word increment instead of the usual
 // `(seed >> 16) & 0x7fff` result.
-export class DDStarsRandom {
+class DDStarsRandom {
   constructor(seed = 0) {
     this.seed = seed >>> 0;
   }
@@ -237,7 +230,7 @@ function createProjectionTables() {
   return Object.freeze({ x, y });
 }
 
-export const DDSTARS_PROJECTION_TABLES = createProjectionTables();
+const DDSTARS_PROJECTION_TABLES = createProjectionTables();
 
 function createState() {
   return {
@@ -580,7 +573,7 @@ function frameAt(localTime) {
   return Math.floor(seconds * DDSTARS_FRAME_RATE + 1e-7);
 }
 
-export function ddStarsPresentationFrameAt(tick, pacing = 'ideal') {
+function ddStarsPresentationFrameAt(tick, pacing = 'ideal') {
   const sourceTick = Math.max(0, Math.floor(Number(tick) || 0));
   const profile = getPacingProfile(pacing);
   if (profile.identity) return sourceTick;
@@ -605,18 +598,12 @@ export class DDStarsEffect {
   reset() {
     this.checkpoints.clear();
     this.state = initializeState();
-    this.lastRestoreFrame = 0;
-    this.lastReplayFrames = 0;
     return this;
   }
 
   // Preserve checkpoints across transport rewinds; advanceTo() restores them.
   rewind() {
     return this;
-  }
-
-  get checkpointMemoryBytes() {
-    return this.checkpoints.size * DDSTARS_CHECKPOINT_STATE_BYTES;
   }
 
   storeCheckpoint() {
@@ -673,11 +660,8 @@ export class DDStarsEffect {
       }
     }
 
-    this.lastRestoreFrame = this.state.frame;
-    this.lastReplayFrames = 0;
     while (this.state.frame < target) {
       advanceFrame(this.state, this.textRuntime);
-      this.lastReplayFrames += 1;
       if (this.state.frame % DDSTARS_CHECKPOINT_INTERVAL === 0) {
         this.storeCheckpoint();
       }

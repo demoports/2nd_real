@@ -43,7 +43,7 @@ const CUBE_ROW_SCANLINES = 3;
 // Three completed passes replace all Mode-X pages, parity slots, and live clear
 // tables. Rebuild older palette history with geometry-only passes, bounding
 // textured advances per render to three.
-export const PLZ_CUBE_MAX_ADVANCES_PER_RENDER = CUBE_PAGE_COUNT;
+const PLZ_CUBE_MAX_ADVANCES_PER_RENDER = CUBE_PAGE_COUNT;
 
 // PLZPART plays over MUSIC1.S3M (Purple Motion).  Its header tempo is 130 and
 // no Txx command changes it anywhere between raw orders 62 and 77, so one
@@ -91,12 +91,8 @@ const CUBE_START_FRAME = Math.ceil(CUBE_GATE_TICKS * MUSIC_TICK_SAMPLES / RETRAC
 const CUBE_EXIT_FRAME = 4636;
 const CUBE_LAST_FRAME = CUBE_EXIT_FRAME - CUBE_START_FRAME - 1;
 
-export const PLZ_ASSET_PATHS = Object.freeze({
+const PLZ_ASSET_PATHS = Object.freeze({
   spline: 'PLZPART/SPLINE.INC',
-  rata: 'PLZPART/RATA.INC',
-  tile: 'PLZPART/TILE.INC',
-  tilePalette: 'PLZPART/TILEPAL.INC',
-  sinit: 'PLZPART/SINIT.INC',
   releasedRata: 'PLZPART/RELEASE_RATA.INC',
   releasedSinit: 'PLZPART/RELEASE_SINIT.INC',
   psini: 'PLZPART/PSINI.INC',
@@ -105,12 +101,8 @@ export const PLZ_ASSET_PATHS = Object.freeze({
   ptau: 'PLZPART/PTAU.PRE',
 });
 
-export const PLZ_SOURCE_SIGNATURE = Object.freeze({
+const PLZ_SOURCE_SIGNATURE = Object.freeze({
   spline: Object.freeze({ values: 1024, fnv1a: 'ebec9def' }),
-  rata: Object.freeze({ values: 1088, fnv1a: 'a4113126' }),
-  tile: Object.freeze({ values: 20335, fnv1a: '39b0c6d7' }),
-  tilePalette: Object.freeze({ values: 768, fnv1a: 'd5a09391' }),
-  sinit: Object.freeze({ values: 2575, fnv1a: 'fe036a91' }),
   releasedRata: Object.freeze({ values: 1088, fnv1a: '1c8b6f2b' }),
   releasedSinit: Object.freeze({ values: 10240, fnv1a: 'c911e425' }),
   psini: Object.freeze({ values: 16384, fnv1a: 'f5bdf9fa' }),
@@ -341,47 +333,33 @@ function wordsToBytes(words) {
   return bytes;
 }
 
-export function decodePlzAssets(sources) {
+function decodePlzAssets(sources) {
   if (!sources || typeof sources !== 'object') {
     throw new TypeError('PlasmaEffect requires the PLZ source include assets');
   }
 
   const splineValues = parseAssemblerData(sources.spline, 'SPLINE.INC', 'dw', 1024);
-  const rataValues = parseAssemblerData(sources.rata, 'RATA.INC', 'dw', 136 * 8);
-  // TILE.INC/TILEPAL.INC are provenance only. PLZFILL.C:57-65 procedurally
-  // fills INCLUDE.ASM's uninitialized kuva/dist tables.
-  const tileValues = parseAssemblerData(sources.tile, 'TILE.INC', 'db', 20335);
-  const tilePaletteValues = parseAssemblerData(sources.tilePalette, 'TILEPAL.INC', 'db', 768);
   const releasedRataValues = parseAssemblerData(sources.releasedRata, 'RELEASE_RATA.INC', 'dw', 1088);
   const releasedSinitValues = parseAssemblerData(sources.releasedSinit, 'RELEASE_SINIT.INC', 'dw', 10240);
-  const sinitValues = parseAssemblerData(sources.sinit, 'SINIT.INC', 'db', 2575);
   const psiniValues = parseAssemblerData(sources.psini, 'PSINI.INC', 'db', 16384);
   const lsini4Values = parseAssemblerData(sources.lsini4, 'LSINI4.INC', 'dw', 8192);
   const lsini16Values = parseAssemblerData(sources.lsini16, 'LSINI16.INC', 'dw', 8192);
   const ptauValues = parseCByteInitializer(sources.ptau, 'PTAU.PRE');
 
   requireLength(splineValues, 1024, 'SPLINE.INC');
-  requireLength(rataValues, 136 * 8, 'RATA.INC (expanded REPT)');
-  requireLength(tileValues, 20335, 'TILE.INC');
-  requireLength(tilePaletteValues, 768, 'TILEPAL.INC');
   requireLength(releasedRataValues, 1088, 'RELEASE_RATA.INC');
   requireLength(releasedSinitValues, 10240, 'RELEASE_SINIT.INC');
-  requireLength(sinitValues, 2575, 'SINIT.INC');
   requireLength(psiniValues, 16384, 'PSINI.INC');
   requireLength(lsini4Values, 8192, 'LSINI4.INC');
   requireLength(lsini16Values, 8192, 'LSINI16.INC');
   requireLength(ptauValues, 129, 'PTAU.PRE');
 
   for (const [name, values] of [
-    ['TILE.INC', tileValues], ['TILEPAL.INC', tilePaletteValues], ['SINIT.INC', sinitValues],
     ['PSINI.INC', psiniValues], ['PTAU.PRE', ptauValues],
   ]) {
     if (values.some((entry) => entry < 0 || entry > 255)) {
       throw new Error(`PLZ ${name}: byte value outside 0..255`);
     }
-  }
-  if (tilePaletteValues.some((entry) => entry > 63)) {
-    throw new Error('PLZ TILEPAL.INC: VGA component outside 0..63');
   }
   if (ptauValues.some((entry) => entry > 63)) {
     throw new Error('PLZ PTAU.PRE: VGA component outside 0..63');
@@ -390,18 +368,6 @@ export function decodePlzAssets(sources) {
   const spline = Int16Array.from(splineValues, signed16);
   const releasedRata = Int16Array.from(releasedRataValues, signed16);
   const releasedSinit = Int16Array.from(releasedSinitValues, signed16);
-  const rata = Int16Array.from(rataValues, signed16);
-  const tile = Uint8Array.from(tileValues);
-  const tilePalette = Uint8Array.from(tilePaletteValues);
-  const sinitBytes = Uint8Array.from(sinitValues);
-  // SINIT.INC holds an odd 2,575 bytes, but VECT.C only ever reads sinit[] and
-  // kosinit[] = sinit + 512 bytes = +256 words, so the highest word index the
-  // part can reach is 1023 + 256 = 1279.  1,280 words consume 2,560 bytes; the
-  // 15 trailing bytes are unreachable padding, not an off-by-one.
-  const sinit = new Int16Array(1280);
-  for (let index = 0; index < sinit.length; index += 1) {
-    sinit[index] = signed16(sinitBytes[index * 2] | (sinitBytes[index * 2 + 1] << 8));
-  }
   const psini = Uint8Array.from(psiniValues);
   const lsini4 = Int16Array.from(lsini4Values, signed16);
   const lsini16 = Int16Array.from(lsini16Values, signed16);
@@ -411,10 +377,6 @@ export function decodePlzAssets(sources) {
     spline: Object.freeze({ values: spline.length, fnv1a: fnv1a(wordsToBytes(spline)) }),
     releasedRata: Object.freeze({ values: releasedRata.length, fnv1a: fnv1a(wordsToBytes(releasedRata)) }),
     releasedSinit: Object.freeze({ values: releasedSinit.length, fnv1a: fnv1a(wordsToBytes(releasedSinit)) }),
-    rata: Object.freeze({ values: rata.length, fnv1a: fnv1a(wordsToBytes(rata)) }),
-    tile: Object.freeze({ values: tile.length, fnv1a: fnv1a(tile) }),
-    tilePalette: Object.freeze({ values: tilePalette.length, fnv1a: fnv1a(tilePalette) }),
-    sinit: Object.freeze({ values: sinitBytes.length, fnv1a: fnv1a(sinitBytes) }),
     psini: Object.freeze({ values: psini.length, fnv1a: fnv1a(psini) }),
     lsini4: Object.freeze({ values: lsini4.length, fnv1a: fnv1a(wordsToBytes(lsini4)) }),
     lsini16: Object.freeze({ values: lsini16.length, fnv1a: fnv1a(wordsToBytes(lsini16)) }),
@@ -429,10 +391,6 @@ export function decodePlzAssets(sources) {
 
   return Object.freeze({
     spline,
-    rata,
-    tile,
-    tilePalette,
-    sinit,
     releasedRata,
     releasedSinit,
     psini,
@@ -789,19 +747,11 @@ function makeCubeMaterial() {
 
 const CUBE_MATERIAL = makeCubeMaterial();
 
-export const PLZ_CUBE_MATERIAL_SIGNATURE = Object.freeze({
-  palette: fnv1a(CUBE_MATERIAL.basePalette),
-  texture0: fnv1a(CUBE_MATERIAL.textures[0]),
-  texture1: fnv1a(CUBE_MATERIAL.textures[1]),
-  texture2: fnv1a(CUBE_MATERIAL.textures[2]),
-  distortion: fnv1a(CUBE_MATERIAL.distortion),
-});
-
 // getspl(4*256 + frames*4) (VECT.C:137): each of RATA.INC's eight channels is
 // weighted against four control points by SPLINE.INC's four 256-entry
 // coefficient tables, accumulated in signed 32 bits and returned as the top 17
 // bits, which `shld cx,bx,1` makes a >>15 (SPLINE.ASM:35-72).
-export function plzSplineStateAt(decoded, frame) {
+function plzSplineStateAt(decoded, frame) {
   const position = 4 * 256 + frame * 4;
   const point = position >> 8;
   const fraction = position & 255;
@@ -899,7 +849,7 @@ function crossAndView(vertices, face) {
   return { nx, ny, nz, view };
 }
 
-export function plzCubeGeometryAt(decoded, frame) {
+function plzCubeGeometryAt(decoded, frame) {
   const state = plzSplineStateAt(decoded, frame);
   const vertices = rotateAndProject(decoded, state);
   const lsKx = state.lsKx & 8191;
@@ -1241,8 +1191,6 @@ class CubeRenderer {
     // lls[] is indexed by draw position, retaining the prior occupant's shade
     // (VECT.C:102,237-241).
     this.lastLight = new Int16Array(6);
-    // render() and renderPaced() reset this counter and obey the exported bound.
-    this.lastRenderAdvanceCount = 0;
   }
 
   prepareGeometry(frame) {
@@ -1265,7 +1213,6 @@ class CubeRenderer {
 
   // One vect() iteration: swappage, then calculate/draw/clear (VECT.C:117-128).
   advance(frame) {
-    this.lastRenderAdvanceCount += 1;
     // swappage cycles six states over three pages, alternating cop_scrl between
     // 4 and 0 (VECT.C:265-298).  That pan is what pageParity records, so a page
     // is presented through the same window it was drawn for.
@@ -1374,7 +1321,6 @@ class CubeRenderer {
   }
 
   seek(frame) {
-    this.lastRenderAdvanceCount = 0;
     if (frame < this.processedFrame
         || frame - this.processedFrame > PLZ_CUBE_MAX_ADVANCES_PER_RENDER) {
       this.rebuild(frame);
@@ -1389,7 +1335,6 @@ class CubeRenderer {
   }
 
   renderPaced(screen, wallFrame, pacing) {
-    this.lastRenderAdvanceCount = 0;
     if (wallFrame < this.processedWallFrame
         || wallFrame - this.processedWallFrame > PLZ_CUBE_MAX_ADVANCES_PER_RENDER) {
       this.rebuildPaced(wallFrame, pacing);
@@ -1606,13 +1551,3 @@ export class PlasmaEffect {
     });
   }
 }
-
-export const PLZ_MUSIC_TICK_SAMPLES = MUSIC_TICK_SAMPLES;
-export const PLZ_RETRACE_SAMPLES = RETRACE_SAMPLES;
-export const PLZ_PLASMA_CUE_TICKS = PLZ_TIMETABLE_TICKS;
-export const PLZ_PLASMA_CUE_FRAMES = PLZ_TIMETABLE;
-export const PLZ_PLASMA_END_FRAME = PLASMA_END_FRAME;
-export const PLZ_CUBE_GATE_TICKS = CUBE_GATE_TICKS;
-export const PLZ_CUBE_START_FRAME = CUBE_START_FRAME;
-export const PLZ_CUBE_EXIT_FRAME = CUBE_EXIT_FRAME;
-export const PLZ_CUBE_LAST_FRAME = CUBE_LAST_FRAME;

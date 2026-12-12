@@ -19,13 +19,13 @@ import {
   u2eEndActiveTick,
   u2ePacingAt,
 } from '../runtime/PACING.js';
-import { JellyEffect, jpLogoPalette } from './STILLS.js';
+import { JellyEffect, jpLogoPalette } from './JPLOGO.js';
 import {
   u2eNormal486StateAt, U2E_NORMAL_486_TERMINAL_PAGES,
 } from '../runtime/U2E_PACING.js';
 import { u2eNormal486PaletteEventsAt } from '../runtime/U2E_PALETTE.js';
-import { ALKU_NORMAL_486_PROVENANCE } from '../runtime/ALKU_PACING.js';
-import { U2A_NORMAL_486_PROVENANCE, u2aNormal486StateAt } from '../runtime/U2A_PACING.js';
+import { ALKU_NORMAL_486_PROFILE } from '../runtime/ALKU_PACING.js';
+import { U2A_NORMAL_486_PROFILE, u2aNormal486StateAt } from '../runtime/U2A_PACING.js';
 
 const SCREEN_WIDTH = 320;
 const SCREEN_HEIGHT = 200;
@@ -49,7 +49,7 @@ const AUDIO_RATE = 44100;
 // U2A.C:276's `if(a>11 && b>54)` gate lands 629 retraces after entry, beyond
 // the 521-frame stream's 537-tick end; the stream terminator always wins.
 const U2A_GATE_AUDIO_FRAME = 4_136_508;
-const U2A_DISPLAY_DELAY_FRAMES = 16;
+
 // MAIN/U2.ASM restarts raw Skaven order 18 before U2E. U2E.C performs its
 // deterministic 100-retrace transition, then waits for raw order 19.
 const U2E_ANIMATION_AUDIO_FRAME = 176_256;
@@ -265,7 +265,7 @@ function parseFace(polyData, offset, vertexCount, normalCount, label) {
 }
 
 /** Parse one FC VERS/NAME/VERT/NORM/POLY/ORD object file. */
-export function parseVisuObject(source, label = 'object') {
+function parseVisuObject(source, label = 'object') {
   const blocks = parseBlocks(source, label);
   const singletonBlocks = new Set(['VERS', 'NAME', 'VERT', 'NORM', 'POLY', 'ORD0']);
   const seenSingletons = new Set();
@@ -400,7 +400,7 @@ function readDelta(bytes, cursor, format) {
 }
 
 /** Decode the cumulative .0AB transform stream into random-access snapshots. */
-export function decodeVisuAnimation(source, objectCount) {
+function decodeVisuAnimation(source, objectCount) {
   const bytes = bytesOf(source, 'animation');
   if (!Number.isInteger(objectCount) || objectCount < 1 || objectCount > 4096) {
     fail('animation', `invalid object count ${objectCount}`);
@@ -541,7 +541,7 @@ function parseAnimationManifest(source) {
 }
 
 /** Parse a complete ASSETS.js scene map (`manifest`, `animation`, `frames`, `001`...). */
-export function parseVisuScene(assetMap, id = 'VISU') {
+function parseVisuScene(assetMap, id = 'VISU') {
   if (!assetMap || typeof assetMap !== 'object') fail(id, 'scene asset map is required');
   const manifest = bytesOf(assetMap.manifest, `${id} manifest`);
   if (manifest.length < 16 + 768
@@ -1665,7 +1665,7 @@ export class U2AEffect extends VisuEffect {
       if (this.restoreCache(screen, key)) return;
       if (timing.phase === 0) {
         this.nativeInherited ??= this.inherited.normalFrameAt(
-          ALKU_NORMAL_486_PROVENANCE.processDurationMs,
+          ALKU_NORMAL_486_PROFILE.processDurationMs,
         );
         screen.pixels.set(this.nativeInherited.pixels);
         screen.setPalette(timing.scenePalette ? this.palette : this.nativeInherited.palette);
@@ -1677,7 +1677,7 @@ export class U2AEffect extends VisuEffect {
             // The released cleanup overwrites the visible page in four
             // background-copy passes. Row watches bracket every store before
             // or after the actual VGA sample; no row straddles that callback.
-            const rows = U2A_NORMAL_486_PROVENANCE.cleanupPlaneFirstNewRows;
+            const rows = U2A_NORMAL_486_PROFILE.cleanupPlaneFirstNewRows;
             for (let plane = 0; plane < 4; plane += 1) {
               for (let y = rows[plane]; y < SCREEN_HEIGHT; y += 1) {
                 for (let x = plane; x < SCREEN_WIDTH; x += 4) {
@@ -1897,37 +1897,3 @@ export class U2EEffect extends VisuEffect {
     this.saveCache(screen, key);
   }
 }
-
-// Export fixed geometry and music-handoff constants as source observables.
-export const VISU_CONSTANTS = Object.freeze({
-  screenWidth: SCREEN_WIDTH,
-  screenHeight: SCREEN_HEIGHT,
-  windowTop: WINDOW_TOP,
-  windowBottom: WINDOW_BOTTOM,
-  projectionCenterX: PROJECTION_CENTER_X,
-  projectionCenterY: PROJECTION_CENTER_Y,
-  projectionHalfWidth: PROJECTION_HALF_WIDTH,
-  nearZ: NEAR_Z,
-  fixedUnit: FIXED_UNIT,
-  vgaRate: VGA_RATE,
-  projectionTable: AVISTAN,
-  u2aGateAudioFrame: U2A_GATE_AUDIO_FRAME,
-  u2aDisplayDelayFrames: U2A_DISPLAY_DELAY_FRAMES,
-  u2eAnimationAudioFrame: U2E_ANIMATION_AUDIO_FRAME,
-  u2eTransitionFrames: U2E_TRANSITION_FRAMES,
-  u2ePhysicalHeight: U2E_PHYSICAL_HEIGHT,
-  u2eFadeSetTick: U2E_FADESET_TICK,
-  u2eDoubleScanTick: U2E_DOUBLE_SCAN_TICK,
-});
-
-// Export source-level geometry routines for independent validation.
-export const VISU_INTERNALS = Object.freeze({
-  fillGouraudSpan,
-  gouraudStep,
-  sortObjectsByDistance,
-  objectDistance,
-  projectVertex,
-  clipNear,
-  clipOneScreenEdge,
-  projectionForFov,
-});

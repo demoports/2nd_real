@@ -84,5 +84,3 @@ export function secondRealityTrackerEventFrame(track, idealFrame, pacing = 'idea
     ticks * BigInt(tickClock.numerator) / BigInt(tickClock.denominator),
   );
 }
-
-export const SECOND_REALITY_IDEAL_TICK_FRAMES = IDEAL_TICK_FRAMES;

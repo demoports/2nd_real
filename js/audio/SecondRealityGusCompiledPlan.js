@@ -1,4 +1,4 @@
-import { readGusAsset, decodeGusAsset } from './SecondRealityGusAsset.js';
+import { readGusAsset } from './SecondRealityGusAsset.js';
 import { COMPILED_NORMAL_486_GUS_PLAN as manifest } from './SecondRealityGusCompiledPlanManifest.js';
 import { decodeGusPlanCommands } from './SecondRealityGusPlanCodec.js';
 import { importGusSourcePlan } from './SecondRealityGusPlan.js';
@@ -10,8 +10,8 @@ import { prepareStmikGusSamples } from './StmikGusSamples.js';
 
 // Independent canonical-source pin. An edited artifact/manifest cannot silently
 // substitute a self-consistent but different source program.
-export const COMPILED_GUS_CANONICAL_PLAN_ID = '7507758dae1603520b8fd527910b3d22744c854f1da2c5c4620841aa9d651209';
-export const COMPILED_GUS_PLAN_URL = new URL('../../data/audio/normal486-gus-plan.bin.gz', import.meta.url);
+const COMPILED_GUS_CANONICAL_PLAN_ID = '7507758dae1603520b8fd527910b3d22744c854f1da2c5c4620841aa9d651209';
+const COMPILED_GUS_PLAN_URL = new URL('../../data/audio/normal486-gus-plan.bin.gz', import.meta.url);
 
 function validateOptions(options) {
   if (!options || typeof options !== 'object' || Array.isArray(options)
@@ -67,25 +67,10 @@ async function assemble(bytes, score, signal) {
   return plan;
 }
 
-/** Reproducible source-plan startup cache, with no stored RAM or PCM. Missing
- * or corrupt assets fail; the slow source generator remains a verification
- * path, never a silent fallback during playback.
- */
+/** Load the authenticated source plan; missing or corrupt assets fail. */
 export async function loadCompiledNormal486GusPlan(pack, options = {}) {
   const { signal, url = COMPILED_GUS_PLAN_URL } = validateOptions(options);
   const score = await authenticateScore(pack, signal);
   const bytes = await readGusAsset(url, { signal, decodedBytes: manifest.decodedBytes, sha256: manifest.sha256 });
-  return assemble(bytes, score, signal);
-}
-
-/** Explicit byte input for offline loaders/tests. Accept gzip or an exact raw
- * payload; authenticate both score and artifact before reconstructing the plan.
- */
-export async function decodeCompiledNormal486GusPlan(input, pack, options = {}) {
-  const { signal } = validateOptions(options);
-  if (!(input instanceof Uint8Array) && !(input instanceof ArrayBuffer)) throw new TypeError('Expected compiled GUS bytes');
-  const owned = new Uint8Array(input).slice();
-  const score = await authenticateScore(pack, signal);
-  const bytes = await decodeGusAsset(owned, { signal, decodedBytes: manifest.decodedBytes, sha256: manifest.sha256 });
   return assemble(bytes, score, signal);
 }

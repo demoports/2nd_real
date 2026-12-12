@@ -1,10 +1,6 @@
 // Indexed-image loaders for Second Reality assets. Returned palettes contain
 // 256 RGB triplets; packed six-bit DAC values expand with source-authored << 2.
 
-import { decodeFLI } from './FLI.js';
-
-export { decodeFLI };
-
 const RGB_PALETTE_BYTES = 256 * 3;
 const IFF_HEADER_BYTES = 12;
 const FC_HEADER_BYTES = 16;
@@ -80,15 +76,6 @@ function readU32BE(bytes, offset, description = '32-bit field') {
 
 function emptyPalette() {
   return new Uint8Array(RGB_PALETTE_BYTES);
-}
-
-function copyPalette(palette) {
-  if (palette === undefined || palette === null) return emptyPalette();
-  const source = bytesOf(palette);
-  if (source.length !== RGB_PALETTE_BYTES) {
-    fail(`palette must contain ${RGB_PALETTE_BYTES} bytes`);
-  }
-  return new Uint8Array(source);
 }
 
 // Future Crew packed palettes use six-bit DAC values expanded as value << 2.
@@ -284,139 +271,19 @@ export function decodeLBM(source) {
   return result;
 }
 
-// Decode LBM2U/LBM2P FCFC (raw) and FCFD (row-packed) images. TECHNO and
-// DDSTARS use distinct linked layouts with specialized unpackers.
-export function decodeFCImage(source) {
-  const bytes = bytesOf(source);
-  checkRange(bytes, 0, FC_HEADER_BYTES, 'Future Crew image header');
-  const magic = readU16LE(bytes, 0, 'Future Crew image magic');
-  if (magic !== 0xfcfc && magic !== 0xfcfd) {
-    fail(`unsupported Future Crew image magic 0x${magic.toString(16)}`);
+// CRED.EXE stores raw FCFC images with a paragraph-aligned pixel offset.
+export function decodeCreditCard(bytes) {
+  const width = readU16LE(bytes, 2);
+  const height = readU16LE(bytes, 4);
+  const dataOffset = readU16LE(bytes, 8) * 16;
+  if (readU16LE(bytes, 0) !== 0xfcfc || width !== 160 || height !== 100
+      || readU16LE(bytes, 6) !== 256 || dataOffset !== FC_HEADER_BYTES + RGB_PALETTE_BYTES
+      || bytes.length !== dataOffset + width * height) {
+    fail('invalid released credit card');
   }
-
-  const width = readU16LE(bytes, 2, 'Future Crew image width');
-  const height = readU16LE(bytes, 4, 'Future Crew image height');
-  const pixelCount = checkedPixelCount(width, height);
-  const colorCount = readU16LE(bytes, 6, 'Future Crew color count');
-  const dataOffset = readU16LE(bytes, 8, 'Future Crew data paragraph') * 16;
-  if (colorCount < 1 || colorCount > 256) fail(`invalid color count ${colorCount}`);
-  checkRange(bytes, FC_HEADER_BYTES, colorCount * 3, 'Future Crew palette');
-  if (dataOffset < FC_HEADER_BYTES + colorCount * 3) fail('image data overlaps its palette');
-  if (dataOffset > bytes.length) fail('image data offset is outside the file');
-
-  const palette = expandVgaPalette(
-    bytes.subarray(FC_HEADER_BYTES, FC_HEADER_BYTES + colorCount * 3), colorCount,
-  );
-  const pixels = new Uint8Array(pixelCount);
-
-  if (magic === 0xfcfc) {
-    checkRange(bytes, dataOffset, pixelCount, 'FCFC pixel data');
-    if (dataOffset + pixelCount !== bytes.length) fail('bytes after FCFC pixel data');
-    pixels.set(bytes.subarray(dataOffset, dataOffset + pixelCount));
-    return { width, height, pixels, palette };
-  }
-
-  let offset = dataOffset;
-  for (let y = 0; y < height; y += 1) {
-    const rowLength = readU16LE(bytes, offset, `FCFD row ${y} length`);
-    offset += 2;
-    checkRange(bytes, offset, rowLength, `FCFD row ${y}`);
-    const rowEnd = offset + rowLength;
-    let x = 0;
-    while (offset < rowEnd) {
-      const token = bytes[offset];
-      offset += 1;
-      if (token & 0x80) {
-        const count = token & 0x7f;
-        if (count === 0) fail(`invalid zero-length repeat in FCFD row ${y}`);
-        if (offset >= rowEnd) fail(`truncated repeat in FCFD row ${y}`);
-        if (x + count > width) fail(`repeat overruns FCFD row ${y}`);
-        pixels.fill(bytes[offset], y * width + x, y * width + x + count);
-        offset += 1;
-        x += count;
-      } else {
-        if (x >= width) fail(`literal overruns FCFD row ${y}`);
-        pixels[y * width + x] = token;
-        x += 1;
-      }
-    }
-    if (x !== width) fail(`FCFD row ${y} decoded to ${x} pixels, expected ${width}`);
-  }
-  if (offset !== bytes.length) fail('bytes after FCFD row data');
-
-  return { width, height, pixels, palette };
-}
-
-// Decode Future Crew UH (pixels only) or Uh (palette plus pixels) files.
-export function decodeUH(source, options = {}) {
-  const bytes = bytesOf(source);
-  checkRange(bytes, 0, FC_HEADER_BYTES, 'UH header');
-  const magic = readU16LE(bytes, 0, 'UH magic');
-  if (magic !== 0x4855 && magic !== 0x6855) {
-    fail(`unsupported UH magic 0x${magic.toString(16)}`);
-  }
-
-  const width = readU16LE(bytes, 4, 'UH width');
-  const height = readU16LE(bytes, 6, 'UH height');
-  const pixelCount = checkedPixelCount(width, height);
-  let dataOffset = FC_HEADER_BYTES;
-  let palette;
-
-  if (magic === 0x6855) {
-    dataOffset = readU16LE(bytes, 2, 'Uh data paragraph') * 16;
-    checkRange(bytes, FC_HEADER_BYTES, RGB_PALETTE_BYTES, 'Uh palette');
-    if (dataOffset < FC_HEADER_BYTES + RGB_PALETTE_BYTES) {
-      fail('Uh image data overlaps its palette');
-    }
-    palette = expandVgaPalette(
-      bytes.subarray(FC_HEADER_BYTES, FC_HEADER_BYTES + RGB_PALETTE_BYTES), 256,
-    );
-  } else {
-    palette = copyPalette(options.palette);
-  }
-
-  checkRange(bytes, dataOffset, pixelCount, 'UH pixel data');
-  if (dataOffset + pixelCount !== bytes.length) fail('bytes after UH pixel data');
-  const pixels = new Uint8Array(bytes.subarray(dataOffset, dataOffset + pixelCount));
-  return { width, height, pixels, palette };
-}
-
-/** Detect and decode any indexed format supported by this module. */
-export function decodeIndexedAsset(source, options = {}) {
-  const bytes = bytesOf(source);
-  if (bytes.length >= 4 && text(bytes, 0, 4) === 'FORM') return decodeLBM(bytes);
-  if (bytes.length >= 2) {
-    const magic = readU16LE(bytes, 0);
-    if (magic === 0xfcfc || magic === 0xfcfd) return decodeFCImage(bytes);
-    if (magic === 0x4855 || magic === 0x6855) return decodeUH(bytes, options);
-  }
-  fail('unrecognized indexed-image format');
-}
-
-/** Fetch a resource as an ArrayBuffer with useful HTTP error reporting. */
-export async function fetchArrayBuffer(resource, options = {}) {
-  const { fetch: fetchImplementation = globalThis.fetch, ...requestInit } = options;
-  if (typeof fetchImplementation !== 'function') fail('Fetch API is unavailable');
-  const response = await fetchImplementation(resource, requestInit);
-  if (!response || typeof response.arrayBuffer !== 'function') {
-    fail('fetch did not return a Response-like object');
-  }
-  if ('ok' in response && !response.ok) {
-    const status = response.status ? ` ${response.status}` : '';
-    const statusText = response.statusText ? ` ${response.statusText}` : '';
-    fail(`failed to fetch ${String(resource)}:${status}${statusText}`);
-  }
-  return response.arrayBuffer();
-}
-
-/** Fetch and decode an indexed image. */
-export async function loadIndexedAsset(resource, options = {}) {
-  const { palette, ...fetchOptions } = options;
-  const buffer = await fetchArrayBuffer(resource, fetchOptions);
-  return decodeIndexedAsset(buffer, { palette });
-}
-
-/** Fetch and decode an Autodesk Animator FLI animation. */
-export async function loadFLI(resource, options = {}) {
-  return decodeFLI(await fetchArrayBuffer(resource, options));
+  return {
+    width, height,
+    pixels: bytes.subarray(dataOffset),
+    palette: expandVgaPalette(bytes.subarray(FC_HEADER_BYTES, dataOffset), 256),
+  };
 }

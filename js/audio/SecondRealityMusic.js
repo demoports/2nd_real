@@ -1003,10 +1003,6 @@ export class SecondRealityMusic extends EventTarget {
     return this.isMuted;
   }
 
-  toggleMute() {
-    return this.setMuted(!this.isMuted);
-  }
-
   // Visibility is a fail-closed gate independent of the user's mute preference;
   // it stays closed while an in-flight play command settles.
   setVisibilityBlocked(blocked) {

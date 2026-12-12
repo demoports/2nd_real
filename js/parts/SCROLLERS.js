@@ -6,7 +6,7 @@
 import { asBytes } from '../runtime/ASSETS.js';
 import { getPacingProfile } from '../runtime/PACING.js';
 import { waterNormal486StateAt } from '../runtime/WATER_PACING.js';
-import { forestNormal486StateAt, FOREST_NORMAL_486_PROVENANCE } from '../runtime/FOREST_PACING.js';
+import { forestNormal486StateAt, FOREST_NORMAL_486_PROFILE } from '../runtime/FOREST_PACING.js';
 import { IndexedFramebuffer } from '../runtime/VGA.js';
 
 const VGA_FRAME_RATE = 70;
@@ -32,7 +32,7 @@ const WATER_STRIP_WIDTH = 400;
 // its 45:53 fade gate explicitly. Its 64-wait base fade precedes scr(0). WATER
 // zero is 86:61; the 88:00 gate yields waits at retraces 13 and 14, the latter
 // being its first aliased DAC pass. Scroll starts at 89:16 and fade at 91:53.
-export const SCROLLER_TIMING = Object.freeze({
+const SCROLLER_TIMING = Object.freeze({
   forest: Object.freeze({
     scrollStart: 65 / VGA_FRAME_RATE,
     // The tracker predicate becomes true partway through retrace 1970, but
@@ -99,7 +99,7 @@ const FOREST_IDEAL_START = Object.freeze({
 // remain real presentation states; collapsing them would make FOREST appear
 // too early even though its soundtrack clock is correct. The 386 capture is
 // a representative proxy, while 486dx33 is the calibrated target profile.
-export const FOREST_PACING_SCHEDULES = Object.freeze({
+const FOREST_PACING_SCHEDULES = Object.freeze({
   normal: Object.freeze({
     ideal: forestSchedule('ideal', false, {
       ...FOREST_IDEAL_START,
@@ -182,7 +182,7 @@ export function forestReturnRetrace(pacing = 'ideal', standalone = false) {
 // the captured RGB values back to VGA6 and matching only complete palette
 // states. Intermediate, partially uploaded DAC frames are intentionally not
 // represented: Canvas2D presents the source's completed states atomically.
-export const WATER_FADE_IN_PASS_START_TICKS = Object.freeze({
+const WATER_FADE_IN_PASS_START_TICKS = Object.freeze({
   '486dx33': Object.freeze([
     14, 17, 20, 23, 25, 27, 30, 32, 34, 37, 39, 41, 44, 47, 49, 52,
     55, 57, 60, 62, 64, 67, 69, 71, 74, 76, 78, 81, 83, 85, 88, 90,
@@ -199,7 +199,7 @@ export const WATER_FADE_IN_PASS_START_TICKS = Object.freeze({
   ]),
 });
 
-export const WATER_SCROLL_PACING = Object.freeze({
+const WATER_SCROLL_PACING = Object.freeze({
   // DEMO.PAS cannot call scr(0) before raw 89:16 and the repeat loop's leading
   // waitr return at process-local tick 659.
   '486dx33': Object.freeze({ firstTick: 659, retracesPerIteration: 1 }),
@@ -211,7 +211,7 @@ export const WATER_SCROLL_PACING = Object.freeze({
 // every outer iteration also uploads and mutates all 256 DAC entries. These
 // are the completed pass starts fitted to clean VGA6 states and constrained by
 // the capture's exact black handoff (486 tick 2075, 386 tick 2137).
-export const WATER_FADE_OUT_PASS_START_TICKS = Object.freeze({
+const WATER_FADE_OUT_PASS_START_TICKS = Object.freeze({
   '486dx33': Object.freeze(Array.from(
     { length: 64 }, (_value, pass) => 1991 + Math.floor((1 + pass * 4) / 3),
   )),
@@ -225,7 +225,7 @@ export const WATER_FADE_OUT_PASS_START_TICKS = Object.freeze({
 // DEMO.PAS likewise executes a final fp==64 black DAC/scr pass before the
 // repeat-until condition releases.  The calibrated values are the completed
 // process-return ticks, one step beyond the 64 captured pass-start entries.
-export const WATER_RETURN_RETRACES = Object.freeze({
+const WATER_RETURN_RETRACES = Object.freeze({
   ideal: 2_055,
   '486dx33': 2_076,
   '386dx33': 2_139,
@@ -265,7 +265,7 @@ function rixSource(source, label, width, rows) {
 }
 
 /** Parse one original POS*.DAT or WAT*.DAT destination stream. */
-export function decodeScrollerMap(source, cellCount) {
+function decodeScrollerMap(source, cellCount) {
   const bytes = bytesOf(source, 'mapping stream');
   if (!Number.isInteger(cellCount) || cellCount <= 0) fail('invalid mapping cell count');
   const maximumCells = Math.floor(bytes.length / 2);
@@ -331,7 +331,7 @@ function calibratedWaterScrollIteration(tick, profileId) {
  * Music time stays canonical, while ignored waits delay only completed scr()
  * pages. Fade-out belongs to the same heavy iteration and advances with them.
  */
-export function waterPresentationAt(tick, pacing) {
+function waterPresentationAt(tick, pacing) {
   if (!Number.isSafeInteger(tick) || tick < 0) {
     throw new RangeError('WATER tick must be a safe integer >= 0');
   }
@@ -442,7 +442,7 @@ function forestPaletteAt(palette6, sourceFrame, fadePass = null) {
  * delay only completed pages. Fade-out couples each scr() page to one DAC pass,
  * so both ordinals stop together at black.
  */
-export function forestPresentationAt(tick, pacing = 'ideal', { standalone = false } = {}) {
+function forestPresentationAt(tick, pacing = 'ideal', { standalone = false } = {}) {
   if (!Number.isSafeInteger(tick) || tick < 0) {
     throw new RangeError('FOREST tick must be a safe integer >= 0');
   }
@@ -774,7 +774,7 @@ function normalForestPalettes(target) {
     palettes.push(current.slice());
     for (let i = 0; i < 177 * 3; i += 1) if (current[i] < target[i]) current[i] += 1;
   }
-  for (const elapsed of FOREST_NORMAL_486_PROVENANCE.fadeWaitCounts) {
+  for (const elapsed of FOREST_NORMAL_486_PROFILE.fadeWaitCounts) {
     palettes.push(current.slice());
     // Released image06EC/071A/0747 tests value > frames. Unlike the stale
     // Pascal source, it leaves value1 at1 when the returned wait count is1.

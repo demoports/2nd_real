@@ -12,14 +12,13 @@ import {
   TUNNEL_FIXED_WAIT_RETRACES as TIMELINE_TUNNEL_FIXED_WAIT_RETRACES,
 } from '../TIMELINE.js';
 
-export const TUNNEL_FRAME_RATE = 70;
+const TUNNEL_FRAME_RATE = 70;
 // TIMELINE derives both values from TUN10.PAS's leading wait and 1,061 loop
 // waits; importing them keeps one wait-model authority.
-export const TUNNEL_EXIT_FRAME = TUNNEL_EXIT_LOGICAL_FRAME;
-// Export the lead and presentation mapping as timing observables.
-export const TUNNEL_LEAD_RETRACES = 2;
+const TUNNEL_EXIT_FRAME = TUNNEL_EXIT_LOGICAL_FRAME;
+
 export const TUNNEL_FIXED_WAIT_RETRACES = TIMELINE_TUNNEL_FIXED_WAIT_RETRACES;
-export const TUNNEL_RING_POINTS = 64;
+const TUNNEL_RING_POINTS = 64;
 
 // TUN10 advances from the preceding waitr count. Its setup wait is overwritten
 // before use, and waitb_1 clears copperframecount on return (TUN10.PAS:147-200;
@@ -27,7 +26,7 @@ export const TUNNEL_RING_POINTS = 64;
 // anchors put page 26 at retrace 31/37 and black page 1052 at 1057/1063
 // (486/386). On the 386 proxy, pages 93..985 take two retraces; page 986 speeds
 // up as the fade reduces the active rings.
-export const TUNNEL_PACING_SCHEDULES = Object.freeze({
+const TUNNEL_PACING_SCHEDULES = Object.freeze({
   ideal: Object.freeze({
     profileId: 'ideal', firstCompletionRetrace: 2, initialLogicalFrame: 0,
   }),
@@ -70,7 +69,7 @@ function int16(value) {
 
 // Recreate TUNNEL.DAT (BALLGEN2.PAS) and the used portion of SINIT.DAT
 // (SINGEN.PAS) as exact signed 16-bit tables.
-export function createTunnelTables() {
+function createTunnelTables() {
   const pointX = new Int16Array(138 * TUNNEL_RING_POINTS);
   const pointY = new Int16Array(138 * TUNNEL_RING_POINTS);
   for (let radiusIndex = 0; radiusIndex < 138; radiusIndex += 1) {
@@ -139,7 +138,7 @@ function createPalette() {
 }
 
 const TABLES = createTunnelTables();
-export const TUNNEL_PALETTE = createPalette();
+const TUNNEL_PALETTE = createPalette();
 
 function createState() {
   return {
@@ -304,19 +303,6 @@ const PRESENTATION_EVENTS = Object.freeze(Object.fromEntries(
   ]),
 ));
 
-export const TUNNEL_FINAL_PRESENTATION_RETRACES = Object.freeze(Object.fromEntries(
-  Object.entries(PRESENTATION_EVENTS).map(([profileId, events]) => [
-    profileId, events.at(-1).completionRetrace,
-  ]),
-));
-
-function checkedRetrace(retrace) {
-  if (!Number.isSafeInteger(retrace) || retrace < 0) {
-    throw new RangeError('TUNNEL retrace must be a safe integer >= 0');
-  }
-  return retrace;
-}
-
 function eventIndexAt(retrace, events) {
   let low = 0;
   let high = events.length;
@@ -326,14 +312,6 @@ function eventIndexAt(retrace, events) {
     else high = middle;
   }
   return low - 1;
-}
-
-/** Return the last atomically completed source page visible on a wall retrace. */
-export function tunnelPresentationFrameAt(retrace, pacing = 'ideal') {
-  checkedRetrace(retrace);
-  const profile = getPacingProfile(pacing);
-  const eventIndex = eventIndexAt(retrace, PRESENTATION_EVENTS[profile.id]);
-  return eventIndex < 0 ? -1 : PRESENTATION_EVENTS[profile.id][eventIndex].logicalFrame;
 }
 
 function processRetraceAt(localTime) {

@@ -130,7 +130,6 @@ export async function createNormal486StmikInitializationTiming(pack, options = {
         instructionsThroughLastWrite: last.instructionOffset, ioCyclesThroughLastWrite: last.ioCycleOffset,
         sourceCyclesThroughLastWrite: last.firstWriteRelativeCycles, cpuSlices: entry.sliceInstructionOffsets.length }) };
     },
-    getProgress() { return { records: position, writes, complete: position === 21 && writes === 859 }; },
     finish() {
       if (position !== 21 || writes !== 859) throw new Error('Incomplete GUS initialization timing program');
       return { records: position, writes, complete: true };

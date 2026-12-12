@@ -3,7 +3,7 @@
 // from source state; the calibration contains only guest timing and pass order.
 import { glenzNormal486Timing, GLENZ_NORMAL_486_LINE_CYCLES } from './GLENZ_TIMING.js';
 
-export function sourceCrossings(polygons) {
+function sourceCrossings(polygons) {
   const heads = Array.from({ length: 256 }, () => []);
   for (const polygon of polygons) {
     for (let point = 0; point < polygon.points.length; point += 1) {
@@ -41,7 +41,7 @@ export function sourceCrossings(polygons) {
   return records;
 }
 
-export function mergeSourceCrossings(previous, current, background, vram, collect = true) {
+function mergeSourceCrossings(previous, current, background, vram, collect = true) {
   const writes = collect ? [] : null;
   let oldCursor = 0;
   let newCursor = 0;

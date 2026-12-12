@@ -9,7 +9,7 @@ import {
 } from '../TIMELINE.js';
 import { secondRealityTrackerEventFrame } from '../audio/SecondRealityClock.js';
 import { u2eEndActiveTick } from '../runtime/PACING.js';
-import { endNormal486StateAt, END_NORMAL_486_PROVENANCE } from '../runtime/END_PACING.js';
+import { endNormal486StateAt, END_NORMAL_486_PROFILE } from '../runtime/END_PACING.js';
 import {
   centeredTallImage,
   pacingProfileId,
@@ -24,7 +24,7 @@ import {
   VGA_WHITE,
 } from './BASE.js';
 
-export const END_PACING_SCHEDULES = Object.freeze({
+const END_PACING_SCHEDULES = Object.freeze({
   ideal: Object.freeze({
     profileId: 'ideal', standaloneWhiteStartRetrace: 1,
     decodeCompleteRetrace: 34, fadeInDelayRetrace: 35, firstNonWhiteRetrace: 36,
@@ -42,7 +42,7 @@ export const END_PACING_SCHEDULES = Object.freeze({
 // END.C:61-99 clears CRTC 09 scan doubling after the first wait, latches start
 // address 0, retains offset 40, and blits 400 single-scanline rows. The first
 // complete 320x400 presentation is retrace 2 on every profile.
-export const END_CRTC_TWEAK_RETRACE = 2;
+const END_CRTC_TWEAK_RETRACE = 2;
 
 const END_CRTC_WIDTH = 320;
 const END_VGA_PLANE_COUNT = 4;
@@ -184,7 +184,7 @@ export class EndLogoEffect extends TallStillEffect {
     if (this.normal486Scanout && state.processLocalMs !== undefined) {
       const scan = endNormal486StateAt(state.processLocalMs);
       if (scan.pass < 0 && this.inherited) {
-        this.inherited.render(screen, 0, { processLocalMs: END_NORMAL_486_PROVENANCE.inheritedProcessDurationMs });
+        this.inherited.render(screen, 0, { processLocalMs: END_NORMAL_486_PROFILE.inheritedProcessDurationMs });
       } else centeredTallImage(screen, this.asset);
       let palette = this.normalPalettes.get(scan.pass);
       if (!palette) {

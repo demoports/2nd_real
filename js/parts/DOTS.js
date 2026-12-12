@@ -8,17 +8,17 @@ import { truncDiv } from '../runtime/MATH.js';
 import { getPacingProfile } from '../runtime/PACING.js';
 import { dotsHealthy486StateAt, dotsHealthy486BackgroundTail, createDotsHealthy486Scanout } from '../runtime/DOTS_TIMING.js';
 
-export const DOTS_FRAME_RATE = 70;
-export const DOTS_FADE_FRAMES = 130;
-export const DOTS_RUN_FRAMES = 2450;
-export const DOTS_SNAPSHOT_INTERVAL = 64;
+const DOTS_FRAME_RATE = 70;
+const DOTS_FADE_FRAMES = 130;
+const DOTS_RUN_FRAMES = 2450;
+const DOTS_SNAPSHOT_INTERVAL = 64;
 
 // Silent-capture completed-state matching. DOTS.EXE is launched while the
 // preceding PLZ page is already black, so its two-wait DAC fade has completed
 // this many authored retraces by the canonical 77:00 chapter boundary. Once
 // visible, the drawing loop still completes one logical page per retrace on
 // both reference machines; this is a process lead, not a global time scale.
-export const DOTS_PACING_SCHEDULES = Object.freeze({
+const DOTS_PACING_SCHEDULES = Object.freeze({
   ideal: Object.freeze({ profileId: 'ideal', sourceLeadRetraces: 0 }),
   '486dx33': Object.freeze({ profileId: '486dx33', sourceLeadRetraces: 21 }),
   '386dx33': Object.freeze({ profileId: '386dx33', sourceLeadRetraces: 17 }),
@@ -34,17 +34,13 @@ const DOT_COUNT = 512;
 // healthy 486 START 3 trace begins at 20 and completes all 2,450 steps; the
 // normal DOS run instead corrupts its own code. Use the healthy reference for
 // the 486 port, preserving the working effect. Other profiles retain zero.
-export const DOTS_HEALTHY_486_INITIAL_SEQUENCE = 20;
+const DOTS_HEALTHY_486_INITIAL_SEQUENCE = 20;
 
 // Immutable anchors are shared by initial cursor and source heap state. Each
 // family bounds completed-state replay below 64 iterations; native scanout
 // then performs at most one additional draw into its presentation buffer.
-export const DOTS_SEEK_ANCHOR_COUNT = Math.floor(DOTS_RUN_FRAMES / DOTS_SNAPSHOT_INTERVAL) + 1;
-export const DOTS_SEEK_ANCHOR_STATE_BYTES = VGA_BYTES + DOT_COUNT * 6 * 2;
-export const DOTS_SEEK_ANCHOR_MEMORY_BYTES =
-  DOTS_SEEK_ANCHOR_COUNT * DOTS_SEEK_ANCHOR_STATE_BYTES;
-export const DOTS_MAX_ADVANCES_PER_RENDER = DOTS_SNAPSHOT_INTERVAL - 1;
-export const DOTS_MAX_SCANOUT_ADVANCES_PER_RENDER = DOTS_SNAPSHOT_INTERVAL;
+
+const DOTS_MAX_ADVANCES_PER_RENDER = DOTS_SNAPSHOT_INTERVAL - 1;
 
 const sharedSeekAnchors = new Map();
 
@@ -61,7 +57,7 @@ function sourceFrame(localTime) {
   return Math.max(0, Math.floor(time * DOTS_FRAME_RATE + 1e-7));
 }
 
-export function dotsPresentationFrameAt(tick, pacing = 'ideal') {
+function dotsPresentationFrameAt(tick, pacing = 'ideal') {
   if (!Number.isSafeInteger(tick) || tick < 0) {
     throw new RangeError('DOTS tick must be a safe integer >= 0');
   }
@@ -72,7 +68,7 @@ export function dotsPresentationFrameAt(tick, pacing = 'ideal') {
   );
 }
 
-export const DOTS_SIN1024 = Int16Array.from({ length: 1024 }, (_value, index) => (
+const DOTS_SIN1024 = Int16Array.from({ length: 1024 }, (_value, index) => (
   Math.trunc(Math.sin(index * Math.PI * 2 / 1024) * 256)
 ));
 
@@ -308,7 +304,6 @@ export class DotsEffect {
     this.lastScanoutFrame = -1;
     this.scanoutPixels = new Uint8Array(VISIBLE_BYTES);
     this.scanoutPaletteEvents = [];
-    this.lastRestoreFrame = 0;
     this.lastReplayFrames = 0;
     this.snapshots.clear();
     const anchors = sharedSeekAnchors.get(this.snapshotFamily);
@@ -336,7 +331,6 @@ export class DotsEffect {
       }
     }
     if (snapshot) restoreState(this, snapshot);
-    this.lastRestoreFrame = this.frame;
   }
 
   advanceTo(targetFrame) {
@@ -404,7 +398,6 @@ export class DotsEffect {
 
   drawDot(index) {
     // Normal-core instruction offsets from released ASM image 0x56d8.
-    // Ordered store timing is independently checked by tools/verify-dots.
     const scanout = this.activeScanout;
     const instruction = scanout?.instructions ?? 0;
     const x = this.x[index];
@@ -495,7 +488,6 @@ export class DotsEffect {
       return;
     }
     const timelineFrame = dotsPresentationFrameAt(sourceFrame(localTime), this.pacing);
-    this.lastRestoreFrame = this.frame;
     this.lastReplayFrames = 0;
     if (timelineFrame < DOTS_FADE_FRAMES) {
       screen.pixels.set(BACKGROUND.subarray(0, VISIBLE_BYTES));

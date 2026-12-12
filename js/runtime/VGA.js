@@ -2,8 +2,8 @@
 // and ENDSCRL 640x400. Effects write indices; presentation converts to RGBA.
 
 // Default logical page; present() adopts each part's native raster size.
-export const WIDTH = 320;
-export const HEIGHT = 200;
+const WIDTH = 320;
+const HEIGHT = 200;
 
 const PALETTE_SIZE = 256 * 3;
 
@@ -15,7 +15,7 @@ const VGA6_TO_RGB8 = Uint8Array.from(
 );
 const LITTLE_ENDIAN = new Uint8Array(new Uint32Array([0x0a0b0c0d]).buffer)[0] === 0x0d;
 
-export function createCanvas(width = WIDTH, height = HEIGHT) {
+function createCanvas(width = WIDTH, height = HEIGHT) {
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -72,7 +72,7 @@ export function resolveIndexedRaster6(
   return output;
 }
 
-export function grayscalePalette() {
+function grayscalePalette() {
   const palette = new Uint8ClampedArray(PALETTE_SIZE);
   for (let color = 0; color < 256; color += 1) {
     palette[color * 3] = color;
@@ -80,35 +80,6 @@ export function grayscalePalette() {
     palette[color * 3 + 2] = color;
   }
   return palette;
-}
-
-// Shared palette and indexed-drawing helpers; source arithmetic stays local.
-export function fadePalette(source, amount, target = 0) {
-  const factor = Math.max(0, Math.min(1, amount));
-  const output = new Uint8ClampedArray(PALETTE_SIZE);
-  const targetColor = Array.isArray(target) || ArrayBuffer.isView(target)
-    ? target
-    : [target, target, target];
-  for (let index = 0; index < PALETTE_SIZE; index += 1) {
-    const goal = targetColor[index % 3] ?? 0;
-    output[index] = source[index] + (goal - source[index]) * factor;
-  }
-  return output;
-}
-
-export function cyclePalette(source, first, last, offset) {
-  const output = Uint8ClampedArray.from(source);
-  const count = Math.max(0, last - first + 1);
-  if (!count) return output;
-  const shift = ((offset % count) + count) % count;
-  for (let color = 0; color < count; color += 1) {
-    const from = (first + color) * 3;
-    const to = (first + ((color + shift) % count)) * 3;
-    output[to] = source[from];
-    output[to + 1] = source[from + 1];
-    output[to + 2] = source[from + 2];
-  }
-  return output;
 }
 
 export class IndexedFramebuffer {
@@ -198,90 +169,6 @@ export class IndexedFramebuffer {
     }
   }
 
-  getPixel(x, y) {
-    const ix = x | 0;
-    const iy = y | 0;
-    if (ix < 0 || iy < 0 || ix >= this.width || iy >= this.height) return 0;
-    return this.pixels[iy * this.width + ix];
-  }
-
-  blit(source, dx = 0, dy = 0, options = {}) {
-    const sourcePixels = source.pixels ?? source;
-    const sourceWidth = source.width ?? options.width;
-    const sourceHeight = source.height ?? options.height;
-    if (!sourcePixels || !sourceWidth || !sourceHeight) return;
-    const transparent = options.transparent;
-    const sourceX = options.sourceX ?? 0;
-    const sourceY = options.sourceY ?? 0;
-    const copyWidth = options.copyWidth ?? sourceWidth;
-    const copyHeight = options.copyHeight ?? sourceHeight;
-    for (let sy = 0; sy < copyHeight; sy += 1) {
-      const ty = (dy | 0) + sy;
-      const py = sourceY + sy;
-      if (ty < 0 || ty >= this.height || py < 0 || py >= sourceHeight) continue;
-      for (let sx = 0; sx < copyWidth; sx += 1) {
-        const tx = (dx | 0) + sx;
-        const px = sourceX + sx;
-        if (tx < 0 || tx >= this.width || px < 0 || px >= sourceWidth) continue;
-        const color = sourcePixels[py * sourceWidth + px];
-        if (transparent === undefined || color !== transparent) {
-          this.pixels[ty * this.width + tx] = color;
-        }
-      }
-    }
-  }
-
-  line(x0, y0, x1, y1, color) {
-    let ax = Math.round(x0);
-    let ay = Math.round(y0);
-    const bx = Math.round(x1);
-    const by = Math.round(y1);
-    const dx = Math.abs(bx - ax);
-    const sx = ax < bx ? 1 : -1;
-    const dy = -Math.abs(by - ay);
-    const sy = ay < by ? 1 : -1;
-    let error = dx + dy;
-    while (true) {
-      if (ax >= 0 && ay >= 0 && ax < this.width && ay < this.height) {
-        this.pixels[ay * this.width + ax] = color & 255;
-      }
-      if (ax === bx && ay === by) break;
-      const twice = error * 2;
-      if (twice >= dy) { error += dy; ax += sx; }
-      if (twice <= dx) { error += dx; ay += sy; }
-    }
-  }
-
-  polygon(points, color) {
-    if (!points || points.length < 3) return;
-    let minY = this.height - 1;
-    let maxY = 0;
-    for (const point of points) {
-      minY = Math.min(minY, Math.ceil(point[1]));
-      maxY = Math.max(maxY, Math.floor(point[1]));
-    }
-    minY = Math.max(0, minY);
-    maxY = Math.min(this.height - 1, maxY);
-    const intersections = [];
-    for (let y = minY; y <= maxY; y += 1) {
-      intersections.length = 0;
-      const scanY = y + 0.5;
-      for (let index = 0; index < points.length; index += 1) {
-        const a = points[index];
-        const b = points[(index + 1) % points.length];
-        if ((a[1] <= scanY && b[1] > scanY) || (b[1] <= scanY && a[1] > scanY)) {
-          intersections.push(a[0] + (scanY - a[1]) * (b[0] - a[0]) / (b[1] - a[1]));
-        }
-      }
-      intersections.sort((a, b) => a - b);
-      for (let edge = 0; edge + 1 < intersections.length; edge += 2) {
-        const left = Math.max(0, Math.ceil(intersections[edge]));
-        const right = Math.min(this.width - 1, Math.floor(intersections[edge + 1]));
-        if (right >= left) this.pixels.fill(color & 255, y * this.width + left, y * this.width + right + 1);
-      }
-    }
-  }
-
   ensureCanvas() {
     if (this.canvas) return;
     this.canvas = createCanvas(this.width, this.height);
@@ -296,9 +183,9 @@ export class IndexedFramebuffer {
       const offset = color * 3;
       // Preserve vga6 << 2 bytes for source arithmetic; expand DAC 63 to Canvas
       // 255 only during presentation.
-      const red = VGA6_TO_RGB8[this.palette[offset] >>> 2];
-      const green = VGA6_TO_RGB8[this.palette[offset + 1] >>> 2];
-      const blue = VGA6_TO_RGB8[this.palette[offset + 2] >>> 2];
+      const red = vga6ToRgb8(this.palette[offset] >>> 2);
+      const green = vga6ToRgb8(this.palette[offset + 1] >>> 2);
+      const blue = vga6ToRgb8(this.palette[offset + 2] >>> 2);
       this.rgbaPalette[color] = LITTLE_ENDIAN
         ? (0xff000000 | (blue << 16) | (green << 8) | red) >>> 0
         : ((red << 24) | (green << 16) | (blue << 8) | 0xff) >>> 0;

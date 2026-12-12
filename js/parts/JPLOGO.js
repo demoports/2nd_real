@@ -48,8 +48,8 @@ const JELLY_SCROLL_OFFSETS = Object.freeze((() => {
   return offsets;
 })());
 const JELLY_STATIC_END_RETRACE = 2 + JELLY_SCROLL_OFFSETS.length;
-export const JPLOGO_FIRST_BOUNCE_RETRACE = JELLY_STATIC_END_RETRACE + 1;
-export const JPLOGO_SETTLED_SOURCE_RETRACE = 463;
+const JPLOGO_FIRST_BOUNCE_RETRACE = JELLY_STATIC_END_RETRACE + 1;
+const JPLOGO_SETTLED_SOURCE_RETRACE = 463;
 
 function jellySchedule(profileId, firstVisibleRetrace, finalSettledRetrace, missingRanges) {
   return Object.freeze({
@@ -69,7 +69,7 @@ function jellySchedule(profileId, firstVisibleRetrace, finalSettledRetrace, miss
 // adds the return value to `frame`; gaps therefore hold the last complete page
 // and then skip the corresponding logical bounce frames. Raster tearing while
 // a 400-line page is being built is intentionally outside this frame model.
-export const JPLOGO_PACING_SCHEDULES = Object.freeze({
+const JPLOGO_PACING_SCHEDULES = Object.freeze({
   '486dx33': jellySchedule('486dx33', JPLOGO_BOUNCE_FIRST_RETRACES['486dx33'] - 84, 486, [
     [115, 115], [119, 119], [121, 123], [127, 127], [200, 200],
     [202, 203], [207, 207], [352, 353], [355, 355], [371, 373],
@@ -137,7 +137,7 @@ function jellyBounds() {
 const JELLY_BOUNDS = jellyBounds();
 
 // Regenerate JPLOGO/SIN1024.INC, the table indexed at JP.C:94.
-export const JP_SINE_1024 = Int16Array.from({ length: 1024 }, (_value, index) => (
+const JP_SINE_1024 = Int16Array.from({ length: 1024 }, (_value, index) => (
   clamp(Math.trunc(Math.sin(index * Math.PI * 2 / 1024) * 256), -255, 255)
 ));
 

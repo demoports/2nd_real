@@ -1,8 +1,6 @@
 // Register-driven GF1 voice engine. It does not include a tracker, ISA/DMA
 // controller, host resampler, analog filter, or a claimed bit-exact DAC model.
-// Vendor derivations and remaining hardware questions: tools/verify-gus/README.md.
 
-export const GF1_VOICE_CLOCK = 617400;
 export const GF1_RAM_BYTES = 1 << 20;
 export const GF1_PHASE_BITS = 9;
 export const GF1_PHASE_ONE = 1 << GF1_PHASE_BITS;
@@ -104,7 +102,7 @@ function attenuatedGain(volume, offset) {
  * separate scheduler concern. The initial state is out of reset with DAC muted.
  *
  * Eight-bit registers use the HIGH byte of writeRegister's raw 16-bit word,
- * exactly as on the GF1 data port. writeRegister8 is an explicit convenience.
+ * exactly as on the GF1 data port.
  */
 export class GravisUltrasound {
   constructor({ activeVoices = 16 } = {}) {
@@ -120,21 +118,8 @@ export class GravisUltrasound {
     this.mixRightQ40 = 0;
   }
 
-  get sampleRate() { return GF1_VOICE_CLOCK / this.activeVoices; }
-  get sampleRateNumerator() { return GF1_VOICE_CLOCK; }
-  get sampleRateDenominator() { return this.activeVoices; }
-  get elapsedSeconds() { return this.clockTicks / GF1_VOICE_CLOCK; }
-  get irqPending() {
-    return !!(this.resetControl & 4)
-      && this.voices.slice(0, this.activeVoices).some(v => v.waveIRQ || v.rampIRQ);
-  }
-
   selectVoice(index) {
     this.selectedVoice = integer(index, 0, 31, 'Voice index');
-  }
-
-  getVoiceState(index = this.selectedVoice) {
-    return { ...this.voices[integer(index, 0, 31, 'Voice index')] };
   }
 
   /** Detached state at a completed native-frame/register-write boundary.
@@ -213,11 +198,6 @@ export class GravisUltrasound {
     this.ram.set(bytes, address);
   }
 
-  writeRegister8(register, value, voice = this.selectedVoice) {
-    integer(value, 0, 255, '8-bit register value');
-    this.writeRegister(register, value << 8, voice);
-  }
-
   writeRegister(register, value, voice = this.selectedVoice) {
     integer(register, 0, 255, 'Register');
     integer(value, 0, 65535, 'Register word');
@@ -268,38 +248,6 @@ export class GravisUltrasound {
         v.rampIRQ = (byte & 0xa0) === 0xa0;
         break;
       default: throw new RangeError(`Unsupported GF1 register 0x${register.toString(16)}`);
-    }
-  }
-
-  readRegister(register, voice = this.selectedVoice) {
-    integer(register, 0, 255, 'Register');
-    const v = this.voices[integer(voice, 0, 31, 'Voice index')];
-    if (register === 0x4c) return this.resetControl << 8;
-    switch (register & 0x7f) {
-      case 0x00: return (v.control | (v.waveIRQ ? 0x80 : 0)) << 8;
-      case 0x01: return v.frequency;
-      case 0x02: return v.start >>> 16;
-      case 0x03: return v.start & 0xffff;
-      case 0x04: return v.end >>> 16;
-      case 0x05: return v.end & 0xffff;
-      case 0x06: return v.rampRate << 8;
-      case 0x07: return v.rampStart << 4;
-      case 0x08: return v.rampEnd << 4;
-      case 0x09: return v.volume << 4;
-      case 0x0a: return v.position >>> 16;
-      case 0x0b: return v.position & 0xffff;
-      case 0x0c: return v.pan << 8;
-      case 0x0d: return (v.rampControl | (v.rampIRQ ? 0x80 : 0)) << 8;
-      case 0x0e: return (this.activeVoices - 1) << 8;
-      case 0x0f: {
-        const index = this.voices.findIndex((state, i) => i < this.activeVoices && (state.waveIRQ || state.rampIRQ));
-        if (index < 0) return 0xe000;
-        const pending = this.voices[index];
-        const result = 0x20 | index | (pending.waveIRQ ? 0 : 0x80) | (pending.rampIRQ ? 0 : 0x40);
-        pending.waveIRQ = pending.rampIRQ = false;
-        return result << 8;
-      }
-      default: throw new RangeError(`Unsupported GF1 read register 0x${register.toString(16)}`);
     }
   }
 
@@ -394,21 +342,5 @@ export class GravisUltrasound {
     // Products and sums fit exactly in JavaScript's integer mantissa, including
     // all 32 full-volume voices. No DAC rounding or saturation is invented here.
     return { left: this.mixLeftQ40, right: this.mixRightQ40, denominator: GF1_MIX_ONE };
-  }
-
-  renderFrames(frameCount, output = null, offset = 0) {
-    integer(frameCount, 0, 0x7fffffff, 'Frame count');
-    if (output === null) output = new Float64Array(frameCount * 2);
-    if (!(output instanceof Float32Array) && !(output instanceof Float64Array)) {
-      throw new TypeError('GF1 output requires a floating point typed array');
-    }
-    integer(offset, 0, output.length, 'Output offset');
-    if (frameCount * 2 > output.length - offset) throw new RangeError('GF1 output buffer is too short');
-    for (let i = 0; i < frameCount; i++) {
-      this._clockFrame();
-      output[offset++] = this.mixLeftQ40 / GF1_MIX_ONE;
-      output[offset++] = this.mixRightQ40 / GF1_MIX_ONE;
-    }
-    return output;
   }
 }

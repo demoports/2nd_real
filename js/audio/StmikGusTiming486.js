@@ -1,6 +1,5 @@
 // Source-counted active/shutdown timings, calibrated only by dispatcher entry
 // cycles and CPU slice boundaries. Initialization timing is not approximated.
-import { createNormal486StmikGusProgram } from './SecondRealityGusProgram.js';
 import { StmikGusTiming, stmikGusBranchKey } from './StmikGusTiming.js';
 import { STMIK_GUS_TIMING_PROVENANCE } from './StmikGusTimingMicrocode.js';
 import { STMIK_GUS_486_PROFILE, STMIK_GUS_486_PACKED } from './StmikGusTiming486Profile.js';
@@ -64,8 +63,7 @@ function attacher(records) {
         }
       }
       if (!group.driverStateAfter) throw new Error('Missing generated driver state');
-      const { statistics, ...after } = group.driverStateAfter;
-      if (JSON.stringify(result.state) !== JSON.stringify(after)) throw new Error('GUS source driver-state drift');
+      if (JSON.stringify(result.state) !== JSON.stringify(group.driverStateAfter)) throw new Error('GUS source driver-state drift');
       const commands = result.commands.map(command => {
         const sliceCount = stmikGusSliceCount(entry.sliceOffsets, command.instructionOffset);
         const cpuCycle = entry.entryCpuCycle + command.entryWatchCycleOffset + sliceCount;
@@ -81,7 +79,6 @@ function attacher(records) {
         entryCpuCycle: entry.entryCpuCycle, endpointCpuCycle, instructions: result.instructions,
         ioCycles: result.ioCycles, sourceCycles: result.totalCycles, cpuSlices: endpointSlices }) };
     },
-    getProgress() { return { records: position, writes, complete: position === records.length && writes === 924290 }; },
     finish() {
       if (position !== records.length || writes !== 924290) throw new Error('Incomplete GUS timing program');
       return { records: position, writes, complete: true };
@@ -96,17 +93,4 @@ function attacher(records) {
 export async function createNormal486StmikGusTiming(pack, options = {}) {
   const { records } = await authenticate(pack, options);
   return attacher(records);
-}
-
-/** Complete source program with explicit timing coverage on each group.
- * Initialization859 writes, RAM uploads and lifecycle transitions have
- * timing.supported=false and receive no invented timestamp.
- */
-export async function createTimedNormal486StmikGusProgram(pack, options = {}) {
-  const { bytes, records } = await authenticate(pack, options);
-  const program = createNormal486StmikGusProgram(bytes, options), timing = attacher(records);
-  return (function* () {
-    for (const group of program) yield timing.apply(group);
-    timing.finish();
-  })();
 }

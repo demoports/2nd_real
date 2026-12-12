@@ -23,22 +23,11 @@ import {
 } from './SecondRealitySoundtrack.js';
 import { NATIVE_486_SONGS, native486SongSchedule, usesNative486Clock } from './SecondRealityNativeClock.js';
 
-export {
-  SKAVEN_PLAYBACK_TEMPO,
-  SKAVEN_TEMPO_OFFSET,
-  prepareSecondRealityModule,
-} from './SecondRealitySoundtrack.js';
-export {
-  SECOND_REALITY_SAMPLE_RATE,
-  secondReality486AudioClock,
-  secondRealityTrackerEventFrame,
-} from './SecondRealityClock.js';
-export { SECOND_REALITY_LOOPING } from '../runtime/LOADER_TIMING.js';
+export { SECOND_REALITY_LOOPING, SECOND_REALITY_SAMPLE_RATE };
 
 // Four ULPs remain below half a frame through 2^49 - 1 but can cross a frame
 // near 2^50. All floating-point transport clocks share this inclusive ceiling.
 export const MAX_TRANSPORT_FRAMES = 2 ** 49 - 1;
-export const VGA_FRAME_RATE = 70;
 
 // The released demo uses STMIK 3.00's S3M semantics for every CPU profile.
 // Keep these separate from the selected tracker clock and oscillator scale.
@@ -65,7 +54,6 @@ function createSegmentReplay(modules, moduleIndex, sampleRate, pacing, nativeSon
 }
 
 // Derive the resident player's retained fields from prior song execution.
-// Captured channel states are verification data, never playback inputs.
 export function native486StmikInitialChannels(modules, songIndex, cache = new Map()) {
   if (!Number.isInteger(songIndex) || songIndex < 0 || songIndex >= NATIVE_486_SONGS.length) {
     throw new RangeError('Invalid native song index for retained tracker state');
@@ -105,37 +93,15 @@ export function secondRealityFrameAt(time, maximumFrame = MAX_TRANSPORT_FRAMES) 
   const roundTripSlop = secondRealityFrameRoundTripSlop(scaled);
   return Math.min(cap, Math.floor(scaled + roundTripSlop));
 }
-// PAM/OUTTAA.C:45-47 steps 45 animation frames, waiting four retraces each.
-export const PAM_RETRACE_FRAMES = 45 * 4;
-// BEG/BEG.C:24 holds for 32 retraces; BEG.C:80-83 fades for 129 (c = 0..128).
-const TITLE_HOLD_RETRACE_FRAMES = 32;
-const TITLE_FADE_RETRACE_FRAMES = 129;
-export const TITLE_TRANSITION_FRAMES = TITLE_HOLD_RETRACE_FRAMES + TITLE_FADE_RETRACE_FRAMES;
-// The ideal loader model keeps PAM's 180 waits and BEG's 161 waits. Calibrated
-// process boundaries live in LOADER_TIMING.js.
 const SKAVEN_ORDER_14_FRAMES = 4_780_944;
 const SKAVEN_INTRO_TAIL_FRAMES = 22_050;
 export const SKAVEN_INTRO_CUTOFF_FRAMES =
   SKAVEN_ORDER_14_FRAMES + SKAVEN_INTRO_TAIL_FRAMES;
-// The raw replay has no synthetic title gap; TIMELINE.js names the zero span.
-export const TITLE_GAP_FRAMES = 0;
 // JPLOGO exits 786 retraces after raw PM order 98, before the song wraps.
 export const PURPLE_MOTION_CUTOFF_FRAMES = 16_379_916;
 // `SECOND 3` restarts Purple Motion at raw order 42 (U2.ASM:860-863), then
 // follows the same order-98 plus 786-retrace JPLOGO cutoff as the complete run.
 export const PURPLE_MOTION_ORDER_42_CUTOFF_FRAMES = 10_996_812;
-// `SECOND 5` restarts Skaven at raw order 25 (U2.ASM:902-905). These are the
-// first raw order-33 entry and the first later 63 -> 33 jump on that path.
-export const SKAVEN_ORDER_25_LOOP_START_FRAMES = 2_291_328;
-export const SKAVEN_ORDER_25_LOOP_FRAMES = 13_672_692;
-// Bare `U` starts at raw order 70 (U2.ASM:891-894), then joins the 33..63 loop.
-export const SKAVEN_HIDDEN_LOOP_START_FRAMES = 5_537_376;
-export const SKAVEN_HIDDEN_LOOP_FRAMES = 16_918_740;
-// U2E's lead-in is visual; no PCM is inserted between segments. TIMELINE.js
-// names both units and requires an integral audio-frame span.
-export const INTERSTITIAL_SECONDS = 0;
-export const INTERSTITIAL_FRAMES = 0;
-
 export function assertSecondRealitySampleRate(sampleRate) {
   if (!Number.isFinite(sampleRate)
       || sampleRate !== SECOND_REALITY_SAMPLE_RATE) {

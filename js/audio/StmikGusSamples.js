@@ -7,9 +7,6 @@ export const STMIK_GUS_UNKNOWN_BYTE_POLICY = Object.freeze({
   id: 'uninitialized-heap-signed-zero',
   unsignedFill: 128,
   signedFill: 0,
-  // Verified for the two Second Reality modules: unknown bytes are outside
-  // normal/offset reads; the seven partial-address states reaching them mute.
-  evidence: 'verification/native-stmik-gus-address-transients.json',
 });
 export const STMIK_GUS_RUNTIME_HEADER_OFFSETS = Object.freeze([14, 15]);
 
@@ -156,21 +153,4 @@ export function prepareStmikGusSamples(source) {
   }
   return { instruments, uploads, nextBlock: cursor, knownBytes, unknownBytes,
     unknownBytePolicy: STMIK_GUS_UNKNOWN_BYTE_POLICY };
-}
-
-/** Upload only declared ranges; allocator reset is not a RAM clear. */
-export function uploadStmikGusSamples(gf1, prepared) {
-  if (!gf1 || typeof gf1.loadRAM !== 'function' || !Array.isArray(prepared?.uploads)) {
-    throw new TypeError('STMIK upload requires a GF1 RAM target and prepared samples');
-  }
-  // Check all destinations before the first mutation.
-  for (const upload of prepared.uploads) {
-    if (!(upload.bytes instanceof Uint8Array) || !Number.isSafeInteger(upload.address)
-      || upload.address < 0 || upload.address + upload.bytes.length > GF1_RAM_BYTES) {
-      throw new RangeError('Invalid prepared GUS upload range');
-    }
-  }
-  for (const upload of prepared.uploads) gf1.loadRAM(upload.address, upload.bytes);
-  return { uploadedBytes: prepared.uploads.reduce((n, upload) => n + upload.bytes.length, 0),
-    unknownFilledBytes: prepared.unknownBytes };
 }

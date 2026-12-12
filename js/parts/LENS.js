@@ -7,10 +7,10 @@ import { truncDiv } from '../runtime/MATH.js';
 import { getPacingProfile } from '../runtime/PACING.js';
 import { lensNormal486StateAt, lensNormal486Previous } from '../runtime/LENS_PACING.js';
 
-export const LENS_FRAME_RATE = 70;
-export const LENS_REVEAL_FRAMES = 300;
-export const LENS_PATH_FRAMES = 715;
-export const LENS_ROTAZOOM_FRAMES = 2000;
+const LENS_FRAME_RATE = 70;
+const LENS_REVEAL_FRAMES = 300;
+const LENS_PATH_FRAMES = 715;
+const LENS_ROTAZOOM_FRAMES = 2000;
 // PART1 finishes after 300 waits, then the source holds the uncovered image
 // until raw PM 48:44 and consumes one more dis_waitb before PART2. With PART1's
 // first rendered frame anchored at raw order 47:00, the first lens path frame
@@ -18,15 +18,14 @@ export const LENS_ROTAZOOM_FRAMES = 2000;
 // hold waits; PART3's leading wait makes rotazoom frame zero local retrace
 // 1158 when CPU-only setup is omitted. These tracker/process holds must not be
 // compressed into 300+720.
-export const LENS_MOVE_START = 437;
-export const LENS_ROTAZOOM_START = 1158;
-export const LENS_EFFECT_FRAMES = LENS_ROTAZOOM_START + LENS_ROTAZOOM_FRAMES;
+const LENS_MOVE_START = 437;
+const LENS_ROTAZOOM_START = 1158;
 
 // PART2 waits after drawing. On the 386 proxy, some draws span two tracker
 // ticks: the prior page holds, the completed page follows, and the intervening
 // authored state is never atomic. Starts come from VGA6 hashes against authored
 // pages; START 3 differs because it enters at another CPU/audio phase.
-export const LENS_386_PART2_HOLD_STARTS = Object.freeze({
+const LENS_386_PART2_HOLD_STARTS = Object.freeze({
   normal: Object.freeze([
     57, 61, 65, 69, 73, 77, 81, 89, 93, 113, 146, 178, 210, 275, 307, 339,
     372, 404, 436, 469, 501, 533, 565, 598,
@@ -57,7 +56,7 @@ function lensSchedule(profileId, standalone, {
 
 // Tracker-aligned completed pages from silent DOSBox-X captures. START 3 uses
 // nearest-tick quantization with a +/-1 tick phase uncertainty.
-export const LENS_PACING_SCHEDULES = Object.freeze({
+const LENS_PACING_SCHEDULES = Object.freeze({
   normal: Object.freeze({
     ideal: lensSchedule('ideal', false, {
       revealStartRetrace: 0,
@@ -102,13 +101,13 @@ export const LENS_PACING_SCHEDULES = Object.freeze({
   }),
 });
 
-export const LENS_ASSET_PATHS = Object.freeze({
+const LENS_ASSET_PATHS = Object.freeze({
   ex0: 'LENS/LENS.EX0',
   ex1: 'LENS/LENS.EX1',
   ex2: 'LENS/LENS.EX2',
   ex3: 'LENS/LENS.EX3',
   ex4: 'LENS/LENS.EX4',
-  exb: 'LENS/LENS.EXB',
+  backdrop: 'LENS/LENSPIC.BBK',
   exp: 'LENS/LENS.EXP',
 });
 
@@ -119,9 +118,6 @@ const VGA_BYTES = 65536;
 const PALETTE_BYTES = 256 * 3;
 const BASE_COLORS = 64;
 const BASE_PALETTE_BYTES = BASE_COLORS * 3;
-const EXB_HEADER_BYTES = 16;
-const EXB_PALETTE_BYTES = 768;
-const EXB_PIXEL_OFFSET = EXB_HEADER_BYTES + EXB_PALETTE_BYTES;
 const REVEAL_ITERATIONS_PER_FRAME = 6;
 const REVEAL_ACTIVE_FRAMES = 80;
 const ZOOM_WIDTH = 160;
@@ -181,31 +177,23 @@ function parseEx0(value) {
   };
 }
 
-function parseExb(value) {
-  const bytes = bytesOf(value, 'EXB');
-  const required = EXB_PIXEL_OFFSET + VISIBLE_BYTES;
-  if (bytes.length < required) fail(`EXB is ${bytes.length} bytes, expected at least ${required}`);
-  if (bytes[0] !== 0x55 || bytes[1] !== 0x68 || bytes[2] !== 0x31 || bytes[3] !== 0) {
-    fail('EXB does not have the released Uh1\\0 signature');
-  }
-  const width = u16(bytes, 4, 'EXB width');
-  const height = u16(bytes, 6, 'EXB height');
+function parseBackdrop(value) {
+  const { width, height } = value;
   if (width !== WIDTH || height !== HEIGHT) {
-    fail(`EXB image is ${width}x${height}, expected ${WIDTH}x${HEIGHT}`);
+    fail(`backdrop is ${width}x${height}, expected ${WIDTH}x${HEIGHT}`);
   }
-
-  const palette6 = new Uint8Array(bytes.subarray(
-    EXB_HEADER_BYTES, EXB_HEADER_BYTES + EXB_PALETTE_BYTES,
-  ));
-  for (let index = 0; index < palette6.length; index += 1) {
-    if (palette6[index] > 63) fail(`EXB palette component ${index} is not six-bit`);
+  const pixels = bytesOf(value.pixels, 'backdrop pixels');
+  const palette = bytesOf(value.palette, 'backdrop palette');
+  if (pixels.length !== VISIBLE_BYTES || palette.length !== PALETTE_BYTES) {
+    fail('backdrop pixels or palette have the wrong length');
   }
+  const palette6 = Uint8Array.from(palette, component => component >> 2);
 
   // MAIN.C copies the last 1536 visible bytes to the VGA segment's otherwise
   // unused tail.  Negative/overflowing row-program samples then wrap exactly as
   // the 16-bit FS addressing in ASM.ASM did.
   const background = new Uint8Array(VGA_BYTES);
-  background.set(bytes.subarray(EXB_PIXEL_OFFSET, EXB_PIXEL_OFFSET + VISIBLE_BYTES));
+  background.set(pixels);
   background.set(background.subarray(VISIBLE_BYTES - 1536, VISIBLE_BYTES), VISIBLE_BYTES);
   return { palette6, background };
 }
@@ -346,14 +334,14 @@ function makeRotazoomTextures(background) {
   return { normal, rotated };
 }
 
-/** Parse the seven retained runtime blobs required by LensEffect. */
-export function parseLensAssets(source) {
+/** Parse the row programs, paths and decoded backdrop required by LensEffect. */
+function parseLensAssets(source) {
   if (!source || typeof source !== 'object') fail('asset object is required');
   for (const key of Object.keys(LENS_ASSET_PATHS)) {
     if (source[key] === undefined || source[key] === null) fail(`missing ${key}`);
   }
   const geometry = parseEx0(source.ex0);
-  const backdrop = parseExb(source.exb);
+  const backdrop = parseBackdrop(source.backdrop);
   const paths = parseExp(source.exp);
   const palette6 = makeLensPalette(backdrop.palette6, geometry.additions);
   const textures = makeRotazoomTextures(backdrop.background);
@@ -642,7 +630,7 @@ function part2SourceState(age, holdStarts) {
 }
 
 /** Return the last complete authored LENS page at one canonical wall tick. */
-export function lensPresentationAt(tick, pacing = 'ideal', { standalone = false } = {}) {
+function lensPresentationAt(tick, pacing = 'ideal', { standalone = false } = {}) {
   if (!Number.isSafeInteger(tick)) {
     throw new RangeError('LENS tick must be a safe integer');
   }

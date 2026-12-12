@@ -3,7 +3,7 @@
 // after VGA.js expands the palette.
 
 import { expandPalette6, IndexedFramebuffer } from '../runtime/VGA.js';
-import { technoNormal486StateAt, technoNormal486StateAtFrame, TECHNO_NORMAL_486_PROVENANCE } from '../runtime/TECHNO_PACING.js';
+import { technoNormal486StateAt, technoNormal486StateAtFrame, TECHNO_NORMAL_486_PROFILE } from '../runtime/TECHNO_PACING.js';
 import { clamp, truncDiv } from '../runtime/MATH.js';
 import { TUNNEL_FIXED_WAIT_RETRACES, TunnelEffect } from './TUNNEL.js';
 import { technoBoxAgeAt, technoMachineTiming } from '../runtime/EFFECT_PACING.js';
@@ -11,53 +11,25 @@ import { getPacingProfile } from '../runtime/PACING.js';
 
 const TECHNO_FRAME_RATE = 70;
 const TECHNO_SAMPLE_RATE = 44_100;
-export const TECHNO_AUDIO_FRAMES_PER_RETRACE = TECHNO_SAMPLE_RATE / TECHNO_FRAME_RATE;
+const TECHNO_AUDIO_FRAMES_PER_RETRACE = TECHNO_SAMPLE_RATE / TECHNO_FRAME_RATE;
 
 // TECHNO starts while TUNNELI's last framebuffer remains displayed. At raw PM
 // 18:60 KOE.C resets its process-local music frame; KOEB still has two reset
 // waits and one leading render wait, blacking the DAC after the first. The
 // deterministic clock assumes allocation and table setup reach the preceding
 // 16:60 predicate; hardware could overrun it during that CPU-only work.
-export const TECHNO_SETMFRAME_CUE = Object.freeze({
-  order: 18,
-  normalizedOrder: 16,
-  row: 60,
-  audioFrame: 2_605_056,
-});
-export const TECHNO_PM_START_AUDIO_FRAME = TECHNO_SETMFRAME_CUE.audioFrame;
-
-// Playback uses raw separator-bearing orders; normalized order is diagnostic.
-export const TECHNO_TROLL_CUE = Object.freeze({
-  sourceOrder: 35,
-  order: 35,
-  normalizedOrder: 30,
-  row: 49,
-  audioFrame: 4_775_088,
-});
+const TECHNO_PM_START_AUDIO_FRAME = 2_605_056;
+const TECHNO_TROLL_AUDIO_FRAME = 4_775_088; // Purple Motion order 35, row 49.
 
 // KOE.C:708-709 leaves the TROLL hold as soon as dis_musplus() rises above -6.
 // The next FE separator is between raw orders 37 and 38, so that is row 59 of
 // order 37. The audio-frame cue is exact; renderers sample it on the first
 // following 70 Hz retrace.
-export const TECHNO_PANIC_HANDOFF_CUE = Object.freeze({
-  order: 37,
-  normalizedOrder: 32,
-  row: 59,
-  audioFrame: 5_126_160,
-});
-export const TECHNO_DURATION_AUDIO_FRAMES = TECHNO_PANIC_HANDOFF_CUE.audioFrame
-  - TECHNO_PM_START_AUDIO_FRAME;
-export const TECHNO_DURATION = TECHNO_DURATION_AUDIO_FRAMES / TECHNO_SAMPLE_RATE;
-export const TECHNO_DURATION_FRAMES = Math.ceil(
+const TECHNO_DURATION_AUDIO_FRAMES = 5_126_160 - TECHNO_PM_START_AUDIO_FRAME;
+const TECHNO_DURATION = TECHNO_DURATION_AUDIO_FRAMES / TECHNO_SAMPLE_RATE;
+const TECHNO_DURATION_FRAMES = Math.ceil(
   TECHNO_DURATION_AUDIO_FRAMES / TECHNO_AUDIO_FRAMES_PER_RETRACE,
 );
-
-// Raw order 38 is an FE separator, so normalized order 33 begins after the
-// actual PANIC cue at raw 37:59. Export both boundary clocks.
-const TECHNO_OLD_ORDER33_AUDIO_FRAME = 5_138_880;
-export const TECHNO_OLD_ORDER33_LOCAL_TIME = (
-  TECHNO_OLD_ORDER33_AUDIO_FRAME - TECHNO_PM_START_AUDIO_FRAME
-) / TECHNO_SAMPLE_RATE;
 
 const WIDTH = 320;
 const HEIGHT = 200;
@@ -72,7 +44,7 @@ const TAU = Math.PI * 2;
 // TECHNO's dis_getmframe() gates -- KOEA.ASM:900-904 and KOE.C:495 -- use this
 // unit and require conversion before comparison with retraces.
 const TECHNO_MUSIC_TEMPO = 130;
-export const TECHNO_MUSIC_TICK_SAMPLES = Math.trunc(
+const TECHNO_MUSIC_TICK_SAMPLES = Math.trunc(
   TECHNO_SAMPLE_RATE * 5 / (TECHNO_MUSIC_TEMPO * 2),
 );
 const ticksToRetrace = (ticks) => (
@@ -88,9 +60,8 @@ const KOEA_START_FRAME = KOEB_END_FRAME;
 // KOEA.ASM:900-904 ends do_interference at music tick 925; the nearby retrace
 // gate is commented out. Conversion lands at local retrace 1246, consistent
 // with EFFECT_PACING.js's completed-page boundaries.
-export const TECHNO_KOEA_DEADLINE_TICKS = 925;
+const TECHNO_KOEA_DEADLINE_TICKS = 925;
 const KOEA_END_FRAME = Math.ceil(ticksToRetrace(TECHNO_KOEA_DEADLINE_TICKS));
-const KOEA_UPDATE_FRAMES = KOEA_END_FRAME - KOEA_START_FRAME;
 // KOE.C:224-228 runs flash(-1) -- a pure DAC read -- and then flash(32),
 // flash(64), flash(192) and flash(256). Only the latter four wait a retrace,
 // so the first three are the visible interference flash and the mode/page
@@ -116,7 +87,7 @@ function firstLocalRetraceAt(audioFrame) {
 const PANEL_TRACKER_AUDIO_FRAMES = Object.freeze([
   3_426_768, 3_447_120, 3_467_472, 3_487_824, 3_508_176,
 ]);
-export const TECHNO_PANEL_CUES = Object.freeze([
+const TECHNO_PANEL_CUES = Object.freeze([
   Object.freeze({
     panel: 0,
     startFrame: firstLocalRetraceAt(PANEL_TRACKER_AUDIO_FRAMES[0]),
@@ -141,19 +112,19 @@ export const TECHNO_PANEL_CUES = Object.freeze([
 
 // Four final flash retraces plus doit1()'s leading waitborder() put the first
 // line-box page five retraces after the last tracker gate.
-export const TECHNO_BOX1_START_FRAME = firstLocalRetraceAt(
+const TECHNO_BOX1_START_FRAME = firstLocalRetraceAt(
   PANEL_TRACKER_AUDIO_FRAMES[4],
 ) + 5;
-export const TECHNO_BOX2_START_FRAME = TECHNO_BOX1_START_FRAME + 70 * 6 + 1;
-export const TECHNO_BOX3_START_FRAME = TECHNO_BOX2_START_FRAME + 70 * 12 + 1;
+const TECHNO_BOX2_START_FRAME = TECHNO_BOX1_START_FRAME + 70 * 6 + 1;
+const TECHNO_BOX3_START_FRAME = TECHNO_BOX2_START_FRAME + 70 * 12 + 1;
 // doit3()'s own count/xpos slide (KOE.C:501-509) would reach xpos==0 700 pages
 // in; the live music-frame gate below wins first in the ideal schedule.
 
 // KOE.C:495-500 polls dis_getmframe() and exits doit3 after music tick 2520.
 // DIS/DISC.ASM:150-159 reads STMIK's `_np_zframe`; at tempo 130 each tick is
 // 848 samples, placing tick 2520 at local retrace 3392 (raw PM 35:36).
-export const TECHNO_BOX3_DEADLINE_TICKS = 2520;
-export const TECHNO_BOX3_DEADLINE_FRAME = ticksToRetrace(TECHNO_BOX3_DEADLINE_TICKS);
+const TECHNO_BOX3_DEADLINE_TICKS = 2520;
+
 // Tick 2521 begins at retrace 3393.346. A loop-top poll may still latch the
 // boundary page on 3394, but the next poll must exit; 3395 is the first complete
 // black setup raster.
@@ -165,10 +136,10 @@ const TECHNO_BOX3_GATE_OBSERVABLE_FRAME = Math.ceil(
 // frames 3395..3398 in the completed-retrace model; setpalarea() runs
 // immediately after the fourth, so only frames 3395..3397 retain the black
 // DAC. The loaded TROLL page remains offscreen until the tracker cue.
-export const TECHNO_TROLL_SETUP_START_FRAME = TECHNO_BOX3_GATE_OBSERVABLE_FRAME + 1;
-export const TECHNO_TROLL_PALETTE_FRAME = TECHNO_TROLL_SETUP_START_FRAME + 3;
-export const TECHNO_TROLL_START_FRAME = firstLocalRetraceAt(
-  TECHNO_TROLL_CUE.audioFrame,
+const TECHNO_TROLL_SETUP_START_FRAME = TECHNO_BOX3_GATE_OBSERVABLE_FRAME + 1;
+
+const TECHNO_TROLL_START_FRAME = firstLocalRetraceAt(
+  TECHNO_TROLL_AUDIO_FRAME,
 );
 
 const TROLL_REVEAL_FRAMES = 53;
@@ -208,7 +179,7 @@ function readIndex(bytes, cursor, end, label) {
 }
 
 /** Extract the single data segment from a retained Microsoft OMF object. */
-export function decodeTechnoOmfData(source, expectedLength, label = 'TECHNO OMF data') {
+function decodeTechnoOmfData(source, expectedLength, label = 'TECHNO OMF data') {
   const bytes = asBytes(source, label);
   if (bytes.length === expectedLength) return Uint8Array.from(bytes);
 
@@ -262,7 +233,7 @@ export function decodeTechnoOmfData(source, expectedLength, label = 'TECHNO OMF 
 }
 
 /** Decode LBM2P's retained TROLL.UP stream. */
-export function decodeTechnoTroll(source) {
+function decodeTechnoTroll(source) {
   const bytes = asBytes(source, 'TECHNO/TROLL.UP');
   if (bytes.length < 784) throw new Error('TECHNO/TROLL.UP is truncated');
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -306,7 +277,7 @@ export function decodeTechnoTroll(source) {
 }
 
 /** Expand both retained OMF circles into KOEA's mirrored 640x400 pages. */
-export function decodeTechnoCircles(circleObject, circle2Object) {
+function decodeTechnoCircles(circleObject, circle2Object) {
   const circle = decodeTechnoOmfData(circleObject, 24_000, 'TECHNO/_CIRCLE.OBK');
   const circle2 = decodeTechnoOmfData(circle2Object, 8_000, 'TECHNO/_CIRCLE2.OBK');
   const base = new Uint8Array(VIRTUAL_WIDTH * VIRTUAL_HEIGHT);
@@ -415,14 +386,6 @@ function technoPhaseEntry(ladder, frame) {
     if (frame >= ladder[index].frame) return ladder[index];
   }
   return ladder[0];
-}
-
-export function technoPhaseAt(localTime, pacing = 'ideal') {
-  const frame = technoLocalFrame(localTime);
-  return Object.freeze({
-    frame,
-    phase: technoPhaseEntry(technoPhaseLadder(pacing), frame).phase,
-  });
 }
 
 const PAL0 = Uint8Array.from([
@@ -1409,7 +1372,7 @@ function renderFinalKoeaScanout(effect, screen, state) {
     const overlay = new Uint8Array(VIRTUAL_WIDTH * VIRTUAL_HEIGHT);
     // The final page latch moves the view once more after the last overlay
     // copy. Replaying writes preserves the old rows newly exposed by that move.
-    for (let age = 0; age < TECHNO_NORMAL_486_PROVENANCE.counts.koea; age += 1) {
+    for (let age = 0; age < TECHNO_NORMAL_486_PROFILE.koeaFrames; age += 1) {
       const scrnx = age ? 160 + floorDiv(sin1024(age * 5), 4) : 0;
       const scrny = age ? 100 + floorDiv(sin1024(age * 5 + 256), 4) : 0;
       const overx = age ? 160 + floorDiv(sin1024(211 + age * 7), 4) : 0;

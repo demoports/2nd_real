@@ -1,27 +1,15 @@
-// Deterministic DOS pacing models. Calibrated profiles convert integer work
-// cycles to retraces without estimating effect cost; ideal pacing suppresses
-// overruns for a one-wait/one-retrace reference path.
+// Source page schedules for the supported CPU and soundtrack clocks.
 
 const IDEAL_PROFILE = Object.freeze({
   id: 'ideal',
-  label: 'Ideal no-missed-retrace',
   identity: true,
-  calibrated: false,
-  cpuHz: null,
-  retraceHzNumerator: 70,
-  retraceHzDenominator: 1,
   soundtrackTimeNumerator: 1,
   soundtrackTimeDenominator: 1,
 });
 
 const CALIBRATED_486DX33_PROFILE = Object.freeze({
   id: '486dx33',
-  label: 'Calibrated 486DX-33',
   identity: false,
-  calibrated: true,
-  cpuHz: 33_000_000,
-  retraceHzNumerator: 70,
-  retraceHzDenominator: 1,
   soundtrackTimeNumerator: 28_799,
   soundtrackTimeDenominator: 28_600,
   // Median soundtrack-frame timestamps in the anchored 486 capture. STMIK's
@@ -32,28 +20,15 @@ const CALIBRATED_486DX33_PROFILE = Object.freeze({
 
 const REPRESENTATIVE_386DX33_PROFILE = Object.freeze({
   id: '386dx33',
-  label: 'Representative DOSBox-X 386DX-33 proxy at 70 Hz',
   identity: false,
-  calibrated: true,
-  representative: true,
-  sourceAuthored: false,
-  cpuHz: 33_000_000,
-  retraceHzNumerator: 70,
-  retraceHzDenominator: 1,
   soundtrackTimeNumerator: 1,
   soundtrackTimeDenominator: 1,
-});
-
-export const PACING_PROFILES = Object.freeze({
-  ideal: IDEAL_PROFILE,
-  '486dx33': CALIBRATED_486DX33_PROFILE,
-  '386dx33': REPRESENTATIVE_386DX33_PROFILE,
 });
 
 // DOSBox-X cputype=486/fixed-12019, ET4000, and GUS capture proxy for the
 // source's intended 486DX/33. Values are observed process-local 70 Hz page
 // starts, not physical-hardware measurements or estimated effect costs.
-export const U2A_486DX33_VISIBLE_START_TICKS = Object.freeze([
+const U2A_486DX33_VISIBLE_START_TICKS = Object.freeze([
   16, 17, 19, 25, 32, 37, 39, 42, 47, 53, 58, 61, 64, 69, 75, 80, 83, 86,
   91, 97, 102, 105, 108, 113, 119, 124, 127, 130, 135, 141, 146, 149, 152,
   157, 163, 168, 171, 174, 179, 185, 190, 193, 196, 201, 207, 212, 215, 218,
@@ -65,7 +40,7 @@ export const U2A_486DX33_VISIBLE_START_TICKS = Object.freeze([
 
 // Representative DOSBox-X cputype=386/fixed-6075, ET4000, and GUS proxy;
 // neither a source-authored detail mode nor a physical 386 measurement.
-export const U2A_386DX33_VISIBLE_START_TICKS = Object.freeze([
+const U2A_386DX33_VISIBLE_START_TICKS = Object.freeze([
   16, 17, 20, 26, 33, 38, 41, 44, 49, 55, 60, 64, 68, 73, 78, 83, 87, 91,
   96, 101, 106, 110, 114, 119, 124, 129, 133, 137, 142, 147, 152, 156, 160,
   165, 170, 175, 179, 183, 188, 193, 198, 202, 206, 211, 216, 221, 225, 229,
@@ -100,8 +75,8 @@ const U2A_CALIBRATIONS = Object.freeze({
 const U2E_486DX33_DELTA_BASE64 = 'BAADAggEEAgBAQIBAgEDAQEBAgECAQMBAQECAQMBAQECAQQBAQEDAQEBAwEBAQMBAQEBAQMBAQEDAQEBAwEBAQQBAQEBAQQBAQEBAQQBAQEBAQQBAQEBAQQBAQEBAQQBAQEDAQEBAwEBAQMBAQEDAQEBAwEBAQEBAwEBAQMBAQEEAQIBAgEBAQIBAgEBAQQBAgECAQIBAgEBAQIBAgECAQIBAQEEAQEBAQEEAQEBAQEEAQEBAQEEAQIBAQECAQEBBAEBAQIBAQEEAQIBAgECAQEBAgECAQEBBAECAQIBAQECAQIBAQEEAQIBAQEBAQQBAgEBAQEBBAECAQEBAQEEAQEBAwEBAQEBAwEBAQQBAQECAQEBAgECAQQBAQECAQEBAgECAQIBAgECAQIBAgEDAQEBAgECAQIBAgECAQQBAQECAQEBAwEBAQMBAQEDAQEBBAECAQEBAQEEAQIBAQECAQIBAgEBAQQBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgEDAQMCAQECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgEBAQQBAgECAQEBAQEEAQIBAQEBAQQBAQEBAQMBAQEDAQIBAwECAQMBAwIDAQMCAwEEAgMCAwEDAgMBAwIBAQIBAwECAQIBAgECAQMBAwIBAQMBAgEDAQMCAQEDAQIBAwEDAgIBAgEDAQMCAgECAQMBAwICAQMBAwIDAQMCAwEEAgMCBAEEAgMCBAIEAgQCBQIFAgUDBAIFAgUDBAIFAgUDAwIFAgQCBQIFAwMCBAIEAgQCAwIFAQUDAwIFAgQCBAIFAgUDBAIFAgUDBAIFAgUDBAIFAgUDBQIGAwUDBQIFAwUCBQMFAgUDAwIEAgQCBQIEAgQCBQIFAwMCBQIEAgUCBQMDAgUCBAIEAgQCBAIEAgQCBQIFAwMCBQIEAgQCBAIEAgQCAwIEAgMCBAEEAgMCAgEDAgMBBAIDAgMBAwIDAQMCAwEDAgMBAwICAQMBAwIDAQMCAgEDAQMCAgECAQMBAwIBAQIBAgECAQIBAgECAQIBAgECAQIBAQEEAQIBAgEBAQEBBAECAQEBAQEDAQEBAwEBAQQBAQEDAQEBAQEEAQEBAQEEAQEBAQEEAQEBAQEEAQIBAQEBAQQBAQEBAQQBAQECAQEBBAEBAQIBAQEEAQEBAQEEAQIBAgEBAQIBAgECAQIBAgECAQIBAgECAQMBAgECAQIBAwEDAgEBAwECAQIBAwEDAgEBAgEDAQIBAwEDAgEBAwECAQMBAwIBAQMBAgECAQIBAgECAQIBAgECAQIBAQEBAQQBAQEBAQQBAQEBAQQBAQEBAQQBAQEBAQQBAgEBAQEBBAEBAQEBBAEBAQMBAQEDAQEBAgEBAQQBAgEBAQIBAQEEAQIBAQECAQEBBAEBAQIBAQEEAQEBAgEBAQQBAQEBAQQBAQEBAQQBAgEBAQEBBAEBAQMBAQEBAQQBAQEBAQQBAQEBAQQBAQEBAQQBAQEBAQQBAQEBAQMBAQEEAQEBAgEBAQIBAwEBAQIBAgEDAQEBAgECAQIBAgEDAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAQECAQMBAQECAQIBBAEBAQIBAQECAQIBAgEEAQEBAgEBAQIBBAEBAQEBBAECAQIBAwEDAgIBAwEDAgMBAwIDAQMCAwEDAgIBAwEDAgMBAwICAQMBAwICAQMBAwICAQMBAwICAQIBAwEDAgIBAwEDAgEBAwECAQMBAwIBAQMBAgECAQMBAwIBAQMBAgECAQIBAwEDAgEBAgEDAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAQECAQIBAgECAQIBAgECAQIBAgECAQIBAQEEAQIBAgECAQMBAwIBAQIBAgECAQIBAgECAQIBAgEDAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAwECAQIBAgEBAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgEBAQQBAgECAQIBAgECAQIBAgECAQEBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgEBAQQBAgECAQIBAgEBAQIBAgECAQEBBAECAQIBAQECAQEBBAECAQIBAQECAQIBAQEEAQIBAgEBAQIBAgEBAQQBAgEBAQIBAgECAQEBBAECAQIBAgEBAQIBAgEBAQQBAgECAQEBAgEBAQQBAgECAQEBAgECAQIBAgECAQEBBAECAQIBAgECAQIBAQECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAwECAQIBAgECAQMBAwIBAQIBAgECAQIBAwECAQIBAgEDAQMCAQECAQIBAQEEAQIBAgECAQIBAgEDAQMCAgEDAQMCAgECAQMBAwIBAQIBAgEDAQIBAgECAQEBAgECAQIBAgECAQEBBAECAQIBAgECAQIBAwEDAgEBAgEBAQQBAgECAQIBAgECAQEBAgECAQEBBAECAQEBAQEEAQEBAQEEAQEBAQEEAQEBAwEBAQIBAQEDAQEBAgEDAQEBAgEEAQEBAgEBAQIBBAEBAQIBAQECAQQBAQEDAQEBAgEBAQMBAQECAQQBAQECAQEBAgECAQIBBAEBAQIBAQECAQIBBAEBAQIBAQECAQIBBAEBAQIBAQECAQMBAQECAQIBBAEBAQIBAQECAQMBAQECAQIBBAEBAQIBAQECAQMBAQECAQMBAQEDAQIBAQEEAQIBAgECAQIBAgEDAQMCAgEDAQMCAwEEAgMCAwEEAgMCAwEDAgMBAwIDAQMCAwEDAgIBAwEDAgEBAgECAQIBAgECAQIBAgEBAQQBAQEBAQQBAQEDAQEBAgEBAQMBAQEDAQEBAwEBAQMBAQEEAQEBAQEEAQEBAQEEAQIBAQECAQEBBAECAQEBAgEBAQQBAgECAQEBAgECAQIBAQEEAQIBAgECAQEBAgECAQIBAgEBAQQBAgECAQIBAgEBAQIBAgECAQIBAgECAQIBAgECAQIBAgEDAQIBAgECAQIBAgEDAQMCAQECAQIBAgEDAQIBAgECAQIBAgECAQIBAgECAQIBAQECAQIBAgECAQIBAQEEAQIBAgEBAQIBAgECAQEBBAECAQIBAQECAQIBAQEEAQIBAgEBAQIBAQEEAQIBAQEBAQQBAgEBAQEBBAEBAQEBBAEBAQEBBAEBAQEBBAEBAQEBBAEBAQEBBAEBAQEBBAEBAQEBBAEBAQEBBAECAQEBAgEBAQQBAgEBAQEBBAEBAQEBBAEBAQIBAQEDAQEBAgEEAQEBAwECAQEBAgEBAQIBAwEBAQMBAQEEAQEBAQEDAQEBAwEBAQIBBAEBAQIBAQECAQIBBQEDAgMBAwICAQMBAwIDAQMCAgEDAQMCAwEDAgMBAwIDAQQCAwIDAQQCAwIEAQQCAwIEAgMCBAEEAgQCBAIFAgUDAwIFAgQCBQIFAwMCBQIEAgQCBQIFAwMCBAIEAgQCBAIDAgMBAwIDAQMCAwEDAgIBAwEDAgIBAgECAQMBAwICAQIBAgEDAQMCAQEDAQIBAwEDAgEBAwECAQMBAwICAQIBAwEDAgIBAgEDAQMCAgECAQMBAwICAQIBAwEDAgMBAwIDAQMCAwEDAgMBAwIDAQMCAwEDAgIBAwEDAgMBAwICAQMBAwIDAQMCAwEDAgMBAwICAQMBAwIDAQMCAgEDAQMCAwEDAgMBAwICAQMBAwICAQMBAwIDAQMCAgEDAQMCAwEDAgIBAwEDAgIBAwEDAgIBAwEDAgMBAwICAQMBAwICAQMBAwICAQMBAwIDAQMCAgEDAQMCAwEDAgIBAwEDAgIBAwEDAgMBAwIDAQMCAwEDAgMBAwICAQIBAgECAQMBAwI=';
 // Tracker-time schedule from the representative 386 proxy above.
 const U2E_386DX33_DELTA_BASE64 = 'AwADAggEEQgCAQIBAgECAQMBAwIBAQIBAwECAQIBAwEDAgIBAgEDAQMCAgEDAQMCAgEDAQMCAgEDAQMCAwEDAgMBAwIDAQMCAgEDAQMCAgEDAQMCAgECAQMBAwICAQMBAwICAQQBBAIDAgIBBAIDAgQBBAIDAgMCAwEDAgMBAwIDAQMCAwEDAgMBAwIDAQMCAwEEAgMCAwEEAgMCAwEEAgMCAwEDAgMBAwIDAQMCAwEDAgMBAwICAQMBAwICAQMBAwIBAQIBAgEDAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAgECAQIBAwEDAgIBAgEDAQMCAwEDAgMBAwIDAQMCBAEEAgMCBAIEAgMCBAEEAgQCBAIEAgQCBAIEAgQCBAIDAgQCBAIEAgQCAwIEAQQCAwIDAgQBBAIDAgIBAwICAQMBAwIDAQMCAwEFAgUCBgMGAwYDBgMFAwMCBQIEAgQCBAIGAgUDBAIFAgUDBAIFAgUDBAIFAgUDBgIGAwcDBwQHAwkECQQJBQgECQQJBQgECAQHBAcDCAQHBAgECQQIBAkECQUIBAkECgUJBQoECgUJBQkFBwQHAwgECAQJBAkFBwQIBAgEBwQHAwkECAQIBAgEBwQGAwcEBgMGAwYDBgMFAwYDBgMFAwYCBgMFAwQCBQMEAgQCBAIEAgQCAwIDAgQBBAIDAgIBAwIDAQMCAgEDAQMCAgEDAQMCAwEDAgMBAwICAQMBAwIDAQMCAwEDAgMBAwIDAQMCAwEDAgMBAwIEAQQCAwIEAgQCBAIEAgQCBAIFAgQCBQIFAwMCBQIEAgUCBQMEAgQCBAIEAgQCAwIDAgMBAwICAQMBAwICAQMBAwIDAQMCAgEDAQMCAgEDAQMCAgEDAQMCAwEDAgMBAwIDAQMCAwEDAgMBAwICAQMBAwIDAQMCAgEDAQMCAwEDAgIBAwEDAgIBAwEDAgIBAwEDAgMBAwICAQMBAwICAQIBAwEDAgEBAwECAQIBAgECAQIBAgECAQIBAgECAQIBAgEBAQMBAQEDAQEBAwEBAQEBAwEBAQQBAQEDAQEBAQEDAQEBBAEBAQEBBAEBAQEBBAEBAQMBAQECAQIBAgECAQIBAwECAQIBAgECAQIBAgECAQIBAwEDAgEBAgECAQMBAwEEAgQCBQIFAgUDBgIGAwUDBQMFAgUDBQIFAwUCBQMEAgUCBQMFAgUDBAIEAgQCBQIFAwMCBQIEAgQCBAIEAgQCBAIEAgMCBAIDAgQBBAIEAgMCBAIDAgQBBAIDAgQCBAIEAgQCBAIEAgMCBAEEAgQCBAIEAgQCAwIEAgQCAwIEAQQCBAIDAgQCAwIEAQQCAwIEAgMCBAEEAgQCAwIDAgQBBAIDAgQCAwIEAQQCAwIEAgMCBAEEAgQCBAIDAgQCAwIEAQQCBAIDAgMCBAEEAgMCAwIDAQQCAwIDAQMCBAEEAgMCAgEEAgMCAwEDAgQBBAIDAgMBBAIDAgMBBAIDAgIBBAIDAgMBAwIEAQQCAwIDAQQCAwIEAgMCAwEEAgMCBAEEAgQCAwIEAgQCBAIFAgQCBAIEAgQCBAIEAgUCBQMDAgMBBAIDAgQCBQIFAgUDBAIEAgUCBQMDAgMCBAEEAgMCAwIEAQQCBAIDAgQCBAIDAgQBBAIDAgMBBAIDAgIBAwIDAQMCAgEDAQMCAgEDAQMCAgECAQIBAwEDAgEBAwECAQIBAwEDAgEBAwECAQMBAwIBAQMBAgEDAQMCAgECAQIBAgECAQMBAwIBAQIBAgEDAQIBAgECAQIBAwEDAgEBAgEDAQIBAgECAQMBAwIBAQMBAgECAQIBAwEDAgEBAwECAQIBAgEDAQMCAQEDAQIBAwEDAgMBBAIEAgQCBQIFAgYDBgMGAwYDBgMGAwUDBQIFAwQCBQIFAwIBBAIDAgIBAwIDAQMCAgECAQIBAwEDAgIBAwEDAgIBAwEDAgMBAwIDAQMCAwEDAgMBBAIDAgMBBAIDAgMBBAIDAgQBBAIDAgMCAwEEAgQCAwIEAQQCAwIEAgQCBAIEAgQCBQIEAgQCBAIEAgQCBAIDAgQCAwIEAQQCAwIDAgMBBAIDAgMBBAIDAgQBBAIDAgMBBAIDAgIBAwIDAQMCAwEDAgMBAwIDAQMCAgEDAQMCAwEDAgIBAwEDAgMBAwIDAQMCAwEDAgMBBAIDAgIBAwEDAgQBBAICAQMCAgECAQIBBAEFAwEBAQECAQQBAwICAQMBAwICAQMBAwIBAQMBAgECAQIBAgEGAQYDBgMGAwUDBAIGAwYDBgMGAwYDBwMHAwcEBwMHBAgDCAQIBAkECQUHBAgECAQHBAcDBwQGAwYDBQMEAgUDBAIEAgUCBQMDAgUCBAIFAgUDBAIFAgUDBAIFAgUDBAIFAgUDBAIGAgYDBgMFAwUDBgIGAwUDBQMFAgYDBQMFAgYDBQMFAgYDBQMFAgYDBQMFAgUDBgIGAwUDBAIFAwUCBgMFAwUCBQMFAgUDBQIGAwUDBQIFAwUCBgMFAwUCBgMFAwYCBgMGAwQCBAIEAgQB';
-export const U2E_486DX33_PAGE_COUNT = 1504;
-export const U2E_386DX33_PAGE_COUNT = 954;
+const U2E_486DX33_PAGE_COUNT = 1504;
+const U2E_386DX33_PAGE_COUNT = 954;
 const U2E_IDEAL_LAST_SNAPSHOT = 1801;
 const U2E_IDEAL_FADE_START_TICK = U2E_IDEAL_LAST_SNAPSHOT * 2 + 1;
 const U2E_IDEAL_FADE_COMPLETE_TICK = U2E_IDEAL_FADE_START_TICK + 16;
@@ -120,27 +95,6 @@ function safeInteger(value, label, minimum = 0) {
     throw new RangeError(`${label} must be a safe integer >= ${minimum}`);
   }
   return value;
-}
-
-function safeSum(left, right, label) {
-  const result = left + right;
-  if (!Number.isSafeInteger(result)) {
-    throw new RangeError(`${label} exceeds the safe integer range`);
-  }
-  return result;
-}
-
-function retraceFloor(workCycles, profile) {
-  const numerator = BigInt(workCycles) * BigInt(profile.retraceHzNumerator);
-  const denominator = BigInt(profile.cpuHz) * BigInt(profile.retraceHzDenominator);
-  return numerator / denominator;
-}
-
-function safeNumber(value, label) {
-  if (value > BigInt(Number.MAX_SAFE_INTEGER)) {
-    throw new RangeError(`${label} exceeds the safe integer range`);
-  }
-  return Number(value);
 }
 
 const BASE64_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
@@ -363,96 +317,4 @@ export function u2eEndActiveTick(profile = 'ideal') {
   const resolved = getPacingProfile(profile);
   if (resolved.identity) return U2E_IDEAL_FADE_COMPLETE_TICK - 1;
   return U2E_CALIBRATIONS[resolved.id].fadeCompleteTick;
-}
-
-// Reference model for DOS waitb semantics, ignored/skip-aware loops, and the
-// asynchronous copper counter. Renderers encode source-specific waits locally;
-// these exports define the shared semantics.
-
-/**
- * Count retraces in (startCycles, endCycles]. Absolute positions preserve
- * additivity across direct and sequential evaluation.
- */
-export function elapsedRetraces(startCycles, endCycles, profile = 'ideal') {
-  safeInteger(startCycles, 'startCycles');
-  safeInteger(endCycles, 'endCycles');
-  if (endCycles < startCycles) {
-    throw new RangeError('endCycles must be >= startCycles');
-  }
-  const resolved = getPacingProfile(profile);
-  if (resolved.identity) return 0;
-  const elapsed = retraceFloor(endCycles, resolved) - retraceFloor(startCycles, resolved);
-  return safeNumber(elapsed, 'elapsed retraces');
-}
-
-/**
- * Return DIS-style wait ticks: retraces in (start, start + work] plus the
- * wait's mandatory next retrace.
- */
-export function waitbTicks(workCycles, profile = 'ideal', startCycles = 0) {
-  safeInteger(workCycles, 'workCycles');
-  safeInteger(startCycles, 'startCycles');
-  const endCycles = safeSum(startCycles, workCycles, 'work cycle position');
-  const resolved = getPacingProfile(profile);
-  if (resolved.identity) return 1;
-  return safeSum(
-    elapsedRetraces(startCycles, endCycles, resolved),
-    1,
-    'waitb retraces',
-  );
-}
-
-/** Advance a loop that calls waitb but intentionally ignores its return value. */
-export function advanceIgnoredWaitb(iteration, elapsedTicks) {
-  safeInteger(iteration, 'iteration');
-  safeInteger(elapsedTicks, 'elapsedTicks', 1);
-  return safeSum(iteration, 1, 'iteration');
-}
-
-/** Advance a skip-aware loop, optionally capping the number of simulated ticks. */
-export function advanceSkipAware(iteration, elapsedTicks, cap = Number.MAX_SAFE_INTEGER) {
-  safeInteger(iteration, 'iteration');
-  safeInteger(elapsedTicks, 'elapsedTicks', 1);
-  safeInteger(cap, 'cap');
-  return safeSum(iteration, Math.min(elapsedTicks, cap), 'iteration');
-}
-
-const EMPTY_ASYNC_COUNTER = Object.freeze({ pendingRetraces: 0 });
-
-/** Create an immutable asynchronous retrace counter. */
-export function createAsyncTickCounter(pendingRetraces = 0) {
-  safeInteger(pendingRetraces, 'pendingRetraces');
-  if (pendingRetraces === 0) return EMPTY_ASYNC_COUNTER;
-  return Object.freeze({ pendingRetraces });
-}
-
-/** Return a new counter with additional asynchronous retraces accumulated. */
-export function advanceAsyncTickCounter(counter, elapsedTicks = 1) {
-  if (!counter || typeof counter !== 'object') {
-    throw new TypeError('counter must be an asynchronous tick counter');
-  }
-  safeInteger(counter.pendingRetraces, 'counter.pendingRetraces');
-  safeInteger(elapsedTicks, 'elapsedTicks');
-  return createAsyncTickCounter(safeSum(
-    counter.pendingRetraces,
-    elapsedTicks,
-    'pending retraces',
-  ));
-}
-
-/** Read an immutable asynchronous counter and return its reset successor. */
-export function resetAsyncTickCounter(counter) {
-  if (!counter || typeof counter !== 'object') {
-    throw new TypeError('counter must be an asynchronous tick counter');
-  }
-  safeInteger(counter.pendingRetraces, 'counter.pendingRetraces');
-  return Object.freeze({
-    elapsedRetraces: counter.pendingRetraces,
-    counter: EMPTY_ASYNC_COUNTER,
-  });
-}
-
-/** Model waitb's final asynchronous tick followed by its counter reset. */
-export function waitbAsyncTickCounter(counter) {
-  return resetAsyncTickCounter(advanceAsyncTickCounter(counter, 1));
 }

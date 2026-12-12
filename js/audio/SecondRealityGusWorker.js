@@ -51,9 +51,7 @@ export const secondRealityGusPreparationBackend = Object.freeze({
   },
 });
 
-/** Each request owns a cancellation token; only the latest may publish state.
- * Backend injection keeps protocol tests separate from audio/model accuracy.
- */
+/** Each request owns a cancellation token; only the latest may publish state. */
 export function createSecondRealityGusWorkerController({
   postMessage, backend = secondRealityGusPreparationBackend,
   yieldControl = yieldSecondRealityGusPreparation,

@@ -13,7 +13,7 @@ import {
 import { PAM_HANDOFF_RETRACES } from '../runtime/LOADER_TIMING.js';
 import { pamNormal486StateAt } from '../runtime/PAM_PACING.js';
 
-export const PAM_WFADE = Object.freeze([
+const PAM_WFADE = Object.freeze([
   63, 32, 16, 8, 4, 2, 1, 0, 0, 0,
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
   0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -35,7 +35,7 @@ function pamSchedule(
 
 // The 486 schedule is blast-relative and pairs captured mixer and raster
 // landmarks. The 386 proxy can coalesce presentations while decoding.
-export const PAM_PACING_SCHEDULES = Object.freeze({
+const PAM_PACING_SCHEDULES = Object.freeze({
   ideal: pamSchedule(
     'ideal', 0, Array.from({ length: 40 }, (_, index) => 4 + index * 4), 164,
   ),

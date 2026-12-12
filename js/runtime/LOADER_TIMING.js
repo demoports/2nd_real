@@ -6,12 +6,12 @@ import { getPacingProfile, u2eEndActiveTick } from './PACING.js';
 import { secondRealityTrackerEventFrame } from '../audio/SecondRealityClock.js';
 
 export const LOADER_SAMPLE_RATE = 44_100;
-export const LOADER_RETRACE_RATE = 70;
+const LOADER_RETRACE_RATE = 70;
 export const LOADER_FRAMES_PER_RETRACE = LOADER_SAMPLE_RATE / LOADER_RETRACE_RATE;
 
 // The normal release's corrupted MINVBALL returns early. The working START3
 // renderer is retained until WATER's first nonblack completed native scan
-// (AVI008 frame2600), while WATER keeps its original process-dispatch clock.
+// while WATER keeps its original process-dispatch clock.
 export const NORMAL_486_WATER_FIRST_VISIBLE_PIC_MS = 415204.8379232881;
 // Healthy START3 MINVBALL reaches its first completed mode13 scan after these
 // measured normal-core cycles. Its first three scans still belong to PLZ.
@@ -43,8 +43,6 @@ export const PAM_HANDOFF_RETRACES = Object.freeze({
   '486dx33': 202,
   '386dx33': PAM_ACTIVE_RETRACES,
 });
-// Ideal raw Skaven 13:01 plus PAM's fixed 180-retrace run.
-export const BEG_LOGO_START_FRAMES = 4_701_564;
 export const BEG_RETURN_RETRACES = Object.freeze({
   ideal: 161,
   '486dx33': 184,
@@ -54,7 +52,7 @@ export const BEG_RETURN_RETRACES = Object.freeze({
 // JPLOGO starts at raw PM 96:57 and exits after logical frame 700. Frame 1 is
 // shown at bounceFirstRetrace, so return is 699 retraces later.
 export const JPLOGO_PROCESS_LEAD_AUDIO_FRAMES = 35_616;
-export const JPLOGO_PROCESS_START_FRAMES = Object.freeze({
+const JPLOGO_PROCESS_START_FRAMES = Object.freeze({
   from0: 15_849_120,
   from42: 10_466_016,
 });
@@ -63,34 +61,18 @@ export const JPLOGO_BOUNCE_FIRST_RETRACES = Object.freeze({
   '486dx33': 109,
   '386dx33': 135,
 });
-export const JPLOGO_RETURN_AUDIO_FRAMES = Object.freeze({
+const JPLOGO_RETURN_AUDIO_FRAMES = Object.freeze({
   ideal: 530_796,
   '486dx33': (109 + 699) * LOADER_FRAMES_PER_RETRACE,
   '386dx33': (135 + 699) * LOADER_FRAMES_PER_RETRACE,
 });
 
 export const U2E_ANIMATION_GATE_AUDIO_FRAMES = 176_256;
-export const U2E_FINAL_FADE_RETRACES = 16;
-export const END_FADE_OUT_RETRACES = 64;
-export const END_MUSIC_GATE_FRAME_FROM_18 = 2_792_556;
-export const END_MUSIC_GATE_FRAME_FROM_25 = 457_164;
-export const END_POLL_RETURN_RETRACE_FROM_18 = 535;
-export const END_POLL_RETURN_RETRACE_FROM_25 = 726;
-export const END_FADE_START_RETRACE_FROM_18 = END_POLL_RETURN_RETRACE_FROM_18 + 1;
-export const END_FADE_START_RETRACE_FROM_25 = END_POLL_RETURN_RETRACE_FROM_25 + 1;
-export const FADE_MUSIC_RETRACES = 64;
+const END_FADE_OUT_RETRACES = 64;
+const END_MUSIC_GATE_FRAME_FROM_18 = 2_792_556;
+const END_MUSIC_GATE_FRAME_FROM_25 = 457_164;
+const FADE_MUSIC_RETRACES = 64;
 export const FADE_MUSIC_FRAMES = FADE_MUSIC_RETRACES * LOADER_FRAMES_PER_RETRACE;
-
-const IDEAL_U2E_END_ACTIVE_TICK = u2eEndActiveTick('ideal');
-export const U2E_IDEAL_END_AUDIO_FRAMES = U2E_ANIMATION_GATE_AUDIO_FRAMES
-  + IDEAL_U2E_END_ACTIVE_TICK * LOADER_FRAMES_PER_RETRACE;
-// Ideal public offsets; loaderTiming derives profile-specific boundaries.
-export const FINALE_CREDITS_AUDIO_FRAMES = U2E_IDEAL_END_AUDIO_FRAMES
-  + (END_POLL_RETURN_RETRACE_FROM_18 + END_FADE_OUT_RETRACES)
-    * LOADER_FRAMES_PER_RETRACE;
-export const START5_CREDITS_AUDIO_FRAMES = (
-  END_POLL_RETURN_RETRACE_FROM_25 + END_FADE_OUT_RETRACES
-) * LOADER_FRAMES_PER_RETRACE;
 
 function firstPollReturnRetrace(gateFrame, processStartFrame = 0) {
   return Math.max(1, Math.ceil(

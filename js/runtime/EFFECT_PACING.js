@@ -3,25 +3,6 @@
 
 import { getPacingProfile } from './PACING.js';
 
-// DOSBox-X captures with ET4000 VGA and Gravis UltraSound.
-// 486: cputype=486, fixed 12019 cycles (the documented 486DX/33 proxy).
-// 386: cputype=386, fixed 6075 cycles (a representative, non-authored proxy).
-// Capture rate: 2190197 / 31250 = 70.086304 frames/s. Capture timestamps were
-// fitted to Purple Motion tracker time with slope 0.998851. Manifest hashes
-// bind the compact tables to their source events.
-export const EFFECT_PACING_PROVENANCE = Object.freeze({
-  captureRate: Object.freeze({ numerator: 2_190_197, denominator: 31_250 }),
-  trackerFitSlope: 0.998851,
-  '486dx33': Object.freeze({
-    eventManifestSha256: 'b77a97946ef17838978a8c4a7092ffe342dad07e351d3589d2407cbd2368d228',
-    trackerFitInterceptSeconds: 110.2314480952381,
-  }),
-  '386dx33': Object.freeze({
-    eventManifestSha256: '930517963dc6ad697bdcb60f4cfbe98b6198402d0ee076fed55c87d692255169',
-    trackerFitInterceptSeconds: 110.743353,
-  }),
-});
-
 const BASE64_ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 
 function decodeBase64(source) {
@@ -132,7 +113,7 @@ const PLZ_386_CUBE_HOLDS = Object.freeze(
   PLZ_386_CUBE_HOLD_TICKS.map((start) => Object.freeze([start, 2])),
 );
 
-export const TECHNO_MACHINE_TIMING = Object.freeze({
+const TECHNO_MACHINE_TIMING = Object.freeze({
   '486dx33': Object.freeze({
     koebTimelineOffset: 2,
     koeaStartFrame: 265,
@@ -225,18 +206,3 @@ export function technoBoxAgeAt(frame, stage, pacing = 'ideal') {
   }
   return Math.max(0, wallAge - low);
 }
-
-export const EFFECT_PACING_COUNTS = Object.freeze({
-  glenz: Object.freeze({
-    '486dx33': Object.freeze({ holds: 3, heldRetraces: 3 }),
-    '386dx33': Object.freeze({ holds: 223, heldRetraces: 233 }),
-  }),
-  plzCube: Object.freeze({
-    '486dx33': Object.freeze({ holds: 0, heldRetraces: 0 }),
-    '386dx33': Object.freeze({ holds: 317, heldRetraces: 317 }),
-  }),
-  technoBoxes: Object.freeze({
-    '486dx33': Object.freeze({ holds: 0, heldRetraces: 0 }),
-    '386dx33': Object.freeze({ holds: 57, heldRetraces: 57 }),
-  }),
-});
