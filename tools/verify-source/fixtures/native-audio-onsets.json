@@ -16,7 +16,7 @@
     "method": "MIXER_Mix millisecond integer carry plus float PIC_TickIndex truncation, minus the observed mixer-to-WAV sample offset; inverse sample cells use generated-count boundaries n and n+1."
   },
   "sequencerTraceSha256": "bc3d089a9cde3e3aafb25cf3603df112995f3da773c1896960dfc4bba6b2a886",
-  "uncertainty": "Each native threshold crossing occupies the stated original mixer sample cell. This bounds capture time, not the acoustic onset or waveform mismatch. Voice register writes occur within the source call; GUS interpolation and the threshold detector can respond after return.",
+  "uncertainty": "Each native threshold crossing occupies the stated original mixer sample cell. This bounds capture time, not the acoustic onset or waveform mismatch. Tracker computation and subsequent GUS register updates are separate; the call interval alone does not bound hardware or detected waveform onset.",
   "frames": [
     {
       "songIndex": 0,

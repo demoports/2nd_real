@@ -24,6 +24,7 @@ static bool irq_enabled = false;
 static bool dac_enabled = false;
 static bool planes_enabled = false;
 static bool raster_enabled = false;
+static bool gus_enabled = false;
 static unsigned user_slice_start = 0, user_slice_end = 0;
 static unsigned plz_copper = 0, plz_data = 0;
 static std::string user_watch_names[16];
@@ -55,6 +56,7 @@ static bool enabled() {
             dac_enabled = getenv("SR_TRACE_DAC") != nullptr;
             planes_enabled = getenv("SR_TRACE_PLANES") != nullptr;
             raster_enabled = getenv("SR_TRACE_RASTER") != nullptr;
+            gus_enabled = getenv("SR_TRACE_GUS") != nullptr;
             const char *watches = getenv("SR_TRACE_WATCHES");
             if (watches) {
                 char *copy = strdup(watches), *save = nullptr;
@@ -237,6 +239,24 @@ void SRTraceRaster(bool split) {
         (unsigned)vga.draw.address, (unsigned)vga.draw.panning, (unsigned)vga.draw.split_line,
         (unsigned)vga.draw.address_add, (unsigned)vga.draw.address_line, (unsigned)vga.attr.mode_control);
     state(); finish();
+}
+bool SRTraceGusEnabled() {
+    using namespace srtrace;
+    return enabled() && gus_enabled && (!user_process || process_sequence == user_process);
+}
+void SRTraceGusRegister(unsigned reg, unsigned value, const unsigned *fields) {
+    using namespace srtrace;
+    if (!SRTraceGusEnabled()) return;
+    static const char *names[] = {"channel", "activeChannels", "baseFrequency", "fixedRateOutput",
+        "waveControl", "waveFrequency", "waveStart", "waveEnd", "waveAddress", "waveIncrement",
+        "rampControl", "rampRate", "rampStart", "rampEnd", "rampVolume", "panPot",
+        "volumeLeft", "volumeRight", "autoAmp", "masterVolumeMultiplier"};
+    begin("gus_register");
+    fprintf(output, ",\"register\":%u,\"value\":%u,\"cs\":%u,\"ip\":%u,\"ds\":%u",
+        reg, value, SegValue(cs), reg_eip, SegValue(ds));
+    for (unsigned index = 0; index < sizeof(names) / sizeof(names[0]); ++index)
+        fprintf(output, ",\"%s\":%u", names[index], fields[index]);
+    finish();
 }
 void SRTraceInterrupt(unsigned number, unsigned type, unsigned old_ip) {
     using namespace srtrace;

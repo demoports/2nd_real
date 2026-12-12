@@ -49,7 +49,7 @@ const report = { schema: 1, fixtureManifestSha256: createHash('sha256').update(b
   method: 'Original first adjacent-sample change greater than one PCM16 unit versus replay first nonzero float sample. Original sample cells follow the validated mixer accumulator. The replay attack must lie within that original source sequencer call (plus half-sample quantization); the original threshold crossing must lie within the same source tick. No image/audio offset is fitted.',
   waveformIdentity: false,
   limitations: ['The two detectors operate on different renderers and quantization; these are defined threshold crossings, not a proof of exact acoustic or individual voice onset.',
-    'Original voice register writes occur during each call, but the captured threshold crossing is later than call return. Call span alone does not bound the measured GUS/IBXM waveform difference.',
+    'Original GUS updates can follow sequencer return. Call span alone does not bound the measured GUS/IBXM waveform difference; per-register observations and mixer behavior must be considered separately.',
     'The 22.7-microsecond intervals bound mixer sample coordinates, not GUS envelope/interpolation or physical speaker/display delay.'],
   frames };
 fs.writeFileSync(output, JSON.stringify(report, null, 2) + '\n');

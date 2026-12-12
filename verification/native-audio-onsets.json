@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "fixtureManifestSha256": "d4a31175ba5e2d05f139fe233ae3d1b1f70b4fd166f9e83312abfc929a10d043",
+  "fixtureManifestSha256": "b49b8d9d9a91e0d3a640c7573c0d5ba1507ce97a47007af5dba6d788d313efc5",
   "nativeCapture": ".verification/reference/trace-enabled/second_000.wav",
   "nativeCaptureSha256": "0c83238b8ead343fb463b505dba8c4200569a22197ddf785c66174739bd7c828",
   "pcmControlPrefixSha256": "9654e2253625b577ac4377e7006eec40f5c495f1c08c092055694dd3fb0032f7",
@@ -21,7 +21,7 @@
   "waveformIdentity": false,
   "limitations": [
     "The two detectors operate on different renderers and quantization; these are defined threshold crossings, not a proof of exact acoustic or individual voice onset.",
-    "Original voice register writes occur during each call, but the captured threshold crossing is later than call return. Call span alone does not bound the measured GUS/IBXM waveform difference.",
+    "Original GUS updates can follow sequencer return. Call span alone does not bound the measured GUS/IBXM waveform difference; per-register observations and mixer behavior must be considered separately.",
     "The 22.7-microsecond intervals bound mixer sample coordinates, not GUS envelope/interpolation or physical speaker/display delay."
   ],
   "frames": [

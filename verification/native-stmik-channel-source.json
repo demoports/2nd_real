@@ -1,0 +1,558 @@
+{
+  "schemaVersion": 1,
+  "scope": "Original-player evidence only; no assertion of note, effect, timing or waveform agreement with IBXM.",
+  "binding": {
+    "sourceObject": ".verification/reference/original-source/MAIN/STMIK.300",
+    "sourceObjectSha256": "781ab66a72b0e04561e4c13a723d04c7c1a0cb636c11bc1e204a727973b9bf82",
+    "sourceHeaderSha256": "aaa6e073c992aae5ce8668ae6f7de58b9c3859252b4a94d11ce86effe1dfe2d3",
+    "releasedUnpackedLoader": "/tmp/second-reality-verification/unpacked-loader/output.000.exe",
+    "releasedUnpackedLoaderSha256": "88674cb1f0e657cd9eef7bcf88506d2e135ba7b76be48293f358406fc435bbd8",
+    "mzHeaderBytes": 128,
+    "segmentLoadOffset": 12976,
+    "segmentFileOffset": 13104,
+    "comparedBytes": 29607,
+    "differingBytes": 0,
+    "segmentSha256": "294f0bcdd96b9ddc9605178e1d954504f4227a7d27e3efee82e30eb56865d92e",
+    "omfRecordCounts": {
+      "80": 1,
+      "88": 5,
+      "96": 2,
+      "98": 1,
+      "90": 45,
+      "a0": 105,
+      "a2": 118,
+      "8a": 1
+    },
+    "relocations": 0
+  },
+  "publicSymbols": {
+    "_zoutputirq": 2182,
+    "_zloadinstruments": 10138,
+    "_zplayerclicks": 2249,
+    "_np_masterflags": 2327,
+    "_zchn": 3488,
+    "_zemspageframe": 2166,
+    "_zoutputmode": 2178,
+    "_zsoundoff": 8922,
+    "_zinitmodule": 9216,
+    "_zoutputladlib": 2186,
+    "_zgotosong": 9491,
+    "_np_ord": 2305,
+    "_zoutputio": 2180,
+    "_zmemory": 2176,
+    "_zinit": 8996,
+    "_zplaysong": 9557,
+    "_zplaynote": 9386,
+    "_znoborders": 2171,
+    "_zloadinstrument": 10187,
+    "_zstopsong": 9669,
+    "_zinitanothermodule": 9298,
+    "_np_zinfo": 2295,
+    "_zspeedadjust2": 2257,
+    "_np_mastervol": 2321,
+    "_zspeedadjust": 2253,
+    "_zsizegusmem": 29504,
+    "_np_zframe": 2299,
+    "_zirqsync": 2241,
+    "_zmixspeed": 2261,
+    "_np_loop": 2307,
+    "_zoutputdma": 2184,
+    "_np_pat": 2303,
+    "_zsoundon": 8804,
+    "_zemspagehandle": 2168,
+    "_zpollme": 9755,
+    "_zoutputradlib": 2188,
+    "_np_zplus": 2297,
+    "_zbufsize": 2215,
+    "_np_mastermul": 2326,
+    "_zshutup": 9699,
+    "_zpollmix": 2240,
+    "_np_speed": 8194,
+    "_np_row": 2301,
+    "_zmixercount": 2332,
+    "_np_tempo": 2319
+  },
+  "channelBase": 3488,
+  "channelStride": 96,
+  "pcmRecordCount": 16,
+  "headerFields": {
+    "aenabled": {
+      "offset": 0,
+      "bytes": 1
+    },
+    "achannelused": {
+      "offset": 1,
+      "bytes": 1
+    },
+    "aequ": {
+      "offset": 2,
+      "bytes": 1
+    },
+    "channelnum": {
+      "offset": 3,
+      "bytes": 1
+    },
+    "RESERVED1": {
+      "offset": 4,
+      "bytes": 4
+    },
+    "RESERVED2": {
+      "offset": 8,
+      "bytes": 4
+    },
+    "RESERVED3": {
+      "offset": 12,
+      "bytes": 4
+    },
+    "RESERVED4": {
+      "offset": 16,
+      "bytes": 2
+    },
+    "aspd": {
+      "offset": 18,
+      "bytes": 2
+    },
+    "RESERVED5": {
+      "offset": 20,
+      "bytes": 4
+    },
+    "RESERVED6": {
+      "offset": 24,
+      "bytes": 2
+    },
+    "avol": {
+      "offset": 26,
+      "bytes": 1
+    },
+    "amixtype": {
+      "offset": 27,
+      "bytes": 1
+    },
+    "addherz": {
+      "offset": 28,
+      "bytes": 4
+    },
+    "asldspd": {
+      "offset": 32,
+      "bytes": 2
+    },
+    "ac2spd": {
+      "offset": 34,
+      "bytes": 2
+    },
+    "aorgspd": {
+      "offset": 36,
+      "bytes": 2
+    },
+    "avibcnt": {
+      "offset": 38,
+      "bytes": 2
+    },
+    "avib": {
+      "offset": 40,
+      "bytes": 2
+    },
+    "aorgvol": {
+      "offset": 42,
+      "bytes": 1
+    },
+    "alasteff1": {
+      "offset": 43,
+      "bytes": 1
+    },
+    "alasteff2": {
+      "offset": 44,
+      "bytes": 1
+    },
+    "atreon": {
+      "offset": 45,
+      "bytes": 1
+    },
+    "atrigcnt": {
+      "offset": 46,
+      "bytes": 1
+    },
+    "atremor": {
+      "offset": 47,
+      "bytes": 1
+    },
+    "avslide": {
+      "offset": 48,
+      "bytes": 1
+    },
+    "a0volcut": {
+      "offset": 49,
+      "bytes": 1
+    },
+    "note": {
+      "offset": 50,
+      "bytes": 1
+    },
+    "ins": {
+      "offset": 51,
+      "bytes": 1
+    },
+    "vol": {
+      "offset": 52,
+      "bytes": 1
+    },
+    "cmd": {
+      "offset": 53,
+      "bytes": 1
+    },
+    "info": {
+      "offset": 54,
+      "bytes": 1
+    },
+    "lastins": {
+      "offset": 55,
+      "bytes": 1
+    },
+    "lastnote": {
+      "offset": 56,
+      "bytes": 1
+    },
+    "alastnfo": {
+      "offset": 57,
+      "bytes": 1
+    },
+    "lastadlins": {
+      "offset": 58,
+      "bytes": 1
+    },
+    "addherzretrig": {
+      "offset": 59,
+      "bytes": 1
+    },
+    "addherzretrigvol": {
+      "offset": 60,
+      "bytes": 1
+    },
+    "vibtretype": {
+      "offset": 61,
+      "bytes": 1
+    },
+    "a0clearcnt": {
+      "offset": 62,
+      "bytes": 1
+    },
+    "UNUSED3": {
+      "offset": 63,
+      "bytes": 1
+    },
+    "m_none": {
+      "offset": 64,
+      "bytes": 1
+    },
+    "m_vol": {
+      "offset": 65,
+      "bytes": 1
+    },
+    "m_poslow": {
+      "offset": 66,
+      "bytes": 2
+    },
+    "m_pos": {
+      "offset": 68,
+      "bytes": 4
+    },
+    "m_end": {
+      "offset": 72,
+      "bytes": 4
+    },
+    "m_loop": {
+      "offset": 76,
+      "bytes": 4
+    },
+    "m_speed": {
+      "offset": 80,
+      "bytes": 4
+    },
+    "m_safe": {
+      "offset": 84,
+      "bytes": 2
+    },
+    "m_lsafe": {
+      "offset": 86,
+      "bytes": 2
+    },
+    "m_base": {
+      "offset": 88,
+      "bytes": 4
+    },
+    "UNUSED4": {
+      "offset": 92,
+      "bytes": 4
+    }
+  },
+  "gusFieldAliases": {
+    "currentHardwareVoice": 4,
+    "rampMode": 63,
+    "cachedRestartPosition": 92
+  },
+  "sourceInterpretation": {
+    "period": "aspd is integer current period; asldspd/aorgspd retain slide targets/base periods.",
+    "frequency": "addherz is integer sample playback Hz before GUS register quantization.",
+    "volume": "avol and instrument defaults are 0..63; m_vol includes multiplier[0913].",
+    "position": "m_pos is a restart/offset command in the GUS path, not advancing oscillator position.",
+    "hardwareVoice": "zchn+04 is a dynamically allocated GUS voice, not the tracker channel number.",
+    "postTick": "tick_done precedes GUS programming; next tick_call contains the prior commit voice mapping.",
+    "rawInput": "row_note precedes clamping; normal packed decoder retains presence flags in AH. note_apply follows SDx gating and includes delayed notes.",
+    "initialRestart": "Note path 4922 sets cache +5C=FFFFFFFF. Initial voice FF branch 6FAE skips cache store 6FC7, so the following update reallocates once more when m_pos differs.",
+    "qRetrigger": "Both command tables dispatch Q to 41EC. With an active channel, positive effectiveParam&15 <= pre-tick atrigcnt triggers the reset branch. Post-tick counter is 1 and cached position FFFFFFFF. Direct branch watch: CS:420A, physical 0xF6FA.",
+    "effectMemory": "Common tick-zero handling stores every nonzero parameter in +39. E/F and D/K/L zero parameters read that generic memory; it is not separate up/down or volume memory. G uses its own +2C speed, also used by L, but a nonzero G row still updates generic +39.",
+    "volumeSlides": "D executes at tick zero and later ticks; K/L dispatch only on later ticks. The shared handler subtracts a nonzero low nibble, otherwise adds the high nibble, clamping to 0..63. Fine xF/Fx with other nibble positive require tick zero; 0F/F0 are ordinary 15. K then applies retained vibrato and L retained tone portamento.",
+    "timing": "PIC identifies original instructions/register writes, not automatically audible PCM or browser output time."
+  },
+  "noteTables": {
+    "octaveShifts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      0,
+      5,
+      11,
+      17,
+      27,
+      32,
+      42,
+      47
+    ],
+    "periods": [
+      27392,
+      25856,
+      24384,
+      23040,
+      21696,
+      20480,
+      19328,
+      18240,
+      17216,
+      16256,
+      15360,
+      14512,
+      256,
+      2050,
+      2569,
+      4368
+    ]
+  },
+  "instructionEvidence": [
+    {
+      "offset": 15539,
+      "hex": "8a64358a44363c007403884439",
+      "finding": "The common tick-zero path stores every nonzero effect parameter in generic memory alastnfo +39."
+    },
+    {
+      "offset": 15888,
+      "hex": "837c240074243c0075068a4439884436",
+      "finding": "Fxx pitch up substitutes generic memory +39 for F00 and stores the effective parameter at +36."
+    },
+    {
+      "offset": 15951,
+      "hex": "837c240074e53c0075068a4439884436",
+      "finding": "Exx pitch down substitutes the same generic memory +39 for E00."
+    },
+    {
+      "offset": 16128,
+      "hex": "bd0200eb03bd01002ec6443c013c0075068a4439884436",
+      "finding": "K and L enter the common D volume handler with BP=2/1; zero parameters reuse generic memory +39."
+    },
+    {
+      "offset": 16276,
+      "hex": "837c240074173c0075038a442c88442c884436",
+      "finding": "G tone portamento instead remembers its own speed in alasteff2 +2C; L also uses this speed."
+    },
+    {
+      "offset": 16876,
+      "hex": "3c0075068a44398844368ad8b104d2eb83e30f240f0ac074413a442e773c33c088442e2e894444662ec7445cffffffff",
+      "finding": "Q uses remembered parameter when zero. A positive interval <= atrigcnt triggers reset of counter, m_pos and cached position; the counter then increments once."
+    },
+    {
+      "offset": 17265,
+      "hex": "833e002000751c803e0820007508e84003e8bff8",
+      "finding": "Tick zero calls row reader 46C2 then tick-zero effects 3C44; other ticks take 4394."
+    },
+    {
+      "offset": 18084,
+      "hex": "b800ffbea00db9300088643288643488443388443588443683c660e2ecc3",
+      "finding": "Clear 48 records at DA0 with stride 60h: note/volume FF, instrument/effect/parameter 0."
+    },
+    {
+      "offset": 18254,
+      "hex": "8b44353c13750d80e4f080fcd07505c3c6440181",
+      "finding": "S-Dx delay returns before note application; the delayed application enters 475E."
+    },
+    {
+      "offset": 18289,
+      "hex": "80faff740780fa3f7602b23f894c32895434",
+      "finding": "Explicit row volume other than FF is clamped to 63 before storage."
+    },
+    {
+      "offset": 18512,
+      "hex": "26a1200089442226a01c003c007d02b0003c3f7e02b03f88441a88442a",
+      "finding": "PCM instrument C2 speed is 16-bit; default instrument volume is clamped to 0..63."
+    },
+    {
+      "offset": 22547,
+      "hex": "b9ab20f7e18b4c223bd17204b8ff7fc3f7f13dff7f77f5c3",
+      "finding": "Integer period scaling: floor(rawPeriod*8363/C2Speed), saturating at 32767."
+    },
+    {
+      "offset": 22713,
+      "hex": "bada00b80076f7f133d289441c89541e",
+      "finding": "For periods above 218, frequency is floor(0xDA7600/period); smaller periods use preceding 32-bit division."
+    },
+    {
+      "offset": 22821,
+      "hex": "5052804c01808a441a32e4f72613098864415a58c3",
+      "finding": "m_vol is the high byte of currentVolume * multiplier[0913], after marking channel dirty."
+    },
+    {
+      "offset": 22842,
+      "hex": "3cfe7504b80000c332ff8ad8b104d2eb8a8f7c098ad880e30fd0e38b87240ad3e8c3",
+      "finding": "Raw note uses octave table 097C and semitone table 0A24; FE returns zero."
+    },
+    {
+      "offset": 28583,
+      "hex": "578a640480fcff742e2e8b1623638ac4ee668b445c668b5c44663bd80f84e201",
+      "finding": "Select voice at +04; voice FF skips directly to allocation 6FDE. Existing voice compares m_pos +44 to cached +5C."
+    },
+    {
+      "offset": 29097,
+      "hex": "2e8b162563b001ee668b445066c1e8062e8b1627638bc0ef",
+      "finding": "Continuing GUS voice frequency register receives m_speed>>6."
+    }
+  ],
+  "songs": [
+    {
+      "file": "MUSIC0.S3M",
+      "sha256": "aacdb968ae9ebf07bfa02af129fb43f1b15101ab3a94c95b7f5fe69840d28fe1",
+      "channelSettings": [
+        0,
+        8,
+        1,
+        9,
+        2,
+        10,
+        3,
+        11,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "file": "MUSIC1.S3M",
+      "sha256": "3393f848a4840b53aa247c4158e414bad848879e7f6059e214631c310e8dde54",
+      "channelSettings": [
+        0,
+        8,
+        1,
+        9,
+        2,
+        10,
+        3,
+        11,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255,
+        255
+      ]
+    }
+  ],
+  "trace": {
+    "runtimeCs": 2895,
+    "hooks": {
+      "play_enabled": {
+        "ip": 9632,
+        "physical": 55952
+      },
+      "stop_done": {
+        "ip": 9694,
+        "physical": 56014
+      },
+      "shutup_done": {
+        "ip": 9734,
+        "physical": 56054
+      },
+      "tick_call": {
+        "ip": 20913,
+        "physical": 67233
+      },
+      "tick_done": {
+        "ip": 20916,
+        "physical": 67236
+      },
+      "row_note": {
+        "ip": 18227,
+        "physical": 64547
+      },
+      "note_apply": {
+        "ip": 18448,
+        "physical": 64768
+      },
+      "soundoff_enter": {
+        "ip": 8922,
+        "physical": 55242
+      },
+      "soundoff_return": {
+        "ip": 8995,
+        "physical": 55315
+      }
+    },
+    "environment": {
+      "SR_TRACE_WATCHES": "play_enabled:0xda90,stop_done:0xdace,shutup_done:0xdaf6,tick_call:0x106a1,tick_done:0x106a4,row_note:0xfc23,note_apply:0xfd00,soundoff_enter:0xd7ca,soundoff_return:0xd813",
+      "SR_TRACE_CS_RANGE": "0x8c0:2784",
+      "SR_TRACE_DS_RANGE": "0x1fa0:112",
+      "SR_TRACE_GUS": "1"
+    },
+    "validation": "Require both CS and IP; pre-load memory can alias watched physical addresses. DS window is valid only when DS=CS."
+  }
+}

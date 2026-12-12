@@ -54,9 +54,9 @@ sample cell. The original-minus-replay differences are **0.255–0.278 ms**,
 All three replay attacks occur within the corresponding original sequencer
 call, allowing only half a 44.1 kHz sample for tick quantization. Each original
 threshold crossing lies within that same source tick, but after the call has
-returned. Original voice registers are updated within the call; its maximum
-measured duration of 0.273 ms alone therefore does not bound these waveform
-detector differences. The sample-cell intervals bound capture coordinates,
+returned. The channel/register audit shows that original GUS updates can
+follow sequencer return. The maximum measured call duration of 0.273 ms alone
+therefore does not bound these waveform detector differences. The sample-cell intervals bound capture coordinates,
 not acoustic onset or per-voice interpolation and envelope behavior.
 
 This is sample-clock/sequence alignment, not waveform identity. GUS and IBXM
@@ -121,3 +121,25 @@ the paired trace-enabled WAV to `audit-native-pcm.py`. Each expected comparison
 window uses the validated mixer accumulator, with its expected WAV sample
 stored in the report. Its output records both input hashes and every window;
 no correlation-derived correction enters runtime.
+
+## Channel and hardware audit
+
+The original order/row check above does not establish channel-state equality.
+The later audit in `../verify-tracker-channels/` observes every active call:
+48,799 ticks, 390,392 channel states and all 35,840 packed row tokens. Row
+inputs, semantic note targets and delayed-note ticks agree. Playback-state
+equality fails: STMIK and IBXM differ in effect memory, volume limits and
+pitch calculation. In particular, STMIK reuses a shared last-nonzero effect
+parameter for E/F pitch slides and D/K/L volume slides; the port can reuse the
+wrong speed on F00 after E02 while a sample is audible. The compact
+result is `verification/native-tracker-channels.json`.
+
+`verification/gus-waveform-observations.json` records the additional hardware
+differences: 16 voices at 38,588 Hz, different panning, overlapping volume
+ramps, 127 extra sample restarts, and register writes after sequencer return.
+Stopped GUS
+voices can output held sample values, so a start-control write cannot by
+itself define audible onset. The full new trace/control pair has identical
+graphics and PCM; the comparison against the prior build retains its small
+execution-time differences and short PCM discrepancy explicitly. Runtime
+clock data and production playback remain unchanged by this audit.

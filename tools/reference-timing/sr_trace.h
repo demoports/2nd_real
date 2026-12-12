@@ -6,6 +6,8 @@ void SRTraceAudio(const char *path, unsigned frequency, unsigned length, unsigne
 void SRTraceLatch(unsigned previous, unsigned current);
 void SRTraceVertical(double scheduled);
 void SRTraceRaster(bool split);
+bool SRTraceGusEnabled();
+void SRTraceGusRegister(unsigned reg, unsigned value, const unsigned *fields);
 void SRTraceInterrupt(unsigned number, unsigned type, unsigned old_ip);
 void SRTraceIret();
 void SRTraceFarJump(unsigned selector, unsigned offset, unsigned old_ip);

@@ -86,7 +86,7 @@ manifest = dict(schema=2,
     captureSha256=hashlib.file_digest(open(args.wav, 'rb'), 'sha256').hexdigest(),
     pcmControlPrefixSha256=pcm_hash.hexdigest(), clock=clock_metadata(report, clock),
     sequencerTraceSha256=calibration['provenance']['traceSha256'],
-    uncertainty='Each native threshold crossing occupies the stated original mixer sample cell. This bounds capture time, not the acoustic onset or waveform mismatch. Voice register writes occur within the source call; GUS interpolation and the threshold detector can respond after return.',
+    uncertainty='Each native threshold crossing occupies the stated original mixer sample cell. This bounds capture time, not the acoustic onset or waveform mismatch. Tracker computation and subsequent GUS register updates are separate; the call interval alone does not bound hardware or detected waveform onset.',
     frames=frames)
 (args.output_dir / 'native-audio-onsets.json').write_text(json.dumps(manifest, indent=2) + '\n')
 print(json.dumps(frames, indent=2))

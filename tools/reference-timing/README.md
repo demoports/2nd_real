@@ -188,6 +188,19 @@ and `fullLoad` distinguish component writes from complete-color commits.
 `linesDone` is the number of output rows already sampled, so a palette write
 can be replayed at the next row without estimating a scanline from an image.
 
+`SR_TRACE_GUS=1` records `gus_register` for voice registers 0x00–0x0e and
+master reset 0x4c. Each observation contains the input register/value and the
+selected voice's **pre-write** oscillator, loop, volume-ramp and panning state,
+plus active voice count, native sample rate, output-rate mode and master gain.
+The hook runs before the original `ExecuteGlobRegister` body and does not call
+`FillUp`, advance a sample phase, or change a register. Consequently its
+`mixedSamples` value is the amount generated before that register handler's
+ordinary mixer update; it is not a post-write audible onset. PIC time records
+the write's execution point. Process filtering applies when requested.
+
+The original per-channel music audit uses this hook together with STMIK RAM
+and instruction observations; see `../verify-tracker-channels/README.md`.
+
 `SR_TRACE_PHYSICAL_FILTER='0x8ee6c=96|97|98'` filters generic instruction,
 DAC, and newly entered IRQ observations using a fixed ordinary-RAM word,
 independently of the currently selected DS segment. It combines with the

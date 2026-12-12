@@ -1,0 +1,20 @@
+{
+  "emulatorRevision": "9a9f97e98453ffc8fa5f270ad6a30b57c6f0a4fc",
+  "emulatorBinarySha256": "94201bab45d240c2b40f4d319eb7e4469972ee0115bca44ff456b2250966035d",
+  "observerSha256": {
+    "tools/reference-timing/apply-trace.py": "dbc111839e3daf9b2b2f9bbd63541faba8675de1eec68e457e77880f4823246d",
+    "tools/reference-timing/sr_trace.h": "bb30d7f81903e44c73223c8cf6cd4e7779f3f6a462e5569c428753b965caa9cd",
+    "tools/reference-timing/sr_trace.inc": "83b5a039e219560b4a508d1d937f97a6a7a29f37d123aaffd353a68362615a38"
+  },
+  "captureDirectory": ".verification/reference/trace-music-channels",
+  "timeLimitSeconds": 991,
+  "environment": {
+    "SDL_VIDEODRIVER": "dummy",
+    "SDL_AUDIODRIVER": "dummy",
+    "SR_TRACE_GUS": "1",
+    "SR_TRACE_WATCHES": "play_enabled:0xda90,stop_done:0xdace,shutup_done:0xdaf6,tick_call:0x106a1,tick_done:0x106a4,row_note:0xfc23,note_apply:0xfd00,soundoff_enter:0xd7ca,soundoff_return:0xd813",
+    "SR_TRACE_CS_RANGE": "0x8c0:2784",
+    "SR_TRACE_DS_RANGE": "0x1fa0:112"
+  },
+  "referenceConfiguration": "# Reference: DOSBox-X 2026.12.01 (5ca87b1), 486DX-33 proxy from PACING.js.\n# Run from a directory containing release/SECOND.EXE, release/REALITY.FC,\n# and an existing capture/ directory. All paths are relative to that directory.\n# SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy dosbox-x \\\n#   -conf /absolute/path/to/reference.dosbox-x.conf -fastlaunch -nomenu -nogui\n# Capture is raw lossless ZMBV/PCM. No CRT shader, aspect resampling, or frameskip.\n# Leave VGA refresh native: custom modes are not exactly 70 Hz.\n[sdl]\noutput=surface\nfullscreen=false\nwaitonerror=false\npriority=normal,normal\n[dosbox]\nmachine=svga_et4000\nmemsize=16\ncaptures=/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/trace-music-channels\ncapture format=avi-zmbv\nshow recorded filename=false\n[render]\nframeskip=0\naspect=false\ndoublescan=false\nscaler=none\n[cpu]\ncore=normal\ncputype=486\ncycles=fixed 12019\nturbo=true\nstop turbo on key=false\n[mixer]\nnosound=true\nrate=44100\n[sblaster]\nsbtype=none\n[gus]\ngus=true\ngusmemsize=1024\n[autoexec]\nmount c /Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/release\nc:\naddkey p3000 l50 enter\ndx-capture /v /a /d second.exe\nexit\n"
+}

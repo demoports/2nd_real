@@ -72,6 +72,34 @@ edit('src/hardware/vga_dac.cpp', [
     ('    if (vga.dac.pel_index < 3) {\n        tmp_dac[vga.dac.pel_index]=(unsigned char)val;',
      '    SRTraceDac(vga.dac.write_index, vga.dac.pel_index, val, vga_palette_update_on_full_load);\n    if (vga.dac.pel_index < 3) {\n        tmp_dac[vga.dac.pel_index]=(unsigned char)val;'),
 ])
+edit('src/hardware/gus.cpp', [
+    ('static void ExecuteGlobRegister(void) {', '''#include "sr_trace.h"
+
+static void ExecuteGlobRegister(void) {
+    // Observe register input and pre-write voice state without advancing the mixer.
+    if ((myGUS.gRegSelect <= 0x0e || myGUS.gRegSelect == 0x4c) && SRTraceGusEnabled()) {
+        const unsigned fields[] = {
+            (unsigned)myGUS.gCurChannel, (unsigned)myGUS.ActiveChannels,
+            (unsigned)myGUS.basefreq, myGUS.fixed_sample_rate_output ? 1u : 0u,
+            curchan ? (unsigned)curchan->WaveCtrl : 0u,
+            curchan ? (unsigned)curchan->WaveFreq : 0u,
+            curchan ? (unsigned)curchan->WaveStart : 0u,
+            curchan ? (unsigned)curchan->WaveEnd : 0u,
+            curchan ? (unsigned)curchan->WaveAddr : 0u,
+            curchan ? (unsigned)curchan->WaveAdd : 0u,
+            curchan ? (unsigned)curchan->RampCtrl : 0u,
+            curchan ? (unsigned)curchan->RampRate : 0u,
+            curchan ? (unsigned)curchan->RampStart : 0u,
+            curchan ? (unsigned)curchan->RampEnd : 0u,
+            curchan ? (unsigned)curchan->RampVol : 0u,
+            curchan ? (unsigned)curchan->PanPot : 0u,
+            curchan ? (unsigned)curchan->VolLeft : 0u,
+            curchan ? (unsigned)curchan->VolRight : 0u,
+            (unsigned)AutoAmp, (unsigned)myGUS.masterVolumeMul
+        };
+        SRTraceGusRegister(myGUS.gRegSelect, myGUS.gRegData, fields);
+    }'''),
+])
 edit('src/dos/dos_execute.cpp', [
     ('bool DOS_Execute(const char* name, PhysPt block_pt, uint16_t flags) {', '#include "sr_trace.h"\n\nbool DOS_Execute(const char* name, PhysPt block_pt, uint16_t flags) {'),
     ('\tif (flags==LOADNGO) {', '\tif (flags==LOADNGO) {\n        SRTraceExec(name, flags, RealSeg(csip), RealOff(csip), pspseg);'),

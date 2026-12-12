@@ -145,8 +145,9 @@ nonzero samples by **0.255–0.278 ms**, **0.402–0.425 ms** and
 44-sample WAV offset, independently checked against all 1,232,153 audio blocks.
 The source WAV's 44,694,953-sample PCM prefix matches its trace-disabled control.
 Both detections belong to the same original tracker tick. Original threshold
-crossings occur after the sequencer call returns, so its voice-update span
-alone does not bound the measured differences.
+crossings occur after the sequencer call returns. Subsequent GUS register
+updates are separate from that computation, so the call span alone does not
+bound the measured differences.
 
 This establishes sequence/clock alignment, not waveform identity or exact
 per-voice acoustic onset. GUS and IBXM differ in interpolation, volume
@@ -154,6 +155,34 @@ quantization and envelopes. All 95 full-song diagnostic windows for each of
 two methods remain in the report, including ambiguous correlation outliers;
 none adjusts playback. Browser device-clock projection is tested, but physical
 audio/display latency has not been measured.
+
+The subsequent [channel audit](native-tracker-channels.json) checks all 48,799
+ticks and 390,392 channel states. Every packed row token, field-presence flag,
+note target and delayed-note tick agrees. **Playback-state equality fails.**
+For example, STMIK reuses a shared last-nonzero effect parameter for E/F pitch
+slides and D/K/L volume slides, while IBXM keeps separate memories; an F00
+after E02 can therefore produce a different audible pitch slide. STMIK also
+clamps channel volume to 63 and uses integer period/rate
+calculations. Matching tracker commands is not a claim that all effects,
+sample restarts, pitches or volumes agree.
+
+The [GUS register audit](gus-waveform-observations.json) additionally confirms
+16 active hardware voices at 38,588 Hz, pan positions 2/13 versus the port's
+3/12, voice rotation with overlapping volume ramps, and 127 additional sample
+restarts without corresponding port events. Actual register writes
+follow sequencer return; an oscillator start-control write is not an acoustic
+onset because a stopped GUS voice can output its held sample. Integer phase,
+gain quantization, rate conversion, DOSBox DC correction and IBXM's filtering
+also differ; the [source audit](waveform-source-audit.json) identifies each
+processing stage. No production audio changes are included in this audit.
+
+The new observer's [full on/off control](music-channel-trace-equivalence.json)
+matches all 69,091 graphics frames and 43,703,011 stereo PCM frames exactly.
+Against the [earlier emulator build](music-channel-previous-build-comparison.json),
+all graphics still match, but a short PCM interval differs. There are 407
+changed sequencer call times, bounded by 1.249 microseconds, retained explicitly
+in the audit. The new binary reproduces that interval with tracing disabled;
+the older native clock is unchanged and no alignment correction is applied.
 
 See [native clock evidence](native-music-ticks.json),
 [tracker sequence audit](native-tracker-sequence.json),
