@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "complete": true,
+  "exact": true,
+  "metadata": {
+    "schemaVersion": 1,
+    "profileId": "normal486-stmik-driver-v1",
+    "program": "normal",
+    "pacing": "486dx33",
+    "looping": false,
+    "cpuCyclesPerMs": 12019,
+    "activeTicks": 48799,
+    "shutdowns": 3,
+    "records": 48802,
+    "writes": 924290,
+    "slices": 179871,
+    "branchPaths": 6253,
+    "packedBytes": 859834,
+    "packedSha256": "14a1f8abf8ee90dc31f972d0331703499b14bb971829c4203fb1b06125a38b7f",
+    "scorePackSha256": "cffb5839d0660f646c2474ff46452543997c3fc9469fa64401556c2d271aa63b",
+    "traceSha256": "bec18b0ff0df8bcf713154a6226dd389abb1298d83e3cdb4d9d3fad58d03e26a",
+    "sourceSegmentSha256": "294f0bcdd96b9ddc9605178e1d954504f4227a7d27e3efee82e30eb56865d92e",
+    "historicalTableSha256": "a69212dccffd12a1c57722ec482059ed3f88cb53fa168189cf8da7e4c4ee82c6",
+    "codeSha256": {
+      "js/audio/SecondRealityGusProgram.js": "fcae12c41471b7b36ab6a154770f7121ced41dd087f9fbe4a6c0726f0e7d7634",
+      "js/audio/IBXM.js": "383eb90d9d4d5661fd03094658cdbe48f11c30294303331051bc619837d85d4c",
+      "js/audio/StmikGusDriver.js": "855732c97d13ec70baa8d572669b3207fea45e5e6309f6aac4bda89edb9cb7f2",
+      "js/audio/StmikGusSamples.js": "4bcf4773012d5496a6a5d315a2230a6542b589d2b7b03a3d0318656d42ef465e",
+      "js/audio/StmikGusInitialization.js": "9684da0a4c74410a2232f65c3c262241af1fd5f2b764b8cfd7f7e7d5aeb00a70",
+      "js/audio/SecondRealitySoundtrack.js": "af69755bb6ee26c31f1c11f1c787dfcc9eabbc83b7295ddc37db5dee31f0d4eb",
+      "js/audio/SecondRealityNativeClock.js": "84ec8b2d6011d5127c975b7bb606304cb3f4b61f870a9c0ffdc8e458abb017ba",
+      "js/audio/StmikGusTiming.js": "23e5809f48725c32d1860a2de2c55c9269489dd6f0f5356f07d1768f3f74caff",
+      "js/audio/StmikGusTimingMicrocode.js": "6a68219d1666c41784447c098cae4d72807de35878a29bcf4ac445a7fbf6caaf",
+      "js/audio/StmikGusTiming486.js": "2df26dac626d000657881208a6b94150d3b3ffbfcb799ca27d5a8528b96573de",
+      "js/audio/StmikGusTimingProfileCodec.js": "2c8a355cbc9e6daabff94385e646eea4bdc958d2d241d7ebab17aab6a733ccd1"
+    },
+    "builderSha256": "52fa66ad0657481e118d1fd4eba4da92c70ab097e34a7771c0a108e9aedff90d",
+    "sourcePathExporterSha256": "d3a9b45e7afa66aba943a54386c9e5f7b65cc0c4e9285e23b4eb2421712887aa"
+  },
+  "counts": {
+    "records": 48802,
+    "activeTicks": 48799,
+    "shutdowns": 3,
+    "calibratedWrites": 924290,
+    "writeBoundaryChecks": 924290,
+    "endpointBoundaryChecks": 48802,
+    "slices": 179871,
+    "maximumSlices": 34,
+    "allDispatcherInvocations": 68987,
+    "full48SlotScans": 8
+  },
+  "selector": {
+    "rule": "Active: first dispatcher after tick_call. Shutdown: first full48-slot source scan after each final song tick.",
+    "fullScanTickPositions": [
+      -1,
+      -1,
+      -1,
+      5242,
+      5242,
+      24536,
+      24536,
+      48798
+    ],
+    "selectedScanIndices": [
+      3,
+      5,
+      7
+    ],
+    "shutdownEntryIrqDepths": [
+      1,
+      1,
+      0
+    ],
+    "irqsEnteringSelectedCommits": 0
+  },
+  "boundaryRule": {
+    "write": "sliceInstructionOffset < writeInstructionOffset",
+    "endpoint": "sliceInstructionOffset <= totalInstructions"
+  },
+  "maximumEntryCycleGridError": 9.5367431640625e-07,
+  "rawVarintBytes": 859834,
+  "optionalZlibBytes": 367519,
+  "generatedModuleSha256": "8ff299c3f547caf4cd61da42e9338298fcff294a020e7490f3cc293b4b797e4c",
+  "firstEntryCycle": 48108733,
+  "lastEntryCycle": 11899834900,
+  "scope": "Source-generated conditional paths plus measured entry cycles and instruction slice boundaries. No per-write delay/value/time table. Reproduces the prior temporary boundary assessment.",
+  "limitations": [
+    "Initialization859 writes remain explicitly untimed.",
+    "Specific to pinned normal486 nonloop score/core; not an arbitrary CPU/PIC scheduler.",
+    "Runtime authenticates score/profile and checks paths/counts; code-file hashes are enforced by build/comparison tools, not imported-module text fetching."
+  ]
+}
