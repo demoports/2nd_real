@@ -310,6 +310,8 @@ export function createSecondRealityEffects(assets, {
   reuseProgram = null,
 } = {}) {
   const resolvedPacing = getPacingProfile(pacing);
+  const normal486Scanout = program === SECOND_REALITY_PROGRAMS.normal
+    && resolvedPacing.id === '486dx33';
   // Looping partial starts reuse compatible renderers when joining the normal
   // graph, avoiding full-graph allocation inside rAF.
   const normalReplacements = reuse && program === SECOND_REALITY_PROGRAMS.normal
@@ -320,6 +322,12 @@ export function createSecondRealityEffects(assets, {
       [SECOND_REALITY_PROGRAMS.start5]: new Set(['end']),
     }[reuseProgram]
     : null;
+  if (normalReplacements && normal486Scanout) {
+    // Scanout timing is calibrated for the normal route. A partial start
+    // joining that route needs its own tunnel and the dependent TECHNO state.
+    normalReplacements.add('tunnel');
+    normalReplacements.add('techno');
+  }
   if (reuse && !normalReplacements) {
     throw new Error('Effect reuse is only valid when a partial start joins the normal route');
   }
@@ -332,7 +340,9 @@ export function createSecondRealityEffects(assets, {
   };
 
   const alku = use('alku', () => new IntroEffect(assets.images, { pacing: resolvedPacing }));
-  const tunnel = use('tunnel', () => new TunnelEffect({ pacing: resolvedPacing }));
+  const tunnel = use('tunnel', () => new TunnelEffect({
+    pacing: resolvedPacing, normal486Scanout,
+  }));
   const standaloneBeg = program === SECOND_REALITY_PROGRAMS.start2;
   const standaloneU2e = program === SECOND_REALITY_PROGRAMS.start4;
   const standaloneEnd = program === SECOND_REALITY_PROGRAMS.start5;

@@ -29,6 +29,7 @@ Corrections made during the audit:
 | Plasma | Alternate the original copper dither phase instead of pinning the even phase. | Source CRTC phase regression passes; the sampled residual difference is reduced but not eliminated. |
 | Credits | Use the wording embedded in released CRED.EXE, which differs on six cards from the surviving C source. | All 21 held credit-card pages match independent native captures exactly. |
 | Tunnel | Use the release's last ring 74 and dark-ramp divisor five. | Three native completed-page samples match exactly; later in-place scanout differences remain. |
+| Tunnel scanout | Apply original source writes before each VGA row's deadline, using independently measured 486 CPU stalls. | All 1,061 animation frames match exactly: 67,904,000 pixels, zero differences. Global audio/timeline alignment remains separate. |
 | Plasma pan | Latch the preceding copper callback's pan while applying the current line compare. | Three consecutive captured frames establish the pan phase independently; the same midpoint drops from 34,838 to 20,392 differing pixels. |
 | GLENZ | Preserve the original swapped Y/Z stores around nonuniform jello scaling. | Three native completed-page samples match exactly, eliminating 10,124 / 6,315 / 7,619 differing pixels. |
 | VISU shading | Skip the first color increment when entering the generated Gouraud fill code. | Three native city frames match exactly, eliminating 637 / 660 / 714 differing pixels. |
@@ -141,9 +142,10 @@ test checks that the port itself no longer imposes a 60 Hz software limit.
   the original's discrete tracker polling need state-level calibration.
 - **Scanout differences remain.** The confirmed fixes above make independent
   completed-page samples in GLENZ, tunnel, U2E, and credits exact. Full playback
-  still needs accurate page and palette timing. Tunnel and plasma also draw
-  while VGA is reading the same memory, exposing intermediate writes that a
-  completed-page renderer cannot reproduce.
+  still needs accurate page and palette timing. The normal 486 tunnel now
+  reproduces all in-place scanout writes exactly at one fixed source phase;
+  [full tunnel results](tunnel-scanout-comparison.json) cover every animation
+  frame. Plasma and other effects still need equivalent scanout modeling.
 - **The normal-route DOTS reference blacks out early.** Starting the same
   executable at part 3 displays the complete particle sequence. Disabling
   DOSBox-X's memory-I/O optimization produces an identical START 3 RGB stream,

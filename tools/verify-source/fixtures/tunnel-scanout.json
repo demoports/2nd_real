@@ -1,0 +1,92 @@
+{
+  "source": "Lossless native DOSBox-X capture of scene.org Second Reality release",
+  "capture": {
+    "name": "second_004.avi",
+    "sha256": "f2db4ab1e505a4288b1a28026540af2b46196362fec90e290a0aa839c6fc6c33",
+    "emulator": "DOSBox-X 2026.12.01 (5ca87b1)",
+    "profile": "486 / fixed 12019 cycles / normal core / ET4000 / GUS",
+    "refresh": "native",
+    "frameRate": "2190197/31250",
+    "decodedFormat": "rgb24",
+    "extraction": "ffmpeg select=eq(n,FRAME), passthrough, rgb24; no scaling, cropping, shifting, or filtering"
+  },
+  "executable": {
+    "name": "TUNNELI.EXE",
+    "sha256": "b3dd2778f63594270aa8c148e4b2ce319146d7fff85acfbd874b0a01195551e3",
+    "binding": "Released executable matches original-source MAIN/DATA/TUNNELI.EXE byte-for-byte; de-PKLITE load image offsets below.",
+    "corrections": [
+      {
+        "imageOffset": "0x031d",
+        "instruction": "mov word ptr [0xfc1e], 0x4a",
+        "meaning": "Start drawing at ring 74, not the surviving Pascal source value 80."
+      },
+      {
+        "imageOffset": "0x01d9, 0x01ed, 0x0201",
+        "instruction": "mov cx, 5; idiv cx",
+        "meaning": "Dark palette RGB ramp divides by five, not the surviving Pascal source divisor four."
+      }
+    ]
+  },
+  "alignment": {
+    "formula": "localRetrace = captureFrame - 2557",
+    "scope": "One fixed phase for this entire1061-page source sequence; source-state raster validation, not audio-clock alignment."
+  },
+  "frames": [
+    {
+      "captureFrame": 2625,
+      "localRetrace": 68,
+      "file": "tunnel-scanout-2625.rgb.gz",
+      "width": 320,
+      "height": 200,
+      "rgbSha256": "5b35e2a1b587208813cf64cc0db94068a226692bf0c9d42af49a5a7b45dabac7"
+    },
+    {
+      "captureFrame": 2640,
+      "localRetrace": 83,
+      "file": "tunnel-scanout-2640.rgb.gz",
+      "width": 320,
+      "height": 200,
+      "rgbSha256": "dd375c2b1376e22afe8f4e627df74b34c73afe25bf809095264985303bf6da59"
+    },
+    {
+      "captureFrame": 2680,
+      "localRetrace": 123,
+      "file": "tunnel-scanout-2680.rgb.gz",
+      "width": 320,
+      "height": 200,
+      "rgbSha256": "56725417d978abe24135089c891580b1059728583316e4bf1ba13d724a853773"
+    },
+    {
+      "captureFrame": 2700,
+      "localRetrace": 143,
+      "file": "tunnel-scanout-2700.rgb.gz",
+      "width": 320,
+      "height": 200,
+      "rgbSha256": "2b025d30156faed95febf0cba2a8ec2106c07c86d2a6beb44046b729db391c43"
+    },
+    {
+      "captureFrame": 2800,
+      "localRetrace": 243,
+      "file": "tunnel-scanout-2800.rgb.gz",
+      "width": 320,
+      "height": 200,
+      "rgbSha256": "702740119fa973ab9f6d93eb65fd175bf11ca977d98de330b56d4bc2a4c0c8fe"
+    },
+    {
+      "captureFrame": 3093,
+      "localRetrace": 536,
+      "file": "tunnel-scanout-3093.rgb.gz",
+      "width": 320,
+      "height": 200,
+      "rgbSha256": "4908291fa60c497e6231dc247af2bb0c76b664269c5e9c0ed22c873df07814fc"
+    },
+    {
+      "captureFrame": 3132,
+      "localRetrace": 575,
+      "file": "tunnel-scanout-3132.rgb.gz",
+      "width": 320,
+      "height": 200,
+      "rgbSha256": "004d888bdb4c6d804413226fdf3d91830de572aa4b63620496036932830824f5"
+    }
+  ]
+}

@@ -422,5 +422,58 @@
       "diagnostic": "Geometry at captureFrame+46 combined with palette at captureFrame+47 exactly reproduces native frames500/600/700/900/1000; frames800/1100 match both geometry and palette at+47. This identifies visible in-place updates and is not used to alter production presentation.",
       "fullSequencePass": false
     }
+  },
+  "tunnelNativeScanout": {
+    "finding": "Completed source pages omit VGA erase/plot transients during active scanout.",
+    "model": "Released normal-core instruction counts plus independently traced sparse CPU stalls and page phases; row deadlines follow the VGA clock. No pixel data used for calibration.",
+    "scope": "Normal route, 486dx33 only. Completed VRAM remains separate from presentation and other routes/profiles retain their existing page model.",
+    "trace": {
+      "sha256": "8ebb59c6b2ec0b85036ed19ea401b2318046c3d63af991b13091a8dce8887111",
+      "validation": {
+        "scope": "complete normal route",
+        "pages": 1061,
+        "writes": 8350071,
+        "checkedScanoutStates": 6841135,
+        "maximumCycleRoundingError": 3.496534191071987e-7,
+        "addressOrColorErrors": 0
+      },
+      "sparseStalls": 184224,
+      "guestWrites": false
+    },
+    "packedRoundtrip": {
+      "pages": 1061,
+      "stalls": 184224,
+      "exact": true
+    },
+    "regression": "node --test tools/verify-source/tunnel.test.mjs",
+    "fullComparison": {
+      "scope": "Complete normal-route486 TUNNEL source-state sequence, fixed phase; audio-clock alignment is separate.",
+      "capture": ".verification/reference/capture/second_004.avi",
+      "captureSha256": "f2db4ab1e505a4288b1a28026540af2b46196362fec90e290a0aa839c6fc6c33",
+      "captureFrames": [
+        2562,
+        3622
+      ],
+      "localRetraces": [
+        5,
+        1065
+      ],
+      "timing": {
+        "route": "normal",
+        "pacing": "486dx33",
+        "source": "b3dd2778f63594270aa8c148e4b2ce319146d7fff85acfbd874b0a01195551e3",
+        "trace": "8ebb59c6b2ec0b85036ed19ea401b2318046c3d63af991b13091a8dce8887111",
+        "pages": 1061,
+        "validatedWrites": 8350071,
+        "validatedScanoutStates": 6841135,
+        "packedSha256": "02f8cb35cfbca1a487a4dba32c34f4847257cacf5babf13d84ef166ba5040377",
+        "packedBytes": 378941
+      },
+      "frames": 1061,
+      "exactFrames": 1061,
+      "totalPixels": 67904000,
+      "changedPixels": 0,
+      "failures": []
+    }
   }
 }

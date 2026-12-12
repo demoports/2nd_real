@@ -4,6 +4,9 @@
 
 import { getPacingProfile } from '../runtime/PACING.js';
 import {
+  tunnelNormal486TimingAt, TUNNEL_NORMAL_486_LINE_CYCLES,
+} from '../runtime/TUNNEL_TIMING.js';
+import {
   TUNNEL_EXIT_LOGICAL_FRAME,
   TUNNEL_FIXED_WAIT_RETRACES as TIMELINE_TUNNEL_FIXED_WAIT_RETRACES,
 } from '../TIMELINE.js';
@@ -176,7 +179,7 @@ function sourceRowOffset(y) {
   return y >= 0 && y <= 200 ? y * WIDTH : VISIBLE_BYTES;
 }
 
-function drawCurrentPage(state) {
+function drawCurrentPage(state, scanout = null) {
   const {
     pointX, pointY, radiusByPipeIndex,
   } = TABLES;
@@ -185,31 +188,59 @@ function drawCurrentPage(state) {
   } = state;
 
   let oldSlot = 0;
+  // Released normal-core instruction counts, measured from INT FC's return
+  // at CS:0048. Timing calibration adds independently observed CPU stalls.
+  let instructions = 15;
+  let stallCursor = 0;
+  let extraCycles = 0;
+  const scanoutWrite = (address, value) => {
+    const { timing, pixels } = scanout;
+    while (stallCursor < timing.stalls.length && timing.stalls[stallCursor] <= instructions) {
+      extraCycles = timing.stalls[stallCursor + 1];
+      stallCursor += 2;
+    }
+    if (address < VISIBLE_BYTES && timing.waitOffsetCycles + instructions + extraCycles
+        <= TUNNEL_NORMAL_486_LINE_CYCLES[Math.floor(address / WIDTH)]) {
+      pixels[address] = value;
+    }
+  };
   for (let ring = LAST_RING; ring >= FIRST_RING; ring -= 1) {
+    instructions += 42; // CS:0329..039e, including the active-ring test.
     const centerX = pipeX[ring] - pipeX[5];
     const centerY = pipeY[ring] - pipeY[5];
     const radius = radiusByPipeIndex[ring];
     const color = (pipeColor[ring] + pascalRound(ring / 1.3)) & 255;
     // TUN10.PAS:161 `if bbc >= 64 then` skips the whole inline plot loop, so
     // a faded ring stops erasing its own oldpos slots as well as plotting.
-    if (color < 64) continue;
+    if (color < 64) {
+      instructions += 2 + (ring !== FIRST_RING ? 2 : 0);
+      continue;
+    }
 
+    instructions += 10; // CS:03a0..03bb, active ring setup.
     let tableOffset = radius * TUNNEL_RING_POINTS;
     for (let point = 0; point < TUNNEL_RING_POINTS; point += 1) {
+      instructions += 3;
+      if (scanout) scanoutWrite(oldPositions[oldSlot], 0);
       vram[oldPositions[oldSlot]] = 0;
 
       // The inline 8086 loop compares X as an unsigned word.  If it is out of
       // range, DI itself is retained in oldpos and erased on the next frame.
       let address = (pointX[tableOffset] + centerX) & 0xffff;
+      instructions += 4;
       if (address <= 319) {
         const y = int16(pointY[tableOffset] + centerY);
         address = (address + sourceRowOffset(y)) & 0xffff;
+        instructions += 5;
+        if (scanout) scanoutWrite(address, color);
         vram[address] = color;
       }
       oldPositions[oldSlot] = address;
       oldSlot += 1;
       tableOffset += 1;
+      instructions += 6;
     }
+    instructions += 4 + (ring !== FIRST_RING ? 2 : 0);
   }
 }
 
@@ -316,7 +347,7 @@ function createSimulation(initialLogicalFrame) {
 }
 
 export class TunnelEffect {
-  constructor({ pacing = 'ideal' } = {}) {
+  constructor({ pacing = 'ideal', normal486Scanout = false } = {}) {
     this.palette = TUNNEL_PALETTE;
     this.pacing = getPacingProfile(pacing);
     this.events = PRESENTATION_EVENTS[this.pacing.id];
@@ -326,16 +357,26 @@ export class TunnelEffect {
     );
     this.checkpoints.set(0, cloneState(this.simulation));
     this.lastRenderedEvent = -1;
+    // The measured interrupt phases belong to the normal loader route only.
+    // Completed VRAM remains independent of this optional scanout surface.
+    this.normal486Scanout = normal486Scanout && this.pacing.id === '486dx33';
+    this.scanoutPixels = this.normal486Scanout ? new Uint8Array(VISIBLE_BYTES) : null;
+    this.lastScanoutEvent = -1;
   }
 
   restoreFor(targetEvent) {
     // A checkpoint at N contains the pixels displayed by event N-1 and the
     // source state ready to draw event N.
-    let checkpointFrame = Math.floor((targetEvent + 1) / CHECKPOINT_INTERVAL)
+    // Scanout needs the page before the target's writes, even when the target
+    // is exactly the completed page retained by a checkpoint.
+    let checkpointFrame = Math.floor(
+      (targetEvent + (this.normal486Scanout ? 0 : 1)) / CHECKPOINT_INTERVAL,
+    )
       * CHECKPOINT_INTERVAL;
     while (!this.checkpoints.has(checkpointFrame)) checkpointFrame -= CHECKPOINT_INTERVAL;
     this.simulation = cloneState(this.checkpoints.get(checkpointFrame));
     this.lastRenderedEvent = checkpointFrame - 1;
+    this.lastScanoutEvent = -1;
   }
 
   advanceTo(targetEvent) {
@@ -347,11 +388,15 @@ export class TunnelEffect {
       if (this.simulation.logicalFrame !== event.logicalFrame) {
         throw new Error('invalid TUNNEL pacing event sequence');
       }
-      drawCurrentPage(this.simulation);
+      const timing = this.normal486Scanout && this.lastRenderedEvent + 1 === targetEvent
+        ? tunnelNormal486TimingAt(event.logicalFrame) : null;
+      if (timing) this.scanoutPixels.set(this.simulation.vram.subarray(0, VISIBLE_BYTES));
+      drawCurrentPage(this.simulation, timing ? { timing, pixels: this.scanoutPixels } : null);
       for (let count = 0; count < event.advanceCount; count += 1) {
         advanceLogicalOnce(this.simulation);
       }
       this.lastRenderedEvent += 1;
+      if (timing) this.lastScanoutEvent = this.lastRenderedEvent;
       const checkpointFrame = this.lastRenderedEvent + 1;
       if (checkpointFrame % CHECKPOINT_INTERVAL === 0
           && !this.checkpoints.has(checkpointFrame)) {
@@ -376,6 +421,13 @@ export class TunnelEffect {
     }
     const eventIndex = eventIndexAt(processRetraceAt(localTime), this.events);
     this.writeScreen(screen, eventIndex);
+  }
+
+  presentationFrame(localTime) {
+    if (!this.normal486Scanout) return null;
+    const eventIndex = eventIndexAt(processRetraceAt(localTime), this.events);
+    if (eventIndex < 0 || eventIndex !== this.lastScanoutEvent) return null;
+    return { pixels: this.scanoutPixels, width: WIDTH, height: HEIGHT };
   }
 
   renderFinal(screen) {
