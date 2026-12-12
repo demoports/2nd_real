@@ -62,6 +62,14 @@ Detailed evidence: [asset audit](asset-audit.json), [source audit](source-audit.
 
 ## Frame-by-frame comparison
 
+The newer [native-clock harness](../tools/verify/native-README.md) covers all
+69,091 original graphical epochs plus all 2,586 healthy DOTS epochs, using
+recorded PIC times and the production global renderer. It explicitly records
+the selected healthy-run substitution. Its first
+[diagnostic run](native-diagnostic-001.json) retains every failure and rejects
+certification because production changed during the run. A final pass requires
+zero differences under one frozen production and comparison-code fingerprint.
+
 The initial fixed-alignment run at commit `33a2c7f` compared every selected visual frame exactly
 once, with one consistent production-source fingerprint: **36,823 / 69,091
 frames exact (53.296%)**, zero dimension mismatches. The end-scroll AVI matches

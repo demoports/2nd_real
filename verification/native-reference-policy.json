@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "scope": "Every normal-route graphical capture frame, plus every healthy START3 DOTS frame; native PIC clock and zero pixel tolerance.",
+  "clock": {
+    "normalTrace": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/trace-enabled/events.jsonl",
+    "normalTraceSha256": "258e14f5910a9eeb20ba81e1f783ca6ec78323752e3b19316a9107b535a488fc",
+    "referenceEpochPicMs": 3972.608370080706,
+    "musicClockTraceSha256": "bc3d089a9cde3e3aafb25cf3603df112995f3da773c1896960dfc4bba6b2a886",
+    "formula": "portTime = (recordedPicMs - referenceEpochPicMs) / 1000"
+  },
+  "normalization": "640x400 reference may exactly duplicate a 320x400 source pixel horizontally. No vertical scaling, resampling or tolerance.",
+  "normalFrames": 69091,
+  "excludedNonGraphics": [
+    {
+      "name": "second_000.avi",
+      "frames": 293,
+      "reason": "DOS text setup or exit, outside the demo graphics route."
+    },
+    {
+      "name": "second_014.avi",
+      "frames": 1637,
+      "reason": "DOS text setup or exit, outside the demo graphics route."
+    }
+  ],
+  "manifestSha256": "e1181f939b635d2e8ccae35c5a118871b7215a003e5cae0d94b2e31614f46092",
+  "files": [
+    {
+      "name": "second_001.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_001.avi",
+      "sha256": "8e7862815fa909aa65512f8fb547ee48864b78a8803b6e09c94bdf6795655195",
+      "width": 640,
+      "height": 400,
+      "frames": 5599
+    },
+    {
+      "name": "second_002.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_002.avi",
+      "sha256": "a5d0baaa0ff28bb7d3eaf87572f6404fc9f9c69bec11829aa4c376af38765714",
+      "width": 320,
+      "height": 200,
+      "frames": 1885
+    },
+    {
+      "name": "second_003.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_003.avi",
+      "sha256": "33d359bc1a6c36e66fd178d63702958a456408bb6e8a331bfc2c78cbd5bf25d8",
+      "width": 640,
+      "height": 400,
+      "frames": 742
+    },
+    {
+      "name": "second_004.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_004.avi",
+      "sha256": "f2db4ab1e505a4288b1a28026540af2b46196362fec90e290a0aa839c6fc6c33",
+      "width": 320,
+      "height": 200,
+      "frames": 7024
+    },
+    {
+      "name": "second_005.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_005.avi",
+      "sha256": "4c0ddda31e94a8bea5eefda4dee41a6d8923016f75ced3c78eec068d0f1dac0d",
+      "width": 640,
+      "height": 400,
+      "frames": 601
+    },
+    {
+      "name": "second_006.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_006.avi",
+      "sha256": "eac80dd7a1725b44ea56711ca53246f89bad93f2deeff550e70a20e285069362",
+      "width": 320,
+      "height": 200,
+      "frames": 5712
+    },
+    {
+      "name": "second_007.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_007.avi",
+      "sha256": "3b2bd5b15da68086d0f2579a64ea44e575d8ef1fec2878ced0c6966d1f13bc5f",
+      "width": 640,
+      "height": 400,
+      "frames": 4636
+    },
+    {
+      "name": "second_008.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_008.avi",
+      "sha256": "966cf9635e4300fb367e1644323dea97fe375f1ac3899cbadcf0de4e6e64f639",
+      "width": 320,
+      "height": 200,
+      "frames": 6690
+    },
+    {
+      "name": "second_009.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_009.avi",
+      "sha256": "975b11626742c9e764a55bcd49ee1b2f428a43f997d92b1a3284c96fbfe25fa5",
+      "width": 640,
+      "height": 400,
+      "frames": 935
+    },
+    {
+      "name": "second_010.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_010.avi",
+      "sha256": "2e10b3cc276948afdce13bd5383ca4564ea75bd94f3542aae40a3685160007bd",
+      "width": 320,
+      "height": 200,
+      "frames": 3835
+    },
+    {
+      "name": "second_011.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_011.avi",
+      "sha256": "19d9446eb509edcd8d7ac2a7a274cfb1103e99f4db0aefaa45e94c4efcc3c96d",
+      "width": 640,
+      "height": 400,
+      "frames": 617
+    },
+    {
+      "name": "second_012.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_012.avi",
+      "sha256": "3ad21cda86043ddc691a6eaa5ea343e30c4918c703959fa38f2e37f2cc708e0e",
+      "width": 320,
+      "height": 200,
+      "frames": 7779
+    },
+    {
+      "name": "second_013.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/capture/second_013.avi",
+      "sha256": "469590d9642b80bc6faf80acdbfa453296cc2de48a749cc490600c37e0780bf6",
+      "width": 640,
+      "height": 400,
+      "frames": 23036
+    }
+  ],
+  "healthy": {
+    "policy": "User-selected healthy released START3 replaces the original normal-route uninitialized-cursor corruption. At each normal sample, use the last completed healthy frame at the transplanted process clock; hold its terminal frame until WATER. Independently compare every healthy frame at its own transplanted completion epoch.",
+    "trace": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/trace-dots-start3/events.jsonl",
+    "traceSha256": "e7c6a265492fe11c8f3e6803893a7c650039cd93e6934a41c6159b74e81fbada",
+    "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/control-dots-start3/second_003.avi",
+    "sha256": "25a13a68d466373b91c08e555bd59505c87afc144b37b4257acfec697a8af1a7",
+    "inventory": {
+      "width": 320,
+      "height": 200,
+      "frames": 5070
+    },
+    "cache": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/healthy-dots.rgb",
+    "cacheSha256": "1feb466bbc3f2d8568f5b5cd9d1be5d5eb6cdf8867f7df6b6cba8ad9e8991411",
+    "normalDispatchPicMs": 378048.2160745486,
+    "healthyDispatchPicMs": 147590.4467925784,
+    "formula": "mappedPicMs = normal MINVBALL dispatch + healthy recordedPicMs - healthy MINVBALL dispatch",
+    "firstPicMs": 378093.5681005075,
+    "endPicMs": 415204.8379232881,
+    "replacedNormalFrames": 2600,
+    "replacedFirst": {
+      "file": "second_008.avi",
+      "frame": 0
+    },
+    "replacedLast": {
+      "file": "second_008.avi",
+      "frame": 2599
+    },
+    "supplementalFrames": 2586
+  }
+}

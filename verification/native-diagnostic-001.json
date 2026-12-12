@@ -1,0 +1,1952 @@
+{
+  "schema": 1,
+  "scope": "Every normal-route graphical capture frame, plus every healthy START3 DOTS frame; native PIC clock and zero pixel tolerance.",
+  "manifestPath": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/manifest.json",
+  "manifestSha256": "e1181f939b635d2e8ccae35c5a118871b7215a003e5cae0d94b2e31614f46092",
+  "clock": {
+    "normalTrace": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/reference/trace-enabled/events.jsonl",
+    "normalTraceSha256": "258e14f5910a9eeb20ba81e1f783ca6ec78323752e3b19316a9107b535a488fc",
+    "referenceEpochPicMs": 3972.608370080706,
+    "musicClockTraceSha256": "bc3d089a9cde3e3aafb25cf3603df112995f3da773c1896960dfc4bba6b2a886",
+    "formula": "portTime = (recordedPicMs - referenceEpochPicMs) / 1000"
+  },
+  "normalization": "640x400 reference may exactly duplicate a 320x400 source pixel horizontally. No vertical scaling, resampling or tolerance.",
+  "coverageComplete": true,
+  "productionUnchanged": false,
+  "code": null,
+  "primary": {
+    "frames": 69091,
+    "exactFrames": 38356,
+    "dimensionMismatches": 57,
+    "changedPixels": 511788488,
+    "comparablePixels": 11358016000,
+    "referencePixels": 11365696000,
+    "changedChannels": 1451702271,
+    "squaredError": 38295353378223,
+    "maxChannelError": 255,
+    "failedFrames": 30735,
+    "rmse": 33.524412461666216,
+    "exact": false
+  },
+  "originalNormalReference": {
+    "frames": 66491,
+    "exactFrames": 35756,
+    "dimensionMismatches": 57,
+    "changedPixels": 511788488,
+    "comparablePixels": 11191616000,
+    "referencePixels": 11199296000,
+    "changedChannels": 1451702271,
+    "squaredError": 38295353378223,
+    "maxChannelError": 255,
+    "failedFrames": 30735,
+    "rmse": 33.77271795401018,
+    "exact": false
+  },
+  "substitutedHealthyReference": {
+    "frames": 2600,
+    "exactFrames": 2600,
+    "dimensionMismatches": 0,
+    "changedPixels": 0,
+    "comparablePixels": 166400000,
+    "referencePixels": 166400000,
+    "changedChannels": 0,
+    "squaredError": 0,
+    "maxChannelError": 0,
+    "failedFrames": 0,
+    "rmse": 0,
+    "exact": true
+  },
+  "supplementalHealthyReference": {
+    "frames": 2586,
+    "exactFrames": 2586,
+    "dimensionMismatches": 0,
+    "changedPixels": 0,
+    "comparablePixels": 165504000,
+    "referencePixels": 165504000,
+    "changedChannels": 0,
+    "squaredError": 0,
+    "maxChannelError": 0,
+    "failedFrames": 0,
+    "rmse": 0,
+    "exact": true
+  },
+  "scenes": {
+    "alkutekstit-i": {
+      "frames": 5609,
+      "exactFrames": 4067,
+      "dimensionMismatches": 10,
+      "changedPixels": 24129586,
+      "comparablePixels": 1433344000,
+      "referencePixels": 1433984000,
+      "changedChannels": 59862592,
+      "squaredError": 114471236630,
+      "maxChannelError": 255,
+      "failedFrames": 1542,
+      "rmse": 5.159556154459035,
+      "exact": false,
+      "streams": [
+        "second_001.avi",
+        "second_002.avi"
+      ],
+      "examples": [
+        {
+          "captureFile": "second_001.avi",
+          "frame": 5404,
+          "picMs": 81303.60021632415,
+          "portTime": 77.33099184624345,
+          "referenceFile": "second_001.avi",
+          "referenceFrame": 5404,
+          "referenceKind": "originalNormalReference",
+          "scene": "alkutekstit-i",
+          "localTime": 77.30872135785006,
+          "sourceRaster": [
+            320,
+            400
+          ],
+          "referenceRaster": [
+            640,
+            400
+          ],
+          "expansion": "Exact horizontal VGA pixel duplication",
+          "exact": false,
+          "changedPixels": 27912,
+          "totalPixels": 256000,
+          "changedFraction": 0.10903125,
+          "changedChannels": 75404,
+          "mae": 2.3536979166666665,
+          "rmse": 15.61512988258503,
+          "maxError": 255,
+          "bounds": {
+            "x": 0,
+            "y": 50,
+            "width": 640,
+            "height": 300
+          },
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_001/alkutekstit-i-worst-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_001/alkutekstit-i-worst-port.png",
+            "difference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_001/alkutekstit-i-worst-difference.png"
+          },
+          "job": "second_001.avi"
+        },
+        {
+          "captureFile": "second_001.avi",
+          "frame": 2795,
+          "picMs": 44078.22006822531,
+          "portTime": 40.1056116981446,
+          "referenceFile": "second_001.avi",
+          "referenceFrame": 2795,
+          "referenceKind": "originalNormalReference",
+          "scene": "alkutekstit-i",
+          "localTime": 40.083341209751225,
+          "sourceRaster": [
+            320,
+            400
+          ],
+          "referenceRaster": [
+            640,
+            400
+          ],
+          "expansion": "Exact horizontal VGA pixel duplication",
+          "exact": false,
+          "changedPixels": 28480,
+          "totalPixels": 256000,
+          "changedFraction": 0.11125,
+          "changedChannels": 77504,
+          "mae": 2.2662395833333333,
+          "rmse": 14.156695633162423,
+          "maxError": 255,
+          "bounds": {
+            "x": 0,
+            "y": 50,
+            "width": 640,
+            "height": 300
+          },
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_001/alkutekstit-i-midpoint-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_001/alkutekstit-i-midpoint-port.png",
+            "difference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_001/alkutekstit-i-midpoint-difference.png"
+          },
+          "job": "second_001.avi"
+        },
+        {
+          "captureFile": "second_002.avi",
+          "frame": 0,
+          "picMs": 84085.84083534403,
+          "portTime": 80.11323246526332,
+          "referenceFile": "second_002.avi",
+          "referenceFrame": 0,
+          "referenceKind": "originalNormalReference",
+          "scene": "alkutekstit-i",
+          "localTime": 80.09096197686995,
+          "sourceRaster": [
+            320,
+            400
+          ],
+          "referenceRaster": [
+            320,
+            200
+          ],
+          "expansion": null,
+          "exact": false,
+          "dimensionMismatch": true,
+          "referenceSize": [
+            320,
+            200
+          ],
+          "candidateSize": [
+            320,
+            400
+          ],
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_002/alkutekstit-i-worst-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_002/alkutekstit-i-worst-port.png"
+          },
+          "job": "second_002.avi"
+        },
+        {
+          "captureFile": "second_002.avi",
+          "frame": 0,
+          "picMs": 84085.84083534403,
+          "portTime": 80.11323246526332,
+          "referenceFile": "second_002.avi",
+          "referenceFrame": 0,
+          "referenceKind": "originalNormalReference",
+          "scene": "alkutekstit-i",
+          "localTime": 80.09096197686995,
+          "sourceRaster": [
+            320,
+            400
+          ],
+          "referenceRaster": [
+            320,
+            200
+          ],
+          "expansion": null,
+          "exact": false,
+          "dimensionMismatch": true,
+          "referenceSize": [
+            320,
+            200
+          ],
+          "candidateSize": [
+            320,
+            400
+          ],
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_002/alkutekstit-i-midpoint-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_002/alkutekstit-i-midpoint-port.png"
+          },
+          "job": "second_002.avi"
+        }
+      ]
+    },
+    "alkutekstit-ii": {
+      "frames": 1472,
+      "exactFrames": 493,
+      "dimensionMismatches": 16,
+      "changedPixels": 3720834,
+      "comparablePixels": 93184000,
+      "referencePixels": 94208000,
+      "changedChannels": 11159966,
+      "squaredError": 106483452844,
+      "maxChannelError": 243,
+      "failedFrames": 979,
+      "rmse": 19.516851638212998,
+      "exact": false,
+      "streams": [
+        "second_002.avi"
+      ],
+      "examples": [
+        {
+          "captureFile": "second_002.avi",
+          "frame": 10,
+          "picMs": 84229.45311589983,
+          "portTime": 80.25684474581912,
+          "referenceFile": "second_002.avi",
+          "referenceFrame": 10,
+          "referenceKind": "originalNormalReference",
+          "scene": "alkutekstit-ii",
+          "localTime": 0.0023912139113090236,
+          "sourceRaster": [
+            320,
+            400
+          ],
+          "referenceRaster": [
+            320,
+            200
+          ],
+          "expansion": null,
+          "exact": false,
+          "dimensionMismatch": true,
+          "referenceSize": [
+            320,
+            200
+          ],
+          "candidateSize": [
+            320,
+            400
+          ],
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_002/alkutekstit-ii-worst-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_002/alkutekstit-ii-worst-port.png"
+          },
+          "job": "second_002.avi"
+        },
+        {
+          "captureFile": "second_002.avi",
+          "frame": 506,
+          "picMs": 91319.78043098428,
+          "portTime": 87.34717206090357,
+          "referenceFile": "second_002.avi",
+          "referenceFrame": 506,
+          "referenceKind": "originalNormalReference",
+          "scene": "alkutekstit-ii",
+          "localTime": 7.092718528995756,
+          "sourceRaster": [
+            320,
+            200
+          ],
+          "referenceRaster": [
+            320,
+            200
+          ],
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 13,
+          "totalPixels": 64000,
+          "changedFraction": 0.000203125,
+          "changedChannels": 39,
+          "mae": 0.016942708333333334,
+          "rmse": 1.449409003122767,
+          "maxError": 243,
+          "bounds": {
+            "x": 156,
+            "y": 95,
+            "width": 6,
+            "height": 5
+          },
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_002/alkutekstit-ii-midpoint-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_002/alkutekstit-ii-midpoint-port.png",
+            "difference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_002/alkutekstit-ii-midpoint-difference.png"
+          },
+          "job": "second_002.avi"
+        }
+      ]
+    },
+    "alkutekstit-iii": {
+      "frames": 365,
+      "exactFrames": 365,
+      "dimensionMismatches": 0,
+      "changedPixels": 0,
+      "comparablePixels": 23360000,
+      "referencePixels": 23360000,
+      "changedChannels": 0,
+      "squaredError": 0,
+      "maxChannelError": 0,
+      "failedFrames": 0,
+      "rmse": 0,
+      "exact": true,
+      "streams": [
+        "second_002.avi"
+      ],
+      "examples": []
+    },
+    "logo": {
+      "frames": 280,
+      "exactFrames": 280,
+      "dimensionMismatches": 0,
+      "changedPixels": 0,
+      "comparablePixels": 64384000,
+      "referencePixels": 64384000,
+      "changedChannels": 0,
+      "squaredError": 0,
+      "maxChannelError": 0,
+      "failedFrames": 0,
+      "rmse": 0,
+      "exact": true,
+      "streams": [
+        "second_002.avi",
+        "second_003.avi"
+      ],
+      "examples": []
+    },
+    "glenz": {
+      "frames": 3054,
+      "exactFrames": 3054,
+      "dimensionMismatches": 0,
+      "changedPixels": 0,
+      "comparablePixels": 291456000,
+      "referencePixels": 291456000,
+      "changedChannels": 0,
+      "squaredError": 0,
+      "maxChannelError": 0,
+      "failedFrames": 0,
+      "rmse": 0,
+      "exact": true,
+      "streams": [
+        "second_003.avi",
+        "second_004.avi"
+      ],
+      "examples": []
+    },
+    "dottitunneli": {
+      "frames": 1069,
+      "exactFrames": 1069,
+      "dimensionMismatches": 0,
+      "changedPixels": 0,
+      "comparablePixels": 68416000,
+      "referencePixels": 68416000,
+      "changedChannels": 0,
+      "squaredError": 0,
+      "maxChannelError": 0,
+      "failedFrames": 0,
+      "rmse": 0,
+      "exact": true,
+      "streams": [
+        "second_004.avi"
+      ],
+      "examples": []
+    },
+    "techno": {
+      "frames": 3975,
+      "exactFrames": 3975,
+      "dimensionMismatches": 0,
+      "changedPixels": 0,
+      "comparablePixels": 364608000,
+      "referencePixels": 364608000,
+      "changedChannels": 0,
+      "squaredError": 0,
+      "maxChannelError": 0,
+      "failedFrames": 0,
+      "rmse": 0,
+      "exact": true,
+      "streams": [
+        "second_004.avi",
+        "second_005.avi"
+      ],
+      "examples": []
+    },
+    "panicfake": {
+      "frames": 454,
+      "exactFrames": 454,
+      "dimensionMismatches": 0,
+      "changedPixels": 0,
+      "comparablePixels": 34240000,
+      "referencePixels": 34240000,
+      "changedChannels": 0,
+      "squaredError": 0,
+      "maxChannelError": 0,
+      "failedFrames": 0,
+      "rmse": 0,
+      "exact": true,
+      "streams": [
+        "second_005.avi",
+        "second_006.avi"
+      ],
+      "examples": []
+    },
+    "vuori-scrolli": {
+      "frames": 2011,
+      "exactFrames": 2011,
+      "dimensionMismatches": 0,
+      "changedPixels": 0,
+      "comparablePixels": 128704000,
+      "referencePixels": 128704000,
+      "changedChannels": 0,
+      "squaredError": 0,
+      "maxChannelError": 0,
+      "failedFrames": 0,
+      "rmse": 0,
+      "exact": true,
+      "streams": [
+        "second_006.avi"
+      ],
+      "examples": []
+    },
+    "rotazoomer": {
+      "frames": 3207,
+      "exactFrames": 387,
+      "dimensionMismatches": 0,
+      "changedPixels": 103734254,
+      "comparablePixels": 205248000,
+      "referencePixels": 205248000,
+      "changedChannels": 303088860,
+      "squaredError": 2913746638651,
+      "maxChannelError": 255,
+      "failedFrames": 2820,
+      "rmse": 68.79007745416692,
+      "exact": false,
+      "streams": [
+        "second_006.avi"
+      ],
+      "examples": [
+        {
+          "captureFile": "second_006.avi",
+          "frame": 3595,
+          "picMs": 281741.36542141606,
+          "portTime": 277.76875705133534,
+          "referenceFile": "second_006.avi",
+          "referenceFrame": 3595,
+          "referenceKind": "originalNormalReference",
+          "scene": "rotazoomer",
+          "localTime": 16.53127589649719,
+          "sourceRaster": [
+            320,
+            200
+          ],
+          "referenceRaster": [
+            320,
+            200
+          ],
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 64000,
+          "totalPixels": 64000,
+          "changedFraction": 1,
+          "changedChannels": 191974,
+          "mae": 214.73166145833332,
+          "rmse": 223.20399109474945,
+          "maxError": 255,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 200
+          },
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_006/rotazoomer-worst-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_006/rotazoomer-worst-port.png",
+            "difference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_006/rotazoomer-worst-difference.png"
+          },
+          "job": "second_006.avi"
+        },
+        {
+          "captureFile": "second_006.avi",
+          "frame": 4040,
+          "picMs": 288090.6541309593,
+          "portTime": 284.1180457608786,
+          "referenceFile": "second_006.avi",
+          "referenceFrame": 4040,
+          "referenceKind": "originalNormalReference",
+          "scene": "rotazoomer",
+          "localTime": 22.880564606040426,
+          "sourceRaster": [
+            320,
+            200
+          ],
+          "referenceRaster": [
+            320,
+            200
+          ],
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 49772,
+          "totalPixels": 64000,
+          "changedFraction": 0.7776875,
+          "changedChannels": 145944,
+          "mae": 85.16139583333333,
+          "rmse": 111.31934215355389,
+          "maxError": 255,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 200
+          },
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_006/rotazoomer-midpoint-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_006/rotazoomer-midpoint-port.png",
+            "difference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_006/rotazoomer-midpoint-difference.png"
+          },
+          "job": "second_006.avi"
+        }
+      ]
+    },
+    "plasmacube": {
+      "frames": 4703,
+      "exactFrames": 4703,
+      "dimensionMismatches": 0,
+      "changedPixels": 0,
+      "comparablePixels": 1191104000,
+      "referencePixels": 1191104000,
+      "changedChannels": 0,
+      "squaredError": 0,
+      "maxChannelError": 0,
+      "failedFrames": 0,
+      "rmse": 0,
+      "exact": true,
+      "streams": [
+        "second_006.avi",
+        "second_007.avi"
+      ],
+      "examples": []
+    },
+    "mini-vector-balls": {
+      "frames": 2600,
+      "exactFrames": 2600,
+      "dimensionMismatches": 0,
+      "changedPixels": 0,
+      "comparablePixels": 166400000,
+      "referencePixels": 166400000,
+      "changedChannels": 0,
+      "squaredError": 0,
+      "maxChannelError": 0,
+      "failedFrames": 0,
+      "rmse": 0,
+      "exact": true,
+      "streams": [
+        "second_008.avi"
+      ],
+      "examples": []
+    },
+    "peilipalloscroll": {
+      "frames": 2069,
+      "exactFrames": 2069,
+      "dimensionMismatches": 0,
+      "changedPixels": 0,
+      "comparablePixels": 132416000,
+      "referencePixels": 132416000,
+      "changedChannels": 0,
+      "squaredError": 0,
+      "maxChannelError": 0,
+      "failedFrames": 0,
+      "rmse": 0,
+      "exact": true,
+      "streams": [
+        "second_008.avi"
+      ],
+      "examples": []
+    },
+    "3d-sinusfield": {
+      "frames": 2021,
+      "exactFrames": 326,
+      "dimensionMismatches": 0,
+      "changedPixels": 38471996,
+      "comparablePixels": 129344000,
+      "referencePixels": 129344000,
+      "changedChannels": 74684704,
+      "squaredError": 37977563178,
+      "maxChannelError": 255,
+      "failedFrames": 1695,
+      "rmse": 9.893040257236214,
+      "exact": false,
+      "streams": [
+        "second_008.avi"
+      ],
+      "examples": [
+        {
+          "captureFile": "second_008.avi",
+          "frame": 4784,
+          "picMs": 446376.8905898993,
+          "portTime": 442.40428221981864,
+          "referenceFile": "second_008.avi",
+          "referenceFrame": 4784,
+          "referenceKind": "originalNormalReference",
+          "scene": "3d-sinusfield",
+          "localTime": 1.65912055911473,
+          "sourceRaster": [
+            320,
+            200
+          ],
+          "referenceRaster": [
+            320,
+            200
+          ],
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 14532,
+          "totalPixels": 64000,
+          "changedFraction": 0.2270625,
+          "changedChannels": 33818,
+          "mae": 5.622520833333334,
+          "rmse": 22.07991357169075,
+          "maxError": 255,
+          "bounds": {
+            "x": 0,
+            "y": 141,
+            "width": 320,
+            "height": 59
+          },
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_008/3d-sinusfield-worst-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_008/3d-sinusfield-worst-port.png",
+            "difference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_008/3d-sinusfield-worst-difference.png"
+          },
+          "job": "second_008.avi"
+        },
+        {
+          "captureFile": "second_008.avi",
+          "frame": 5679,
+          "picMs": 459150.4764123471,
+          "portTime": 455.1778680422664,
+          "referenceFile": "second_008.avi",
+          "referenceFrame": 5679,
+          "referenceKind": "originalNormalReference",
+          "scene": "3d-sinusfield",
+          "localTime": 14.432706381562515,
+          "sourceRaster": [
+            320,
+            200
+          ],
+          "referenceRaster": [
+            320,
+            200
+          ],
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 28092,
+          "totalPixels": 64000,
+          "changedFraction": 0.4389375,
+          "changedChannels": 58176,
+          "mae": 3.1707395833333334,
+          "rmse": 9.391553718634633,
+          "maxError": 255,
+          "bounds": {
+            "x": 0,
+            "y": 86,
+            "width": 320,
+            "height": 114
+          },
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_008/3d-sinusfield-midpoint-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_008/3d-sinusfield-midpoint-port.png",
+            "difference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_008/3d-sinusfield-midpoint-difference.png"
+          },
+          "job": "second_008.avi"
+        }
+      ]
+    },
+    "jellypic": {
+      "frames": 867,
+      "exactFrames": 867,
+      "dimensionMismatches": 0,
+      "changedPixels": 0,
+      "comparablePixels": 221952000,
+      "referencePixels": 221952000,
+      "changedChannels": 0,
+      "squaredError": 0,
+      "maxChannelError": 0,
+      "failedFrames": 0,
+      "rmse": 0,
+      "exact": true,
+      "streams": [
+        "second_009.avi"
+      ],
+      "examples": []
+    },
+    "vector-part-ii": {
+      "frames": 3896,
+      "exactFrames": 3896,
+      "dimensionMismatches": 0,
+      "changedPixels": 0,
+      "comparablePixels": 262400000,
+      "referencePixels": 262400000,
+      "changedChannels": 0,
+      "squaredError": 0,
+      "maxChannelError": 0,
+      "failedFrames": 0,
+      "rmse": 0,
+      "exact": true,
+      "streams": [
+        "second_009.avi",
+        "second_010.avi"
+      ],
+      "examples": []
+    },
+    "endpictureflash": {
+      "frames": 603,
+      "exactFrames": 456,
+      "dimensionMismatches": 5,
+      "changedPixels": 18341840,
+      "comparablePixels": 152704000,
+      "referencePixels": 153024000,
+      "changedChannels": 42730418,
+      "squaredError": 1127626064,
+      "maxChannelError": 17,
+      "failedFrames": 147,
+      "rmse": 1.5689052590678338,
+      "exact": false,
+      "streams": [
+        "second_010.avi",
+        "second_011.avi"
+      ],
+      "examples": [
+        {
+          "captureFile": "second_010.avi",
+          "frame": 3830,
+          "picMs": 541577.0828687911,
+          "portTime": 537.6044744987104,
+          "referenceFile": "second_010.avi",
+          "referenceFrame": 3830,
+          "referenceKind": "originalNormalReference",
+          "scene": "endpictureflash",
+          "localTime": 0.030276645311620085,
+          "sourceRaster": [
+            320,
+            400
+          ],
+          "referenceRaster": [
+            320,
+            200
+          ],
+          "expansion": null,
+          "exact": false,
+          "dimensionMismatch": true,
+          "referenceSize": [
+            320,
+            200
+          ],
+          "candidateSize": [
+            320,
+            400
+          ],
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_010/endpictureflash-worst-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_010/endpictureflash-worst-port.png"
+          },
+          "job": "second_010.avi"
+        },
+        {
+          "captureFile": "second_010.avi",
+          "frame": 3834,
+          "picMs": 541623.0244612696,
+          "portTime": 537.650416091189,
+          "referenceFile": "second_010.avi",
+          "referenceFrame": 3834,
+          "referenceKind": "originalNormalReference",
+          "scene": "endpictureflash",
+          "localTime": 0.07621823779016268,
+          "sourceRaster": [
+            320,
+            400
+          ],
+          "referenceRaster": [
+            320,
+            200
+          ],
+          "expansion": null,
+          "exact": false,
+          "dimensionMismatch": true,
+          "referenceSize": [
+            320,
+            200
+          ],
+          "candidateSize": [
+            320,
+            400
+          ],
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_010/endpictureflash-midpoint-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_010/endpictureflash-midpoint-port.png"
+          },
+          "job": "second_010.avi"
+        },
+        {
+          "captureFile": "second_011.avi",
+          "frame": 529,
+          "picMs": 549196.2288043931,
+          "portTime": 545.2236204343124,
+          "referenceFile": "second_011.avi",
+          "referenceFrame": 529,
+          "referenceKind": "originalNormalReference",
+          "scene": "endpictureflash",
+          "localTime": 7.64942258091364,
+          "sourceRaster": [
+            320,
+            400
+          ],
+          "referenceRaster": [
+            640,
+            400
+          ],
+          "expansion": "Exact horizontal VGA pixel duplication",
+          "exact": false,
+          "changedPixels": 110998,
+          "totalPixels": 256000,
+          "changedFraction": 0.4335859375,
+          "changedChannels": 327500,
+          "mae": 2.9678515625,
+          "rmse": 4.969630425142296,
+          "maxError": 17,
+          "bounds": {
+            "x": 24,
+            "y": 72,
+            "width": 588,
+            "height": 293
+          },
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_011/endpictureflash-worst-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_011/endpictureflash-worst-port.png",
+            "difference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_011/endpictureflash-worst-difference.png"
+          },
+          "job": "second_011.avi"
+        },
+        {
+          "captureFile": "second_011.avi",
+          "frame": 168,
+          "picMs": 544045.4583576005,
+          "portTime": 540.0728499875198,
+          "referenceFile": "second_011.avi",
+          "referenceFrame": 168,
+          "referenceKind": "originalNormalReference",
+          "scene": "endpictureflash",
+          "localTime": 2.4986521341210466,
+          "sourceRaster": [
+            320,
+            400
+          ],
+          "referenceRaster": [
+            640,
+            400
+          ],
+          "expansion": "Exact horizontal VGA pixel duplication",
+          "exact": false,
+          "changedPixels": 225930,
+          "totalPixels": 256000,
+          "changedFraction": 0.8825390625,
+          "changedChannels": 635258,
+          "mae": 3.3262395833333334,
+          "rmse": 3.6596419451452715,
+          "maxError": 5,
+          "bounds": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 400
+          },
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_011/endpictureflash-midpoint-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_011/endpictureflash-midpoint-port.png",
+            "difference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_011/endpictureflash-midpoint-difference.png"
+          },
+          "job": "second_011.avi"
+        }
+      ]
+    },
+    "credits-greetings": {
+      "frames": 7794,
+      "exactFrames": 5002,
+      "dimensionMismatches": 21,
+      "changedPixels": 29860160,
+      "comparablePixels": 497472000,
+      "referencePixels": 502848000,
+      "changedChannels": 79604197,
+      "squaredError": 1512851902921,
+      "maxChannelError": 255,
+      "failedFrames": 2792,
+      "rmse": 31.838548458398037,
+      "exact": false,
+      "streams": [
+        "second_011.avi",
+        "second_012.avi"
+      ],
+      "examples": [
+        {
+          "captureFile": "second_011.avi",
+          "frame": 596,
+          "picMs": 550152.1892004326,
+          "portTime": 546.1795808303519,
+          "referenceFile": "second_011.avi",
+          "referenceFrame": 596,
+          "referenceKind": "originalNormalReference",
+          "scene": "credits-greetings",
+          "localTime": 0.004160745486267842,
+          "sourceRaster": [
+            320,
+            200
+          ],
+          "referenceRaster": [
+            640,
+            400
+          ],
+          "expansion": null,
+          "exact": false,
+          "dimensionMismatch": true,
+          "referenceSize": [
+            640,
+            400
+          ],
+          "candidateSize": [
+            320,
+            200
+          ],
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_011/credits-greetings-worst-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_011/credits-greetings-worst-port.png"
+          },
+          "job": "second_011.avi"
+        },
+        {
+          "captureFile": "second_011.avi",
+          "frame": 616,
+          "picMs": 550433.7308428321,
+          "portTime": 546.4611224727514,
+          "referenceFile": "second_011.avi",
+          "referenceFrame": 616,
+          "referenceKind": "originalNormalReference",
+          "scene": "credits-greetings",
+          "localTime": 0.2857023878857726,
+          "sourceRaster": [
+            320,
+            200
+          ],
+          "referenceRaster": [
+            640,
+            400
+          ],
+          "expansion": null,
+          "exact": false,
+          "dimensionMismatch": true,
+          "referenceSize": [
+            640,
+            400
+          ],
+          "candidateSize": [
+            320,
+            200
+          ],
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_011/credits-greetings-midpoint-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_011/credits-greetings-midpoint-port.png"
+          },
+          "job": "second_011.avi"
+        },
+        {
+          "captureFile": "second_012.avi",
+          "frame": 6330,
+          "picMs": 640768.665363175,
+          "portTime": 636.7960569930942,
+          "referenceFile": "second_012.avi",
+          "referenceFrame": 6330,
+          "referenceKind": "originalNormalReference",
+          "scene": "credits-greetings",
+          "localTime": 90.62063690822862,
+          "sourceRaster": [
+            320,
+            200
+          ],
+          "referenceRaster": [
+            320,
+            200
+          ],
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 20219,
+          "totalPixels": 64000,
+          "changedFraction": 0.315921875,
+          "changedChannels": 60471,
+          "mae": 47.935734375,
+          "rmse": 94.69082103636903,
+          "maxError": 255,
+          "bounds": {
+            "x": 38,
+            "y": 10,
+            "width": 282,
+            "height": 190
+          },
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_012/credits-greetings-worst-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_012/credits-greetings-worst-port.png",
+            "difference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_012/credits-greetings-worst-difference.png"
+          },
+          "job": "second_012.avi"
+        },
+        {
+          "captureFile": "second_012.avi",
+          "frame": 3792,
+          "picMs": 604556.3178301023,
+          "portTime": 600.5837094600216,
+          "referenceFile": "second_012.avi",
+          "referenceFrame": 3792,
+          "referenceKind": "originalNormalReference",
+          "scene": "credits-greetings",
+          "localTime": 54.40828937515593,
+          "sourceRaster": [
+            320,
+            200
+          ],
+          "referenceRaster": [
+            320,
+            200
+          ],
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 5522,
+          "totalPixels": 64000,
+          "changedFraction": 0.08628125,
+          "changedChannels": 13282,
+          "mae": 1.37715625,
+          "rmse": 6.911656066626387,
+          "maxError": 134,
+          "bounds": {
+            "x": 103,
+            "y": 3,
+            "width": 120,
+            "height": 92
+          },
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_012/credits-greetings-midpoint-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_012/credits-greetings-midpoint-port.png",
+            "difference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_012/credits-greetings-midpoint-difference.png"
+          },
+          "job": "second_012.avi"
+        }
+      ]
+    },
+    "end-scrolling": {
+      "frames": 23042,
+      "exactFrames": 2282,
+      "dimensionMismatches": 5,
+      "changedPixels": 293529818,
+      "comparablePixels": 5897280000,
+      "referencePixels": 5897600000,
+      "changedChannels": 880571534,
+      "squaredError": 33608694957935,
+      "maxChannelError": 243,
+      "failedFrames": 20760,
+      "rmse": 43.58522807495585,
+      "exact": false,
+      "streams": [
+        "second_012.avi",
+        "second_013.avi"
+      ],
+      "examples": [
+        {
+          "captureFile": "second_012.avi",
+          "frame": 7774,
+          "picMs": 661371.74947999,
+          "portTime": 657.3991411099092,
+          "referenceFile": "second_012.avi",
+          "referenceFrame": 7774,
+          "referenceKind": "originalNormalReference",
+          "scene": "end-scrolling",
+          "localTime": 0.01918504035274964,
+          "sourceRaster": [
+            640,
+            400
+          ],
+          "referenceRaster": [
+            320,
+            200
+          ],
+          "expansion": null,
+          "exact": false,
+          "dimensionMismatch": true,
+          "referenceSize": [
+            320,
+            200
+          ],
+          "candidateSize": [
+            640,
+            400
+          ],
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_012/end-scrolling-worst-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_012/end-scrolling-worst-port.png"
+          },
+          "job": "second_012.avi"
+        },
+        {
+          "captureFile": "second_012.avi",
+          "frame": 7778,
+          "picMs": 661428.8218653798,
+          "portTime": 657.4562134952992,
+          "referenceFile": "second_012.avi",
+          "referenceFrame": 7778,
+          "referenceKind": "originalNormalReference",
+          "scene": "end-scrolling",
+          "localTime": 0.0762574257425731,
+          "sourceRaster": [
+            640,
+            400
+          ],
+          "referenceRaster": [
+            320,
+            200
+          ],
+          "expansion": null,
+          "exact": false,
+          "dimensionMismatch": true,
+          "referenceSize": [
+            320,
+            200
+          ],
+          "candidateSize": [
+            640,
+            400
+          ],
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_012/end-scrolling-midpoint-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_012/end-scrolling-midpoint-port.png"
+          },
+          "job": "second_012.avi"
+        },
+        {
+          "captureFile": "second_013.avi",
+          "frame": 15788,
+          "picMs": 886721.5552042599,
+          "portTime": 882.7489468341793,
+          "referenceFile": "second_013.avi",
+          "referenceFrame": 15788,
+          "referenceKind": "originalNormalReference",
+          "scene": "end-scrolling",
+          "localTime": 225.36899076462268,
+          "sourceRaster": [
+            640,
+            400
+          ],
+          "referenceRaster": [
+            640,
+            400
+          ],
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 28043,
+          "totalPixels": 256000,
+          "changedFraction": 0.10954296875,
+          "changedChannels": 84129,
+          "mae": 20.8214296875,
+          "rmse": 66.562153520225,
+          "maxError": 243,
+          "bounds": {
+            "x": 23,
+            "y": 0,
+            "width": 590,
+            "height": 400
+          },
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_013/end-scrolling-worst-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_013/end-scrolling-worst-port.png",
+            "difference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_013/end-scrolling-worst-difference.png"
+          },
+          "job": "second_013.avi"
+        },
+        {
+          "captureFile": "second_013.avi",
+          "frame": 11513,
+          "picMs": 825725.5806639488,
+          "portTime": 821.7529722938681,
+          "referenceFile": "second_013.avi",
+          "referenceFrame": 11513,
+          "referenceKind": "originalNormalReference",
+          "scene": "end-scrolling",
+          "localTime": 164.37301622431156,
+          "sourceRaster": [
+            640,
+            400
+          ],
+          "referenceRaster": [
+            640,
+            400
+          ],
+          "expansion": null,
+          "exact": false,
+          "changedPixels": 12918,
+          "totalPixels": 256000,
+          "changedFraction": 0.0504609375,
+          "changedChannels": 38754,
+          "mae": 8.7397734375,
+          "rmse": 41.664713318796515,
+          "maxError": 243,
+          "bounds": {
+            "x": 81,
+            "y": 7,
+            "width": 474,
+            "height": 387
+          },
+          "images": {
+            "reference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_013/end-scrolling-midpoint-reference.png",
+            "port": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_013/end-scrolling-midpoint-port.png",
+            "difference": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_013/end-scrolling-midpoint-difference.png"
+          },
+          "job": "second_013.avi"
+        }
+      ]
+    },
+    "mini-vector-balls (healthy supplemental epochs)": {
+      "frames": 2586,
+      "exactFrames": 2586,
+      "dimensionMismatches": 0,
+      "changedPixels": 0,
+      "comparablePixels": 165504000,
+      "referencePixels": 165504000,
+      "changedChannels": 0,
+      "squaredError": 0,
+      "maxChannelError": 0,
+      "failedFrames": 0,
+      "rmse": 0,
+      "exact": true,
+      "streams": [
+        "healthy-dots"
+      ],
+      "examples": []
+    }
+  },
+  "coverage": {
+    "requiredNormalEpochs": 69091,
+    "requiredHealthyEpochs": 2586,
+    "excludedNonGraphics": [
+      {
+        "name": "second_000.avi",
+        "frames": 293,
+        "reason": "DOS text setup or exit, outside the demo graphics route."
+      },
+      {
+        "name": "second_014.avi",
+        "frames": 1637,
+        "reason": "DOS text setup or exit, outside the demo graphics route."
+      }
+    ],
+    "intentionalReferenceSubstitution": {
+      "policy": "User-selected healthy released START3 replaces the original normal-route uninitialized-cursor corruption. At each normal sample, use the last completed healthy frame at the transplanted process clock; hold its terminal frame until WATER. Independently compare every healthy frame at its own transplanted completion epoch.",
+      "replacedNormalFrames": 2600,
+      "first": {
+        "file": "second_008.avi",
+        "frame": 0
+      },
+      "last": {
+        "file": "second_008.avi",
+        "frame": 2599
+      },
+      "normalSamplesUseDistinctHealthyFrames": 2584,
+      "supplementalDistinctHealthyFrames": 2586,
+      "clockFormula": "mappedPicMs = normal MINVBALL dispatch + healthy recordedPicMs - healthy MINVBALL dispatch"
+    }
+  },
+  "jobs": [
+    {
+      "job": "second_001.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_001/summary.json",
+      "missing": false,
+      "completed": true,
+      "coverageComplete": true,
+      "productionUnchanged": true,
+      "exact": false,
+      "total": {
+        "frames": 5599,
+        "exactFrames": 4067,
+        "dimensionMismatches": 0,
+        "changedPixels": 24129586,
+        "comparablePixels": 1433344000,
+        "referencePixels": 1433344000,
+        "changedChannels": 59862592,
+        "squaredError": 114471236630,
+        "maxChannelError": 255,
+        "failedFrames": 1532,
+        "rmse": 5.159556154459035,
+        "exact": false
+      },
+      "code": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      }
+    },
+    {
+      "job": "second_002.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_002/summary.json",
+      "missing": false,
+      "completed": true,
+      "coverageComplete": true,
+      "productionUnchanged": true,
+      "exact": false,
+      "total": {
+        "frames": 1885,
+        "exactFrames": 896,
+        "dimensionMismatches": 26,
+        "changedPixels": 3720834,
+        "comparablePixels": 118976000,
+        "referencePixels": 120640000,
+        "changedChannels": 11159966,
+        "squaredError": 106483452844,
+        "maxChannelError": 243,
+        "failedFrames": 989,
+        "rmse": 17.272323097468455,
+        "exact": false
+      },
+      "code": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      }
+    },
+    {
+      "job": "second_003.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_003/summary.json",
+      "missing": false,
+      "completed": true,
+      "coverageComplete": true,
+      "productionUnchanged": true,
+      "exact": true,
+      "total": {
+        "frames": 742,
+        "exactFrames": 742,
+        "dimensionMismatches": 0,
+        "changedPixels": 0,
+        "comparablePixels": 189952000,
+        "referencePixels": 189952000,
+        "changedChannels": 0,
+        "squaredError": 0,
+        "maxChannelError": 0,
+        "failedFrames": 0,
+        "rmse": 0,
+        "exact": true
+      },
+      "code": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      }
+    },
+    {
+      "job": "second_004.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_004/summary.json",
+      "missing": false,
+      "completed": true,
+      "coverageComplete": true,
+      "productionUnchanged": true,
+      "exact": true,
+      "total": {
+        "frames": 7024,
+        "exactFrames": 7024,
+        "dimensionMismatches": 0,
+        "changedPixels": 0,
+        "comparablePixels": 449536000,
+        "referencePixels": 449536000,
+        "changedChannels": 0,
+        "squaredError": 0,
+        "maxChannelError": 0,
+        "failedFrames": 0,
+        "rmse": 0,
+        "exact": true
+      },
+      "code": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      }
+    },
+    {
+      "job": "second_005.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_005/summary.json",
+      "missing": false,
+      "completed": true,
+      "coverageComplete": true,
+      "productionUnchanged": true,
+      "exact": true,
+      "total": {
+        "frames": 601,
+        "exactFrames": 601,
+        "dimensionMismatches": 0,
+        "changedPixels": 0,
+        "comparablePixels": 153856000,
+        "referencePixels": 153856000,
+        "changedChannels": 0,
+        "squaredError": 0,
+        "maxChannelError": 0,
+        "failedFrames": 0,
+        "rmse": 0,
+        "exact": true
+      },
+      "code": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      }
+    },
+    {
+      "job": "second_006.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_006/summary.json",
+      "missing": false,
+      "completed": true,
+      "coverageComplete": true,
+      "productionUnchanged": true,
+      "exact": false,
+      "total": {
+        "frames": 5712,
+        "exactFrames": 2892,
+        "dimensionMismatches": 0,
+        "changedPixels": 103734254,
+        "comparablePixels": 365568000,
+        "referencePixels": 365568000,
+        "changedChannels": 303088860,
+        "squaredError": 2913746638651,
+        "maxChannelError": 255,
+        "failedFrames": 2820,
+        "rmse": 51.54436325704172,
+        "exact": false
+      },
+      "code": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      }
+    },
+    {
+      "job": "second_007.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_007/summary.json",
+      "missing": false,
+      "completed": true,
+      "coverageComplete": true,
+      "productionUnchanged": false,
+      "exact": false,
+      "total": {
+        "frames": 4636,
+        "exactFrames": 4636,
+        "dimensionMismatches": 0,
+        "changedPixels": 0,
+        "comparablePixels": 1186816000,
+        "referencePixels": 1186816000,
+        "changedChannels": 0,
+        "squaredError": 0,
+        "maxChannelError": 0,
+        "failedFrames": 0,
+        "rmse": 0,
+        "exact": true
+      },
+      "code": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "1a3da2fd4378164603d59332ae33cd391fc38f3995d3f3388140dbca091d6110",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      }
+    },
+    {
+      "job": "second_008.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_008/summary.json",
+      "missing": false,
+      "completed": true,
+      "coverageComplete": true,
+      "productionUnchanged": false,
+      "exact": false,
+      "total": {
+        "frames": 6690,
+        "exactFrames": 4995,
+        "dimensionMismatches": 0,
+        "changedPixels": 38471996,
+        "comparablePixels": 428160000,
+        "referencePixels": 428160000,
+        "changedChannels": 74684704,
+        "squaredError": 37977563178,
+        "maxChannelError": 255,
+        "failedFrames": 1695,
+        "rmse": 5.437507565326421,
+        "exact": false
+      },
+      "code": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "1a3da2fd4378164603d59332ae33cd391fc38f3995d3f3388140dbca091d6110",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      }
+    },
+    {
+      "job": "second_009.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_009/summary.json",
+      "missing": false,
+      "completed": true,
+      "coverageComplete": true,
+      "productionUnchanged": true,
+      "exact": true,
+      "total": {
+        "frames": 935,
+        "exactFrames": 935,
+        "dimensionMismatches": 0,
+        "changedPixels": 0,
+        "comparablePixels": 239360000,
+        "referencePixels": 239360000,
+        "changedChannels": 0,
+        "squaredError": 0,
+        "maxChannelError": 0,
+        "failedFrames": 0,
+        "rmse": 0,
+        "exact": true
+      },
+      "code": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "1a3da2fd4378164603d59332ae33cd391fc38f3995d3f3388140dbca091d6110",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "1a3da2fd4378164603d59332ae33cd391fc38f3995d3f3388140dbca091d6110",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      }
+    },
+    {
+      "job": "second_010.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_010/summary.json",
+      "missing": false,
+      "completed": true,
+      "coverageComplete": true,
+      "productionUnchanged": true,
+      "exact": false,
+      "total": {
+        "frames": 3835,
+        "exactFrames": 3830,
+        "dimensionMismatches": 5,
+        "changedPixels": 0,
+        "comparablePixels": 245120000,
+        "referencePixels": 245440000,
+        "changedChannels": 0,
+        "squaredError": 0,
+        "maxChannelError": 0,
+        "failedFrames": 5,
+        "rmse": 0,
+        "exact": false
+      },
+      "code": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "1a3da2fd4378164603d59332ae33cd391fc38f3995d3f3388140dbca091d6110",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "1a3da2fd4378164603d59332ae33cd391fc38f3995d3f3388140dbca091d6110",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      }
+    },
+    {
+      "job": "second_011.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_011/summary.json",
+      "missing": false,
+      "completed": true,
+      "coverageComplete": true,
+      "productionUnchanged": true,
+      "exact": false,
+      "total": {
+        "frames": 617,
+        "exactFrames": 454,
+        "dimensionMismatches": 21,
+        "changedPixels": 18341840,
+        "comparablePixels": 152576000,
+        "referencePixels": 157952000,
+        "changedChannels": 42730418,
+        "squaredError": 1127626064,
+        "maxChannelError": 17,
+        "failedFrames": 163,
+        "rmse": 1.5695632189453916,
+        "exact": false
+      },
+      "code": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "1a3da2fd4378164603d59332ae33cd391fc38f3995d3f3388140dbca091d6110",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "1a3da2fd4378164603d59332ae33cd391fc38f3995d3f3388140dbca091d6110",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      }
+    },
+    {
+      "job": "second_012.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_012/summary.json",
+      "missing": false,
+      "completed": true,
+      "coverageComplete": true,
+      "productionUnchanged": false,
+      "exact": false,
+      "total": {
+        "frames": 7779,
+        "exactFrames": 5003,
+        "dimensionMismatches": 5,
+        "changedPixels": 29860160,
+        "comparablePixels": 497536000,
+        "referencePixels": 497856000,
+        "changedChannels": 79604197,
+        "squaredError": 1512851902921,
+        "maxChannelError": 255,
+        "failedFrames": 2776,
+        "rmse": 31.836500634086004,
+        "exact": false
+      },
+      "code": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "1a3da2fd4378164603d59332ae33cd391fc38f3995d3f3388140dbca091d6110",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "fe23095eb7091d13722b3c9b0e98b4175bb88a28afdcf02728ab007549161b00",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "4ab1c5060f1c08a2f3843aec345587e905a2332cf9c7673b063d873d01065685"
+          }
+        ],
+        "productionModified": true
+      }
+    },
+    {
+      "job": "second_013.avi",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/second_013/summary.json",
+      "missing": false,
+      "completed": true,
+      "coverageComplete": true,
+      "productionUnchanged": false,
+      "exact": false,
+      "total": {
+        "frames": 23036,
+        "exactFrames": 2281,
+        "dimensionMismatches": 0,
+        "changedPixels": 293529818,
+        "comparablePixels": 5897216000,
+        "referencePixels": 5897216000,
+        "changedChannels": 880571534,
+        "squaredError": 33608694957935,
+        "maxChannelError": 243,
+        "failedFrames": 20755,
+        "rmse": 43.58546458037033,
+        "exact": false
+      },
+      "code": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "1a3da2fd4378164603d59332ae33cd391fc38f3995d3f3388140dbca091d6110",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "2bbb4da518ac6b985bfc7e27cc17493ab36a339af85c1e58ab7e9f15bf27fbbe"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "249d7ace61306e14ae7a1c5f6fc1f8b934fc7f2c",
+        "productionDiffSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "untrackedProduction": [],
+        "productionModified": false
+      }
+    },
+    {
+      "job": "healthy-dots",
+      "path": "/Users/mrdoob/Work/sandbox/demoports/2nd_real/.verification/native/diagnostic-001/healthy-dots/summary.json",
+      "missing": false,
+      "completed": true,
+      "coverageComplete": true,
+      "productionUnchanged": true,
+      "exact": true,
+      "total": {
+        "frames": 2586,
+        "exactFrames": 2586,
+        "dimensionMismatches": 0,
+        "changedPixels": 0,
+        "comparablePixels": 165504000,
+        "referencePixels": 165504000,
+        "changedChannels": 0,
+        "squaredError": 0,
+        "maxChannelError": 0,
+        "failedFrames": 0,
+        "rmse": 0,
+        "exact": true
+      },
+      "code": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "fe23095eb7091d13722b3c9b0e98b4175bb88a28afdcf02728ab007549161b00",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "4ab1c5060f1c08a2f3843aec345587e905a2332cf9c7673b063d873d01065685"
+          }
+        ],
+        "productionModified": true
+      },
+      "codeAfter": {
+        "revision": "4d2b5eba1a46c321cd4ce12244213f8aaa06691e",
+        "productionDiffSha256": "fe23095eb7091d13722b3c9b0e98b4175bb88a28afdcf02728ab007549161b00",
+        "untrackedProduction": [
+          {
+            "path": "js/runtime/END_PACING.js",
+            "sha256": "4ab1c5060f1c08a2f3843aec345587e905a2332cf9c7673b063d873d01065685"
+          }
+        ],
+        "productionModified": true
+      }
+    }
+  ],
+  "exact": false,
+  "classification": "Diagnostic only: production changed between/during streams. Metrics identify remaining scene work and do not certify one frozen revision.",
+  "notes": [
+    "END was independently fixed after its stream had run; these results retain the initial diagnostic measurements.",
+    "All 69,091 normal epochs and2,586 supplemental healthy epochs were evaluated. The 2,600 healthy substitutions are explicit in every frame record.",
+    "This initial diagnostic preceded per-job harness fingerprints; final verification requires both production and harness hashes to be unchanged."
+  ]
+}
