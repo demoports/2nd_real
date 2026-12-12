@@ -120,6 +120,49 @@ test('normal music projects the device output timestamp onto the same 1:1 visual
   assert.ok(Math.abs(music.positionAtOutputOffset(0) - 109.977) < 1e-10);
 });
 
+test('completion waits for the audible device clock, including its final sub-millisecond tail', (t) => {
+  t.mock.method(performance, 'now', () => 10000);
+  class TestMusic extends SecondRealityMusic { async initialize() {} }
+  const music = new TestMusic(options);
+  let outputTime = 49.98;
+  music.context = { currentTime: 50.03, state: 'running', baseLatency: 0.003, outputLatency: 0.020,
+    getOutputTimestamp: () => ({ contextTime: outputTime, performanceTime: performance.now() }) };
+  Object.assign(music, { duration: 100, openEnded: false, isPaused: false,
+    anchorPosition: 100, anchorRenderContextTime: 50, anchorContextTime: 50.023,
+    clockAnchors: [{ position: 100, contextTime: 50, scheduled: false }], lastState: { ended: true } });
+  let completions = 0;
+  music.addEventListener('complete', () => { completions += 1; });
+  try {
+    music.scheduleAudibleCompletion(music.generation);
+    assert.equal(music.completed, false);
+    assert.ok(music.currentTime < 100);
+    assert.notEqual(music.completionTimer, null);
+    assert.equal(music.finishAudibleCompletion(music.generation), false);
+    outputTime = 49.9995;
+    assert.equal(music.finishAudibleCompletion(music.generation), false);
+    outputTime = 50;
+    assert.equal(music.finishAudibleCompletion(music.generation), true);
+    assert.equal(music.currentTime, 100);
+    assert.equal(completions, 1);
+    assert.equal(music.finishAudibleCompletion(music.generation), false);
+  } finally { music.cancelAudibleCompletion(); }
+});
+
+test('completion uses reported latency only without a valid device timestamp and does not project suspended time', () => {
+  class TestMusic extends SecondRealityMusic { async initialize() {} }
+  const music = new TestMusic(options);
+  music.anchorRenderContextTime = 50;
+  music.context = { currentTime: 50.01, state: 'running', baseLatency: 0.003, outputLatency: 0.020 };
+  for (const timestamp of [undefined, () => { throw new Error('unavailable'); },
+    () => ({ contextTime: 0, performanceTime: 0 }), () => ({ contextTime: NaN, performanceTime: 1 })]) {
+    music.context.getOutputTimestamp = timestamp;
+    assert.ok(Math.abs(music.remainingAudibleSeconds() - 0.013) < 1e-10);
+  }
+  music.context.state = 'suspended';
+  music.context.getOutputTimestamp = () => ({ contextTime: 49.98, performanceTime: performance.now() - 5000 });
+  assert.ok(Math.abs(music.remainingAudibleSeconds() - 0.020) < 1e-10);
+});
+
 test('late-song seeks, captured fade ticks and the finite end match uninterrupted PCM', () => {
   const replay = new SecondRealityReplay(modules, 44100, options);
   const block = 8192, left = new Float32Array(block), right = new Float32Array(block);

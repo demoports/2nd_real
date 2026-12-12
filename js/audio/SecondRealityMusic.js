@@ -355,19 +355,30 @@ export class SecondRealityMusic extends EventTarget {
     this.pendingCompletionGeneration = null;
   }
 
+  remainingAudibleSeconds() {
+    const timestamp = this.readOutputTimestamp();
+    const now = globalThis.performance?.now?.();
+    const running = !this.context.state || this.context.state === 'running';
+    const outputTime = timestamp === null
+      ? this.context.currentTime - this.outputLatency
+      : Math.min(this.context.currentTime, running && Number.isFinite(now)
+        ? this.projectOutputContextTime(timestamp, now) : timestamp.contextTime);
+    return this.anchorRenderContextTime - outputTime;
+  }
+
   finishAudibleCompletion(generation) {
     if (generation !== this.generation
         || generation !== this.pendingCompletionGeneration
         || this.disposed || this.failed || !this.lastState?.ended) return false;
-    const remainingSeconds = this.anchorContextTime - this.context.currentTime;
-    if (!this.isPaused && remainingSeconds > 0.001) {
-      // Wall time can outrun a throttled or suspended audio clock. Re-arm against
-      // context time so the buffered tail is not cut short.
+    const remainingSeconds = this.remainingAudibleSeconds();
+    if (!this.isPaused && remainingSeconds > 0) {
+      // Use the same device clock as visual playback. Reported buffering can
+      // underestimate the actual tail, and a suspended device cannot advance.
       if (this.completionTimer !== null) clearTimeout(this.completionTimer);
       this.completionTimer = setTimeout(() => {
         this.completionTimer = null;
         this.finishAudibleCompletion(generation);
-      }, remainingSeconds * 1000);
+      }, Math.max(1, remainingSeconds * 1000));
       return false;
     }
     this.cancelAudibleCompletion();
@@ -391,7 +402,7 @@ export class SecondRealityMusic extends EventTarget {
     // fade has crossed Web Audio and device buffers.
     const delayMilliseconds = this.isPaused ? 0 : Math.max(
       0,
-      (this.anchorContextTime - this.context.currentTime) * 1000,
+      this.remainingAudibleSeconds() * 1000,
     );
     if (delayMilliseconds === 0) {
       this.finishAudibleCompletion(generation);
