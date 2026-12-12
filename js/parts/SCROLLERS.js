@@ -6,6 +6,8 @@
 import { asBytes } from '../runtime/ASSETS.js';
 import { getPacingProfile } from '../runtime/PACING.js';
 import { waterNormal486StateAt } from '../runtime/WATER_PACING.js';
+import { forestNormal486StateAt, FOREST_NORMAL_486_PROVENANCE } from '../runtime/FOREST_PACING.js';
+import { IndexedFramebuffer } from '../runtime/VGA.js';
 
 const VGA_FRAME_RATE = 70;
 const SCREEN_WIDTH = 320;
@@ -580,6 +582,7 @@ function pacedWaterPalette(palette6, presentation) {
 export class ForestEffect {
   constructor(assets, {
     pacing = 'ideal', inherited = null, standalone = false, successor = null,
+    normal486Scanout = false,
   } = {}) {
     const source = assets?.scrollers?.forest;
     if (!source || !Array.isArray(source.maps) || source.maps.length !== 3) {
@@ -605,6 +608,7 @@ export class ForestEffect {
     this.pacing = getPacingProfile(pacing);
     this.inherited = inherited;
     this.standalone = Boolean(standalone);
+    this.normal486Scanout = normal486Scanout && !this.standalone && this.pacing.id === '486dx33';
     this.successor = successor;
     if (inherited !== null && typeof inherited?.renderAuthoredRetrace !== 'function') {
       fail('FOREST inherited PANIC renderer must expose renderAuthoredRetrace()');
@@ -627,12 +631,11 @@ export class ForestEffect {
     for (let row = 0; row < FOREST_HEIGHT; row += 1) {
       for (let column = 0; column < FOREST_WIDTH; column += 1) {
         const sourceColumn = column - FOREST_INITIAL_LEFT + shiftCount;
-        // Columns left of the seed are the never-written zeros of Pascal's
-        // global `font`, and READ2.PAS:88 `if scp < 639 then inc(scp)` pins
-        // the source column at the last strip column once it is reached.
-        if (sourceColumn < 0) continue;
+        // Released MNTSCRL image010F..013B advances scp to640, then clears
+        // every incoming column. The surviving READ2.PAS instead pins639.
+        if (sourceColumn < 0 || sourceColumn >= FOREST_STRIP_WIDTH) continue;
         window[row * FOREST_WIDTH + column] = this.strip[
-          row * FOREST_STRIP_WIDTH + Math.min(FOREST_STRIP_WIDTH - 1, sourceColumn)
+          row * FOREST_STRIP_WIDTH + sourceColumn
         ];
       }
     }
@@ -693,6 +696,91 @@ export class ForestEffect {
       this.palette6, presentation.sourceFrame, presentation.fadePass,
     ));
   }
+
+  presentationFrame(_localTime, state = {}) {
+    if (!this.normal486Scanout || state.processLocalMs === undefined) return null;
+    const scanout = forestNormal486StateAt(state.processLocalMs);
+    this.normalScreen ??= new IndexedFramebuffer();
+    this.normalRgb6 ??= new Uint8Array(SCREEN_SIZE * 3);
+    this.normalPalette ??= new Uint8Array(768);
+    this.normalLimits ??= new Uint16Array(SCREEN_HEIGHT);
+    this.normalPalettes ??= normalForestPalettes(this.palette6);
+    const pixels = this.normalScreen.pixels;
+    if (scanout.inherited) {
+      if (this.inherited) this.inherited.renderAuthoredRetrace(this.normalScreen, 120);
+      else { this.normalScreen.clear(0); this.normalScreen.palette.fill(0); }
+      for (let i = 0; i < SCREEN_SIZE; i += 1) {
+        for (let channel = 0; channel < 3; channel += 1) {
+          this.normalRgb6[i * 3 + channel] = this.normalScreen.palette[pixels[i] * 3 + channel] >> 2;
+        }
+      }
+      return { pixels, width: SCREEN_WIDTH, height: SCREEN_HEIGHT, resolvedRgb6: this.normalRgb6 };
+    }
+    pixels.set(this.background);
+    if (scanout.age >= 0) {
+      for (const update of phaseUpdates(scanout.age - 1)) {
+        applyForestMap(pixels, this.background, this.maps[update.phase], this.windowAt(update.cycle));
+      }
+      let firstRow = 0;
+      for (const [endRow, limit] of scanout.limits) {
+        this.normalLimits.fill(limit, firstRow, endRow);
+        firstRow = endRow;
+      }
+      const map = this.maps[scanout.age % 3];
+      const font = this.windowAt(Math.floor(scanout.age / 3));
+      for (let cell = 0; cell < font.length; cell += 1) {
+        for (let store = map.starts[cell]; store < map.starts[cell + 1]; store += 1) {
+          const destination = map.destinations[store];
+          if (store < this.normalLimits[Math.floor(destination / SCREEN_WIDTH)]) {
+            pixels[destination] = this.background[destination] + font[cell];
+          }
+        }
+      }
+    }
+    const palette = this.normalPalette;
+    let firstColor = 0;
+    for (const [endColor, pass] of scanout.palette) {
+      palette.set(this.normalPalettes[pass].subarray(firstColor * 3, endColor * 3), firstColor * 3);
+      firstColor = endColor;
+    }
+    let update = 0;
+    for (let y = 0; y < SCREEN_HEIGHT; y += 1) {
+      while (update < scanout.updates.length && scanout.updates[update][0] <= y) {
+        const [, first, end, pass] = scanout.updates[update++];
+        palette.set(this.normalPalettes[pass].subarray(first * 3, end * 3), first * 3);
+      }
+      for (let x = 0; x < SCREEN_WIDTH; x += 1) {
+        const offset = y * SCREEN_WIDTH + x, color = pixels[offset] * 3;
+        this.normalRgb6[offset * 3] = palette[color];
+        this.normalRgb6[offset * 3 + 1] = palette[color + 1];
+        this.normalRgb6[offset * 3 + 2] = palette[color + 2];
+      }
+    }
+    return { pixels, width: SCREEN_WIDTH, height: SCREEN_HEIGHT, resolvedRgb6: this.normalRgb6 };
+  }
+}
+
+function normalForestPalettes(target) {
+  const current = new Uint8Array(768);
+  const base = target.map((value, i) => i < 32 * 3 || (i >= 128 * 3 && i < 160 * 3) ? 0 : value);
+  const palettes = [current.slice()];
+  for (let pass = 0; pass < 64; pass += 1) {
+    palettes.push(current.slice());
+    for (let i = 0; i < 768; i += 1) if (current[i] < base[i]) current[i] += 1;
+  }
+  current.set(base);
+  palettes.push(current.slice());
+  for (let pass = 0; pass < 63; pass += 1) {
+    palettes.push(current.slice());
+    for (let i = 0; i < 177 * 3; i += 1) if (current[i] < target[i]) current[i] += 1;
+  }
+  for (const elapsed of FOREST_NORMAL_486_PROVENANCE.fadeWaitCounts) {
+    palettes.push(current.slice());
+    // Released image06EC/071A/0747 tests value > frames. Unlike the stale
+    // Pascal source, it leaves value1 at1 when the returned wait count is1.
+    for (let i = 0; i < 768; i += 1) if (current[i] > elapsed) current[i] -= elapsed;
+  }
+  return palettes;
 }
 
 export class WaterEffect {

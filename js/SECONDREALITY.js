@@ -333,6 +333,7 @@ export function createSecondRealityEffects(assets, {
     normalReplacements.add('techno');
     normalReplacements.add('plz');
     normalReplacements.add('outta');
+    normalReplacements.add('forest');
     normalReplacements.add('dots');
     normalReplacements.add('water');
     normalReplacements.add('coman');
@@ -383,6 +384,7 @@ export function createSecondRealityEffects(assets, {
     pacing: resolvedPacing,
     inherited: panic,
     standalone: standaloneForest,
+    normal486Scanout: native486Scanout,
     successor: lens,
   }));
   const water = use('water', () => new WaterEffect(assets, {
