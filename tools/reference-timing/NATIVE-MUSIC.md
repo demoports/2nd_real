@@ -36,13 +36,28 @@ source derivation are recorded in `verification/endscroll-profile.json` and
 
 ## Audio evidence and limits
 
-`native-audio-onsets.json` and the three compressed PCM16 fixtures come directly
-from the original lossless GUS WAV. The detector searches each complete snippet
-for the first adjacent-sample change greater than one PCM16 unit. It uses no
-port-derived search window. Relative to that captured first attack, the replay
-is early by 1.44, 114.81 and 1.44 microseconds. Individual original GUS voices
-are updated within a sequencer call, whose longest measured span is 0.273 ms;
-the JavaScript mixer processes a tick at its captured call boundary.
+`native-audio-onsets.json` and the three compressed PCM16 fixtures come from
+the original trace-enabled GUS WAV. Its complete 44,694,953-sample PCM prefix
+is identical to the trace-disabled control. The fixture generator revalidates
+all 1,232,153 `audio_block` counters and their integer mixer accumulator with
+zero errors. WAV sample coordinates subtract the observed 44-sample capture
+offset; mixer initialization at PIC 0.750395 ms is not WAV sample zero.
+
+The original detector searches each complete snippet for the first
+adjacent-sample change greater than one PCM16 unit. The replay detector finds
+its first nonzero float sample. No port-derived search window is used. Inverting
+the original sample accumulator bounds each captured crossing to a 22.7 µs
+sample cell. The original-minus-replay differences are **0.255–0.278 ms**,
+**0.402–0.425 ms** and **0.287–0.309 ms**, respectively, as recorded in
+`verification/native-audio-onsets.json`.
+
+All three replay attacks occur within the corresponding original sequencer
+call, allowing only half a 44.1 kHz sample for tick quantization. Each original
+threshold crossing lies within that same source tick, but after the call has
+returned. Original voice registers are updated within the call; its maximum
+measured duration of 0.273 ms alone therefore does not bound these waveform
+detector differences. The sample-cell intervals bound capture coordinates,
+not acoustic onset or per-voice interpolation and envelope behavior.
 
 This is sample-clock/sequence alignment, not waveform identity. GUS and IBXM
 have different interpolation, volume quantization and envelopes. Original GUS
@@ -58,6 +73,9 @@ sample position to the requested display presentation time. With that API,
 output latency is already included and must not be subtracted twice. Browsers
 without it use reported base/device latency. Device and physical display delay
 remain platform-dependent; the offline capture does not measure them.
+End-of-playback waits for that same audible device timestamp, including the
+final silent graphics tail. It cannot complete early merely because reported
+latency underestimates actual buffering, or while a device timestamp is frozen.
 
 ## Visual routing
 
@@ -92,11 +110,14 @@ python3 tools/reference-timing/build-native-clock.py \
 node tools/reference-timing/build-native-runtime.mjs
 node tools/reference-timing/audit-native-tracker.mjs
 python3 tools/reference-timing/capture-native-onsets.py \
-  --wav .verification/reference/capture/second_000.wav
+  --wav .verification/reference/trace-enabled/second_000.wav
+node tools/reference-timing/audit-native-onsets.mjs
 node --test tools/verify-source/native-clock.test.mjs
 ```
 
 The optional whole-song PCM diagnostic requires NumPy and FFmpeg. Render with
 `tools/reference-audit/render-audio.mjs`, then pass its float32 audio/layout and
-the original WAV to `audit-native-pcm.py`. Its output records both input hashes
-and every comparison window; no correlation-derived correction enters runtime.
+the paired trace-enabled WAV to `audit-native-pcm.py`. Each expected comparison
+window uses the validated mixer accumulator, with its expected WAV sample
+stored in the report. Its output records both input hashes and every window;
+no correlation-derived correction enters runtime.

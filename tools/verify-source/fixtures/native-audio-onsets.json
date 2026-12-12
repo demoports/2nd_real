@@ -1,31 +1,124 @@
 {
-  "scope": "Independent native GUS PCM snippets, unfiltered. Search each complete snippet for its first adjacent-sample change greater than one PCM16 unit; gradual DC residue remains below that threshold. No port-derived search window or playback offset is used.",
+  "schema": 2,
+  "scope": "Original trace/control-equivalent GUS PCM, paired with the same run\u2019s validated audio_block counter. Search each complete snippet for the first adjacent-sample change greater than one PCM16 unit; no port-derived search window or fitted offset.",
   "sampleRate": 44100,
   "channels": 2,
-  "mixerEpochPicMs": 0.750395207588,
-  "capture": "second_000.wav",
-  "captureSha256": "4763c21b29920a40f9fa7e3840a77c30be64a6872360189110285b51dfa70f76",
+  "capture": ".verification/reference/trace-enabled/second_000.wav",
+  "captureSha256": "0c83238b8ead343fb463b505dba8c4200569a22197ddf785c66174739bd7c828",
+  "pcmControlPrefixSha256": "9654e2253625b577ac4377e7006eec40f5c495f1c08c092055694dd3fb0032f7",
+  "clock": {
+    "traceSha256": "258e14f5910a9eeb20ba81e1f783ca6ec78323752e3b19316a9107b535a488fc",
+    "mixerInitializationPicMs": 0.750395207588,
+    "mixerSampleOffset": 44,
+    "sampleRate": 44100,
+    "validatedAudioBlocks": 1232153,
+    "accumulatorErrors": 0,
+    "method": "MIXER_Mix millisecond integer carry plus float PIC_TickIndex truncation, minus the observed mixer-to-WAV sample offset; inverse sample cells use generated-count boundaries n and n+1."
+  },
+  "sequencerTraceSha256": "bc3d089a9cde3e3aafb25cf3603df112995f3da773c1896960dfc4bba6b2a886",
+  "uncertainty": "Each native threshold crossing occupies the stated original mixer sample cell. This bounds capture time, not the acoustic onset or waveform mismatch. Voice register writes occur within the source call; GUS interpolation and the threshold detector can respond after return.",
   "frames": [
     {
       "songIndex": 0,
-      "wavStartSample": 175159,
+      "wavStartSample": 175147,
       "nativeActivitySample": 176479,
+      "nativeActivityPicMsRange": [
+        4002.7954545319085,
+        4002.8181818425655
+      ],
+      "sampleCellWidthMs": 0.022727310657046473,
+      "sourceTick": {
+        "index": 0,
+        "startMs": 4002.506864131791,
+        "endMs": 4002.702055079458,
+        "nextOrder": 0,
+        "nextRow": 0,
+        "nextStartMs": 4016.775189283634
+      },
+      "sourceCallToDetectedAttackMsRange": [
+        0.2885904001173003,
+        0.3113177107743468
+      ],
+      "sourceReturnToDetectedAttackMsRange": [
+        0.09339945245028503,
+        0.1161267631073315
+      ],
       "file": "native-audio-onset-0.s16.gz",
-      "pcmSha256": "f65a37ebacfe218400c5d78fd8f8751d5ebf4e471f5d8224959da72a29589358"
+      "pcmSha256": "b308f6f5d22995e3dbe529eda2e8d056abf21a39945a68efa19efa9a20fdbc9c",
+      "audioBlock": {
+        "picMs": 4002.826524669274,
+        "sample": 176479,
+        "length": 1,
+        "mixedSamples": 176523
+      }
     },
     {
       "songIndex": 1,
-      "wavStartSample": 5044716,
-      "nativeActivitySample": 5055468,
+      "wavStartSample": 5044704,
+      "nativeActivitySample": 5055469,
+      "nativeActivityPicMsRange": [
+        114637.4999999851,
+        114637.52272728087
+      ],
+      "sampleCellWidthMs": 0.022727295770891942,
+      "sourceTick": {
+        "index": 12,
+        "startMs": 114637.07712788085,
+        "endMs": 114637.25268325151,
+        "nextOrder": 1,
+        "nextRow": 0,
+        "nextStartMs": 114651.3455362343
+      },
+      "sourceCallToDetectedAttackMsRange": [
+        0.42287210424547084,
+        0.4455994000163628
+      ],
+      "sourceReturnToDetectedAttackMsRange": [
+        0.24731673358473927,
+        0.2700440293556312
+      ],
       "file": "native-audio-onset-1.s16.gz",
-      "pcmSha256": "a88178fb18a3aab5a8e347540969ea13853ba694c8b42be8c6fc974e1d1a2287"
+      "pcmSha256": "cd8727126654d3fe951b39985f8095a2cdac9ee588dbbadc7955d64f3b55f904",
+      "audioBlock": {
+        "picMs": 114637.53972876279,
+        "sample": 5055469,
+        "length": 1,
+        "mixedSamples": 5055513
+      }
     },
     {
       "songIndex": 2,
-      "wavStartSample": 21427761,
-      "nativeActivitySample": 21428439,
+      "wavStartSample": 21427749,
+      "nativeActivitySample": 21428440,
+      "nativeActivityPicMsRange": [
+        485906.6818181575,
+        485906.7045454681
+      ],
+      "sampleCellWidthMs": 0.02272731059929356,
+      "sourceTick": {
+        "index": 0,
+        "startMs": 485906.37565521256,
+        "endMs": 485906.59073134203,
+        "nextOrder": 65535,
+        "nextRow": 50,
+        "nextStartMs": 485934.9111406939
+      },
+      "sourceCallToDetectedAttackMsRange": [
+        0.3061629449366592,
+        0.32889025553595275
+      ],
+      "sourceReturnToDetectedAttackMsRange": [
+        0.09108681546058506,
+        0.11381412605987862
+      ],
       "file": "native-audio-onset-2.s16.gz",
-      "pcmSha256": "9867c8b0f9f8c90faf6bbabae27504c47c1a4ba20b0a5cb461ee6d01e52e776d"
+      "pcmSha256": "f7daef2f8a07d0709e947bb2830fee6a5fc18f53f6107c8a9aef90c31fae66fd",
+      "audioBlock": {
+        "picMs": 485906.70970962645,
+        "sample": 21428440,
+        "length": 1,
+        "mixedSamples": 21428484
+      }
     }
   ]
 }

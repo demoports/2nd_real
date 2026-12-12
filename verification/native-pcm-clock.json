@@ -1,18 +1,27 @@
 {
-  "schema": 1,
-  "fixedWavOffsetSeconds": 3.971857974873118,
+  "schema": 2,
+  "clock": {
+    "traceSha256": "258e14f5910a9eeb20ba81e1f783ca6ec78323752e3b19316a9107b535a488fc",
+    "mixerInitializationPicMs": 0.750395207588,
+    "mixerSampleOffset": 44,
+    "sampleRate": 44100,
+    "validatedAudioBlocks": 1232153,
+    "accumulatorErrors": 0,
+    "method": "MIXER_Mix millisecond integer carry plus float PIC_TickIndex truncation, minus the observed mixer-to-WAV sample offset; inverse sample cells use generated-count boundaries n and n+1."
+  },
   "referenceEpochPicMs": 3972.608370080706,
-  "mixerEpochPicMs": 0.750395207588,
-  "portAudioSha256": "5679cf58c04c3558e2092c00d776798342bd4bcbe8e8d00bbe63ea3b0fb68ee7",
-  "nativeWavSha256": "4763c21b29920a40f9fa7e3840a77c30be64a6872360189110285b51dfa70f76",
+  "waveSampleAtReferenceEpoch": 175147,
+  "pcmControlPrefixSha256": "9654e2253625b577ac4377e7006eec40f5c495f1c08c092055694dd3fb0032f7",
+  "portAudioSha256": "ec49c90eb58db2693b654d0f536129bc830c7a96e18c396aa3813f10db6168d1",
+  "nativeWavSha256": "0c83238b8ead343fb463b505dba8c4200569a22197ddf785c66174739bd7c828",
   "portOutputRate": 11025,
-  "portOutputFrames": 10871897,
+  "portOutputFrames": 10872170,
   "allSamplesFinite": true,
   "method": "Every six-second window at ten-second spacing; 24 spectral bands, 512-sample FFT, 55-sample hop. Search limited to \u00b175ms around the observed 1:1 clock. No windows discarded and no correction applied to playback.",
   "limitations": [
     "GUS and IBXM differ in sample interpolation, channel envelopes, volume quantization and small DC residue during loader gaps.",
     "Broad sustained notes have ambiguous envelope maxima. Correlation offsets are diagnostics, not exact source tick errors.",
-    "The 44.1kHz PCM onset fixtures separately test exact first attacks of all three songs.",
+    "The 44.1kHz PCM fixtures separately bound threshold-detected first attacks in original mixer sample cells; they do not establish waveform-identical or exact per-voice onset.",
     "Browser device timestamps compensate output buffering; physical display/audio latency is device-dependent and is not measured by this offline audit."
   ],
   "results": [
@@ -22,598 +31,693 @@
         {
           "song": "intro",
           "windows": 10,
-          "medianResidualMs": 3.5629130505796525,
-          "minimumResidualMs": 1.314378554582163,
-          "maximumResidualMs": 58.23381314011655,
-          "minimumCorrelation": 0.8623990416526794
+          "medianResidualMs": 3.8387612782209146,
+          "minimumResidualMs": 1.6260495099373884,
+          "maximumResidualMs": 58.52311650641617,
+          "minimumCorrelation": 0.861892819404602
         },
         {
           "song": "purple-motion",
           "windows": 36,
-          "medianResidualMs": 1.230699783008049,
-          "minimumResidualMs": 0.07737910743799148,
-          "maximumResidualMs": 3.33696308399567,
-          "minimumCorrelation": 0.882395327091217
+          "medianResidualMs": 1.4956695733445713,
+          "minimumResidualMs": 0.34465899000224454,
+          "maximumResidualMs": 3.569708812506178,
+          "minimumCorrelation": 0.8820114135742188
         },
         {
           "song": "finale",
           "windows": 49,
-          "medianResidualMs": 1.640933832504743,
-          "minimumResidualMs": -34.210012600283335,
-          "maximumResidualMs": 6.0370133030573925,
-          "minimumCorrelation": 0.780576229095459
+          "medianResidualMs": 1.8377046844761935,
+          "minimumResidualMs": -33.98503789833285,
+          "maximumResidualMs": 6.265326027346418,
+          "minimumCorrelation": 0.777839720249176
         }
       ],
       "anchors": [
         {
           "song": "intro",
           "canonicalCenterSeconds": 8.0,
-          "fixedClockResidualMs": 58.23381314011655,
-          "correlation": 0.961321234703064
+          "expectedWaveStartSample": 395587,
+          "fixedClockResidualMs": 58.52311650641617,
+          "correlation": 0.9608506560325623
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 18.0,
-          "fixedClockResidualMs": 34.197212766954976,
-          "correlation": 0.8917531967163086
+          "expectedWaveStartSample": 836687,
+          "fixedClockResidualMs": 34.437172488051004,
+          "correlation": 0.8913094997406006
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 28.0,
-          "fixedClockResidualMs": 40.960038897122075,
-          "correlation": 0.9022559523582458
+          "expectedWaveStartSample": 1277567,
+          "fixedClockResidualMs": 49.373145227292525,
+          "correlation": 0.9020673036575317
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 38.0,
-          "fixedClockResidualMs": 3.288935303409346,
-          "correlation": 0.916700541973114
+          "expectedWaveStartSample": 1718667,
+          "fixedClockResidualMs": 3.5989045393947094,
+          "correlation": 0.9125752449035645
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 48.0,
-          "fixedClockResidualMs": 3.812576549378832,
-          "correlation": 0.8623990416526794
+          "expectedWaveStartSample": 2159547,
+          "fixedClockResidualMs": 4.07861801704712,
+          "correlation": 0.861892819404602
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 58.0,
-          "fixedClockResidualMs": 3.3132495517804728,
-          "correlation": 0.8680235743522644
+          "expectedWaveStartSample": 2600647,
+          "fixedClockResidualMs": 3.5900478230601607,
+          "correlation": 0.8674166798591614
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 68.0,
-          "fixedClockResidualMs": 2.9661833964098605,
-          "correlation": 0.8860839605331421
+          "expectedWaveStartSample": 3041747,
+          "fixedClockResidualMs": 3.176124286483173,
+          "correlation": 0.8862161040306091
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 78.0,
-          "fixedClockResidualMs": 2.510098818476081,
-          "correlation": 0.9047667384147644
+          "expectedWaveStartSample": 3482627,
+          "fixedClockResidualMs": 2.7540816038822413,
+          "correlation": 0.9041146636009216
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 88.0,
-          "fixedClockResidualMs": 1.314378554582163,
-          "correlation": 0.906315267086029
+          "expectedWaveStartSample": 3923727,
+          "fixedClockResidualMs": 1.6260495099373884,
+          "correlation": 0.9383625388145447
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 98.0,
-          "fixedClockResidualMs": 10.85602311265177,
-          "correlation": 0.9357553720474243
+          "expectedWaveStartSample": 4364607,
+          "fixedClockResidualMs": 10.898110855734444,
+          "correlation": 0.9473064541816711
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 118.42079365079366,
-          "fixedClockResidualMs": 1.9836151540317815,
-          "correlation": 0.9859284162521362
+          "expectedWaveStartSample": 5265287,
+          "fixedClockResidualMs": 2.2655183603887963,
+          "correlation": 0.985810399055481
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 128.42079365079366,
-          "fixedClockResidualMs": 1.267745853795077,
-          "correlation": 0.9519297480583191
+          "expectedWaveStartSample": 5706167,
+          "fixedClockResidualMs": 1.5229013203850172,
+          "correlation": 0.9524170756340027
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 138.42079365079366,
-          "fixedClockResidualMs": 1.303101355773606,
-          "correlation": 0.9515735507011414
+          "expectedWaveStartSample": 6147267,
+          "fixedClockResidualMs": 1.5676480950617133,
+          "correlation": 0.9509345293045044
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 148.42079365079366,
-          "fixedClockResidualMs": 1.4274102754541218,
-          "correlation": 0.9451676607131958
+          "expectedWaveStartSample": 6588147,
+          "fixedClockResidualMs": 1.7057005618426047,
+          "correlation": 0.9449368715286255
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 158.42079365079366,
-          "fixedClockResidualMs": 2.6261130827833767,
-          "correlation": 0.9155269861221313
+          "expectedWaveStartSample": 7029247,
+          "fixedClockResidualMs": 2.890439041607351,
+          "correlation": 0.9148355722427368
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 168.42079365079366,
-          "fixedClockResidualMs": 2.2116312764239865,
-          "correlation": 0.8998687267303467
+          "expectedWaveStartSample": 7470127,
+          "fixedClockResidualMs": 2.4328296660200976,
+          "correlation": 0.9010066986083984
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 178.42079365079366,
-          "fixedClockResidualMs": 2.0915082652379624,
-          "correlation": 0.9112721681594849
+          "expectedWaveStartSample": 7911227,
+          "fixedClockResidualMs": 2.337974645115537,
+          "correlation": 0.9108884334564209
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 188.42079365079366,
-          "fixedClockResidualMs": 2.5957707098882565,
-          "correlation": 0.9811837673187256
+          "expectedWaveStartSample": 8352107,
+          "fixedClockResidualMs": 2.855695183285434,
+          "correlation": 0.9812327027320862
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 198.42079365079366,
-          "fixedClockResidualMs": 1.373960438741051,
-          "correlation": 0.8958748579025269
+          "expectedWaveStartSample": 8793207,
+          "fixedClockResidualMs": 1.637110834451505,
+          "correlation": 0.8957488536834717
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 208.42079365079366,
-          "fixedClockResidualMs": 0.9831691945123566,
-          "correlation": 0.9456813335418701
+          "expectedWaveStartSample": 9234307,
+          "fixedClockResidualMs": 1.2745444033726017,
+          "correlation": 0.9461592435836792
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 218.42079365079366,
-          "fixedClockResidualMs": 0.8878253344164477,
-          "correlation": 0.9645673632621765
+          "expectedWaveStartSample": 9675187,
+          "fixedClockResidualMs": 1.1440372764184303,
+          "correlation": 0.964613139629364
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 228.42079365079366,
-          "fixedClockResidualMs": 3.33696308399567,
-          "correlation": 0.9890503883361816
+          "expectedWaveStartSample": 10116287,
+          "fixedClockResidualMs": 3.569708812506178,
+          "correlation": 0.989027202129364
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 238.42079365079366,
-          "fixedClockResidualMs": 0.374380057593271,
-          "correlation": 0.9834769368171692
+          "expectedWaveStartSample": 10557167,
+          "fixedClockResidualMs": 0.6320110159379055,
+          "correlation": 0.9834886789321899
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 248.42079365079366,
-          "fixedClockResidualMs": 0.7566760856434485,
-          "correlation": 0.9538991451263428
+          "expectedWaveStartSample": 10998267,
+          "fixedClockResidualMs": 1.0251704094628167,
+          "correlation": 0.9540706276893616
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 258.42079365079366,
-          "fixedClockResidualMs": 1.4468313744373518,
-          "correlation": 0.882983386516571
+          "expectedWaveStartSample": 11439147,
+          "fixedClockResidualMs": 1.7266806534053103,
+          "correlation": 0.882891833782196
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 268.42079365079366,
-          "fixedClockResidualMs": 1.373445135698148,
-          "correlation": 0.966738760471344
+          "expectedWaveStartSample": 11880247,
+          "fixedClockResidualMs": 1.640473239262974,
+          "correlation": 0.9667527675628662
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 278.42079365079366,
-          "fixedClockResidualMs": 0.8186227740338836,
-          "correlation": 0.9654309153556824
+          "expectedWaveStartSample": 12321127,
+          "fixedClockResidualMs": 1.1041552544384103,
+          "correlation": 0.9648802280426025
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 288.42079365079366,
-          "fixedClockResidualMs": 0.9195069602014883,
-          "correlation": 0.9468128085136414
+          "expectedWaveStartSample": 12762227,
+          "fixedClockResidualMs": 1.1843327600331577,
+          "correlation": 0.9469220638275146
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 298.42079365079366,
-          "fixedClockResidualMs": 0.9649269293845464,
-          "correlation": 0.93818598985672
+          "expectedWaveStartSample": 13203107,
+          "fixedClockResidualMs": 1.2551563099236773,
+          "correlation": 0.9389647841453552
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 308.42079365079366,
-          "fixedClockResidualMs": 1.711965823119499,
-          "correlation": 0.9681158661842346
+          "expectedWaveStartSample": 13644207,
+          "fixedClockResidualMs": 2.0082549956441653,
+          "correlation": 0.9680639505386353
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 318.42079365079366,
-          "fixedClockResidualMs": 2.2986555039778978,
-          "correlation": 0.9734890460968018
+          "expectedWaveStartSample": 14085307,
+          "fixedClockResidualMs": 2.569234084603522,
+          "correlation": 0.9732999205589294
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 328.42079365079366,
-          "fixedClockResidualMs": 1.1936537122210211,
-          "correlation": 0.9521351456642151
+          "expectedWaveStartSample": 14526187,
+          "fixedClockResidualMs": 1.4684378263041253,
+          "correlation": 0.9519627690315247
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 338.42079365079366,
-          "fixedClockResidualMs": 1.3612338199209262,
-          "correlation": 0.9502072334289551
+          "expectedWaveStartSample": 14967287,
+          "fixedClockResidualMs": 1.6223766744474233,
+          "correlation": 0.9510679244995117
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 348.42079365079366,
-          "fixedClockResidualMs": 0.74638622902512,
-          "correlation": 0.9107043147087097
+          "expectedWaveStartSample": 15408167,
+          "fixedClockResidualMs": 0.9791963332759224,
+          "correlation": 0.910769522190094
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 358.42079365079366,
-          "fixedClockResidualMs": 1.902659192921874,
-          "correlation": 0.8970602750778198
+          "expectedWaveStartSample": 15849267,
+          "fixedClockResidualMs": 2.2310945965955398,
+          "correlation": 0.8962641954421997
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 368.42079365079366,
-          "fixedClockResidualMs": 1.7433084728395443,
-          "correlation": 0.882395327091217
+          "expectedWaveStartSample": 16290147,
+          "fixedClockResidualMs": 1.9715111785103545,
+          "correlation": 0.8820114135742188
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 378.42079365079366,
-          "fixedClockResidualMs": 3.0125684811537212,
-          "correlation": 0.9662193655967712
+          "expectedWaveStartSample": 16731247,
+          "fixedClockResidualMs": 3.2754707403341854,
+          "correlation": 0.9664492607116699
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 388.42079365079366,
-          "fixedClockResidualMs": 0.7820319420943633,
-          "correlation": 0.9005401730537415
+          "expectedWaveStartSample": 17172127,
+          "fixedClockResidualMs": 1.0487702806472043,
+          "correlation": 0.9009841680526733
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 398.42079365079366,
-          "fixedClockResidualMs": 1.0501929415909217,
-          "correlation": 0.8935658931732178
+          "expectedWaveStartSample": 17613227,
+          "fixedClockResidualMs": 1.3111407362202954,
+          "correlation": 0.8928923606872559
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 408.42079365079366,
-          "fixedClockResidualMs": 1.0152791492714641,
-          "correlation": 0.9131308197975159
+          "expectedWaveStartSample": 18054107,
+          "fixedClockResidualMs": 1.2687859729680895,
+          "correlation": 0.9127904772758484
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 418.42079365079366,
-          "fixedClockResidualMs": 0.6985504605836468,
-          "correlation": 0.9705642461776733
+          "expectedWaveStartSample": 18495207,
+          "fixedClockResidualMs": 0.965102510917859,
+          "correlation": 0.9706187844276428
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 428.42079365079366,
-          "fixedClockResidualMs": 0.5326609216922407,
-          "correlation": 0.9318422079086304
+          "expectedWaveStartSample": 18936307,
+          "fixedClockResidualMs": 0.8050170452520433,
+          "correlation": 0.9328612685203552
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 438.42079365079366,
-          "fixedClockResidualMs": 0.6651776712942592,
-          "correlation": 0.9301779270172119
+          "expectedWaveStartSample": 19377187,
+          "fixedClockResidualMs": 0.9424688702210915,
+          "correlation": 0.930715799331665
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 448.42079365079366,
-          "fixedClockResidualMs": 0.21928988024910723,
-          "correlation": 0.9400621652603149
+          "expectedWaveStartSample": 19818287,
+          "fixedClockResidualMs": 0.47731244507076553,
+          "correlation": 0.9407620429992676
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 458.42079365079366,
-          "fixedClockResidualMs": 0.07737910743799148,
-          "correlation": 0.9421563148498535
+          "expectedWaveStartSample": 20259167,
+          "fixedClockResidualMs": 0.34465899000224454,
+          "correlation": 0.9423040747642517
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 468.42079365079366,
-          "fixedClockResidualMs": 0.3146132976894478,
-          "correlation": 0.9205684065818787
+          "expectedWaveStartSample": 20700267,
+          "fixedClockResidualMs": 0.5798144242703529,
+          "correlation": 0.9217492341995239
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 489.9184126984127,
-          "fixedClockResidualMs": 2.7598788403224717,
-          "correlation": 0.8955512642860413
+          "expectedWaveStartSample": 21648247,
+          "fixedClockResidualMs": 3.025916330898326,
+          "correlation": 0.8949465155601501
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 499.9184126984127,
-          "fixedClockResidualMs": 1.0461078338721563,
-          "correlation": 0.8830010890960693
+          "expectedWaveStartSample": 22089347,
+          "fixedClockResidualMs": 1.2960441095515307,
+          "correlation": 0.8835005164146423
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 509.9184126984127,
-          "fixedClockResidualMs": 2.761466080869468,
-          "correlation": 0.9160987734794617
+          "expectedWaveStartSample": 22530227,
+          "fixedClockResidualMs": 3.073150268221525,
+          "correlation": 0.9161312580108643
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 519.9184126984127,
-          "fixedClockResidualMs": 1.8704763880350583,
-          "correlation": 0.9121289253234863
+          "expectedWaveStartSample": 22971327,
+          "fixedClockResidualMs": 2.142794451174268,
+          "correlation": 0.9128560423851013
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 529.9184126984127,
-          "fixedClockResidualMs": 2.6591744006054796,
-          "correlation": 0.9063286185264587
+          "expectedWaveStartSample": 23412207,
+          "fixedClockResidualMs": 2.9400067102187677,
+          "correlation": 0.9061570167541504
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 539.9184126984127,
-          "fixedClockResidualMs": 2.3659873030510425,
-          "correlation": 0.9135670065879822
+          "expectedWaveStartSample": 23853307,
+          "fixedClockResidualMs": 2.6189492375578993,
+          "correlation": 0.9138644337654114
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 549.9184126984127,
-          "fixedClockResidualMs": 1.8235158617017078,
-          "correlation": 0.9167323708534241
+          "expectedWaveStartSample": 24294187,
+          "fixedClockResidualMs": 2.100467787272464,
+          "correlation": 0.9160757660865784
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 559.9184126984127,
-          "fixedClockResidualMs": 1.19093551052174,
-          "correlation": 0.8951975107192993
+          "expectedWaveStartSample": 24735287,
+          "fixedClockResidualMs": 1.4707560955002918,
+          "correlation": 0.894325852394104
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 569.9184126984127,
-          "fixedClockResidualMs": 2.630472047485455,
-          "correlation": 0.916053056716919
+          "expectedWaveStartSample": 25176167,
+          "fixedClockResidualMs": 2.89785161578493,
+          "correlation": 0.914741575717926
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 579.9184126984127,
-          "fixedClockResidualMs": 1.1681265835932209,
-          "correlation": 0.9393240809440613
+          "expectedWaveStartSample": 25617267,
+          "fixedClockResidualMs": 1.4414578581636306,
+          "correlation": 0.938348650932312
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 589.9184126984127,
-          "fixedClockResidualMs": 0.8083648822321265,
-          "correlation": 0.9382144808769226
+          "expectedWaveStartSample": 26058147,
+          "fixedClockResidualMs": 1.111128497768732,
+          "correlation": 0.9380037188529968
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 599.9184126984127,
-          "fixedClockResidualMs": 4.4869449567386255,
-          "correlation": 0.9049406051635742
+          "expectedWaveStartSample": 26499247,
+          "fixedClockResidualMs": 4.7634455088427785,
+          "correlation": 0.9045047163963318
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 609.9184126984127,
-          "fixedClockResidualMs": 4.3525219684852345,
-          "correlation": 0.8922399878501892
+          "expectedWaveStartSample": 26940347,
+          "fixedClockResidualMs": 4.624597526117213,
+          "correlation": 0.8920310735702515
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 619.9184126984127,
-          "fixedClockResidualMs": 0.7277021056779631,
-          "correlation": 0.9273433685302734
+          "expectedWaveStartSample": 27381227,
+          "fixedClockResidualMs": 1.010001676036154,
+          "correlation": 0.9270199537277222
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 629.9184126984127,
-          "fixedClockResidualMs": 0.7906950108917954,
-          "correlation": 0.9210280776023865
+          "expectedWaveStartSample": 27822327,
+          "fixedClockResidualMs": 1.070151642466044,
+          "correlation": 0.9207807183265686
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 639.9184126984127,
-          "fixedClockResidualMs": 0.7130671109507603,
-          "correlation": 0.941070556640625
+          "expectedWaveStartSample": 28263207,
+          "fixedClockResidualMs": 0.9752373008495852,
+          "correlation": 0.9412397742271423
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 649.9184126984127,
-          "fixedClockResidualMs": 1.1147124286026155,
-          "correlation": 0.903251051902771
+          "expectedWaveStartSample": 28704307,
+          "fixedClockResidualMs": 1.394716328263712,
+          "correlation": 0.9024220108985901
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 659.9184126984127,
-          "fixedClockResidualMs": 3.740885859883747,
-          "correlation": 0.8438902497291565
+          "expectedWaveStartSample": 29145187,
+          "fixedClockResidualMs": 4.017855812207927,
+          "correlation": 0.8440892100334167
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 669.9184126984127,
-          "fixedClockResidualMs": -6.543580684819972,
-          "correlation": 0.9305651783943176
+          "expectedWaveStartSample": 29586287,
+          "fixedClockResidualMs": -6.290228333114101,
+          "correlation": 0.9289221167564392
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 679.9184126984127,
-          "fixedClockResidualMs": -10.918987107515932,
-          "correlation": 0.931795597076416
+          "expectedWaveStartSample": 30027167,
+          "fixedClockResidualMs": -10.66912824899191,
+          "correlation": 0.931122899055481
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 689.9184126984127,
-          "fixedClockResidualMs": -2.1474873134366135,
-          "correlation": 0.9333639144897461
+          "expectedWaveStartSample": 30468267,
+          "fixedClockResidualMs": -1.8796633593183287,
+          "correlation": 0.9330490231513977
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 699.9184126984127,
-          "fixedClockResidualMs": -1.794260788074098,
-          "correlation": 0.784175455570221
+          "expectedWaveStartSample": 30909147,
+          "fixedClockResidualMs": -1.551843388369889,
+          "correlation": 0.7829607725143433
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 709.9184126984127,
-          "fixedClockResidualMs": 2.054366299944377,
-          "correlation": 0.8424215316772461
+          "expectedWaveStartSample": 31350247,
+          "fixedClockResidualMs": 2.3498460926703046,
+          "correlation": 0.8421869277954102
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 719.9184126984127,
-          "fixedClockResidualMs": 2.879024990875223,
-          "correlation": 0.8594967126846313
+          "expectedWaveStartSample": 31791347,
+          "fixedClockResidualMs": 3.1382810271907147,
+          "correlation": 0.8592848181724548
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 729.9184126984127,
-          "fixedClockResidualMs": 3.2461297614645446,
-          "correlation": 0.8609029054641724
+          "expectedWaveStartSample": 32232227,
+          "fixedClockResidualMs": 3.549850241029162,
+          "correlation": 0.8608895540237427
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 739.9184126984127,
-          "fixedClockResidualMs": 2.211273567468197,
-          "correlation": 0.8352401256561279
+          "expectedWaveStartSample": 32673327,
+          "fixedClockResidualMs": 2.446024309620043,
+          "correlation": 0.8362354040145874
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 749.9184126984127,
-          "fixedClockResidualMs": 1.9622413743718425,
-          "correlation": 0.9195600748062134
+          "expectedWaveStartSample": 33114207,
+          "fixedClockResidualMs": 2.2115936598083863,
+          "correlation": 0.9196221828460693
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 759.9184126984127,
-          "fixedClockResidualMs": 2.2222831535145815,
-          "correlation": 0.9278855919837952
+          "expectedWaveStartSample": 33555307,
+          "fixedClockResidualMs": 2.465990743985458,
+          "correlation": 0.927581250667572
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 769.9184126984127,
-          "fixedClockResidualMs": 1.640933832504743,
-          "correlation": 0.90599524974823
+          "expectedWaveStartSample": 33996187,
+          "fixedClockResidualMs": 1.8377046844761935,
+          "correlation": 0.9054793119430542
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 779.9184126984127,
-          "fixedClockResidualMs": 1.7267749146867573,
-          "correlation": 0.9180552363395691
+          "expectedWaveStartSample": 34437287,
+          "fixedClockResidualMs": 2.0021498581854758,
+          "correlation": 0.9177584648132324
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 789.9184126984127,
-          "fixedClockResidualMs": -0.18320681760997104,
-          "correlation": 0.9793465733528137
+          "expectedWaveStartSample": 34878167,
+          "fixedClockResidualMs": 0.07966332827891165,
+          "correlation": 0.9795762300491333
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 799.9184126984127,
-          "fixedClockResidualMs": 1.931250486677527,
-          "correlation": 0.8640163540840149
+          "expectedWaveStartSample": 35319267,
+          "fixedClockResidualMs": 2.215369674786416,
+          "correlation": 0.863498330116272
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 809.9184126984127,
-          "fixedClockResidualMs": 2.0856859051718857,
-          "correlation": 0.9068609476089478
+          "expectedWaveStartSample": 35760147,
+          "fixedClockResidualMs": 2.323537683764698,
+          "correlation": 0.9065966606140137
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 819.9184126984127,
-          "fixedClockResidualMs": 0.7930654646770563,
-          "correlation": 0.9363771080970764
+          "expectedWaveStartSample": 36201247,
+          "fixedClockResidualMs": 1.0716334734297561,
+          "correlation": 0.936303436756134
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 829.9184126984127,
-          "fixedClockResidualMs": 1.274797745509204,
-          "correlation": 0.9160823225975037
+          "expectedWaveStartSample": 36642347,
+          "fixedClockResidualMs": 1.5453202761364082,
+          "correlation": 0.9158719182014465
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 839.9184126984127,
-          "fixedClockResidualMs": 1.3778998462612435,
-          "correlation": 0.9238159656524658
+          "expectedWaveStartSample": 37083227,
+          "fixedClockResidualMs": 1.6802027219000593,
+          "correlation": 0.9228739738464355
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 849.9184126984127,
-          "fixedClockResidualMs": 0.8840334112392156,
-          "correlation": 0.9381871819496155
+          "expectedWaveStartSample": 37524327,
+          "fixedClockResidualMs": 1.1692358359596255,
+          "correlation": 0.9370273947715759
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 859.9184126984127,
-          "fixedClockResidualMs": 3.4576825740941786,
-          "correlation": 0.9200541973114014
+          "expectedWaveStartSample": 37965207,
+          "fixedClockResidualMs": 3.734220666387955,
+          "correlation": 0.9195921421051025
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 869.9184126984127,
-          "fixedClockResidualMs": 2.5570797130285428,
-          "correlation": 0.8751380443572998
+          "expectedWaveStartSample": 38406307,
+          "fixedClockResidualMs": 2.7752115586281434,
+          "correlation": 0.8739138841629028
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 879.9184126984127,
-          "fixedClockResidualMs": 0.8415918224500274,
-          "correlation": 0.9329853057861328
+          "expectedWaveStartSample": 38847187,
+          "fixedClockResidualMs": 1.0996352760912487,
+          "correlation": 0.933093249797821
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 889.9184126984127,
-          "fixedClockResidualMs": 0.7164452750885175,
-          "correlation": 0.9255709648132324
+          "expectedWaveStartSample": 39288287,
+          "fixedClockResidualMs": 0.9576489027267598,
+          "correlation": 0.9261932969093323
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 899.9184126984127,
-          "fixedClockResidualMs": 0.9375728981240172,
-          "correlation": 0.9362622499465942
+          "expectedWaveStartSample": 39729167,
+          "fixedClockResidualMs": 1.2186417476414135,
+          "correlation": 0.9359022974967957
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 909.9184126984127,
-          "fixedClockResidualMs": 3.053994553852135,
-          "correlation": 0.8971680402755737
+          "expectedWaveStartSample": 40170267,
+          "fixedClockResidualMs": 3.309856369355657,
+          "correlation": 0.8958544135093689
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 919.9184126984127,
-          "fixedClockResidualMs": 6.0370133030573925,
-          "correlation": 0.8946844935417175
+          "expectedWaveStartSample": 40611147,
+          "fixedClockResidualMs": 6.265326027346418,
+          "correlation": 0.8944495916366577
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 929.9184126984127,
-          "fixedClockResidualMs": -11.11111689306199,
-          "correlation": 0.9257611036300659
+          "expectedWaveStartSample": 41052247,
+          "fixedClockResidualMs": -10.822708189493824,
+          "correlation": 0.9256487488746643
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 939.9184126984127,
-          "fixedClockResidualMs": -34.210012600283335,
-          "correlation": 0.9010366797447205
+          "expectedWaveStartSample": 41493347,
+          "fixedClockResidualMs": -33.98503789833285,
+          "correlation": 0.9014686942100525
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 949.9184126984127,
-          "fixedClockResidualMs": -4.0399275540039525,
-          "correlation": 0.8828505873680115
+          "expectedWaveStartSample": 41934227,
+          "fixedClockResidualMs": -3.7365974916383493,
+          "correlation": 0.8830175995826721
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 959.9184126984127,
-          "fixedClockResidualMs": 1.2434562852376985,
-          "correlation": 0.780576229095459
+          "expectedWaveStartSample": 42375327,
+          "fixedClockResidualMs": 1.4404612981024911,
+          "correlation": 0.777839720249176
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 969.9184126984127,
-          "fixedClockResidualMs": 5.753509770670462,
-          "correlation": 0.8265562653541565
+          "expectedWaveStartSample": 42816207,
+          "fixedClockResidualMs": 5.989063351080404,
+          "correlation": 0.8269280791282654
         }
       ]
     },
@@ -623,598 +727,693 @@
         {
           "song": "intro",
           "windows": 10,
-          "medianResidualMs": 6.265094163630636,
-          "minimumResidualMs": 0.9730294983256726,
-          "maximumResidualMs": 55.4782585621858,
-          "minimumCorrelation": 0.3061220943927765
+          "medianResidualMs": 6.595937431093546,
+          "minimumResidualMs": 1.2696747444636003,
+          "maximumResidualMs": 55.69957990494956,
+          "minimumCorrelation": 0.3060305118560791
         },
         {
           "song": "purple-motion",
           "windows": 36,
-          "medianResidualMs": 1.0015234109346238,
-          "minimumResidualMs": 0.0006442904805226135,
-          "maximumResidualMs": 3.7340889065262672,
-          "minimumCorrelation": 0.5356261134147644
+          "medianResidualMs": 1.2813007318044356,
+          "minimumResidualMs": 0.2824966504704207,
+          "maximumResidualMs": 4.001611387309367,
+          "minimumCorrelation": 0.5350230932235718
         },
         {
           "song": "finale",
           "windows": 49,
-          "medianResidualMs": 1.6448014306433834,
-          "minimumResidualMs": -65.51779706319394,
-          "maximumResidualMs": 6.609439970929998,
-          "minimumCorrelation": 0.39247798919677734
+          "medianResidualMs": 1.9256710572790325,
+          "minimumResidualMs": -65.24322685345396,
+          "maximumResidualMs": 6.828224196624433,
+          "minimumCorrelation": 0.39004382491111755
         }
       ],
       "anchors": [
         {
           "song": "intro",
           "canonicalCenterSeconds": 8.0,
-          "fixedClockResidualMs": 55.4782585621858,
-          "correlation": 0.39833366870880127
+          "expectedWaveStartSample": 395587,
+          "fixedClockResidualMs": 55.69957990494956,
+          "correlation": 0.39645206928253174
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 18.0,
-          "fixedClockResidualMs": 33.31348773653531,
-          "correlation": 0.3325270414352417
+          "expectedWaveStartSample": 836687,
+          "fixedClockResidualMs": 33.51842300556385,
+          "correlation": 0.3325451910495758
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 28.0,
-          "fixedClockResidualMs": 35.36391439296338,
-          "correlation": 0.3061220943927765
+          "expectedWaveStartSample": 1277567,
+          "fixedClockResidualMs": 35.62993850297147,
+          "correlation": 0.3060305118560791
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 38.0,
-          "fixedClockResidualMs": 3.73593179153886,
-          "correlation": 0.3792780339717865
+          "expectedWaveStartSample": 1718667,
+          "fixedClockResidualMs": 4.029263955388274,
+          "correlation": 0.3803749680519104
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 48.0,
-          "fixedClockResidualMs": 41.29904024669884,
-          "correlation": 0.4458462595939636
+          "expectedWaveStartSample": 2159547,
+          "fixedClockResidualMs": 41.57040575734783,
+          "correlation": 0.4458465576171875
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 58.0,
-          "fixedClockResidualMs": 3.6256510175931567,
-          "correlation": 0.5088407397270203
+          "expectedWaveStartSample": 2600647,
+          "fixedClockResidualMs": 3.920830303712819,
+          "correlation": 0.5076935887336731
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 68.0,
-          "fixedClockResidualMs": 3.295697653086904,
-          "correlation": 0.6051101088523865
+          "expectedWaveStartSample": 3041747,
+          "fixedClockResidualMs": 3.506060479168127,
+          "correlation": 0.6052033305168152
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 78.0,
-          "fixedClockResidualMs": 2.3142784355343338,
-          "correlation": 0.4897597134113312
+          "expectedWaveStartSample": 3482627,
+          "fixedClockResidualMs": 2.554190980603721,
+          "correlation": 0.4886009991168976
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 88.0,
-          "fixedClockResidualMs": 0.9730294983256726,
-          "correlation": 0.5517483353614807
+          "expectedWaveStartSample": 3923727,
+          "fixedClockResidualMs": 1.2696747444636003,
+          "correlation": 0.5522662401199341
         },
         {
           "song": "intro",
           "canonicalCenterSeconds": 98.0,
-          "fixedClockResidualMs": 8.794256535722411,
-          "correlation": 0.35043442249298096
+          "expectedWaveStartSample": 4364607,
+          "fixedClockResidualMs": 9.162610906798818,
+          "correlation": 0.34971538186073303
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 118.42079365079366,
-          "fixedClockResidualMs": 2.001938446312579,
-          "correlation": 0.7270573377609253
+          "expectedWaveStartSample": 5265287,
+          "fixedClockResidualMs": 2.265666588087356,
+          "correlation": 0.7246391773223877
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 128.42079365079366,
-          "fixedClockResidualMs": 1.0532780698895294,
-          "correlation": 0.8292822241783142
+          "expectedWaveStartSample": 5706167,
+          "fixedClockResidualMs": 1.3051698510651022,
+          "correlation": 0.8311408758163452
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 138.42079365079366,
-          "fixedClockResidualMs": 1.1508350869462447,
-          "correlation": 0.8295551538467407
+          "expectedWaveStartSample": 6147267,
+          "fixedClockResidualMs": 1.4128194347051704,
+          "correlation": 0.829094648361206
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 148.42079365079366,
-          "fixedClockResidualMs": 1.4147481809914098,
-          "correlation": 0.8333251476287842
+          "expectedWaveStartSample": 6588147,
+          "fixedClockResidualMs": 1.6875341203501648,
+          "correlation": 0.8323830366134644
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 158.42079365079366,
-          "fixedClockResidualMs": 3.2689212192735795,
-          "correlation": 0.7714880704879761
+          "expectedWaveStartSample": 7029247,
+          "fixedClockResidualMs": 3.5386614288483997,
+          "correlation": 0.771761953830719
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 168.42079365079366,
-          "fixedClockResidualMs": 2.7543119016115725,
-          "correlation": 0.736374020576477
+          "expectedWaveStartSample": 7470127,
+          "fixedClockResidualMs": 2.9948594321353994,
+          "correlation": 0.7364494800567627
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 178.42079365079366,
-          "fixedClockResidualMs": 2.685625536344105,
-          "correlation": 0.733285129070282
+          "expectedWaveStartSample": 7911227,
+          "fixedClockResidualMs": 2.96065882761809,
+          "correlation": 0.7326344847679138
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 188.42079365079366,
-          "fixedClockResidualMs": 3.0137904303728646,
-          "correlation": 0.8477131128311157
+          "expectedWaveStartSample": 8352107,
+          "fixedClockResidualMs": 3.2761312976958834,
+          "correlation": 0.8480985164642334
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 198.42079365079366,
-          "fixedClockResidualMs": 1.1655815869460184,
-          "correlation": 0.7106407284736633
+          "expectedWaveStartSample": 8793207,
+          "fixedClockResidualMs": 1.4347560930048076,
+          "correlation": 0.7098584771156311
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 208.42079365079366,
-          "fixedClockResidualMs": 0.7117784071795086,
-          "correlation": 0.818455696105957
+          "expectedWaveStartSample": 9234307,
+          "fixedClockResidualMs": 1.0044348861413255,
+          "correlation": 0.8187334537506104
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 218.42079365079366,
-          "fixedClockResidualMs": 0.7148871746096574,
-          "correlation": 0.8316240310668945
+          "expectedWaveStartSample": 9675187,
+          "fixedClockResidualMs": 0.967366662933955,
+          "correlation": 0.8319761753082275
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 228.42079365079366,
-          "fixedClockResidualMs": 1.6705396759277846,
-          "correlation": 0.5356261134147644
+          "expectedWaveStartSample": 10116287,
+          "fixedClockResidualMs": 1.8945207914669027,
+          "correlation": 0.5350230932235718
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 238.42079365079366,
-          "fixedClockResidualMs": 0.3865837909984293,
-          "correlation": 0.7413116693496704
+          "expectedWaveStartSample": 10557167,
+          "fixedClockResidualMs": 0.6630351321632588,
+          "correlation": 0.7407931685447693
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 248.42079365079366,
-          "fixedClockResidualMs": 0.3459336462583451,
-          "correlation": 0.7368177175521851
+          "expectedWaveStartSample": 10998267,
+          "fixedClockResidualMs": 0.5973236536362947,
+          "correlation": 0.7386631965637207
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 258.42079365079366,
-          "fixedClockResidualMs": 0.6493066032930983,
-          "correlation": 0.6489565968513489
+          "expectedWaveStartSample": 11439147,
+          "fixedClockResidualMs": 0.9301875291498618,
+          "correlation": 0.6493852734565735
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 268.42079365079366,
-          "fixedClockResidualMs": 1.7783712362415827,
-          "correlation": 0.8104170560836792
+          "expectedWaveStartSample": 11880247,
+          "fixedClockResidualMs": 2.0196912753362994,
+          "correlation": 0.810806930065155
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 278.42079365079366,
-          "fixedClockResidualMs": 0.8881750150067091,
-          "correlation": 0.8403807878494263
+          "expectedWaveStartSample": 12321127,
+          "fixedClockResidualMs": 1.169328013759241,
+          "correlation": 0.8398635387420654
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 288.42079365079366,
-          "fixedClockResidualMs": 0.8453899900473516,
-          "correlation": 0.8589772582054138
+          "expectedWaveStartSample": 12762227,
+          "fixedClockResidualMs": 1.1006831284703367,
+          "correlation": 0.8603350520133972
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 298.42079365079366,
-          "fixedClockResidualMs": 0.9394478224749037,
-          "correlation": 0.8227317333221436
+          "expectedWaveStartSample": 13203107,
+          "fixedClockResidualMs": 1.225155886572793,
+          "correlation": 0.8232151865959167
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 308.42079365079366,
-          "fixedClockResidualMs": 1.7917371520184133,
-          "correlation": 0.8095455169677734
+          "expectedWaveStartSample": 13644207,
+          "fixedClockResidualMs": 2.1020107230924623,
+          "correlation": 0.8097449541091919
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 318.42079365079366,
-          "fixedClockResidualMs": 2.7220682892448167,
-          "correlation": 0.846709668636322
+          "expectedWaveStartSample": 14085307,
+          "fixedClockResidualMs": 2.9683063062293513,
+          "correlation": 0.8453043699264526
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 328.42079365079366,
-          "fixedClockResidualMs": 0.8945042038135398,
-          "correlation": 0.7869834899902344
+          "expectedWaveStartSample": 14526187,
+          "fixedClockResidualMs": 1.158039069764527,
+          "correlation": 0.7873920202255249
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 338.42079365079366,
-          "fixedClockResidualMs": 1.1051647512090312,
-          "correlation": 0.7956769466400146
+          "expectedWaveStartSample": 14967287,
+          "fixedClockResidualMs": 1.3483777040619316,
+          "correlation": 0.7972321510314941
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 348.42079365079366,
-          "fixedClockResidualMs": 0.5218510043505376,
-          "correlation": 0.7573032379150391
+          "expectedWaveStartSample": 15408167,
+          "fixedClockResidualMs": 0.7821687197520077,
+          "correlation": 0.7571152448654175
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 358.42079365079366,
-          "fixedClockResidualMs": 2.2596624021957723,
-          "correlation": 0.697953999042511
+          "expectedWaveStartSample": 15849267,
+          "fixedClockResidualMs": 2.5812446908730635,
+          "correlation": 0.6979371905326843
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 368.42079365079366,
-          "fixedClockResidualMs": 2.0980451512855325,
-          "correlation": 0.686021089553833
+          "expectedWaveStartSample": 16290147,
+          "fixedClockResidualMs": 2.3296489168842527,
+          "correlation": 0.6859505772590637
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 378.42079365079366,
-          "fixedClockResidualMs": 3.7340889065262672,
-          "correlation": 0.8738991618156433
+          "expectedWaveStartSample": 16731247,
+          "fixedClockResidualMs": 4.001611387309367,
+          "correlation": 0.8735573291778564
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 388.42079365079366,
-          "fixedClockResidualMs": 0.8808940170297319,
-          "correlation": 0.7452567219734192
+          "expectedWaveStartSample": 17172127,
+          "fixedClockResidualMs": 1.1461847195732844,
+          "correlation": 0.7460702657699585
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 398.42079365079366,
-          "fixedClockResidualMs": 0.977336129892592,
-          "correlation": 0.7311891913414001
+          "expectedWaveStartSample": 17613227,
+          "fixedClockResidualMs": 1.257431612543769,
+          "correlation": 0.7314201593399048
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 408.42079365079366,
-          "fixedClockResidualMs": 1.0257106919766557,
-          "correlation": 0.7654054760932922
+          "expectedWaveStartSample": 18054107,
+          "fixedClockResidualMs": 1.3081996726782563,
+          "correlation": 0.7636640667915344
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 418.42079365079366,
-          "fixedClockResidualMs": 0.2750135328142278,
-          "correlation": 0.7734625935554504
+          "expectedWaveStartSample": 18495207,
+          "fixedClockResidualMs": 0.5828233573197394,
+          "correlation": 0.7731398344039917
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 428.42079365079366,
-          "fixedClockResidualMs": 0.31404997298523085,
-          "correlation": 0.7392141819000244
+          "expectedWaveStartSample": 18936307,
+          "fixedClockResidualMs": 0.5961021503253505,
+          "correlation": 0.7412956953048706
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 438.42079365079366,
-          "fixedClockResidualMs": 0.5151678234369683,
-          "correlation": 0.6949015259742737
+          "expectedWaveStartSample": 19377187,
+          "fixedClockResidualMs": 0.7707502809353173,
+          "correlation": 0.6950070261955261
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 448.42079365079366,
-          "fixedClockResidualMs": 0.046443898099823855,
-          "correlation": 0.727156937122345
+          "expectedWaveStartSample": 19818287,
+          "fixedClockResidualMs": 0.3052147378070913,
+          "correlation": 0.726764440536499
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 458.42079365079366,
-          "fixedClockResidualMs": 0.0006442904805226135,
-          "correlation": 0.7054089307785034
+          "expectedWaveStartSample": 20259167,
+          "fixedClockResidualMs": 0.2824966504704207,
+          "correlation": 0.7051725387573242
         },
         {
           "song": "purple-motion",
           "canonicalCenterSeconds": 468.42079365079366,
-          "fixedClockResidualMs": 0.5403211862926582,
-          "correlation": 0.6261860132217407
+          "expectedWaveStartSample": 20700267,
+          "fixedClockResidualMs": 0.8052211742892723,
+          "correlation": 0.6272240877151489
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 489.9184126984127,
-          "fixedClockResidualMs": 3.0067965213902426,
-          "correlation": 0.6722962856292725
+          "expectedWaveStartSample": 21648247,
+          "fixedClockResidualMs": 3.2866846041201825,
+          "correlation": 0.6700912117958069
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 499.9184126984127,
-          "fixedClockResidualMs": 0.8568574912146687,
-          "correlation": 0.537021815776825
+          "expectedWaveStartSample": 22089347,
+          "fixedClockResidualMs": 1.1266082565271063,
+          "correlation": 0.5371789336204529
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 509.9184126984127,
-          "fixedClockResidualMs": 2.5434161524344745,
-          "correlation": 0.5735167860984802
+          "expectedWaveStartSample": 22530227,
+          "fixedClockResidualMs": 2.848518405642153,
+          "correlation": 0.5738058686256409
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 519.9184126984127,
-          "fixedClockResidualMs": 1.6448014306433834,
-          "correlation": 0.5780432820320129
+          "expectedWaveStartSample": 22971327,
+          "fixedClockResidualMs": 1.9256710572790325,
+          "correlation": 0.5809574127197266
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 529.9184126984127,
-          "fixedClockResidualMs": 2.8196819509958004,
-          "correlation": 0.5338576436042786
+          "expectedWaveStartSample": 23412207,
+          "fixedClockResidualMs": 3.0937244805500086,
+          "correlation": 0.5354188680648804
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 539.9184126984127,
-          "fixedClockResidualMs": 2.3424816910164736,
-          "correlation": 0.5555249452590942
+          "expectedWaveStartSample": 23853307,
+          "fixedClockResidualMs": 2.5920563922454676,
+          "correlation": 0.5537009835243225
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 549.9184126984127,
-          "fixedClockResidualMs": 1.9064618205675288,
-          "correlation": 0.6777759790420532
+          "expectedWaveStartSample": 24294187,
+          "fixedClockResidualMs": 2.156795947144019,
+          "correlation": 0.6782527565956116
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 559.9184126984127,
-          "fixedClockResidualMs": 1.2379525328469754,
-          "correlation": 0.6277971267700195
+          "expectedWaveStartSample": 24735287,
+          "fixedClockResidualMs": 1.505177629269383,
+          "correlation": 0.6269101500511169
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 569.9184126984127,
-          "fixedClockResidualMs": 2.7584355158296603,
-          "correlation": 0.668973982334137
+          "expectedWaveStartSample": 25176167,
+          "fixedClockResidualMs": 3.016960374907285,
+          "correlation": 0.6673473119735718
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 579.9184126984127,
-          "fixedClockResidualMs": 0.8272830179976154,
-          "correlation": 0.6734106540679932
+          "expectedWaveStartSample": 25617267,
+          "fixedClockResidualMs": 1.1052505336692775,
+          "correlation": 0.6703927516937256
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 589.9184126984127,
-          "fixedClockResidualMs": 0.5720816091070446,
-          "correlation": 0.7264519333839417
+          "expectedWaveStartSample": 26058147,
+          "fixedClockResidualMs": 0.8670969451713972,
+          "correlation": 0.725996196269989
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 599.9184126984127,
-          "fixedClockResidualMs": 4.949210755967215,
-          "correlation": 0.5227380394935608
+          "expectedWaveStartSample": 26499247,
+          "fixedClockResidualMs": 5.222306382620445,
+          "correlation": 0.5230038166046143
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 609.9184126984127,
-          "fixedClockResidualMs": 4.7376250863635505,
-          "correlation": 0.4860478341579437
+          "expectedWaveStartSample": 26940347,
+          "fixedClockResidualMs": 4.988637796941475,
+          "correlation": 0.4854780435562134
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 619.9184126984127,
-          "fixedClockResidualMs": 0.5771500448190636,
-          "correlation": 0.6431562304496765
+          "expectedWaveStartSample": 27381227,
+          "fixedClockResidualMs": 0.8664665685955697,
+          "correlation": 0.6408880352973938
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 629.9184126984127,
-          "fixedClockResidualMs": 0.5939577571325572,
-          "correlation": 0.7223394513130188
+          "expectedWaveStartSample": 27822327,
+          "fixedClockResidualMs": 0.8620525945843838,
+          "correlation": 0.721201479434967
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 639.9184126984127,
-          "fixedClockResidualMs": 0.5317763129824016,
-          "correlation": 0.7032213807106018
+          "expectedWaveStartSample": 28263207,
+          "fixedClockResidualMs": 0.8143011242509601,
+          "correlation": 0.7014784812927246
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 649.9184126984127,
-          "fixedClockResidualMs": 1.0691104827174058,
-          "correlation": 0.6892255544662476
+          "expectedWaveStartSample": 28704307,
+          "fixedClockResidualMs": 1.357942478989571,
+          "correlation": 0.6866436004638672
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 659.9184126984127,
-          "fixedClockResidualMs": 4.1630157164718185,
-          "correlation": 0.6410055756568909
+          "expectedWaveStartSample": 29145187,
+          "fixedClockResidualMs": 4.418661927161338,
+          "correlation": 0.6426953673362732
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 669.9184126984127,
-          "fixedClockResidualMs": -6.257940004957163,
-          "correlation": 0.6056491732597351
+          "expectedWaveStartSample": 29586287,
+          "fixedClockResidualMs": -5.97423951910514,
+          "correlation": 0.6049081087112427
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 679.9184126984127,
-          "fixedClockResidualMs": -10.372951664635366,
-          "correlation": 0.5869929194450378
+          "expectedWaveStartSample": 30027167,
+          "fixedClockResidualMs": -10.1211998224926,
+          "correlation": 0.5867406129837036
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 689.9184126984127,
-          "fixedClockResidualMs": -2.4362208898764948,
-          "correlation": 0.5338113307952881
+          "expectedWaveStartSample": 30468267,
+          "fixedClockResidualMs": -2.169616506307648,
+          "correlation": 0.5322936773300171
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 699.9184126984127,
-          "fixedClockResidualMs": 0.23615929217157827,
-          "correlation": 0.39247798919677734
+          "expectedWaveStartSample": 30909147,
+          "fixedClockResidualMs": 0.5764409432913453,
+          "correlation": 0.39004382491111755
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 709.9184126984127,
-          "fixedClockResidualMs": 0.8583293609945031,
-          "correlation": 0.42903733253479004
+          "expectedWaveStartSample": 31350247,
+          "fixedClockResidualMs": 1.1384739058257765,
+          "correlation": 0.42896851897239685
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 719.9184126984127,
-          "fixedClockResidualMs": 2.251379640711093,
-          "correlation": 0.4247952401638031
+          "expectedWaveStartSample": 31791347,
+          "fixedClockResidualMs": 2.402839649789712,
+          "correlation": 0.42515453696250916
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 729.9184126984127,
-          "fixedClockResidualMs": 1.9938204153504557,
-          "correlation": 0.4356193542480469
+          "expectedWaveStartSample": 32232227,
+          "fixedClockResidualMs": 2.319701604506008,
+          "correlation": 0.43394219875335693
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 739.9184126984127,
-          "fixedClockResidualMs": 2.170345477225055,
-          "correlation": 0.596561074256897
+          "expectedWaveStartSample": 32673327,
+          "fixedClockResidualMs": 2.412294257396752,
+          "correlation": 0.5982987284660339
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 749.9184126984127,
-          "fixedClockResidualMs": 2.1210254990364774,
-          "correlation": 0.720557689666748
+          "expectedWaveStartSample": 33114207,
+          "fixedClockResidualMs": 2.365266084666473,
+          "correlation": 0.7173531651496887
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 759.9184126984127,
-          "fixedClockResidualMs": 2.4190211506720516,
-          "correlation": 0.738045871257782
+          "expectedWaveStartSample": 33555307,
+          "fixedClockResidualMs": 2.6415714304448557,
+          "correlation": 0.7334862351417542
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 769.9184126984127,
-          "fixedClockResidualMs": 1.7986510745231499,
-          "correlation": 0.7318581938743591
+          "expectedWaveStartSample": 33996187,
+          "fixedClockResidualMs": 1.9982697714340247,
+          "correlation": 0.7279000878334045
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 779.9184126984127,
-          "fixedClockResidualMs": 1.8266047068209446,
-          "correlation": 0.7363283038139343
+          "expectedWaveStartSample": 34437287,
+          "fixedClockResidualMs": 2.084485511318235,
+          "correlation": 0.7362383604049683
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 789.9184126984127,
-          "fixedClockResidualMs": -0.1080770077805937,
-          "correlation": 0.6746788620948792
+          "expectedWaveStartSample": 34878167,
+          "fixedClockResidualMs": 0.19620984448920353,
+          "correlation": 0.6766831278800964
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 799.9184126984127,
-          "fixedClockResidualMs": 2.582311872856735,
-          "correlation": 0.5962347984313965
+          "expectedWaveStartSample": 35319267,
+          "fixedClockResidualMs": 2.8854538632003823,
+          "correlation": 0.5957391858100891
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 809.9184126984127,
-          "fixedClockResidualMs": 2.574681045757643,
-          "correlation": 0.6378126740455627
+          "expectedWaveStartSample": 35760147,
+          "fixedClockResidualMs": 2.8063813006156124,
+          "correlation": 0.6367495059967041
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 819.9184126984127,
-          "fixedClockResidualMs": 0.7115519771332401,
-          "correlation": 0.7047668099403381
+          "expectedWaveStartSample": 36201247,
+          "fixedClockResidualMs": 1.0012143160338383,
+          "correlation": 0.7048819661140442
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 829.9184126984127,
-          "fixedClockResidualMs": 1.1704885629342243,
-          "correlation": 0.5995120406150818
+          "expectedWaveStartSample": 36642347,
+          "fixedClockResidualMs": 1.4296622340452814,
+          "correlation": 0.600091278553009
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 839.9184126984127,
-          "fixedClockResidualMs": 1.2979902506913277,
-          "correlation": 0.586265504360199
+          "expectedWaveStartSample": 37083227,
+          "fixedClockResidualMs": 1.562133192123838,
+          "correlation": 0.5837686061859131
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 849.9184126984127,
-          "fixedClockResidualMs": 0.6165867889649235,
-          "correlation": 0.7397153973579407
+          "expectedWaveStartSample": 37524327,
+          "fixedClockResidualMs": 0.8890667577361455,
+          "correlation": 0.736935019493103
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 859.9184126984127,
-          "fixedClockResidualMs": 3.6459848245158355,
-          "correlation": 0.5487790703773499
+          "expectedWaveStartSample": 37965207,
+          "fixedClockResidualMs": 3.9274058448199867,
+          "correlation": 0.5475510358810425
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 869.9184126984127,
-          "fixedClockResidualMs": 2.315687862278537,
-          "correlation": 0.45189154148101807
+          "expectedWaveStartSample": 38406307,
+          "fixedClockResidualMs": 2.564462699069736,
+          "correlation": 0.44985368847846985
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 879.9184126984127,
-          "fixedClockResidualMs": 0.7159671404224355,
-          "correlation": 0.6850476861000061
+          "expectedWaveStartSample": 38847187,
+          "fixedClockResidualMs": 0.9845995821251563,
+          "correlation": 0.6848963499069214
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 889.9184126984127,
-          "fixedClockResidualMs": 0.5234355687662173,
-          "correlation": 0.7218915820121765
+          "expectedWaveStartSample": 39288287,
+          "fixedClockResidualMs": 0.7786698324707686,
+          "correlation": 0.7237106561660767
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 899.9184126984127,
-          "fixedClockResidualMs": 0.6668938118536971,
-          "correlation": 0.6755902767181396
+          "expectedWaveStartSample": 39729167,
+          "fixedClockResidualMs": 0.9544348743020237,
+          "correlation": 0.673622727394104
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 909.9184126984127,
-          "fixedClockResidualMs": 3.147970244071985,
-          "correlation": 0.647502601146698
+          "expectedWaveStartSample": 40170267,
+          "fixedClockResidualMs": 3.413913847339245,
+          "correlation": 0.6442655324935913
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 919.9184126984127,
-          "fixedClockResidualMs": 6.609439970929998,
-          "correlation": 0.6350530982017517
+          "expectedWaveStartSample": 40611147,
+          "fixedClockResidualMs": 6.828224196624433,
+          "correlation": 0.636026918888092
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 929.9184126984127,
-          "fixedClockResidualMs": -11.033311272285573,
-          "correlation": 0.606921374797821
+          "expectedWaveStartSample": 41052247,
+          "fixedClockResidualMs": -10.763158010036022,
+          "correlation": 0.6089990139007568
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 939.9184126984127,
-          "fixedClockResidualMs": -65.51779706319394,
-          "correlation": 0.5553097724914551
+          "expectedWaveStartSample": 41493347,
+          "fixedClockResidualMs": -65.24322685345396,
+          "correlation": 0.5540030598640442
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 949.9184126984127,
-          "fixedClockResidualMs": -4.724756309542499,
-          "correlation": 0.4993472397327423
+          "expectedWaveStartSample": 41934227,
+          "fixedClockResidualMs": -4.434241103808745,
+          "correlation": 0.5005045533180237
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 959.9184126984127,
-          "fixedClockResidualMs": 1.7699518435847494,
-          "correlation": 0.4027610719203949
+          "expectedWaveStartSample": 42375327,
+          "fixedClockResidualMs": 1.997645639107759,
+          "correlation": 0.3986576199531555
         },
         {
           "song": "finale",
           "canonicalCenterSeconds": 969.9184126984127,
-          "fixedClockResidualMs": 4.944409338236255,
-          "correlation": 0.3976142704486847
+          "expectedWaveStartSample": 42816207,
+          "fixedClockResidualMs": 5.209942155943281,
+          "correlation": 0.39866337180137634
         }
       ]
     }

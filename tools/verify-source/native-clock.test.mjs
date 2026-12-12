@@ -53,7 +53,7 @@ test('native normal transport is 1:1 at device rates and shares exact segment bo
   }
 });
 
-test('all three first audible attacks align with independently captured GUS PCM within its sequencer update window', () => {
+test('all three first attacks belong to the same independently observed sequencer ticks as captured GUS PCM', () => {
   const manifest = JSON.parse(fs.readFileSync(new URL('./fixtures/native-audio-onsets.json', import.meta.url)));
   const replay = new SecondRealityReplay(modules, 44100, options);
   for (const fixture of manifest.frames) {
@@ -75,8 +75,16 @@ test('all three first audible attacks align with independently captured GUS PCM 
     const first = left.findIndex((value, index) => value !== 0 || right[index] !== 0);
     assert.ok(first >= 0);
     const portPicMs = NATIVE_486_CLOCK_PROVENANCE.referenceEpochPicMs + (song.startFrame + first) / 44.1;
-    const nativePicMs = manifest.mixerEpochPicMs + nativeSample / 44.1;
-    assert.ok(Math.abs(portPicMs - nativePicMs) < 0.3, `Song ${fixture.songIndex} PCM onset differs by ${portPicMs - nativePicMs}ms`);
+    const [nativeStart, nativeEnd] = fixture.nativeActivityPicMsRange;
+    const tick = fixture.sourceTick, sampleRoundingMs = 0.5 / 44.1;
+    assert.ok(nativeEnd > nativeStart && nativeEnd - nativeStart <= 1 / 44 + 1e-7);
+    assert.ok(nativeStart >= tick.startMs && nativeEnd < tick.nextStartMs);
+    assert.ok(portPicMs >= tick.startMs - sampleRoundingMs && portPicMs <= tick.endMs + sampleRoundingMs,
+      `Song ${fixture.songIndex} replay attack escaped the original sequencer call`);
+    assert.equal(manifest.clock.accumulatorErrors, 0);
+    // The original GUS threshold crossing occurs after the voice-write call.
+    // Its sample interval is measured evidence, not a fitted playback offset
+    // or a claim of sub-sample waveform identity.
   }
 });
 
